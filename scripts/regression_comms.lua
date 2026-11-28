@@ -2219,8 +2219,10 @@ QuestTogether:RegisterTest("stale quest compare timeout cannot clear a replaceme
 	Equal(#a.printed, 0)
 end)
 
-QuestTogether:RegisterTest("incomplete quest comparison reports timeout instead of completion", function()
+QuestTogether:RegisterTest("incomplete quest comparison logs timeout without chat or completion", function()
 	local a = NewCommsFixture()
+	local warning
+	function a:RecordDiagnosticWarning(_, message) warning = message end
 	assert(a:RequestQuestCompare("Friend-Realm"))
 	local id = next(a.pendingQuestCompareRequests)
 	Equal(
@@ -2235,7 +2237,8 @@ QuestTogether:RegisterTest("incomplete quest comparison reports timeout instead 
 	a.now = a.now + 181
 	a:UpdateCommunicationRuntime()
 	Equal(a.pendingQuestCompareRequests[id], nil)
-	Equal(a.printed[1], "Quest comparison timed out (0 quests received).")
+	Equal(#a.printed, 0)
+	Equal(warning, "Quest comparison timed out (0 quests received).")
 end)
 
 QuestTogether:RegisterTest("leaving comm channel clears outstanding response and replay state", function()
