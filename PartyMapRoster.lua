@@ -24,7 +24,7 @@ local function Text(a, value, limit)
 	return value
 end
 local function Available(a)
-	return a.isEnabled and not a.isLoggingOut and not a:IsRuntimeRestricted()
+	return a.isEnabled and not a.isLoggingOut
 end
 
 -- Separate native seams preserve unreadable state instead of treating it as

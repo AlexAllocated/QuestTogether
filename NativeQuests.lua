@@ -61,7 +61,7 @@ local function ReadQuestChainLine(info)
 end
 
 local function ReadQuestChainNative(method, ...)
-	if QuestTogether:IsRuntimeRestricted() or not CanAccessForeignTable(C_QuestLine) then
+	if not CanAccessForeignTable(C_QuestLine) then
 		return nil
 	end
 	local fn = C_QuestLine[method]
@@ -162,7 +162,7 @@ QuestTogether:RegisterNativeAPI("quests", {
 		return "unsupported"
 	end,
 	CanReadNativeQuestChains = function()
-		if QuestTogether:IsRuntimeRestricted() or not CanAccessForeignTable(C_QuestLine) then
+		if not CanAccessForeignTable(C_QuestLine) then
 			return false
 		end
 		for _, method in ipairs({ "GetQuestLineInfo", "GetQuestLineQuests" }) do
@@ -237,7 +237,7 @@ QuestTogether:RegisterNativeAPI("quests", {
 	end,
 	RequestQuestLinesForMap = function(mapID)
 		local id = QuestChainID(mapID)
-		if not id or QuestTogether:IsRuntimeRestricted() or not CanAccessForeignTable(C_QuestLine) then
+		if not id or not CanAccessForeignTable(C_QuestLine) then
 			return false
 		end
 		local fn = C_QuestLine.RequestQuestLinesForMap
@@ -245,7 +245,7 @@ QuestTogether:RegisterNativeAPI("quests", {
 	end,
 	RequestQuestChainQuestData = function(questID)
 		local id = QuestChainID(questID)
-		if not id or QuestTogether:IsRuntimeRestricted() or not CanAccessForeignTable(C_QuestLog) then
+		if not id or not CanAccessForeignTable(C_QuestLog) then
 			return false
 		end
 		local fn = C_QuestLog.RequestLoadQuestByID
@@ -253,7 +253,7 @@ QuestTogether:RegisterNativeAPI("quests", {
 	end,
 	GetQuestChainQuestTitle = function(questID)
 		local id = QuestChainID(questID)
-		if not id or QuestTogether:IsRuntimeRestricted() or not CanAccessForeignTable(C_QuestLog) then
+		if not id or not CanAccessForeignTable(C_QuestLog) then
 			return nil
 		end
 		local fn = C_QuestLog.GetTitleForQuestID
@@ -270,7 +270,6 @@ QuestTogether:RegisterNativeAPI("quests", {
 			or not (unitToken == "player" or unitToken == "target" or unitToken:match("^party[1-4]$") or unitToken:match(
 				"^raid%d%d?$"
 			))
-			or QuestTogether:IsRuntimeRestricted()
 		then
 			return nil
 		end
@@ -311,7 +310,6 @@ QuestTogether:RegisterNativeAPI("quests", {
 			or id < 1
 			or id > 1000000000
 			or id % 1 ~= 0
-			or QuestTogether:IsRuntimeRestricted()
 			or not CanAccessForeignTable(C_QuestLog)
 		then
 			return "unknown"
@@ -955,9 +953,6 @@ QuestTogether:RegisterNativeAPI("quests", {
 	end,
 	GetQuestShareResultFormats = function()
 		local result = {}
-		if QuestTogether:IsRuntimeRestricted() then
-			return result
-		end
 		for _, suffix in ipairs({
 			"ACCEPTED",
 			"ALREADY_DONE",
@@ -1112,9 +1107,6 @@ QuestTogether:RegisterNativeAPI("quests", {
 			and QuestTogether:CanAccessForeignFrame(QuestMapFrame, true)
 	end,
 	GetQuestGroupRecommended = function(questID)
-		if QuestTogether:IsRuntimeRestricted() then
-			return nil
-		end
 		local id = QuestTogether:NormalizeQuestID(questID)
 		if not id then
 			return nil
@@ -1146,9 +1138,6 @@ QuestTogether:RegisterNativeAPI("quests", {
 		return nil
 	end,
 	GetQuestDifficultyLevel = function(questID)
-		if QuestTogether:IsRuntimeRestricted() then
-			return nil
-		end
 		local id = QuestTogether:NormalizeQuestID(questID)
 		if not id or not (C_QuestLog and type(C_QuestLog.GetQuestDifficultyLevel) == "function") then
 			return nil
@@ -1157,9 +1146,6 @@ QuestTogether:RegisterNativeAPI("quests", {
 		return ok and SanitizeQuestLevel(level) or nil
 	end,
 	GetQuestDifficultyColor = function(level)
-		if QuestTogether:IsRuntimeRestricted() then
-			return nil
-		end
 		level = SanitizeQuestLevel(level)
 		if not level or type(GetQuestDifficultyColor) ~= "function" then
 			return nil
@@ -1298,7 +1284,7 @@ QuestTogether:RegisterNativeAPI("quests", {
 	end,
 	GetActiveTrackedQuestID = function()
 		-- Scalar navigation state does not query quest tooltips or mutate the map.
-		if QuestTogether:IsRuntimeRestricted() or not CanAccessForeignTable(C_SuperTrack) then
+		if not CanAccessForeignTable(C_SuperTrack) then
 			return nil
 		end
 		local isQuest, getQuest = C_SuperTrack.IsSuperTrackingQuest, C_SuperTrack.GetSuperTrackedQuestID
@@ -1323,9 +1309,6 @@ QuestTogether:RegisterNativeAPI("quests", {
 		end
 	end,
 	GetPartyNavigationNativeState = function()
-		if QuestTogether:IsRuntimeRestricted() then
-			return nil
-		end
 		local result = { questID = -1, mapID = -1, x = 0, y = 0 }
 		if
 			CanAccessForeignTable(C_SuperTrack)
@@ -1484,7 +1467,7 @@ QuestTogether:RegisterNativeAPI("quests", {
 					end
 				end
 			end
-			if not CanAccessForeignTable(C_TooltipInfo) then
+			if QuestTogether:IsMapTooltipSensitiveStateActive() or not CanAccessForeignTable(C_TooltipInfo) then
 				return nil
 			end
 			local getter = C_TooltipInfo.GetHyperlink

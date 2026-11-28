@@ -51,6 +51,11 @@ API utility is separate paid tooling and is not part of the release-note workflo
 - Client-family distinctions are permitted where data or behavior actually
   differs. Provider dataset validation and wire-protocol compatibility are not
   client-version gates and must remain explicit.
+- Keep restriction gates as narrow as the evidence supports. A documented API
+  rule, reproduced taint problem, or actually inaccessible value can justify a
+  guard; a hypothetical risk cannot justify disabling otherwise working
+  features. Fix the specific failing operation instead of broadly deferring
+  unrelated work. Do not equate a visible window with a native restriction.
 - Runtime state has one owner and is initialized once per instance. Getters
   must not repair or migrate unrelated state. SavedVariables migrations belong
   exclusively at profile/database boundaries.

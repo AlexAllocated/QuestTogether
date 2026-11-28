@@ -96,41 +96,41 @@ function QuestTogether:IsMapTooltipSensitiveStateActive()
 	return isVisible
 end
 
-function QuestTogether:CreateMapWorkWakeFrame()
+function QuestTogether:CreateDeferredWorkWakeFrame()
 	-- No foreign parent, hooks, callback registry, or protected template. This
-	-- frame observes visibility through the existing read-only API wrapper.
+	-- frame retries pending work through its existing restriction policy.
 	return CreateFrame("Frame")
 end
 
-function QuestTogether:StopMapWorkWakeup()
-	local frame = rawget(self, "mapWorkWakeFrame")
+function QuestTogether:StopDeferredWorkWakeup()
+	local frame = rawget(self, "deferredWorkWakeFrame")
 	if frame then
 		frame:SetScript("OnUpdate", nil)
 	end
-	self.mapWorkWakeState = nil
+	self.deferredWorkWakeState = nil
 end
 
-function QuestTogether:EnsureMapWorkWakeup()
+function QuestTogether:EnsureDeferredWorkWakeup()
 	if not self.isEnabled then
 		return
 	end
 	local workState = self:GetDeferredWorkStateStore()
-	if rawget(self, "mapWorkWakeState") == workState then
+	if rawget(self, "deferredWorkWakeState") == workState then
 		return
 	end
-	local frame = rawget(self, "mapWorkWakeFrame")
+	local frame = rawget(self, "deferredWorkWakeFrame")
 	if not frame then
-		frame = self:CreateMapWorkWakeFrame()
-		self.mapWorkWakeFrame = frame
+		frame = self:CreateDeferredWorkWakeFrame()
+		self.deferredWorkWakeFrame = frame
 	end
-	self.mapWorkWakeState = workState
+	self.deferredWorkWakeState = workState
 	local elapsedSinceCheck = 0
 	frame:SetScript("OnUpdate", function(_, elapsed)
-		if rawget(self, "mapWorkWakeState") ~= workState then
+		if rawget(self, "deferredWorkWakeState") ~= workState then
 			return
 		end
 		if not self.isEnabled or self:GetDeferredWorkStateStore() ~= workState or not next(workState.entries) then
-			self:StopMapWorkWakeup()
+			self:StopDeferredWorkWakeup()
 			return
 		end
 		elapsedSinceCheck = elapsedSinceCheck + (self:SafeToNumber(elapsed) or 0)
@@ -138,15 +138,26 @@ function QuestTogether:EnsureMapWorkWakeup()
 			return
 		end
 		elapsedSinceCheck = 0
-		if not self:IsMapTooltipSensitiveStateActive() then
-			self:StopMapWorkWakeup()
-			-- Every work class rechecks its own combat/encounter/frame policy.
-			self:FlushDeferredWork("WORLD_MAP_CLOSED")
+		if not self.isLoggingOut then
+			-- Restrictions can overlap or clear across a loading screen. Stay
+			-- armed until the queue drains, not just until the map closes. Each
+			-- entry retains its deadline, lifetime and native-access policy.
+			self:FlushDeferredWork("RESTRICTION_RECOVERY")
+		end
+		if rawget(self, "deferredWorkWakeState") == workState and not next(workState.entries) then
+			self:StopDeferredWorkWakeup()
 		end
 	end)
 end
 
 function QuestTogether:IsWorkBlocked(workClass)
+	if workClass == "quest_snapshot_refresh" or workClass == "quest_progress_read"
+		or workClass == "quest_log_drain" or workClass == "task_area_refresh" then
+		-- These jobs copy readable quest data into QT-owned state. Native
+		-- adapters reject inaccessible results; presentation and actions retain
+		-- their own guards rather than stopping observation for the whole UI.
+		return false
+	end
 	if workClass == "announcement_presentation" or workClass == "objective_announcement" or workClass == "quest_focus_presentation" then
 		-- Same local display path as immediate announcements. Native title reads,
 		-- nameplate changes and emotes keep their individual restriction guards.
@@ -161,16 +172,12 @@ function QuestTogether:IsWorkBlocked(workClass)
 	end
 
 	if
-		workClass == "quest_progress_read"
-		or workClass == "nameplate_tooltip_resolve"
+		workClass == "nameplate_tooltip_resolve"
 		or workClass == "nameplate_quest_refresh"
 		or workClass == "nameplate_refresh"
 		or workClass == "nameplate_tint_refresh"
 	then
-		if self:IsMapTooltipSensitiveStateActive() then
-			return true
-		end
-		-- Ordinary open-world combat does not prohibit readable unit tooltip
+		-- Ordinary combat does not prohibit readable unit tooltip
 		-- data or our unprotected overlays. Keep other restriction contexts
 		-- blocked; each frame operation still checks its own protection state.
 		for restrictionType in pairs(self.runtimeRestrictionTypes or {}) do
@@ -181,14 +188,12 @@ function QuestTogether:IsWorkBlocked(workClass)
 		return false
 	end
 
-	if workClass == "quest_log_drain" or workClass == "task_area_refresh" or workClass == "quest_snapshot_refresh"
-		or workClass == "quest_share" then
-		if self:IsMapTooltipSensitiveStateActive() then
-			return true
-		end
+	if workClass == "quest_share" then
 		return self:IsRuntimeRestricted()
 	end
 
+	-- Other work classes perform UI or action mutations. Their native
+	-- restrictions and per-operation ownership checks still apply.
 	return self:IsRuntimeRestricted()
 end
 
@@ -206,8 +211,8 @@ local function WorkPolicy(owner, options)
 		end,
 		blocked = function(workClass)
 			local blocked = owner:IsWorkBlocked(workClass)
-			if blocked and owner:IsMapTooltipSensitiveStateActive() then
-				owner:EnsureMapWorkWakeup()
+			if blocked and options.lifetime ~= "ui" then
+				owner:EnsureDeferredWorkWakeup()
 			end
 			return blocked
 		end,
@@ -397,7 +402,7 @@ function QuestTogether:ADDON_RESTRICTION_STATE_CHANGED(_, kind, newState)
 	if self:IsCombatWindowCloseEvent("ADDON_RESTRICTION_STATE_CHANGED", kind, newState) then
 		self:DismissManagedWindowsForCombat()
 	end
-	self:SuspendAutoThanks()
+	if self:IsRuntimeRestrictionTypeActive("chat") then self:SuspendAutoThanks() end
 	-- RestrictedActionsDocumentation sequences this event before activation
 	-- and after deactivation. Retire the hover while native object permissions
 	-- may still allow clearing it; combat has its own visibility driver.

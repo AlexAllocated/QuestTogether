@@ -124,7 +124,7 @@ local function Fixture(name, entries)
 	function addon:GetDeferredWorkStateStore()
 		return self.workState
 	end
-	function addon:EnsureMapWorkWakeup()
+	function addon:EnsureDeferredWorkWakeup()
 		self.mapWakeups = (self.mapWakeups or 0) + 1
 	end
 	function addon:RunGuardedCallback(_, callback)
@@ -1500,32 +1500,27 @@ QuestTogether:RegisterTest("compare preview refuses restricted creation without 
 	Equal(#a.delayed, 0)
 end)
 
-QuestTogether:RegisterTest("party diff local snapshots recover through the real restriction work policy", function()
-	for _, restriction in ipairs({ "map", "combat" }) do
+QuestTogether:RegisterTest("party diff reads continue while UI presentation is restricted", function()
+	for _, restriction in ipairs({ "native", "combat" }) do
 		local a = Fixture(nil, { Quest(1, "Local", true) })
 		AttachUI(a)
 		a.QueuePartyQuestCompareRender = QuestTogether.QueuePartyQuestCompareRender
-		if restriction == "map" then
+		if restriction == "native" then
 			a.mapVisible = true
 		end
 		assert(a:OpenPartyQuestCompare())
-		if restriction == "combat" then
-			a.blocked = true
-			a:Roster(a.name, "Friend-Realm", "Third-Realm")
-			a:OnPartyQuestRosterChanged()
-		end
+		a.blocked = true
+		a:Roster(a.name, "Friend-Realm", "Third-Realm")
+		a:OnPartyQuestRosterChanged()
 		local session = a.partyQuestCompareSession
-		Equal(session.byName[a.name].state, "loading")
+		Equal(session.byName[a.name].state, "ready")
 		local reads = a.snapshotReads or 0
 		a:Advance(1)
-		Equal(a.snapshotReads or 0, reads, "restricted reads must remain deferred")
-		if restriction == "map" then
-			assert(a.mapWakeups > 0)
-		end
+		Equal(a.snapshotReads or 0, reads, "a completed snapshot does not poll")
 		a.mapVisible, a.blocked = false, false
 		a:FlushDeferredWork("restriction ended")
 		a:Advance(0.1)
-		Equal(a.snapshotReads, reads + 1)
+		Equal(a.snapshotReads, reads)
 		Equal(session.byName[a.name].state, "ready")
 		Equal(a.partyQuestCompareWindow.rows[1].data.questId, 1)
 		Equal(a.pushes, 0)
@@ -1534,7 +1529,12 @@ end)
 
 QuestTogether:RegisterTest("party diff deferred local reads belong to one comparison lifetime", function()
 	local a = Fixture(nil, { Quest(1) })
-	a.mapVisible = true
+	-- Artificially park preparation to test retired view work, not native access policy.
+	local policy = a.IsWorkBlocked
+	function a:IsWorkBlocked(kind)
+		return kind == "quest_snapshot_refresh" and self.blocked or policy(self, kind)
+	end
+	a.blocked = true
 	a:RefreshPartyQuestCompare()
 	local old = a.partyQuestCompareSession
 	local oldWork
@@ -1545,11 +1545,11 @@ QuestTogether:RegisterTest("party diff deferred local reads belong to one compar
 	end
 	assert(oldWork)
 	a:RefreshPartyQuestCompare()
-	a.mapVisible = false
+	a.blocked = false
 	oldWork.callback()
 	Equal(a.snapshotReads, nil)
 	Equal(old.byName[a.name].state, "loading")
-	a:FlushDeferredWork("map closed")
+	a:FlushDeferredWork("restriction ended")
 	Equal(a.snapshotReads, 1)
 	Equal(a.partyQuestCompareSession.byName[a.name].state, "ready")
 	a:OnPartyQuestLogChanged()
@@ -2034,6 +2034,97 @@ QuestTogether:RegisterTest("target compare rejected requests and timeouts never 
 	end
 end)
 
+QuestTogether:RegisterTest("target compare retires orphaned loading columns while the map is open", function()
+	local a = TargetFixture(nil, { Quest(1, "Local", true) })
+	a.mapVisible = true
+	assert(a:OpenPlayerQuestCompare("Nearby-Realm"))
+	local session = a.partyQuestCompareSession
+	local member = session.byName["Nearby-Realm"]
+	local id, pending = member.requestId, a:GetPendingQuestCompare(member.requestId)
+	assert(pending)
+	a:ClearPendingQuestCompare(id, pending, "cancelled")
+	local diagnostic = a:GetQuestCompareCommunicationDiagnostics()
+	Equal(diagnostic.pendingRequests, 0)
+	Equal(diagnostic.viewTargeted, true)
+	Equal(diagnostic.viewRemoteLoading, 1)
+	Equal(diagnostic.viewOrphanedLoads, 1)
+	a:UpdatePartyQuestCompareFreshness()
+	Equal(member.state, "unavailable")
+	Equal(member.requestId, nil)
+	Equal(member.refreshToken, nil)
+	diagnostic = a:GetQuestCompareCommunicationDiagnostics()
+	Equal(diagnostic.viewOrphanedLoads, 0)
+	Equal(diagnostic.viewRemoteUnavailable, 1)
+	Equal(session.byName[a.name].state, "ready", "visible map must not block local reads")
+	pending.receiver.onEntry(Quest(2, "Stale", true))
+	pending.receiver.onDone(true, true)
+	Equal(member.state, "unavailable")
+	Equal(member.entries[2], nil)
+	assert(a:RefreshPartyQuestCompareMember(member.name))
+	Equal(member.state, "loading")
+	assert(a:GetPendingQuestCompare(member.requestId))
+end)
+
+QuestTogether:RegisterTest("target compare reads local data and receives remote data with the map open", function()
+	local a = TargetFixture(nil, { Quest(1, "Local", true) })
+	a.mapVisible = true
+	assert(a:OpenPlayerQuestCompare("Nearby-Realm"))
+	local session = a.partyQuestCompareSession
+	local member = session.byName["Nearby-Realm"]
+	a:UpdatePartyQuestCompareFreshness()
+	Equal(member.state, "loading")
+	Equal(a:GetPartyQuestSnapshotLabel(member), "Loading")
+	Equal(session.byName[a.name].state, "ready")
+	Reply(a, member.name, { Quest(2, "Remote", true) }, true)
+	Equal(member.state, "ready")
+	Equal(session.byName[a.name].state, "ready")
+	Equal(member.entries[2].questTitle, "Remote")
+	local diagnostic = a:GetQuestCompareCommunicationDiagnostics()
+	Equal(diagnostic.viewRemoteReady, 1)
+	Equal(diagnostic.viewLocalLoading, false)
+	Equal(diagnostic.viewRemoteLoading, 0)
+end)
+
+QuestTogether:RegisterTest("target compare synchronous completion never reinstalls a finished request", function()
+	for _, outcome in ipairs({ "ready", "timeout" }) do
+		local a = TargetFixture(nil, { Quest(1, "Local", true) })
+		function a:RequestQuestCompare(_, receiver)
+			-- Reentrant maintenance must not retire the request before dispatch
+			-- has returned its identity to the view.
+			self:UpdatePartyQuestCompareFreshness()
+			Equal(self.partyQuestCompareSession.members[2].state, "loading")
+			if outcome == "ready" then receiver.onDone(true, true) else receiver.onTimeout() end
+			return true, "finished-request"
+		end
+		assert(a:OpenPlayerQuestCompare("Nearby-Realm"))
+		local member = a.partyQuestCompareSession.members[2]
+		Equal(member.state, outcome)
+		Equal(member.requestId, nil)
+		Equal(member.refreshToken, nil)
+		Equal(member.requesting, nil)
+	end
+end)
+
+QuestTogether:RegisterTest("target compare clears terminal request identities and ignores late callbacks", function()
+	for _, outcome in ipairs({ "ready", "timeout" }) do
+		local a = TargetFixture(nil, { Quest(1, "Local", true) })
+		assert(a:OpenPlayerQuestCompare("Nearby-Realm"))
+		local member = a.partyQuestCompareSession.byName["Nearby-Realm"]
+		local pending = a:GetPendingQuestCompare(member.requestId)
+		if outcome == "ready" then
+			Reply(a, member.name, { Quest(2, "Remote", true) }, true)
+		else
+			a:Advance(181)
+		end
+		Equal(member.state, outcome)
+		Equal(member.requestId, nil)
+		Equal(member.refreshToken, nil)
+		pending.receiver.onTimeout()
+		pending.receiver.onDone(true, true)
+		Equal(member.state, outcome)
+	end
+end)
+
 QuestTogether:RegisterTest(
 	"target compare grouped requests preserve consent and keep other members out of the view",
 	function()
@@ -2151,34 +2242,25 @@ QuestTogether:RegisterTest(
 )
 
 QuestTogether:RegisterTest(
-	"target compare defers restricted local snapshots and resumes the selected session",
+	"target compare reads local snapshots while presentation waits for restriction recovery",
 	function()
-		for _, restriction in ipairs({ "map", "combat" }) do
+		for _, restriction in ipairs({ "native", "combat" }) do
 			local a = TargetFixture(nil, { Quest(1, "Local", true) })
 			a.QueuePartyQuestCompareRender = QuestTogether.QueuePartyQuestCompareRender
-			a.mapVisible = restriction == "map"
+			a.mapVisible = restriction == "native"
 			assert(a:OpenPlayerQuestCompare("Nearby-Realm"))
-			if restriction == "combat" then
-				a.blocked = true
-				a:OnPartyQuestRosterChanged()
-			end
+			a.blocked = true
+			a:OnPartyQuestRosterChanged()
 			local session = a.partyQuestCompareSession
 			local reads = a.snapshotReads or 0
 			a:Advance(1)
 			Equal(a.snapshotReads or 0, reads)
-			Equal(session.byName[a.name].state, "loading")
-			if restriction == "map" then
-				a:RenderPartyQuestCompare()
-				Equal(a.partyQuestCompareWindow.summary.text, "Close the world map to finish loading quests.")
-				session.message = "Existing feedback"
-				a:RenderPartyQuestCompare()
-				Equal(a.partyQuestCompareWindow.summary.text, "Existing feedback")
-				session.message = nil
-			end
+			Equal(session.byName[a.name].state, "ready")
+
 			a.blocked, a.mapVisible = false, false
 			a:FlushDeferredWork("restriction ended")
 			a:Advance(0.1)
-			Equal(a.snapshotReads, reads + 1)
+			Equal(a.snapshotReads, reads)
 			Equal(session.byName[a.name].state, "ready")
 			Equal(session.targetName, "Nearby-Realm")
 			Equal(#session.members, 2)
@@ -2194,6 +2276,11 @@ QuestTogether:RegisterTest("quest comparison work cannot cross a profile replace
 	a.db, b.db = { profile = {} }, { profile = {} }
 	-- A restricted read has not reached the coordinator yet. Replacing the
 	-- profile must retire this preparation job before it can submit later.
+	-- Artificial preparation delay isolates the profile ownership boundary.
+	local policy = b.IsWorkBlocked
+	function b:IsWorkBlocked(kind)
+		return kind == "quest_snapshot_refresh" and self.blocked or policy(self, kind)
+	end
 	b.blocked = true
 	assert(b:HandleQuestCompareRequest({ requesterName = a.name, targetName = b.name, requestId = "old-profile" }))
 	assert(next(b.questCompareResponseCache))
@@ -2831,7 +2918,7 @@ QuestTogether:RegisterTest(
 		a.percent = nil
 		Equal(a:ReadQuestCompareObjectives(1)[1].current, nil)
 		a.blocked = true
-		Equal(a:ReadQuestCompareObjectives(1), nil)
+		assert(a:ReadQuestCompareObjectives(1), "UI restriction must not block readable objectives")
 		a.blocked = false
 		a.objectiveRows[1] = {}
 		Equal(a:ReadQuestCompareObjectives(1), nil)
@@ -2963,11 +3050,15 @@ QuestTogether:RegisterTest(
 )
 
 QuestTogether:RegisterTest(
-	"objective reply retries defer restricted reads and never fabricate zero objectives",
+	"objective reply retries survive parked preparation and never fabricate zero objectives",
 	function()
 		local a, b = BeginObjectiveExchange()
 		local request = a.wire[#a.wire]
 		b.wire, b.wireRoutes = {}, {}
+		local policy = b.IsWorkBlocked
+		function b:IsWorkBlocked(kind)
+			return kind == "quest_snapshot_refresh" and self.blocked or policy(self, kind)
+		end
 		b.blocked = true
 		-- A different id supersedes the earlier request; dispatch through real codecs.
 		local data = b:DeepCopy(request.record)

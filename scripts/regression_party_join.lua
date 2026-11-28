@@ -230,7 +230,9 @@ QT:RegisterTest("party metadata advertises transitions with bounded cadence and 
 	Equal(a:BroadcastPartyJoinMetadata(), true)
 	a.blocked = true
 	a.now = 250
-	Equal(a:BroadcastPartyJoinMetadata(), false)
+	Equal(a:BroadcastPartyJoinMetadata(), true)
+	Equal(a.wire[#a.wire].record.grouped, "1")
+	Equal(a.wire[#a.wire].record.invite, false)
 end)
 
 QT:RegisterTest("join request exchanges two-peer domain messages and asks before inviting", function()
@@ -1103,7 +1105,7 @@ QT:RegisterTest("queued join redirects preserve forwarding without requiring lea
 	Equal(a.partyJoinState.outgoing, nil)
 end)
 
-QT:RegisterTest("party metadata force republishes current permissions without bypassing runtime guards", function()
+QT:RegisterTest("party metadata force republishes current permissions without issuing invites or bypassing addon disable", function()
 	local a = Peer()
 	assert(a:BroadcastPartyJoinMetadata())
 	Equal(#a.wire, 1)
@@ -1117,11 +1119,12 @@ QT:RegisterTest("party metadata force republishes current permissions without by
 	assert(a:BroadcastPartyJoinMetadata(true))
 	Equal(a.wire[3].record.invite, false)
 	a.blocked = true
-	Equal(a:BroadcastPartyJoinMetadata(true), false)
+	Equal(a:BroadcastPartyJoinMetadata(true), true)
+	Equal(#a.invites, 0)
 	a.blocked = false
 	a.isEnabled = false
 	Equal(a:BroadcastPartyJoinMetadata(true), false)
-	Equal(#a.wire, 3)
+	Equal(#a.wire, 4)
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_party_join.lua")

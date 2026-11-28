@@ -159,8 +159,9 @@ private `.local` notes are historical context, not the source of truth.
   No rows, pools or settings are injected into Blizzard's objective tracker.
   Already-received progress uses the unblocked `quest_focus_presentation` work
   class: the renderer checks every owned region, uses the cached title and
-  updates text/layout even during combat. Native reads, window creation,
-  scrollbar controls and Edit Mode wait for their normal safe boundary. Local
+  updates text/layout even during combat. Window creation, scrollbar controls
+  and Edit Mode wait for their normal safe boundary; native reads depend on
+  actual data accessibility. Local
   announcements enter that same progress reducer before local chat/bubbles;
   a later quest-log read repairs the rest of the local snapshot.
   When the native tooltip remains visible, snapped POT attaches to the tooltip owned by the
@@ -1087,16 +1088,30 @@ text is localized at presentation; wire facts and diagnostic identifiers stay
 stable. Vendored LibChev is immutable under its pinned manifest: fixes belong
 upstream followed by a deliberate vendor update.
 
-Local progress has a separate `quest_progress_read` work class. A real
-`QUEST_LOG_UPDATE` releases a bounded 100 ms scan of already tracked quests while
-the lifecycle queue is blocked by ordinary combat. Guarded, read-only adapters
-copy objective data and readiness; missing data retains the previous observation.
-The existing progress reducer and announcement aggregator suppress replays when
-the lifecycle queue later drains. Acceptance, complete snapshot rebuilds, native
-tooltip reads, quest selection and protected UI work retain their restrictions.
-Encounter, challenge, PvP and map restrictions also block the progress reader.
-The queued progress job belongs to the captured event-queue lifetime, so resets,
-profile replacement and disabled runtimes cannot publish stale observations.
+Local quest reads are independent of UI visibility and native UI restrictions.
+A real `QUEST_LOG_UPDATE` releases the coalesced lifecycle/progress queue in every
+context. `GetReadableQuestProgress` copies a complete objective observation and
+rechecks quest identity and count before committing it. An inaccessible row keeps
+the old observation and one pending retry; it must not manufacture completion or
+erase progress. Readable new stage labels remain meaningful even when their
+numeric progress is unavailable. The existing reducer prevents milestone replays.
+The queue belongs to its captured runtime lifetime; reset, profile replacement and
+disable retire pending callbacks.
+
+Snapshots, comparison replies, history, line metadata, locations and discovery
+must not inherit a UI-mutation gate. Their adapters validate actual returned data;
+transport independently enforces chat restrictions, audience, membership, expiry
+and pacing. Focus reporting may read the current selection during restrictions,
+but must preserve deferred follow/choice intent and never apply a selection then.
+Automatic thanks likewise uses chat availability and readable caster provenance,
+not combat state; the explicit combat-mute sound preference is separate.
+
+Nameplate quest data remains cached across instance transitions. Instance type is
+not proof that a frame or tooltip is inaccessible. The presenter still checks
+native presentation restrictions and each frame's forbidden/protected state.
+A visible map does not block unit-token tooltip data: restrict only the shared
+hyperlink/hidden-tooltip sources. The localized-title tooltip fallback retains its
+map-sensitive boundary; ordinary title getters and links remain usable.
 
 EventLocalization owns the shared local quest-title cache and native load budget.
 The native quest adapter reads local quest titles, links and structured tooltip headers without

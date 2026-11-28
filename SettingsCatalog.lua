@@ -474,7 +474,7 @@ presentation = {
 	autoThankBuffs = {
 		label = L("Automatically thank players for buffs"),
 		tooltip = L(
-			"After a short, random pause, thank a nearby player who gives you a lasting buff outside combat. Repeated buffs are grouped and thanks are rate-limited."
+			"After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited."
 		),
 		category = "InitializeEmotesWindow",
 	},

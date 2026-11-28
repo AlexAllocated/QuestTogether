@@ -427,7 +427,6 @@ end)
 
 QT:RegisterTest("auto thanks clears delayed work across restricted or inactive lifetimes", function()
 	for _, field in ipairs({
-		"restricted",
 		"chatRestricted",
 		"isLoggingOut",
 		"isLeavingWorld",
@@ -442,7 +441,7 @@ QT:RegisterTest("auto thanks clears delayed work across restricted or inactive l
 		addon:Tick(2)
 		Equal(#addon.emotes, 0)
 		addon[field] = field == "isEnabled"
-		if field ~= "restricted" and field ~= "chatRestricted" then
+		if field ~= "chatRestricted" then
 			addon:InitializeAutoThanks()
 		end
 		addon:Scan(aura)
@@ -473,9 +472,9 @@ end)
 QT:RegisterTest("auto thanks immediately forgets pending buffs when aura events are restricted", function()
 	local addon = Ready()
 	addon:Scan(addon:Buff(1))
-	addon.restricted = true
+	addon.chatRestricted = true
 	addon:UNIT_AURA(nil, "player")
-	addon.restricted = false
+	addon.chatRestricted = false
 	addon:Tick(2)
 	Equal(#addon.emotes, 0)
 	addon:Scan(addon:Buff(2))
@@ -483,13 +482,13 @@ QT:RegisterTest("auto thanks immediately forgets pending buffs when aura events 
 	Equal(#addon.emotes, 1)
 end)
 
-QT:RegisterTest("auto thanks combat suspension discards pending buffs and preserves cooldowns", function()
+QT:RegisterTest("auto thanks combat preserves pending buffs and preserves cooldowns", function()
 	local pending = Ready()
 	local aura = pending:Buff(1)
 	pending:Scan(aura)
 	pending:PLAYER_REGEN_DISABLED()
 	pending:Tick(2)
-	Equal(#pending.emotes, 0)
+	Equal(#pending.emotes, 1)
 
 	local addon = Ready()
 	addon:Scan(addon:Buff(1))
@@ -520,7 +519,7 @@ QT:RegisterTest("auto thanks rechecks its lifetime after resolving the directed 
 			elseif change == "profile" then
 				self.db.profile = { enabled = true }
 			else
-				self.restricted = true
+				self.chatRestricted = true
 			end
 		end
 		addon:Tick(2)

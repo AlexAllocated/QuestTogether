@@ -646,12 +646,6 @@ end
 function QuestTogether:RebuildNameplateQuestTextCache()
 	wipe(self:GetNameplateStateStore().textCache)
 
-	local isInInstance = self.API and self.API.IsInInstance and self.API.IsInInstance()
-	if isInInstance then
-		self:SetRuntimeFlag("nameplateQuestTextCacheSuppressed", true)
-		return
-	end
-
 	if self.EnsureQuestSnapshotStore then
 		self:EnsureQuestSnapshotStore()
 	end
@@ -677,7 +671,6 @@ function QuestTogether:RebuildNameplateQuestTextCache()
 	end
 
 	AddTrackedQuestObjectiveTextsToNameplateCache(self, self:GetNameplateStateStore().textCache)
-	self:SetRuntimeFlag("nameplateQuestTextCacheSuppressed", false)
 end
 
 function QuestTogether:TryGetReusableCachedNameplateQuestState(unitToken, unitGuid)
@@ -915,7 +908,7 @@ end
 -- Structured Blizzard tooltip data is Plater's second source on retail/mainline
 -- in local retail Plater.lua:11208-11218 after Questie.
 function QuestTogether:GetStructuredQuestObjectiveTooltipLines(unitToken, unitGuid, structuredSource)
-	if Services.Access.ShouldSuppressStructuredQuestTooltipSource(self) then
+	if structuredSource ~= "unit" and Services.Access.ShouldSuppressStructuredQuestTooltipSource(self) then
 		return nil
 	end
 
@@ -974,8 +967,8 @@ function QuestTogether:GetQuestObjectiveTooltipLineSources(unitToken, unitGuid)
 	end
 
 	local sourceOrder = {}
-	if self:IsRuntimeRestricted() then
-		-- During combat use only the data API for the accessible live token.
+	if self:IsRuntimeRestricted() or self:IsMapTooltipSensitiveStateActive() then
+		-- During combat or map display use only data from the accessible live token.
 		-- Questie callbacks and hidden GameTooltip scans can mutate shared UI.
 		return {
 			{
@@ -1214,9 +1207,6 @@ function QuestTogether:TryEvaluateQuestObjectiveViaTooltip(unitToken, unitFrame,
 	if not unitToken then
 		return false, false, nil
 	end
-	if self:IsNameplateAugmentationBlockedInCurrentContext() then
-		return false, false, nil
-	end
 
 	if not Services.Access.IsNonEmptyString(unitGuid) then
 		unitGuid = self:GetNameplateTooltipScanGuid(unitToken, unitFrame)
@@ -1289,9 +1279,6 @@ function QuestTogether:TryResolveNameplateQuestObjectiveState(unitToken, unitFra
 	if not self.isEnabled then
 		return false, false, nil
 	end
-	if self:IsNameplateAugmentationBlockedInCurrentContext() then
-		return false, false, nil
-	end
 	if not self:IsNameplateUnitToken(unitToken) then
 		return false, false, nil
 	end
@@ -1354,7 +1341,7 @@ function QuestTogether:DoesNameplateUnitTokenMatchExpectedGuid(unitToken, expect
 end
 
 function QuestTogether:ResolveNameplateQuestStateForUnitToken(unitToken, unitGuid, reason)
-	if not self.isEnabled or self:IsNameplateAugmentationBlockedInCurrentContext() then
+	if not self.isEnabled then
 		return false
 	end
 	if not self:IsNameplateUnitToken(unitToken) then

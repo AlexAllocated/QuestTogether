@@ -233,9 +233,6 @@ function QT:RestorePlayerAddonVersionCacheEntry(name, cached, now, wall)
 end
 
 function QT:GetLocalPartySize()
-	if self:IsRuntimeRestricted() then
-		return nil
-	end
 	local getter = self.API and self.API.GetPartyJoinInfo
 	if type(getter) ~= "function" then
 		return nil

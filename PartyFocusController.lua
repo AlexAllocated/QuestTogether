@@ -285,13 +285,13 @@ function Controller:OnTrackingChanged()
 end
 function Controller:ObserveNative()
 	local a = self.adapter
-	if a.restricted() then
-		return nil
-	end
 	local ok, native = pcall(a.native)
 	if not ok or not a.readable(native) then
 		return nil
 	end
+	-- Reporting a readable selection does not authorize changing it. Keep the
+	-- pending follow/choice state intact until its UI actions are permitted.
+	if a.restricted() then return native end
 	local s = a.state()
 	if self:IsActive() then
 		if s.following and self.observedQuestID ~= native.questID then

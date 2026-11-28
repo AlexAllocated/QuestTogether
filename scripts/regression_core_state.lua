@@ -1563,7 +1563,7 @@ QT:RegisterTest("inherited addon instances own independent runtime lifetimes and
 	second.nameplate.iconByUnitFrame[frame] = region
 	second.nameplate.questStateByGuid.child = true
 	local retired = second.runtime.deferredWorkState
-	child.StopMapWorkWakeup = Noop
+	child.StopDeferredWorkWakeup = Noop
 	child.CancelRuntimeWorkOwner = Noop
 	child:ResetRuntimeWorkStateStore()
 	child:ResetNameplateStateStore()

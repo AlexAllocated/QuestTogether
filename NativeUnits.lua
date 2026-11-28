@@ -379,8 +379,7 @@ QuestTogether:RegisterNativeAPI("units", {
 	end,
 	IsPartyFocusUnitConnected = function(unit)
 		if
-			QuestTogether:IsRuntimeRestricted()
-			or not CanAccessForeignValue(unit)
+			not CanAccessForeignValue(unit)
 			or type(unit) ~= "string"
 			or not CanAccessForeignValue(UnitIsConnected)
 			or type(UnitIsConnected) ~= "function"
@@ -392,8 +391,7 @@ QuestTogether:RegisterNativeAPI("units", {
 	end,
 	GetPartyVisualLeaderUnit = function()
 		if
-			QuestTogether:IsRuntimeRestricted()
-			or not CanAccessForeignValue(UnitIsGroupLeader)
+			not CanAccessForeignValue(UnitIsGroupLeader)
 			or type(UnitIsGroupLeader) ~= "function"
 			or not CanAccessForeignValue(IsInRaid)
 			or type(IsInRaid) ~= "function"
@@ -417,8 +415,7 @@ QuestTogether:RegisterNativeAPI("units", {
 	end,
 	GetPartyJoinLeaderUnit = function()
 		if
-			QuestTogether:IsRuntimeRestricted()
-			or not CanAccessForeignValue(UnitIsGroupLeader)
+			not CanAccessForeignValue(UnitIsGroupLeader)
 			or type(UnitIsGroupLeader) ~= "function"
 		then
 			return nil

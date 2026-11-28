@@ -9,7 +9,6 @@ end
 local function Enabled(a)
 	return a.isEnabled
 		and not a.isLoggingOut
-		and not a:IsRuntimeRestricted()
 		and a:CanPublishPlayerLocation()
 		and a:GetOption("showPlayerLocations") == true
 end
@@ -356,7 +355,6 @@ function QT:UpdateNearbyStreams(currentSample)
 	if
 		self.isEnabled
 		and not self.isLoggingOut
-		and not self:IsRuntimeRestricted()
 		and now >= (s.nextCapability or 0)
 	then
 		self:Publish("QTCI", self:BuildPlayerCapabilityRecord())

@@ -763,7 +763,7 @@ return pushable end or nil,
 			UnavailableWaypoint()
 			blocked = true
 			C_Map.GetUserWaypoint = function() error("restricted read") end
-			assert(addon.API.GetPartyNavigationNativeState() == nil and addon.API.SetPartyNavigationQuest(123) == false)
+			assert(addon.API.GetPartyNavigationNativeState().mapID == -1 and addon.API.SetPartyNavigationQuest(123) == false)
 			blocked = false; C_Map, C_SuperTrack = {}, {}
 			p = addon.API.GetPartyNavigationNativeState(); assert(p.questID == -1 and p.mapID == -1)
 			C_Map, C_SuperTrack, C_QuestLog, addon.IsRuntimeRestricted = oldMap, oldTrack, oldQuest, oldBlocked
@@ -785,7 +785,7 @@ return pushable end or nil,
 				active = value; assert(addon.API.GetActiveTrackedQuestID() == nil and reads == 1)
 			end
 			active, blocked = true, true
-			assert(addon.API.GetActiveTrackedQuestID() == nil and reads == 1)
+			assert(addon.API.GetActiveTrackedQuestID() == 12345 and reads == 2)
 			blocked = false
 			for _, value in ipairs({ 0, -1, 1.5, 1000000001, secret, inaccessible }) do
 				id = value; assert(addon.API.GetActiveTrackedQuestID() == nil)
@@ -819,7 +819,7 @@ return pushable end or nil,
 			w, h = addon:GetLocationPinMapWorldSize(37)
 			assert(w == 4000 and h == 2000)
 			blocked = true
-			assert(addon:GetLocationPinMapWorldSize(37) == nil)
+			assert(addon:GetLocationPinMapWorldSize(37) == 4000)
 			blocked = false
 			for _, value in ipairs({ secret, inaccessible, 0, -1, 1.5 }) do
 				assert(addon:GetLocationPinMapWorldSize(value) == nil)
@@ -1005,7 +1005,7 @@ return pushable end or nil,
 			assert(addon.API.GetPartyVisualLeaderUnit() == "party3")
 			raid = true; UnitIsGroupLeader = function(unit) return unit == "raid40" end
 			assert(addon.API.GetPartyVisualLeaderUnit() == "raid40")
-			blocked = true; assert(addon.API.GetPartyVisualLeaderUnit() == nil); blocked = false
+			blocked = true; assert(addon.API.GetPartyVisualLeaderUnit() == "raid40"); blocked = false
 			for _, value in ipairs({ secret, inaccessible }) do
 				UnitIsGroupLeader = value; assert(addon.API.GetPartyVisualLeaderUnit() == nil)
 				UnitIsGroupLeader = function() return value end; assert(addon.API.GetPartyVisualLeaderUnit() == nil)
@@ -1017,7 +1017,7 @@ return pushable end or nil,
 			local leaderCalls = 0
 			UnitIsGroupLeader = function(unit) leaderCalls = leaderCalls + 1; return unit == "party2" end
 			assert(addon.API.GetPartyJoinLeaderUnit() == "party2" and leaderCalls == 2)
-			blocked = true; assert(addon.API.GetPartyJoinLeaderUnit() == nil and leaderCalls == 2); blocked = false
+			blocked = true; assert(addon.API.GetPartyJoinLeaderUnit() == "party2" and leaderCalls == 4); blocked = false
 			for _, value in ipairs({ secret, inaccessible }) do
 				UnitIsGroupLeader = value; assert(addon.API.GetPartyJoinLeaderUnit() == nil)
 				UnitIsGroupLeader = function() return value end; assert(addon.API.GetPartyJoinLeaderUnit() == nil)
@@ -1949,7 +1949,7 @@ return not active end,
 			ERR_QUEST_PUSH_PREREQUISITE_S = nil
 			assert(addon.API.GetQuestShareResultFormats().ERR_QUEST_PUSH_PREREQUISITE_S == nil)
 			blocked = true
-			assert(next(addon.API.GetQuestShareResultFormats()) == nil)
+			assert(addon.API.GetQuestShareResultFormats().ERR_QUEST_PUSH_CLASS_S == ERR_QUEST_PUSH_CLASS_S)
 			for _, suffix in ipairs(suffixes) do
 				local key = "ERR_QUEST_PUSH_" .. suffix .. "_S"
 				_G[key] = saved[key]
@@ -2386,7 +2386,7 @@ return rawRow end
 			local previousReads = reads
 			addon.IsRuntimeRestricted = function() return true end
 			assert(addon.API.GetQuestDifficultyLevel(12345) == nil and addon.API.GetQuestDifficultyColor(23) == nil)
-			assert(reads == previousReads)
+			assert(reads == previousReads + 1)
 			addon.IsRuntimeRestricted = oldRestricted
 			C_QuestLog.GetQuestDifficultyLevel = function() error("unavailable") end
 			GetQuestDifficultyColor = function() error("unavailable") end
@@ -2433,7 +2433,7 @@ return rawRow end
 			assert(addon.API.GetQuestLogInfo(7).questGroupRecommended == false)
 			local before = calls
 			addon.IsRuntimeRestricted = function() return true end
-			assert(addon.API.GetQuestGroupRecommended(12345) == nil and calls == before)
+			assert(addon.API.GetQuestGroupRecommended(12345) == false and calls == before)
 			addon.IsRuntimeRestricted, GetQuestLogTitle, C_QuestLog.GetInfo = oldRestricted, oldTitle, oldInfo
 			C_QuestLog.IsEliteQuest, C_QuestLog.GetQuestTagInfo, C_QuestLog.GetSuggestedGroupSize = oldElite, oldTag, oldSize
 			ELITE, GROUP = oldEliteText, oldGroupText
@@ -3073,7 +3073,7 @@ return rawRow end
 				completed = value; assert(read(12345) == "unknown")
 			end
 			completed = nil; assert(read(12345) == "unknown")
-			completed, blocked = true, true; assert(read(12345) == "unknown")
+			completed, blocked = true, true; assert(read(12345) == "completed")
 			blocked = false
 			C_QuestLog = inaccessible; assert(read(12345) == "unknown")
 			C_QuestLog = {}; assert(read(12345) == "unknown")
@@ -3106,7 +3106,7 @@ return rawRow end
 				local rows = { { text = "Wolves slain: 3/5", type = "monster", finished = false, numFulfilled = 3, numRequired = 5 } }
 				InCombatLockdown = function() return true end
 				addon.IsWorkBlocked = function(_, kind)
-					if kind == "quest_progress_read" then return blocked end
+					if kind == "quest_progress_read" or kind == "quest_snapshot_refresh" then return blocked end
 					return true
 				end
 				GetQuestLogTitle, GetQuestObjectiveInfo = nil, nil
@@ -3118,26 +3118,26 @@ return rawRow end
 					ReadyForTurnIn = function() return false end,
 				}
 				GetNumQuestLeaderBoards = function() return count end
-				local observed = addon:GetCombatQuestProgress(12345)
+				local observed = addon:GetReadableQuestProgress(12345)
 				assert(observed and observed.objectives[1].current == 3 and observed.isReadyForTurnIn == false)
 				GetNumQuestLeaderBoards = nil
-				assert(addon:GetCombatQuestProgress(12345).objectives[1].required == 5, "native objective array supplies missing legacy count")
+				assert(addon:GetReadableQuestProgress(12345).objectives[1].required == 5, "native objective array supplies missing legacy count")
 				GetNumQuestLeaderBoards = function() return count end
 				for _, value in ipairs({ secret, inaccessible, -1, 101, 1.5 }) do
-					count = value; assert(addon:GetCombatQuestProgress(12345) == nil)
+					count = value; assert(addon:GetReadableQuestProgress(12345) == nil)
 				end
-				count = nil; assert(addon:GetCombatQuestProgress(12345) == nil)
+				count = nil; assert(addon:GetReadableQuestProgress(12345) == nil)
 				count = 1
-				rows[1].text = secret; assert(addon:GetCombatQuestProgress(12345) == nil)
+				rows[1].text = secret; assert(addon:GetReadableQuestProgress(12345) == nil)
 				rows[1].text, rows[1].type = "Area explored", "progressbar"
 				GetQuestProgressBarPercent = function() return secret end
-				assert(addon:GetCombatQuestProgress(12345) == nil)
+				assert(addon:GetReadableQuestProgress(12345).objectives[1].current == nil)
 				GetQuestProgressBarPercent = function() return 63 end
-				assert(addon:GetCombatQuestProgress(12345).objectives[1].current == 63)
-				rows = inaccessible; assert(addon:GetCombatQuestProgress(12345) == nil)
+				assert(addon:GetReadableQuestProgress(12345).objectives[1].current == 63)
+				rows = inaccessible; assert(addon:GetReadableQuestProgress(12345) == nil)
 				blocked = true
 				C_QuestLog.GetInfo = function() error("blocked reads must not reach native API") end
-				assert(addon:GetCombatQuestProgress(12345) == nil)
+				assert(addon:GetReadableQuestProgress(12345) == nil)
 			end)
 			C_QuestLog, GetQuestLogTitle, GetNumQuestLeaderBoards = savedLog, savedTitle, savedCount
 			GetQuestObjectiveInfo, GetQuestProgressBarPercent, InCombatLockdown = savedObjective, savedPercent, savedCombat

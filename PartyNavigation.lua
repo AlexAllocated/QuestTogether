@@ -404,7 +404,6 @@ function QT:SendPartyNavigationSnapshot(p, hello, routes, direct, completion)
 			return rawget(self, "partyNavigationState") == state
 				and state.sequence == sequence
 				and state.signature == signature
-				and not self:IsRuntimeRestricted()
 				and (record.questID == -1 or self:GetOption("sharePartyFocus") == true)
 				and (record.mapID == -1 or self:GetOption("sharePartyWaypoint") == true)
 		end,
@@ -527,9 +526,6 @@ function QT:UpdatePartyNavigation()
 	end
 	self:ReconcilePartyQuestFollow()
 	if not route then
-		return
-	end
-	if self:IsRuntimeRestricted() then
 		return
 	end
 	local p = self:SamplePartyNavigation()

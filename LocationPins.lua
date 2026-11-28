@@ -15,7 +15,7 @@ local function PinSize(addon, name, row)
 end
 
 local function Native(addon, fn, ...)
-	if addon:IsRuntimeRestricted() or not addon:CanAccessValue(fn) or type(fn) ~= "function" then
+	if not addon:CanAccessValue(fn) or type(fn) ~= "function" then
 		return nil
 	end
 	local ok, a, b, c, d = pcall(fn, ...)
@@ -118,7 +118,6 @@ end
 -- Distance ranking uses world coordinates, not map pixels or the viewed map
 -- center. Read-only adapters also work when location sharing is turned off.
 function QuestTogether:GetPlayerLocationPriorityOrigin()
-	if self:IsRuntimeRestricted() then return nil end
 	local mapID = ID(self, Native(self, self.API.GetBestMapForUnit, "player"))
 	if not mapID then return nil end
 	local position = Native(self, self.API.GetPlayerMapPosition, mapID, "player")
@@ -138,7 +137,6 @@ local function CachedWorldPosition(addon, row)
 end
 
 function QuestTogether:GetCachedPlayerLocationWorldPosition(row)
-	if self:IsRuntimeRestricted() then return nil end
 	local continent, north, west = CachedWorldPosition(self, row)
 	if continent then return continent, north, west end
 	local cache = rawget(self, "locationPriorityCache")
@@ -198,7 +196,7 @@ function QuestTogether:AreLocationPinMapLayersCompatible(sourceMapID, targetMapI
 	if sourceMapID == targetMapID then
 		return true
 	end
-	if self:IsRuntimeRestricted() or not self:CanAccessTable(C_Map) then
+	if not self:CanAccessTable(C_Map) then
 		return false
 	end
 	local getter = C_Map.GetMapGroupID

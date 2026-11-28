@@ -309,7 +309,7 @@ end
 
 function QuestTogether:GetPartyQuestSnapshotLabel(member)
 	if member.state == "loading" or member.forceRefresh or member.refreshStatus == "refreshing" then
-		return self:IsWorkBlocked("quest_snapshot_refresh") and L("Waiting for restrictions") or L("Loading")
+		return member.isLocal and self:IsWorkBlocked("quest_snapshot_refresh") and L("Waiting for restrictions") or L("Loading")
 	end
 	if member.state == "timeout" then
 		return L("No response")
@@ -344,17 +344,19 @@ function QuestTogether:RefreshPartyQuestCompareMember(name, conditional)
 		return sent
 	end
 	if member.requestId and self.pendingQuestCompareRequests then
-		self.pendingQuestCompareRequests[member.requestId] = nil
+		self:ClearPendingQuestCompare(member.requestId, self.pendingQuestCompareRequests[member.requestId], "superseded")
 	end
 	self:ReleasePartyQuestProgress(member)
 	member.objectiveDetails = {}
-	local entries, token = {}, {}
-	member.state, member.refreshToken = "loading", token
-	local function Current()
-		return self.isEnabled
-			and self.partyQuestCompareSession == session
+	local entries, token, done = {}, {}, false
+	member.state, member.refreshToken, member.requestId, member.requesting = "loading", token, nil, true
+	local function OwnsRequest()
+		return self.partyQuestCompareSession == session
 			and session.byName[member.name] == member
 			and member.refreshToken == token
+	end
+	local function Current()
+		return self.isEnabled and OwnsRequest()
 			and not self:IsIgnoredPlayerName(member.name)
 			and (session.mode == "target" or self:IsGroupedSender(member.name))
 	end
@@ -379,6 +381,8 @@ function QuestTogether:RefreshPartyQuestCompareMember(name, conditional)
 				if not Current() then
 					return
 				end
+				done = true
+				member.requestId, member.refreshToken, member.requesting = nil, nil, nil
 				self:SetPartyQuestMemberSnapshot(member, entries, revision, self:GetPartyQuestCompareTime())
 				member.state = "ready"
 				member.supportsShareRequests = supportsShareRequests
@@ -394,14 +398,21 @@ function QuestTogether:RefreshPartyQuestCompareMember(name, conditional)
 				if not Current() then
 					return
 				end
+				done = true
+				member.requestId, member.refreshToken, member.requesting = nil, nil, nil
 				member.state = "timeout"
 				self:QueuePartyQuestCompareRender()
 			end,
 		})
 	end
-	member.requestId = requestId
-	if not sent then
-		member.state = "unavailable"
+	if not done and OwnsRequest() then
+		member.requesting = nil
+		if sent and Current() then
+			member.requestId = requestId
+		else
+			member.state, member.refreshToken = "unavailable", nil
+			if requestId then self:ClearPendingQuestCompare(requestId, self:GetPendingQuestCompare(requestId), "cancelled") end
+		end
 	end
 	self:QueuePartyQuestCompareRender()
 	return sent == true
@@ -447,6 +458,14 @@ function QuestTogether:UpdatePartyQuestCompareFreshness()
 	end
 	session.nextFreshnessUpdate = now + 1
 	for i, member in ipairs(session.members) do
+		-- A retired request cannot finish a column. Reconcile view-owned loads
+		-- against the request owner without adding another timeout or retry loop.
+		-- Local reads and party-owned refreshes have independent lifetimes.
+		if not member.isLocal and not member.syncOwned and member.state == "loading"
+			and not member.requesting and not self:GetPendingQuestCompare(member.requestId) then
+			member.state, member.requestId, member.refreshToken = "unavailable", nil, nil
+			self:QueuePartyQuestCompareRender()
+		end
 		if frame.headerStatuses[i] then
 			frame.headerStatuses[i]:SetText(self:GetPartyQuestSnapshotLabel(member))
 		end

@@ -20,7 +20,6 @@ end
 local function Active(a)
 	return a.isEnabled
 		and not a.isLoggingOut
-		and not a:IsRuntimeRestricted()
 		and not a:IsRuntimeRestrictionTypeActive("chat")
 end
 local function Copy(record)
@@ -122,7 +121,6 @@ function QT:UpdateGeographicSubscriptions()
 		not s
 		or not self.isEnabled
 		or self.isLoggingOut
-		or self:IsRuntimeRestricted()
 		or self:IsRuntimeRestrictionTypeActive("chat")
 	then
 		return
@@ -181,7 +179,7 @@ function QT:UpdateGeographicSubscriptions()
 	end
 	for name in pairs(s.subscriptions) do
 		if not desired[name] then
-			if not deferChannelLeave and self.API.LeaveChannelByName then
+			if self.API.LeaveChannelByName then
 				pcall(self.API.LeaveChannelByName, name)
 			end
 			s.subscriptions[name] = nil

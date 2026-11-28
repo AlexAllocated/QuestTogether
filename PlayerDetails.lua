@@ -23,7 +23,6 @@ end
 local function Enabled(a)
 	return a.isEnabled
 		and not a.isLoggingOut
-		and not a:IsRuntimeRestricted()
 		and not a:IsRuntimeRestrictionTypeActive("chat")
 end
 local function State(a)

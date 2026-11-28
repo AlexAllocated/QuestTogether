@@ -107,9 +107,9 @@ local function WithPlate(fn)
 	local canAccessTable = QT.CanAccessTable
 	local wakeFrame = { SetScript = function(_, _, callback) state.onMapUpdate = callback end }
 	local replacements = {
-		mapWorkWakeFrame = wakeFrame,
-		mapWorkWakeState = false,
-		CreateMapWorkWakeFrame = function() return wakeFrame end,
+		deferredWorkWakeFrame = wakeFrame,
+		deferredWorkWakeState = false,
+		CreateDeferredWorkWakeFrame = function() return wakeFrame end,
 		CanAccessTable = function(self, value)
 			return value ~= state.inaccessible and canAccessTable(self, value)
 		end,
@@ -125,6 +125,13 @@ local function WithPlate(fn)
 		end,
 		API = {
 			GetTime = function() return state.now end,
+			GetNumQuestLogEntries = function() return 1 end,
+			GetQuestLogInfo = function() return { questID = 123, title = "Wolf Hunt" } end,
+			GetQuestLogIndexForQuestID = function() return 1 end,
+			GetNumQuestLeaderBoards = function() return 1 end,
+			GetQuestObjectiveInfo = function()
+				return state.complete and "Wolf pelts: 8/8" or "Wolf pelts: 1/8", "item", state.complete == true, state.complete and 8 or 1, 8
+			end,
 			IsInRaid = function() return false end,
 			GetNamePlateForUnit = function(token)
 				Equal(token, "nameplate1")
@@ -202,7 +209,6 @@ local function WithInstanceQuestCache(fn)
 	WithPlate(function(state)
 		state.combat, state.questLogReads = false, 0
 		QT.API.GetNumQuestLogEntries = function()
-			assert(not state.combat and not state.map and not state.restriction, "restricted quest log read")
 			state.questLogReads = state.questLogReads + 1
 			return 1
 		end
@@ -233,8 +239,8 @@ local function WithInstanceQuestCache(fn)
 			state.instance = true
 			QT:HandleNameplateEvent("QUEST_LOG_UPDATE")
 			state.drain()
-			Undecorated(state)
-			Equal(QT:GetNameplateStateStore().textCache["Wolf Hunt"], nil)
+			Decorated(state)
+			Equal(QT:GetNameplateStateStore().textCache["Wolf Hunt"], true)
 			fn(state)
 		end)
 		QT.EnsureAnnouncementChannelJoined = originalJoin
@@ -242,7 +248,7 @@ local function WithInstanceQuestCache(fn)
 	end)
 end
 
-QT:RegisterTest("instance exit rebuilds quest evidence without an additional quest event", function()
+QT:RegisterTest("instance transitions retain quest evidence without an extra recovery scan", function()
 	WithInstanceQuestCache(function(state)
 		state.instance = false
 		local taskGeneration = QT:GetTaskAreaSubsystemStateStore().generation
@@ -255,8 +261,8 @@ QT:RegisterTest("instance exit rebuilds quest evidence without an additional que
 		QT:HandleNameplateEvent("ZONE_CHANGED_NEW_AREA")
 		local snapshotGeneration = QT:GetQuestSnapshotStateStore().generation
 		state.advance(1.1)
-		Equal(QT:GetQuestSnapshotStateStore().generation, snapshotGeneration + 2,
-			"the coalesced area refresh and snapshot refresh each acquire once")
+		Equal(QT:GetQuestSnapshotStateStore().generation, snapshotGeneration + 1,
+			"only the scheduled area refresh needs a new snapshot")
 		QT:OnNameplateAdded("nameplate1")
 		QT:HandleNameplateEvent("UPDATE_MOUSEOVER_UNIT")
 		state.drain()
@@ -273,7 +279,7 @@ QT:RegisterTest("instance exit rebuilds quest evidence without an additional que
 	end)
 end)
 
-QT:RegisterTest("instance exit quest rebuild waits through combat encounter and map restrictions", function()
+QT:RegisterTest("instance exit rebuilds readable quests while protected presentation waits", function()
 	WithInstanceQuestCache(function(state)
 		state.instance, state.combat, state.map, state.protected, state.restriction = false, true, true, true, "encounter"
 		local logReads, tooltipReads = state.questLogReads, state.reads
@@ -290,11 +296,11 @@ QT:RegisterTest("instance exit quest rebuild waits through combat encounter and 
 		QT:ADDON_RESTRICTION_STATE_CHANGED()
 		state.drain()
 		Equal(state.questLogReads, logReads)
+		Decorated(state) -- A still-current cached result needs no new tooltip query.
 		state.map = false
-		assert(state.onMapUpdate, "map-blocked recovery must install the owned watcher")
-		state.onMapUpdate(nil, 0.2)
+		if state.onMapUpdate then state.onMapUpdate(nil, 0.2) end
 		state.drain()
-		Equal(state.questLogReads, logReads + 1)
+		Equal(state.questLogReads, logReads)
 		Decorated(state)
 	end)
 end)
@@ -513,18 +519,18 @@ QT:RegisterTest("health refresh restores icon and tint together from cached ques
 	end)
 end)
 
-QT:RegisterTest("nameplate discovery still defers map and encounter work", function()
+QT:RegisterTest("nameplate discovery runs over visible maps and resumes after native restrictions", function()
 	WithPlate(function(state)
-		state.map = true
+		state.map, state.restriction = true, "encounter"
 		QT:OnNameplateAdded("nameplate1")
 		state.drain()
 		Equal(state.reads, 0)
 		state.map, state.restriction = false, "encounter"
-		Equal(type(state.onMapUpdate), "function", "map-blocked work must install its owned wakeup")
+		Equal(type(state.onMapUpdate), "function", "native-restricted work must install its owned wakeup")
 		state.onMapUpdate(nil, 0.2)
 		state.drain()
 		Equal(state.reads, 0)
-		state.restriction = nil
+		state.restriction, state.map = nil, true
 		QT:ADDON_RESTRICTION_STATE_CHANGED()
 		state.drain()
 		Decorated(state)
@@ -532,7 +538,7 @@ QT:RegisterTest("nameplate discovery still defers map and encounter work", funct
 end)
 
 QT:RegisterTest("cached NPC direct adds defer existing and new visuals until every presentation restriction clears", function()
-	for _, restriction in ipairs({ "map_visible", "encounter", "challenge", "pvp", "map" }) do
+	for _, restriction in ipairs({ "encounter", "challenge", "pvp", "map" }) do
 		for _, createVisuals in ipairs({ false, true }) do
 			WithPlate(function(state)
 				QT:StoreResolvedNameplateQuestState("nameplate1", state.guid, true)
@@ -573,7 +579,7 @@ QT:RegisterTest("cached NPC direct adds defer existing and new visuals until eve
 	end
 end)
 
-for _, restriction in ipairs({ "map_visible", "encounter", "challenge", "pvp", "map" }) do
+for _, restriction in ipairs({ "encounter", "challenge", "pvp", "map" }) do
 	QT:RegisterTest("restricted option refreshes preserve negative tooltip recovery: " .. restriction, function()
 		WithPlate(function(state)
 			state.combat = false
@@ -645,12 +651,13 @@ QT:RegisterTest("restricted cached NPC presentation cannot revive removed recycl
 	end
 end)
 
-QT:RegisterTest("quest discovery does not decorate instance mobs or denied taps", function()
+QT:RegisterTest("quest discovery decorates accessible instance mobs but rejects denied taps", function()
 	WithPlate(function(state)
 		state.instance = true
 		QT:OnNameplateAdded("nameplate1")
 		state.drain()
-		Equal(state.reads, 0)
+		Decorated(state)
+		assert(state.reads > 0)
 		state.instance, state.denied = false, true
 		QT:OnNameplateAdded("nameplate1")
 		state.drain()
@@ -736,12 +743,12 @@ QT:RegisterTest("late health fill can recover tint without another tooltip scan"
 	end)
 end)
 
-QT:RegisterTest("combat nameplate work keeps noncombat restrictions and unrelated work blocked", function()
+QT:RegisterTest("combat nameplate work keeps noncombat restrictions and protected mutations blocked", function()
 	WithPlate(function(state)
 		Equal(QT:IsWorkBlocked("nameplate_tooltip_resolve"), false)
 		Equal(QT:IsWorkBlocked("nameplate_refresh"), false)
 		Equal(QT:IsWorkBlocked("foreign_frame_mutation"), true)
-		Equal(QT:IsWorkBlocked("quest_snapshot_refresh"), true)
+		Equal(QT:IsWorkBlocked("quest_snapshot_refresh"), false)
 		for _, restriction in ipairs({ "encounter", "challenge", "pvp", "map" }) do
 			state.restriction = restriction
 			Equal(QT:IsWorkBlocked("nameplate_tooltip_resolve"), true)
@@ -818,7 +825,7 @@ QT:RegisterTest("completed objective updates an existing positive plate through 
 		Undecorated(state)
 		Equal(state.reads, initialReads + 1, "coalesced events should read the current tooltip once")
 		Equal(state.combat, true)
-		Equal(QT:IsWorkBlocked("quest_snapshot_refresh"), true, "combat fix must not relax the quest-log restriction")
+		Equal(QT:IsWorkBlocked("quest_snapshot_refresh"), false, "readable quest data remains available during combat")
 	end)
 end)
 
@@ -1254,7 +1261,7 @@ QT:RegisterTest("real fallback adapters stay unused during combat and map restri
 		Equal(state.hiddenReads, 0)
 		Equal(state.questieReads, 0)
 		state.combat, state.map = false, true
-		Equal(QT:TryEvaluateQuestObjectiveViaTooltip("nameplate1", state.frame, state.guid), false)
+		Equal(QT:TryEvaluateQuestObjectiveViaTooltip("nameplate1", state.frame, state.guid), true)
 		Equal(state.hiddenReads, 0)
 		Equal(state.questieReads, 0)
 	end)

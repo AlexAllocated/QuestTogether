@@ -2239,14 +2239,7 @@ function Presenter:RenderPartyQuestCompare()
 		)
 	)
 	local message = session.message
-	if
-		not message
-		and session.mode
-		and session.byName[session.playerName].state == "loading"
-		and self:IsMapTooltipSensitiveStateActive()
-	then
-		message = L("Close the world map to finish loading quests.")
-	elseif not message and session.mode == "target" and not self:IsGroupedSender(session.targetName) then
+	if not message and session.mode == "target" and not self:IsGroupedSender(session.targetName) then
 		message = L("Join a party together to share quests. The selected player needs QuestTogether to respond.")
 	elseif not message and #rows == 0 then
 		message = (filterCount > 0 or filters.search ~= "")

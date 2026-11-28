@@ -117,7 +117,7 @@ local function ObserveObjectiveUpdate(addon)
 	addon:UNIT_QUEST_LOG_CHANGED(nil, "player")
 	AssertEqual(#addon.onQuestLogUpdate, 1, "progress waits for the readable-log event")
 	addon:QUEST_LOG_UPDATE()
-	AssertEqual(#addon.onQuestLogUpdate, 0)
+	assert(#addon.onQuestLogUpdate <= 1, "unreadable observations retain at most one retry")
 end
 
 local function NewTaskLifecycleFixture(taskType)
@@ -281,7 +281,7 @@ local function NewInitialScanRecoveryFixture(unavailable)
 	addon.IsRuntimeRestrictionTypeActive = function(self, kind) return self.restriction == kind end
 	addon.API.InCombatLockdown = function() return addon.restriction == "combat" end
 	addon.API.IsWorldMapVisible = function() return addon.mapVisible == true end
-	addon.CreateMapWorkWakeFrame = function()
+	addon.CreateDeferredWorkWakeFrame = function()
 		return { SetScript = function(_, kind, callback)
 			assert(kind == "OnUpdate")
 			addon.mapUpdate = callback
@@ -339,7 +339,7 @@ QuestTogether:RegisterTest("failed initial scans recover tracking on readable lo
 	end
 end)
 
-QuestTogether:RegisterTest("initial scan recovery waits through runtime restrictions and visible map closure", function()
+QuestTogether:RegisterTest("initial scan recovery reads available data in every native UI context", function()
 	for _, restriction in ipairs({ "combat", "encounter", "challenge", "pvp", "map" }) do
 		for _, releaseOrder in ipairs({ "map_hidden", "restriction_first", "map_first" }) do
 			local addon, clock = NewInitialScanRecoveryFixture("row")
@@ -347,25 +347,17 @@ QuestTogether:RegisterTest("initial scan recovery waits through runtime restrict
 			local reads = addon.logReads
 			addon:QUEST_LOG_UPDATE()
 			clock:Drain()
-			AssertEqual(addon.logReads, reads, restriction)
+			assert(addon.logReads > reads, restriction)
 			if releaseOrder == "map_first" then
 				addon.mapVisible = false
-				assert(addon.mapUpdate, "blocked scan must use the addon-owned map watcher")
-				addon.mapUpdate(nil, 0.2)
+				if addon.mapUpdate then addon.mapUpdate(nil, 0.2) end
 				clock:Drain()
-				AssertEqual(addon.logReads, reads, "runtime restriction must still block after map closure")
+				assert(addon.tracker[12345], "readable data does not wait for map closure")
 			end
 			addon.restriction = nil
 			addon:ADDON_RESTRICTION_STATE_CHANGED()
 			clock:Drain()
-			if releaseOrder == "restriction_first" then
-				AssertEqual(addon.logReads, reads, "map visibility still blocks recovered data")
-				AssertEqual(next(addon.tracker), nil)
-				addon.mapVisible = false
-				assert(addon.mapUpdate, "blocked scan must use the addon-owned map watcher")
-				addon.mapUpdate(nil, 0.2)
-				clock:Drain()
-			end
+
 			assert(addon.tracker[12345], "restriction release must complete the pending scan")
 			AssertEqual(#addon.scanMessages, 1)
 		end
@@ -405,7 +397,7 @@ QuestTogether:RegisterTest("scan recovery preserves newly accepted quest announc
 		addon:QUEST_LOG_UPDATE()
 		clock:Drain()
 		if restricted then
-			AssertEqual(#addon.announcements, 0)
+			AssertEqual(#addon.announcements, 1)
 			addon.restriction = nil
 			addon:PLAYER_REGEN_ENABLED()
 			clock:Drain()
@@ -753,12 +745,12 @@ QuestTogether:RegisterTest("acceptance waits for readable quest data through the
 	AssertEqual(#addon.announcements, 1, "later updates must not duplicate acceptance")
 end)
 
-QuestTogether:RegisterTest("acceptance retries remain restricted until combat ends", function()
+QuestTogether:RegisterTest("acceptance reads continue during combat without replay after it", function()
 	local addon = NewQuestFixture()
 	addon.combat = true
 	addon:QUEST_ACCEPTED(nil, 12345)
 	addon:QUEST_LOG_UPDATE()
-	AssertEqual(addon.tracker[12345], nil)
+	assert(addon.tracker[12345])
 	addon.combat = false
 	addon:PLAYER_REGEN_ENABLED()
 	AssertEqual(addon.tracker[12345].title, "Photo Quest")
@@ -1054,6 +1046,24 @@ QuestTogether:RegisterTest("failed quest-log callback does not lose later queued
 	AssertEqual(executed, true)
 end)
 
+QuestTogether:RegisterTest("quest-log reset inside a callback retires old retries and preserves new work", function()
+	local addon = NewQuestFixture()
+	local oldRan, newRan = false, false
+	addon:QueueQuestLogTask(function()
+		addon:ResetQuestEventState()
+		addon:QueueQuestLogTask(function() newRan = true end)
+		return false
+	end)
+	addon:QueueQuestLogTask(function() oldRan = true end)
+	AssertEqual(addon:DrainQueuedQuestLogTasks(), 1)
+	AssertEqual(oldRan, false)
+	AssertEqual(newRan, false)
+	AssertEqual(#addon.onQuestLogUpdate, 1)
+	addon:DrainQueuedQuestLogTasks()
+	AssertEqual(newRan, true)
+	AssertEqual(#addon.onQuestLogUpdate, 0)
+end)
+
 local function NewTaskAreaFixture()
 	local addon = NewQuestFixture()
 	addon.resolver = { resolvedByQuestID = {}, resolutionOrder = {}, generation = 0,
@@ -1330,30 +1340,31 @@ QuestTogether:RegisterTest("later removal title is not replaced by an earlier co
 	AssertEqual(addon.announcements[1][2], "Title received before removal")
 end)
 
-QuestTogether:RegisterTest("restricted progress bursts coalesce without losing acceptance lifetimes or latest values", function()
+QuestTogether:RegisterTest("pending progress events coalesce without losing acceptance lifetimes or latest values", function()
 	local a = NewQuestFixture()
 	local reads = 0
+	function a:GetQuestLogIndexForQuest(id) return id end
+	a.API.GetQuestLogInfo = function(id) return { questID = id, title = "Photo Quest" } end
 	a.API.GetNumQuestLeaderBoards = function() reads = reads + 1; return 1 end
 	for id = 1, 30 do a:WatchQuest(id, { title = "Photo Quest" }) end
 	a.combat = true
 	for i = 1, 100 do
 		a:UNIT_QUEST_LOG_CHANGED(nil, "player")
-		a:QUEST_LOG_UPDATE()
 	end
 	AssertEqual(reads, 0)
-	AssertEqual(#a.onQuestLogUpdate, 1, "keep only one current-state scan while blocked")
+	AssertEqual(#a.onQuestLogUpdate, 1, "keep only one current-state scan before the log update")
 	local acceptanceRan = false
 	a:QueueQuestLogTask(function() acceptanceRan = true end)
 	a.liveValue, a.liveText = 81, "81% Locations Photographed"
 	a.combat = false
 	a:DrainQueuedQuestLogTasks()
-	AssertEqual(reads, 30)
+	AssertEqual(reads, 60)
 	assert(acceptanceRan, "other lifecycle work must remain in order")
 	AssertEqual(a.tracker[1].objectiveValues[1], 81)
 	AssertEqual(#a.announcements, 30)
 	a:UNIT_QUEST_LOG_CHANGED(nil, "player")
 	a:DrainQueuedQuestLogTasks()
-	AssertEqual(reads, 60, "a later update must still scan")
+	AssertEqual(reads, 120, "a later update must still scan")
 	a:UNIT_QUEST_LOG_CHANGED(nil, "player")
 	a:ResetQuestEventState()
 	a:UNIT_QUEST_LOG_CHANGED(nil, "player")
@@ -1377,7 +1388,7 @@ local function NewCombatProgressFixture()
 	return a
 end
 
-QuestTogether:RegisterTest("combat progress announces before combat ends without draining acceptance or replaying", function()
+QuestTogether:RegisterTest("combat progress announces before combat ends with acceptance and no replay", function()
 	local a = NewCombatProgressFixture()
 	local accepted = false
 	a:QueueQuestLogTask(function() accepted = true end)
@@ -1390,7 +1401,7 @@ QuestTogether:RegisterTest("combat progress announces before combat ends without
 	AssertEqual(#a.announcements, 1)
 	AssertEqual(a.announcements[1][1], "QUEST_PROGRESS")
 	AssertEqual(a.tracker[12345].objectiveValues[1], 81)
-	assert(not accepted, "acceptance is still deferred")
+	assert(accepted, "readable acceptance no longer waits for combat to end")
 	a.liveValue, a.ready = 100, true
 	a:UNIT_QUEST_LOG_CHANGED(nil, "player")
 	a:QUEST_LOG_UPDATE()
@@ -1423,7 +1434,7 @@ QuestTogether:RegisterTest("combat progress preserves unknown observations and r
 	end
 end)
 
-QuestTogether:RegisterTest("combat progress honors encounter restrictions and resumes with current evidence", function()
+QuestTogether:RegisterTest("combat progress continues with readable evidence during encounters", function()
 	local a = NewCombatProgressFixture()
 	a.encounter = true
 	function a:IsRuntimeRestrictionTypeActive(kind) return kind == "encounter" and self.encounter end
@@ -1431,7 +1442,7 @@ QuestTogether:RegisterTest("combat progress honors encounter restrictions and re
 	a:UNIT_QUEST_LOG_CHANGED(nil, "player")
 	a:QUEST_LOG_UPDATE()
 	a:RunTimers()
-	AssertEqual(#a.announcements, 0)
+	AssertEqual(#a.announcements, 1)
 	a.encounter = false
 	a:FlushDeferredWork("test")
 	a:RunTimers()
@@ -1455,12 +1466,12 @@ QuestTogether:RegisterTest("combat progress callbacks retire with reset disable 
 		local a = NewCombatProgressFixture()
 		a.liveValue = 81
 		a:UNIT_QUEST_LOG_CHANGED(nil, "player")
-		a:QUEST_LOG_UPDATE()
 		if retirement == "reset" then a:ResetQuestEventState()
 		elseif retirement == "disabled" then a.isEnabled = false
 		elseif retirement == "removed" then a.pendingQuestRemovals[12345] = {}
 		elseif retirement == "accepting" then a.pendingQuestAcceptances[12345] = {}
 		else a.retiredQuestIds[12345] = true end
+		a:QUEST_LOG_UPDATE()
 		a:RunTimers()
 		AssertEqual(#a.announcements, 0)
 	end

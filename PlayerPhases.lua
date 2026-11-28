@@ -13,7 +13,6 @@ local function Enabled(a)
 		and not a.isLoggingOut
 		and a:GetOption("experimentalLayerDetection") == true
 		and a:CanPublishPlayerLocation()
-		and not a:IsRuntimeRestricted()
 		and not a:IsRuntimeRestrictionTypeActive("chat")
 		and a.API
 		and type(a.API.IsInInstance) == "function"

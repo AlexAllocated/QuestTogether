@@ -196,7 +196,8 @@ function QT:HandlePartyJoinMetadata(data, sender, observation)
 end
 
 function QT:BuildPartyJoinMetadataPayload()
-	if not Allowed(self) then
+	-- Observing group membership does not issue an invite or create its prompt.
+	if not self.isEnabled or self.isLoggingOut then
 		return nil
 	end
 	local grouped, invite = ReadInfo(self)

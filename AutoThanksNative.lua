@@ -32,8 +32,6 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		local ok, enabled = Call(addon.GetOption, addon, "autoThankBuffs")
 		if not ok or not Accessible(enabled) or enabled ~= true then return false end
 		local restricted
-		ok, restricted = Call(addon.IsRuntimeRestricted, addon)
-		if not ok or not Accessible(restricted) or restricted ~= false then return false end
 		ok, restricted = Call(addon.IsRuntimeRestrictionTypeActive, addon, "chat")
 		return ok and Accessible(restricted) and restricted == false
 	end

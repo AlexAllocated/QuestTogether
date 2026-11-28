@@ -93,7 +93,8 @@ DrainQueuedQuestLogTasks = function(addon)
 		return 0
 	end
 
-	addon.onQuestLogUpdate = {}
+	local remaining = { progressScanQueued = queuedTasks.progressScanQueued }
+	addon.onQuestLogUpdate = remaining
 	for index = 1, #queuedTasks do
 		local taskFn = queuedTasks[index]
 		if type(taskFn) == "function" then
@@ -103,6 +104,11 @@ DrainQueuedQuestLogTasks = function(addon)
 				ok, result = addon:RunGuardedCallback("quest_log_task", taskFn)
 			else
 				ok, result = pcall(taskFn)
+			end
+			-- A reset inside a callback retires the entire old batch.
+			if addon.onQuestLogUpdate ~= remaining then return index end
+			if remaining.progressScanQueued == taskFn and (not ok or result ~= false) then
+				remaining.progressScanQueued = nil
 			end
 			if ok and result == false then
 				-- An explicit retry stays queued for the next real log update.
@@ -751,46 +757,37 @@ function QuestTogether:UNIT_QUEST_LOG_CHANGED(_, unit)
 	self:InvalidateQuestCompareSnapshot()
 
 	-- Every callback reads the current log, not the event-time state. Retain
-	-- one progress scan while restrictions defer it, alongside independently
+	-- one progress scan per queued batch, alongside independently
 	-- queued acceptance lifetimes. Replacing the queue also resets this marker.
 	local queue = self.onQuestLogUpdate
 	if queue.progressScanQueued then return end
-	queue.progressScanQueued = true
-	self:QueueQuestLogTask(function()
-		queue.progressScanQueued = nil
-		self:RefreshTrackedQuestProgress()
-	end)
+	local function scan()
+		return self:RefreshTrackedQuestProgress()
+	end
+	queue.progressScanQueued = scan
+	self:QueueQuestLogTask(scan)
 end
 
-function QuestTogether:RefreshTrackedQuestProgress(combatRead)
+function QuestTogether:RefreshTrackedQuestProgress()
 	local tracker = self:GetPlayerTracker()
+	local complete = true
 
 	for questId, questData in pairs(tracker) do
 		local normalizedQuestId = self:NormalizeQuestID(questId)
 		if normalizedQuestId
 			and not self.pendingQuestRemovals[normalizedQuestId]
 			and not self.questsCompleted[normalizedQuestId]
-			and not (combatRead and self.pendingQuestAcceptances[normalizedQuestId])
+			and not self.pendingQuestAcceptances[normalizedQuestId]
 			and not (self.retiredQuestIds and self.retiredQuestIds[normalizedQuestId])
 		then
 			questId = normalizedQuestId
-			local observation = combatRead and self:GetCombatQuestProgress(questId) or nil
-			local questLogIndex
-			if not combatRead then questLogIndex = self.GetQuestLogIndexForQuest and self:GetQuestLogIndexForQuest(questId) end
-			if observation or questLogIndex then
-				local numObjectives = observation and #observation.objectives
-					or (self.API.GetNumQuestLeaderBoards and self.API.GetNumQuestLeaderBoards(questLogIndex) or 0)
-
+			local observation = self:GetReadableQuestProgress(questId)
+			if observation then
+				local numObjectives = #observation.objectives
 				for objectiveIndex = 1, numObjectives do
-					local objectiveText, objectiveType, finished, currentValue, requiredValue
-					if observation then
-						local objective = observation.objectives[objectiveIndex]
-						objectiveText, objectiveType, finished, currentValue, requiredValue =
-							objective.text, objective.kind, objective.finished, objective.current, objective.required
-					else
-						objectiveText, objectiveType, finished, currentValue, requiredValue =
-							self:GetNormalizedQuestObjectiveInfo(questId, objectiveIndex, false, questLogIndex)
-					end
+					local objective = observation.objectives[objectiveIndex]
+					local objectiveText, objectiveType, finished, currentValue, requiredValue =
+						objective.text, objective.kind, objective.finished, objective.current, objective.required
 
 					if self:UpdateTrackedObjectiveProgress(questData, objectiveIndex, objectiveText, currentValue, questId) then
 						local taskAnnouncementType = self:GetTaskAnnouncementType(questId)
@@ -820,14 +817,9 @@ function QuestTogether:RefreshTrackedQuestProgress(combatRead)
 					end
 				end
 
-				local statusState = observation or (self.GetTrackedQuestStatusState
-					and self:GetTrackedQuestStatusState(questId, true) or nil)
-				local currentIsComplete = statusState and statusState.isComplete
-				if not combatRead then
-					currentIsComplete = currentIsComplete == true
-				elseif currentIsComplete == nil then
-					currentIsComplete = questData.isComplete
-				end
+				local statusState = observation
+				local currentIsComplete = statusState.isComplete
+				if currentIsComplete == nil then currentIsComplete = questData.isComplete end
 				local completionChanged = questData.isComplete ~= currentIsComplete
 				if completionChanged then
 					questData.isComplete = currentIsComplete
@@ -852,22 +844,15 @@ function QuestTogether:RefreshTrackedQuestProgress(combatRead)
 						)
 					end
 				end
+			else
+				complete = false
 			end
 		end
 	end
+	return complete
 end
 
 function QuestTogether:QUEST_LOG_UPDATE()
-	-- Only the progress scan may run while the ordinary lifecycle queue is
-	-- blocked. Capture its lifetime so profile changes and resets retire it.
-	local queue = self.onQuestLogUpdate
-	if queue and queue.progressScanQueued and self:IsWorkBlocked("quest_log_drain") then
-		self:ScheduleRuntimeWork("quest_progress_read", "combat_quest_progress", function()
-			if self.onQuestLogUpdate == queue and queue.progressScanQueued then
-				self:RefreshTrackedQuestProgress(true)
-			end
-		end, { mode = "bounded", owner = queue, delay = 0.1, reason = "QUEST_LOG_UPDATE" })
-	end
 	self:InvalidateQuestCompareSnapshot()
 	if self.OnPartyQuestLogChanged then self:OnPartyQuestLogChanged() end
 	-- Progress initialization must recover even with nameplate features off.

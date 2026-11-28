@@ -6,7 +6,7 @@ local function Now(a)
 	return a:SafeToNumber(a.API.GetTime and a.API.GetTime()) or 0
 end
 local function Allowed(a)
-	return a.isEnabled and not a.isLoggingOut and not a:IsRuntimeRestricted()
+	return a.isEnabled and not a.isLoggingOut
 end
 local function Name(a, value)
 	if not a:CanAccessValue(value) or type(value) ~= "string" or #value > 120 or value:find("[%c|,]") then

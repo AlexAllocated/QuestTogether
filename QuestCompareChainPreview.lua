@@ -71,7 +71,7 @@ function QT:ConfigurePartyQuestChainPreview(preview)
 	end
 	function preview:Debugf(...) owner:Debugf(...) end
 	function preview:IsMapTooltipSensitiveStateActive() return owner:IsMapTooltipSensitiveStateActive() end
-	function preview:EnsureMapWorkWakeup() self:EnsureRuntimeUIWorkWakeup() end
+	function preview:EnsureDeferredWorkWakeup() self:EnsureRuntimeUIWorkWakeup() end
 	function preview:ScheduleRuntimeWork(category, key, callback, options)
 		local session = self.partyQuestCompareSession
 		if not session then return false end

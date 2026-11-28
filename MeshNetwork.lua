@@ -51,7 +51,6 @@ end
 local function Allowed(a)
 	return a:IsPublicSharingAllowed() and a.isEnabled
 		and not a.isLoggingOut
-		and not a:IsRuntimeRestricted()
 		and not a:IsRuntimeRestrictionTypeActive("chat")
 end
 local function LifetimeCurrent(a, s)

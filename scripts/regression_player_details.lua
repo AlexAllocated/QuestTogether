@@ -310,8 +310,8 @@ QT:RegisterTest(
 	end
 )
 
-QT:RegisterTest("hover queued work stops for ignore privacy restrictions disable and changed party", function()
-	for _, mode in ipairs({ "ignore", "privacy", "restricted", "chat", "party", "disabled" }) do
+QT:RegisterTest("hover queued work stops for ignore privacy chat restrictions disable and changed party", function()
+	for _, mode in ipairs({ "ignore", "privacy", "chat", "party", "disabled" }) do
 		local a, b = Pair()
 		Eq(a:RequestPlayerDetails(b.name), true)
 		Drain(a)
@@ -635,7 +635,7 @@ QT:RegisterTest(
 )
 
 QT:RegisterTest("hover interest stops on ignore restrictions disable reset and callback failure", function()
-	for _, mode in ipairs({ "ignored", "blocked", "chatBlocked", "disabled", "reset", "callback" }) do
+	for _, mode in ipairs({ "ignored", "chatBlocked", "disabled", "reset", "callback" }) do
 		local a, b = Pair()
 		local valid = true
 		assert(a:SetPlayerDetailsInterest({}, b.name, function()
@@ -933,6 +933,17 @@ QT:RegisterTest("explicit metadata cancellation frees incoming payload and queue
 	for _, row in ipairs(a:GetTransportState().queue) do assert(row.owner ~= item) end
 	a:CancelCommRequest(pending.id, "cancelled")
 	Eq(a:GetCommTransferMetrics().bytes, 0, "repeated cancellation cannot release bytes twice")
+end)
+
+
+QT:RegisterTest("hover details continue through unrelated native UI restrictions", function()
+	local a, b = Pair()
+	a.blocked, b.blocked = true, true
+	assert(a:RequestPlayerDetails(b.name))
+	Drain(a)
+	Deliver(a, b)
+	Drain(b)
+	assert(#b.out > 0, "responder should produce data despite unrelated UI state")
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_player_details.lua")

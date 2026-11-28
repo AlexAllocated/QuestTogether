@@ -110,18 +110,18 @@ function QuestTogether:NormalizeQuestObjectiveCounters(kind, finished, current, 
 	return current, required
 end
 
--- Read only already-tracked progress during ordinary combat. This does not
--- rebuild the log, initialize acceptances, select quests or query tooltips.
-function QuestTogether:GetCombatQuestProgress(questId)
+-- Read one complete observation before updating tracked progress. Unreadable
+-- data retains the previous observation in every context, including combat.
+function QuestTogether:GetReadableQuestProgress(questId)
 	if self:IsWorkBlocked("quest_progress_read") then
 		return nil
 	end
-	local index = self.API.GetQuestLogIndexForQuestID(questId)
+	local index = self:GetQuestLogIndexForQuest(questId)
 	if not index then
 		return nil
 	end
 	local count = self.API.GetNumQuestLeaderBoards(index, true)
-	if not count or count < 0 or count > 100 then
+	if not count or count < 0 or count > 100 or count % 1 ~= 0 then
 		return nil
 	end
 	local result = { objectives = {} }
@@ -134,17 +134,18 @@ function QuestTogether:GetCombatQuestProgress(questId)
 			type(text) ~= "string"
 			or text == ""
 			or type(kind) ~= "string"
-			or (kind == "progressbar" and current == nil)
 		then
 			return nil
 		end
 		result.objectives[slot] =
 			{ text = text, kind = kind, finished = finished, current = current, required = required }
 	end
-	result.isComplete = self.API.IsQuestComplete and self.API.IsQuestComplete(questId)
-	result.isReadyForTurnIn = self.API.IsQuestReadyForTurnIn and self.API.IsQuestReadyForTurnIn(questId)
+	local status = self:GetTrackedQuestStatusState(questId, true)
+	result.isComplete = status and status.isComplete
+	result.isReadyForTurnIn = status and status.isReadyForTurnIn
 	local row = self.API.GetQuestLogInfo(index)
-	if not row or self:NormalizeQuestID(row.questID) ~= questId then
+	if not row or self:NormalizeQuestID(row.questID) ~= questId
+		or self.API.GetNumQuestLeaderBoards(index, true) ~= count then
 		return nil
 	end
 	return result

@@ -1166,7 +1166,6 @@ function QuestTogether:GetPlayerPingMetadata()
 	end
 	local level = self.API.UnitLevel and self.API.UnitLevel("player") or ""
 	local locationInfo = (not self.CanPublishPlayerLocation or self:CanPublishPlayerLocation())
-			and not self:IsRuntimeRestricted()
 			and self.GetPlayerAnnouncementLocationInfo
 			and self:GetPlayerAnnouncementLocationInfo()
 		or {}
@@ -1324,7 +1323,6 @@ function QuestTogether:PlayRemoteCelebrationEmote(eventData, nearbyUnitToken, se
 	if
 		type(eventData) ~= "table"
 		or not self.isEnabled
-		or self:IsRuntimeRestricted()
 		or self:IsRuntimeRestrictionTypeActive("chat")
 	then
 		return false
@@ -1740,9 +1738,6 @@ end
 function QuestTogether:ShouldShowQTChannelChatFromSender(name)
 	if self:GetOption("qtChatScope") ~= "zone_only" or self:IsSelfSender(name) then
 		return true
-	end
-	if self:IsRuntimeRestricted() then
-		return false
 	end
 	local api = self.API or {}
 	if not api.GetBestMapForUnit then

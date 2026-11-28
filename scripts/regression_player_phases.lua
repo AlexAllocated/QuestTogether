@@ -216,7 +216,7 @@ end)
 QT:RegisterTest(
 	"experimental phases clear state and queued packets on opt out privacy restrictions and instances",
 	function()
-		for _, case in ipairs({ "off", "private", "blocked", "chatBlocked", "instance" }) do
+		for _, case in ipairs({ "off", "private", "chatBlocked", "instance" }) do
 			local a, b = Pair()
 			local queued = a.sent[1]
 			Exchange(a, b)

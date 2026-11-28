@@ -94,6 +94,7 @@ QT:RegisterTest("native quest progress scans aggregate before every output and f
 	function a:GetTrackedQuestStatusState()
 		return { isComplete = self.current == 3, isReadyForTurnIn = self.current == 3 }
 	end
+	a.API.GetQuestLogInfo = function() return { questID = 10 } end
 	a.API.GetNumQuestLeaderBoards = function() return 1 end
 	function a:GetNormalizedQuestObjectiveInfo()
 		return "Wolves slain: " .. self.current .. "/3", "monster", self.current == 3, self.current, 3

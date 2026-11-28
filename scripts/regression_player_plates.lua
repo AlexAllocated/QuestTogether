@@ -894,9 +894,6 @@ local function WithPlate(run)
 		IsRuntimeRestrictionTypeActive = function(_, kind)
 			return kind == state.restriction
 		end,
-		IsNameplateAugmentationBlockedInCurrentContext = function()
-			return state.blocked == true
-		end,
 		IsNameplateUnitTapDenied = function()
 			return false
 		end,
@@ -1218,7 +1215,7 @@ QT:RegisterTest("QT player plates reject hostile hidden unknown ignored self and
 			elseif reason == "disabled" then
 				QT.isEnabled = false
 			else
-				s.blocked = true
+				s.restriction = "encounter"
 			end
 			QT:RefreshNameplateIcon(s.plate)
 			Equal(icon.shown, false)
@@ -1379,7 +1376,7 @@ QT:RegisterTest("QT player protected combat layout defers and stale quest callba
 end)
 
 QT:RegisterTest("QT player additions defer all blocked work contexts and recover through the real scheduler", function()
-	for _, restriction in ipairs({ "mapVisible", "encounter", "challenge", "pvp", "map" }) do
+	for _, restriction in ipairs({ "encounter", "challenge", "pvp", "map" }) do
 		WithPlate(function(s)
 			if restriction == "mapVisible" then
 				s.mapVisible = true
@@ -1396,10 +1393,10 @@ QT:RegisterTest("QT player additions defer all blocked work contexts and recover
 			-- Closing the map must not release work into an active encounter.
 			s.mapVisible, s.restriction = false, "encounter"
 			if restriction == "mapVisible" then
-				local wake = QT.mapWorkWakeFrame
+				local wake = QT.deferredWorkWakeFrame
 				assert(wake and wake.scripts.OnUpdate)
 				wake.scripts.OnUpdate(wake, 0.2)
-				Equal(wake.scripts.OnUpdate, nil)
+				assert(wake.scripts.OnUpdate, "encounter work must retain its recovery watcher")
 			else
 				QT:FlushDeferredWork("still restricted")
 			end
@@ -1412,6 +1409,9 @@ QT:RegisterTest("QT player additions defer all blocked work contexts and recover
 			Equal(s.creations, 1)
 			Equal(s.questReads, 0)
 			Equal(next(QT:GetDeferredWorkStateStore().entries), nil)
+			local wake = QT.deferredWorkWakeFrame
+			wake.scripts.OnUpdate(wake, 0.2)
+			Equal(wake.scripts.OnUpdate, nil)
 		end)
 	end
 end)
@@ -1537,8 +1537,8 @@ QT:RegisterTest("super-tracked partner quests use bounded heartbeat packets and 
 	a.db.profile.sharePlayerLocation = true
 	a.restricted = true
 	a:BroadcastQuestPartnerStatus(true)
-	Equal(reads, 2)
-	Equal(b:GetPlayerPartnerQuestID(a.name), nil)
+	Equal(reads, 3)
+	Equal(b:GetPlayerPartnerQuestID(a.name), 43)
 	a.restricted = false
 	a:BroadcastQuestPartnerStatus(true)
 	Equal(b:GetPlayerPartnerQuestID(a.name), 43)

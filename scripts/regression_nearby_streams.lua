@@ -213,16 +213,13 @@ QT:RegisterTest("nearby streams restrict unknown senders routes payloads and exp
 	a.now = a.now + 13
 	assert(not a:HandleNearbyStreamMessage("QTSP", Packet(peer.token, 100, stamp), b.name))
 end)
-QT:RegisterTest("nearby streams stop on privacy ignore restriction range and visibility changes", function()
+QT:RegisterTest("nearby streams stop on privacy ignore range and visibility changes", function()
 	for _, change in ipairs({
 		function(a)
 			a.db.profile.sharePlayerLocation = false
 		end,
 		function(a)
 			a.db.profile.showPlayerLocations = false
-		end,
-		function(a)
-			a.restricted = true
 		end,
 		function(a)
 			a.isLoggingOut = true

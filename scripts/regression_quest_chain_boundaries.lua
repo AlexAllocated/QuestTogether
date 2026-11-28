@@ -36,7 +36,7 @@ QT:RegisterTest("native chain adapters sanitize membership and never infer accou
 		Equal(#ids, 2); raw[1] = 99; Equal(ids[1], 7)
 		raw[2] = "not an id"; Equal(QT.API.GetQuestLineQuests(12), nil)
 		QT.IsRuntimeRestricted = function() return true end
-		Equal(QT.API.GetQuestLineInfo(7), nil); Equal(QT.API.CanReadNativeQuestChains(), false)
+		Equal(QT.API.GetQuestLineInfo(7).questLineID, 12); Equal(QT.API.CanReadNativeQuestChains(), true)
 	end)
 end, { offline = true })
 QT:RegisterTest("chain metadata uses stable character identifiers and guards native map browsing", function()

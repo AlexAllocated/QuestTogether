@@ -114,7 +114,6 @@ QT:RegisterTest("party map actions reject recycled unit tokens stale group modes
 		function(a) a.raid = true end,
 		function(a) a.isEnabled = false end,
 		function(a) a.isLoggingOut = true end,
-		function(a) a.blocked = true end,
 		function(a) a.units.party2.name = a.secret end,
 	}) do
 		local a = Fixture(); local row = assert(a:GetPartyMapRoster())[1]
@@ -125,7 +124,7 @@ QT:RegisterTest("party map actions reject recycled unit tokens stale group modes
 	a.grouped = false
 	Equal(#a:GetPartyMapRoster(), 0)
 	a.blocked = true
-	Equal(a:GetPartyMapRoster(), nil)
+	Equal(#a:GetPartyMapRoster(), 0)
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_party_map_roster.lua")

@@ -380,8 +380,8 @@ local function WithIsolatedState(testFn)
 			"nameplateScanTooltip",
 			"announcementBubbleScreenHostFrame",
 			"personalBubbleEditModeDialog",
-			"mapWorkWakeFrame",
-			"mapWorkWakeState",
+			"deferredWorkWakeFrame",
+			"deferredWorkWakeState",
 			"optionsFrame",
 			"whereToAnnounceFrame",
 			"questPlatesFrame",
@@ -495,7 +495,7 @@ local function WithIsolatedState(testFn)
 		QuestTogether.CreateOwnedUICleanupFrame = CreateTestEventFrame
 		QuestTogether.CreateRuntimeUIWorkFrame = CreateTestEventFrame
 		QuestTogether.CreateRuntimeCoordinatorFrame = CreateTestEventFrame
-		QuestTogether.CreateMapWorkWakeFrame = CreateTestEventFrame
+		QuestTogether.CreateDeferredWorkWakeFrame = CreateTestEventFrame
 		QuestTogether.GetPlayerTooltipHost = function()
 			return nil
 		end
@@ -1114,7 +1114,7 @@ QuestTogether:RegisterTest("isolated tests preserve live stores frames callbacks
 	local savedVariables = _G.QuestTogetherDB
 	liveCache.sentinel = true
 	QuestTogether.eventFrame, QuestTogether.nameplateEventFrame = sentinelFrame, sentinelFrame
-	QuestTogether.mapWorkWakeFrame, QuestTogether.mapWorkWakeState = sentinelFrame, liveRuntime
+	QuestTogether.deferredWorkWakeFrame, QuestTogether.deferredWorkWakeState = sentinelFrame, liveRuntime
 	QuestTogether:GetNameplateStateStore().iconByUnitFrame[{}] = sentinelFrame
 	QuestTogether.questCompareResponseQueue = liveQueue
 	local liveMethod = QuestTogether.Print
@@ -1124,7 +1124,7 @@ QuestTogether:RegisterTest("isolated tests preserve live stores frames callbacks
 			AssertTrue(QuestTogether.db ~= liveDB)
 			AssertTrue(QuestTogether.runtimeStateStore ~= liveRuntime)
 			AssertTrue(QuestTogether.eventFrame ~= sentinelFrame)
-			AssertEquals(QuestTogether.mapWorkWakeFrame, nil)
+			AssertEquals(QuestTogether.deferredWorkWakeFrame, nil)
 			AssertEquals(_G.QuestTogetherDB, savedVariables)
 			QuestTogether.db.profile.enabled = true
 			QuestTogether:ResetRuntimeWorkStateStore()
@@ -1146,8 +1146,8 @@ QuestTogether:RegisterTest("isolated tests preserve live stores frames callbacks
 	AssertEquals(liveCache.sentinel, true)
 	AssertEquals(QuestTogether.eventFrame, sentinelFrame)
 	AssertEquals(QuestTogether.nameplateEventFrame, sentinelFrame)
-	AssertEquals(QuestTogether.mapWorkWakeFrame, sentinelFrame)
-	AssertEquals(QuestTogether.mapWorkWakeState, liveRuntime)
+	AssertEquals(QuestTogether.deferredWorkWakeFrame, sentinelFrame)
+	AssertEquals(QuestTogether.deferredWorkWakeState, liveRuntime)
 	AssertEquals(QuestTogether.questCompareResponseQueue, liveQueue)
 	AssertEquals(_G.QuestTogetherDB, savedVariables)
 	AssertEquals(QuestTogether.Print, liveMethod)
@@ -1366,6 +1366,7 @@ QuestTogether:RegisterTest("UNIT_QUEST_LOG_CHANGED does not announce a replaced 
 	local published = 0
 
 	QuestTogether.API = CreateApiWithOverrides({
+		GetQuestLogInfo = function() return { questID = 12345, title = "Quest" } end,
 		GetQuestLogIndexForQuestID = function()
 			return 1
 		end,
@@ -1525,7 +1526,7 @@ QuestTogether:RegisterTest("profile operations support create, copy, reset, and 
 	AssertEquals(applyCalls, 2)
 end)
 
-QuestTogether:RegisterTest("task area refresh defers during combat and resumes on regen", function()
+QuestTogether:RegisterTest("task area refresh reads available data during combat", function()
 	local refreshCalls = {}
 	local deferredEntry = nil
 	QuestTogether.isEnabled = true
@@ -1545,49 +1546,14 @@ QuestTogether:RegisterTest("task area refresh defers during combat and resumes o
 		WithPatchedMethod(QuestTogether, "RefreshBonusObjectiveAreaState", function(_, shouldAnnounce)
 			refreshCalls[#refreshCalls + 1] = "bonus:" .. tostring(shouldAnnounce)
 		end, function()
-			AssertFalse(QuestTogether:RefreshTaskAreaStates(true))
-			AssertEquals(#refreshCalls, 0)
-			deferredEntry = QuestTogether:GetDeferredWorkStateStore().entries[LibChev.WorkKey(
-				"task_area_refresh",
-				"task_area_refresh"
-			)]
-			AssertTrue(deferredEntry ~= nil)
-			AssertTrue(QuestTogether:GetRuntimeFlag("pendingScheduledTaskAreaRefreshShouldAnnounce", false))
-
-			QuestTogether.API = CreateApiWithOverrides({
-				InCombatLockdown = function()
-					return false
-				end,
-			})
-
-			QuestTogether:PLAYER_REGEN_ENABLED()
-			AssertEquals(#refreshCalls, 0, "combat release must preserve the pending refresh deadline")
-			AssertFalse(deferredEntry.delayElapsed)
-			AssertEquals(
-				QuestTogether:GetDeferredWorkStateStore().entries[LibChev.WorkKey(
-					"task_area_refresh",
-					"task_area_refresh"
-				)],
-				deferredEntry
-			)
-			local delay = QuestTogether.runtimeWorkDelayByClass.task_area_refresh
-			AssertTrue(type(delay) == "number" and delay > 0)
-			QuestTogether.testClock:Advance(delay / 2)
-			AssertEquals(#refreshCalls, 0, "refresh must remain parked before its timer")
-			QuestTogether.testClock:Advance(delay)
+			AssertTrue(QuestTogether:RefreshTaskAreaStates(true))
 			AssertEquals(refreshCalls[1], "world:true")
 			AssertEquals(refreshCalls[2], "bonus:true")
-			AssertEquals(
-				QuestTogether:GetDeferredWorkStateStore().entries[LibChev.WorkKey(
-					"task_area_refresh",
-					"task_area_refresh"
-				)],
-				nil
-			)
-			AssertFalse(QuestTogether:GetRuntimeFlag("pendingScheduledTaskAreaRefreshShouldAnnounce", false))
+			AssertEquals(next(QuestTogether:GetDeferredWorkStateStore().entries), nil)
 		end)
 	end)
 end)
+
 
 QuestTogether:RegisterTest("task area refresh defers through runtime gate and resumes when it clears", function()
 	local refreshCalls = {}
@@ -2382,7 +2348,7 @@ QuestTogether:RegisterTest(
 	end
 )
 
-QuestTogether:RegisterTest("quest log queued tasks defer during combat and resume on regen", function()
+QuestTogether:RegisterTest("quest log queued tasks run during combat without a second regen replay", function()
 	local ranTask = false
 	QuestTogether.onQuestLogUpdate = {}
 	QuestTogether.isEnabled = true
@@ -2402,8 +2368,8 @@ QuestTogether:RegisterTest("quest log queued tasks defer during combat and resum
 		QuestTogether:QUEST_LOG_UPDATE()
 	end)
 
-	AssertFalse(ranTask)
-	AssertEquals(#QuestTogether.onQuestLogUpdate, 1)
+	AssertTrue(ranTask)
+	AssertEquals(#QuestTogether.onQuestLogUpdate, 0)
 
 	QuestTogether.API = CreateApiWithOverrides({
 		InCombatLockdown = function()
@@ -2883,7 +2849,7 @@ QuestTogether:RegisterTest(
 )
 
 QuestTogether:RegisterTest(
-	"tooltip quest detection blocks live scans while map-sensitive runtime gate is active",
+	"tooltip quest detection uses only structured unit data while the map is visible",
 	function()
 		QuestTogether:GetNameplateStateStore().textCache["Tracking the Trail"] = true
 		QuestTogether.API = CreateApiWithOverrides({
@@ -2906,10 +2872,10 @@ QuestTogether:RegisterTest(
 						"GetQuestieQuestObjectiveTooltipLines",
 						"map-sensitive runtime gate should not touch Questie or tooltip APIs",
 						function()
-							WithForbiddenMethod(
+							WithPatchedMethod(
 								QuestTogether,
 								"GetStructuredQuestObjectiveTooltipLines",
-								"map-sensitive runtime gate should not touch live structured tooltip scans",
+								function() return {} end,
 								function()
 									WithForbiddenMethod(
 										QuestTogether,
@@ -3199,7 +3165,7 @@ QuestTogether:RegisterTest(
 )
 
 QuestTogether:RegisterTest(
-	"tooltip quest detection reuses cached results while map-sensitive runtime gate blocks rescanning",
+	"tooltip quest detection preserves cached results when visible-map unit data is unavailable",
 	function()
 		local structuredScanCount = 0
 		QuestTogether:GetNameplateStateStore().textCache["Tracking the Trail"] = true
@@ -3228,11 +3194,11 @@ QuestTogether:RegisterTest(
 						function()
 							WithPatchedMethod(QuestTogether, "GetStructuredQuestObjectiveTooltipLines", function()
 								structuredScanCount = structuredScanCount + 1
-								error("map-sensitive runtime gate should reuse cached state instead of rescanning")
+								return nil
 							end, function()
 								AssertTrue(QuestTogether:IsQuestObjectiveViaTooltip("nameplate1", {}))
 								AssertTrue(QuestTogether:IsQuestObjectiveViaTooltip("nameplate1", {}))
-								AssertEquals(structuredScanCount, 0)
+								AssertTrue(structuredScanCount > 0)
 							end)
 						end
 					)
@@ -3240,7 +3206,7 @@ QuestTogether:RegisterTest(
 			end)
 		end)
 
-		AssertEquals(structuredScanCount, 0)
+		AssertTrue(structuredScanCount > 0)
 	end
 )
 
@@ -3485,7 +3451,7 @@ QuestTogether:RegisterTest("hidden tooltip quest scan uses addon-owned helpers",
 end)
 
 QuestTogether:RegisterTest(
-	"structured tooltip map gate prevents native provider calls and resumes after closing",
+	"structured tooltip map gate keeps unit data readable and defers hyperlink scans",
 	function()
 		local unitGuid = "Creature-0-0-0-0-12345-0000000000"
 		local titleLineType = Enum and Enum.TooltipDataLineType and Enum.TooltipDataLineType.QuestTitle or "QuestTitle"
@@ -3520,17 +3486,17 @@ QuestTogether:RegisterTest(
 		})
 		AssertEquals(QuestTogether:GetStructuredQuestObjectiveTooltipLines("nameplate1", unitGuid), nil)
 		AssertEquals(QuestTogether:GetStructuredQuestObjectiveTooltipLines("nameplate1", unitGuid, "hyperlink"), nil)
-		AssertEquals(QuestTogether:GetStructuredQuestObjectiveTooltipLines("nameplate1", unitGuid, "unit"), nil)
+		AssertEquals(#QuestTogether:GetStructuredQuestObjectiveTooltipLines("nameplate1", unitGuid, "unit"), 2)
 		AssertEquals(hyperlinkCalls, 0, "map gate must run before the native hyperlink source")
-		AssertEquals(unitCalls, 0, "map gate must run before the native unit source")
-		AssertEquals(surfaceCalls, 0, "map gate must run before surfacing native data")
+		AssertEquals(unitCalls, 1, "unit data remains readable with the map open")
+		AssertEquals(surfaceCalls, 1)
 
 		mapVisible = false
 		AssertEquals(#QuestTogether:GetStructuredQuestObjectiveTooltipLines("nameplate1", unitGuid), 2)
 		AssertEquals(#QuestTogether:GetStructuredQuestObjectiveTooltipLines("nameplate1", unitGuid, "unit"), 2)
 		AssertEquals(hyperlinkCalls, 1)
-		AssertEquals(unitCalls, 1)
-		AssertEquals(surfaceCalls, 2)
+		AssertEquals(unitCalls, 2)
+		AssertEquals(surfaceCalls, 3)
 	end
 )
 
@@ -3881,20 +3847,22 @@ QuestTogether:RegisterTest("nameplate quest text cache normalizes live progressb
 	AssertTrue(QuestTogether:GetNameplateStateStore().textCache["Emerald Dreamway cleared"])
 end)
 
-QuestTogether:RegisterTest("nameplate quest text cache stays empty in instances", function()
+QuestTogether:RegisterTest("nameplate quest text cache reads available quests inside instances", function()
 	QuestTogether:GetNameplateStateStore().textCache["Stale Quest"] = true
 	QuestTogether.API = CreateApiWithOverrides({
 		IsInInstance = function()
 			return true
 		end,
+		GetQuestLogInfo = function() return { questID = 12345, title = "Dungeon quest" } end,
 		GetNumQuestLogEntries = function()
-			error("quest log should not be read while in an instance")
+			return 1
 		end,
 	})
 
 	QuestTogether:RebuildNameplateQuestTextCache()
 
 	AssertEquals(QuestTogether:GetNameplateStateStore().textCache["Stale Quest"], nil)
+	AssertEquals(QuestTogether:GetNameplateStateStore().textCache["Dungeon quest"], true)
 end)
 
 QuestTogether:RegisterTest("nameplate quest text cache includes active tracked objective texts", function()
@@ -4392,15 +4360,15 @@ QuestTogether:RegisterTest(
 		local report = QuestTogether:GetNameplateCapabilityNoticeReport()
 
 		AssertTrue(report ~= nil)
-		AssertEquals(report.header, "QuestTogether detects limited functionality in the current instance.")
+		AssertEquals(report.header, "Full QuestTogether functionality is available again.")
 		AssertEquals(#report.lines, 3)
-		AssertEquals(report.lines[1], "|cffffd200Quest Plates: |r|cffff4444unavailable|r")
+		AssertEquals(report.lines[1], "|cffffd200Quest Plates: |r|cff33ff99available|r")
 		AssertEquals(report.lines[2], "|cffffd200Personal Announcement Bubbles: |r|cff33ff99available|r")
 		AssertEquals(report.lines[3], "|cffffd200Nearby-Player Announcement Bubbles: |r|cff33ff99available|r")
 		AssertEquals(
 			report.key,
-			"QuestTogether detects limited functionality in the current instance.\n"
-				.. "Quest Plates: unavailable\n"
+			"Full QuestTogether functionality is available again.\n"
+				.. "Quest Plates: available\n"
 				.. "Personal Announcement Bubbles: available\n"
 				.. "Nearby-Player Announcement Bubbles: available"
 		)
@@ -4428,17 +4396,17 @@ QuestTogether:RegisterTest(
 		local report = QuestTogether:GetNameplateCapabilityNoticeReport()
 
 		AssertTrue(report ~= nil)
-		AssertEquals(report.header, "QuestTogether detects limited functionality in the current instance.")
+		AssertEquals(report.header, "Full QuestTogether functionality is available again.")
 		AssertEquals(#report.lines, 3)
-		AssertEquals(report.lines[1], "|cffffd200Quest Plates: |r|cffff4444unavailable|r")
+		AssertEquals(report.lines[1], "|cffffd200Quest Plates: |r|cff33ff99available|r")
 		AssertEquals(report.lines[2], "|cffffd200Personal Announcement Bubbles: |r|cff33ff99available|r")
-		AssertEquals(report.lines[3], "|cffffd200Nearby-Player Announcement Bubbles: |r|cffff4444unavailable|r")
+		AssertEquals(report.lines[3], "|cffffd200Nearby-Player Announcement Bubbles: |r|cff33ff99available|r")
 		AssertEquals(
 			report.key,
-			"QuestTogether detects limited functionality in the current instance.\n"
-				.. "Quest Plates: unavailable\n"
+			"Full QuestTogether functionality is available again.\n"
+				.. "Quest Plates: available\n"
 				.. "Personal Announcement Bubbles: available\n"
-				.. "Nearby-Player Announcement Bubbles: unavailable"
+				.. "Nearby-Player Announcement Bubbles: available"
 		)
 	end
 )
@@ -4462,9 +4430,9 @@ QuestTogether:RegisterTest("nameplate capability report ignores features disable
 	local report = QuestTogether:GetNameplateCapabilityNoticeReport()
 
 	AssertTrue(report ~= nil)
-	AssertEquals(report.header, "QuestTogether detects limited functionality in the current instance.")
+	AssertEquals(report.header, "Full QuestTogether functionality is available again.")
 	AssertEquals(#report.lines, 1)
-	AssertEquals(report.lines[1], "|cffffd200Nearby-Player Announcement Bubbles: |r|cffff4444unavailable|r")
+	AssertEquals(report.lines[1], "|cffffd200Nearby-Player Announcement Bubbles: |r|cff33ff99available|r")
 end)
 
 QuestTogether:RegisterTest(
@@ -4504,105 +4472,21 @@ QuestTogether:RegisterTest(
 	end
 )
 
-QuestTogether:RegisterTest(
-	"nameplate capability notices are one-shot per blocked context and reset when availability returns",
-	function()
-		local warnings = {}
-		local warningDetails = {}
-		local infos = {}
-		local infoDetails = {}
-
-		QuestTogether.isEnabled = true
-		QuestTogether.db.profile.nameplateQuestIconEnabled = true
-		QuestTogether.db.profile.showChatBubbles = true
-		QuestTogether.db.profile.ownChatBubbleMode = "always"
-		QuestTogether.API = CreateApiWithOverrides({
-			IsInInstance = function()
-				return true
-			end,
-			GetInstanceInfo = function()
-				return {
-					instanceType = "scenario",
-				}
-			end,
-		})
-
-		WithPatchedMethod(QuestTogether, "PrintChatLogSystemMessage", function(_, message)
-			warnings[#warnings + 1] = message
-		end, function()
-			WithPatchedMethod(QuestTogether, "PrintChatLogWarningMessage", function(_, message)
-				warnings[#warnings + 1] = message
-			end, function()
-				WithPatchedMethod(QuestTogether, "PrintChatLogWarningDetailMessage", function(_, message)
-					warningDetails[#warningDetails + 1] = message
-					return true
-				end, function()
-					WithPatchedMethod(QuestTogether, "PrintChatLogInfoMessage", function(_, message)
-						infos[#infos + 1] = message
-					end, function()
-						WithPatchedMethod(QuestTogether, "PrintChatLogInfoDetailMessage", function(_, message)
-							infoDetails[#infoDetails + 1] = message
-							return true
-						end, function()
-							WithPatchedMethod(QuestTogether, "ForEachVisibleNamePlate", function() end, function()
-								WithPatchedMethod(
-									QuestTogether,
-									"RefreshActiveAnnouncementBubbles",
-									function() end,
-									function()
-										QuestTogether:RefreshNameplateAugmentation()
-										QuestTogether:RefreshNameplateAugmentation()
-
-										QuestTogether.API = CreateApiWithOverrides({
-											IsInInstance = function()
-												return false
-											end,
-											GetInstanceInfo = function()
-												return {
-													instanceType = "",
-												}
-											end,
-										})
-										QuestTogether:RefreshNameplateAugmentation()
-
-										QuestTogether.API = CreateApiWithOverrides({
-											IsInInstance = function()
-												return true
-											end,
-											GetInstanceInfo = function()
-												return {
-													instanceType = "scenario",
-												}
-											end,
-										})
-										QuestTogether:RefreshNameplateAugmentation()
-									end
-								)
-							end)
-						end)
-					end)
-				end)
-			end)
-		end)
-
-		AssertEquals(#warnings, 2)
-		AssertEquals(#warningDetails, 6)
-		AssertEquals(#infos, 1)
-		AssertEquals(#infoDetails, 3)
-		AssertEquals(warnings[1], "QuestTogether detects limited functionality in the current instance.")
-		AssertEquals(warnings[2], warnings[1])
-		AssertEquals(warningDetails[1], "|cffffd200Quest Plates: |r|cffff4444unavailable|r")
-		AssertEquals(warningDetails[2], "|cffffd200Personal Announcement Bubbles: |r|cff33ff99available|r")
-		AssertEquals(warningDetails[3], "|cffffd200Nearby-Player Announcement Bubbles: |r|cff33ff99available|r")
-		AssertEquals(warningDetails[4], warningDetails[1])
-		AssertEquals(warningDetails[5], warningDetails[2])
-		AssertEquals(warningDetails[6], warningDetails[3])
-		AssertEquals(infos[1], "Full QuestTogether functionality is available again.")
-		AssertEquals(infoDetails[1], "|cffffd200Quest Plates: |r|cff33ff99available|r")
-		AssertEquals(infoDetails[2], "|cffffd200Personal Announcement Bubbles: |r|cff33ff99available|r")
-		AssertEquals(infoDetails[3], "|cffffd200Nearby-Player Announcement Bubbles: |r|cff33ff99available|r")
-	end
-)
+QuestTogether:RegisterTest("instance changes alone never issue capability warnings", function()
+	local warnings = 0
+	WithPatchedMethod(QuestTogether, "PrintChatLogWarningMessage", function() warnings = warnings + 1 end, function()
+		for _, kind in ipairs({ "party", "raid", "arena", "pvp", "scenario" }) do
+			QuestTogether.API = CreateApiWithOverrides({
+				IsInInstance = function() return true end,
+				GetInstanceInfo = function() return { instanceType = kind } end,
+			})
+			AssertFalse(QuestTogether:IsNameplateAugmentationBlockedInCurrentContext())
+			AssertFalse(QuestTogether:IsNearbyPlayerAnnouncementBubbleAugmentationBlockedInCurrentContext())
+			QuestTogether:MaybeAnnounceNameplateCapabilityContextChange()
+		end
+	end)
+	AssertEquals(warnings, 0)
+end)
 
 QuestTogether:RegisterTest("console announcement message includes icon and player name", function()
 	local message = QuestTogether:BuildConsoleAnnouncementMessage("MyPlayer-Realm", "hello there", "MAGE")
@@ -5087,7 +4971,7 @@ QuestTogether:RegisterTest("quest log works solo and with an open map but never 
 end)
 
 QuestTogether:RegisterTest("quest sharing blocks every runtime restriction and never queues manual clicks", function()
-	for _, kind in ipairs({ "combat", "encounter", "challenge", "pvp", "map", "visible_map" }) do
+	for _, kind in ipairs({ "combat", "encounter", "challenge", "pvp", "map" }) do
 		local addon, state, root = NewQuestShareMenuFixture()
 		addon:PopulateChatLogQuestMenu(root, 12345, nil)
 		local reads = state.reads

@@ -107,7 +107,6 @@
   "Adjust the Party Objective Tracker background from transparent to opaque. Quest text and player indicators keep their normal visibility.": "파티 목표 추적기의 배경을 투명하게 또는 불투명하게 조정합니다. 퀘스트 글자와 플레이어 표시는 원래 가시도를 유지합니다.",
   "Adjust the volume of all QT sound cues.": "QT의 모든 알림음 음량을 조절합니다.",
   "Adjust this event's volume relative to QT's master volume.": "QT 전체 음량에 대한 이 이벤트의 상대 음량을 조절합니다.",
-  "After a short, random pause, thank a nearby player who gives you a lasting buff outside combat. Repeated buffs are grouped and thanks are rate-limited.": "전투 중이 아닐 때 근처 플레이어에게 오래 지속되는 강화 효과를 받으면 잠시 무작위로 기다린 뒤 감사를 표합니다. 연달아 받은 강화 효과는 한 번에 감사하며, 너무 자주 감사하지 않도록 간격을 둡니다.",
   "After approval": "승인 후",
   "All QuestTogether players": "모든 QuestTogether 플레이어",
   "All cues use original QuestTogether sounds.": "모든 알림음은 QuestTogether를 위해 직접 만든 소리입니다.",
@@ -254,7 +253,6 @@
   "Click to show map markers.": "클릭하면 지도 표시를 보입니다.",
   "Close": "닫기",
   "Close chain": "연계 퀘스트 닫기",
-  "Close the world map to finish loading quests.": "퀘스트 불러오기를 완료하려면 세계 지도를 닫으세요.",
   "Closing the separate QT chat window sends later QT logs back to main chat.": "별도 QT 대화창을 닫으면 이후 QT 기록은 기본 대화창으로 돌아갑니다.",
   "Cluster nearby players on the world map": "세계 지도에서 가까운 플레이어 묶기",
   "Collapse cluster": "묶음 접기",
@@ -772,7 +770,6 @@
   "QuestTogether Profiles": "QuestTogether 프로필",
   "QuestTogether VIP": "QuestTogether VIP",
   "QuestTogether appears in compatible toolbars when another addon provides LibDataBroker. No extra dependency is required.": "다른 애드온이 LibDataBroker를 제공하면 호환되는 도구 모음에 QuestTogether가 표시됩니다. 별도의 의존 라이브러리를 설치할 필요는 없습니다.",
-  "QuestTogether detects limited functionality in the current instance.": "QuestTogether가 현재 인스턴스에서 기능 제한을 감지했습니다.",
   "QuestTogether developer": "QuestTogether 개발자",
   "QuestTogether disabled.": "QuestTogether가 비활성화되었습니다.",
   "QuestTogether enabled.": "QuestTogether가 활성화되었습니다.",
@@ -1197,7 +1194,6 @@
   "In Patch Notes, use the controller's right stick to scroll text and the D-pad to select buttons or history entries. Back closes the window.": "패치 노트에서는 오른쪽 스틱으로 글을 스크롤하고 방향패드로 버튼이나 기록 항목을 고릅니다. 뒤로를 누르면 창이 닫힙니다.",
   "Audio settings let you enable each cue, choose its sound, adjust its volume and preview it. Keep useful waypoint or focus cues without hearing every objective update.": "오디오 설정에서 신호별 사용 여부, 소리, 음량과 미리듣기를 정하세요. 모든 목표 진행을 듣지 않고도 경유지나 집중 변경 소리는 유지할 수 있습니다.",
   "All QT sound cues start enabled for new settings. Your saved sound choices and opt-outs are preserved across updates.": "새 설정에서는 모든 QT 소리 신호가 켜져 있습니다. 저장한 소리 선택과 끈 신호는 업데이트 후에도 유지됩니다.",
-  "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper outside combat. Repeated thanks are limited; disable it in Emotes.": "자동 강화 효과 감사는 전투 밖에서 확인 가능한 주변 도움 제공자에게 잠시 후 /thank, /bow, /applaud 중 하나를 합니다. 반복은 제한되며 감정 표현에서 끌 수 있습니다.",
   "Set My chat bubble to Show only when in a party to see your own bubble only while grouped, including raids. This does not change outgoing quest reporting.": "내 말풍선을 파티에 있을 때만 표시하도록 설정하면 공격대를 포함한 그룹에서만 보입니다. 외부로 보내는 퀘스트 정보는 바뀌지 않습니다.",
   "The Data Broker launcher supplies QT to compatible toolbar addons. It does not create a toolbar itself and is separate from the minimap button.": "Data Broker 실행 항목은 호환 도구 모음 애드온에 QT 접근 기능을 제공합니다. 자체 도구 모음을 만들지는 않으며 미니맵 버튼과 별개입니다.",
   "Choose the Data Broker launcher's left- and right-click actions separately. You can open PQL, settings or another supported QT destination from your toolbar.": "Data Broker의 왼쪽 및 오른쪽 클릭 동작을 따로 정하세요. 도구 모음에서 파티 목록, 설정 또는 지원되는 다른 QT 화면을 열 수 있습니다.",
@@ -1253,5 +1249,8 @@
   "Lowest level first": "낮은 레벨 우선",
   "Highest level first": "높은 레벨 우선",
   "Quest title": "퀘스트 제목",
-  "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "지역, 레벨, 보유 여부, 진행 상황 필터를 조합해 파티에 필요한 퀘스트를 찾으세요. 지역은 알려진 퀘스트 지역이나 블리자드가 제공하는 다음 목적지를 기준으로 하며, 모든 목표 위치를 뜻하지는 않습니다. 지역과 레벨을 알 수 없는 퀘스트에는 별도 필터가 있습니다. 레벨순 정렬 시 알 수 없는 레벨은 마지막에 표시되며 연계 퀘스트 단계 순서는 바뀌지 않습니다."
+  "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "지역, 레벨, 보유 여부, 진행 상황 필터를 조합해 파티에 필요한 퀘스트를 찾으세요. 지역은 알려진 퀘스트 지역이나 블리자드가 제공하는 다음 목적지를 기준으로 하며, 모든 목표 위치를 뜻하지는 않습니다. 지역과 레벨을 알 수 없는 퀘스트에는 별도 필터가 있습니다. 레벨순 정렬 시 알 수 없는 레벨은 마지막에 표시되며 연계 퀘스트 단계 순서는 바뀌지 않습니다.",
+  "After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited.": "근처 플레이어가 오래 지속되는 강화 효과를 주면 짧은 무작위 시간 후 감사를 표합니다. 강화 효과와 시전자를 확인할 수 있고 대화가 가능하면 전투 중에도 작동합니다. 반복되는 강화 효과는 묶어서 처리하며 감사 표현의 빈도를 제한합니다.",
+  "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes.": "강화 효과 자동 감사는 잠시 기다린 후 근처의 확인 가능한 시전자에게 /thank, /bow 또는 /applaud를 사용합니다. 전투 중에도 작동하며 반복 횟수를 제한합니다. 감정 표현 설정에서 끌 수 있습니다.",
+  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "현재 인터페이스 상태에서는 일부 QuestTogether 표시 기능을 일시적으로 사용할 수 없습니다."
 }

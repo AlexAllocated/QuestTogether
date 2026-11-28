@@ -107,7 +107,6 @@
   "Adjust the Party Objective Tracker background from transparent to opaque. Quest text and player indicators keep their normal visibility.": "調整隊伍目標追蹤器背景的透明度。任務文字與玩家標記的可見程度保持不變。",
   "Adjust the volume of all QT sound cues.": "調整所有 QT 提示音的音量。",
   "Adjust this event's volume relative to QT's master volume.": "相對於 QT 主音量調整此事件的音量。",
-  "After a short, random pause, thank a nearby player who gives you a lasting buff outside combat. Repeated buffs are grouped and thanks are rate-limited.": "非戰鬥狀態下，附近玩家給予你持續時間較長的增益後，會先隨機等待片刻再致謝。連續收到的增益會合併致謝，且兩次致謝之間會保留一定間隔。",
   "After approval": "核准後",
   "All QuestTogether players": "所有 QuestTogether 玩家",
   "All cues use original QuestTogether sounds.": "所有提示音均為 QuestTogether 原創音效。",
@@ -254,7 +253,6 @@
   "Click to show map markers.": "點擊顯示地圖標記。",
   "Close": "關閉",
   "Close chain": "關閉任務鏈",
-  "Close the world map to finish loading quests.": "關閉世界地圖以完成載入任務。",
   "Closing the separate QT chat window sends later QT logs back to main chat.": "關閉獨立 QT 聊天視窗後，之後的 QT 記錄會回到主聊天視窗。",
   "Cluster nearby players on the world map": "在世界地圖上合併相近的玩家",
   "Collapse cluster": "收合標記群組",
@@ -772,7 +770,6 @@
   "QuestTogether Profiles": "QuestTogether 設定檔",
   "QuestTogether VIP": "QuestTogether VIP",
   "QuestTogether appears in compatible toolbars when another addon provides LibDataBroker. No extra dependency is required.": "當其他插件提供 LibDataBroker 時，QuestTogether 會顯示在相容的工具列中，無須額外安裝相依套件。",
-  "QuestTogether detects limited functionality in the current instance.": "QuestTogether 偵測到目前副本中的功能受限。",
   "QuestTogether developer": "QuestTogether開發者",
   "QuestTogether disabled.": "QuestTogether 已停用。",
   "QuestTogether enabled.": "QuestTogether 已啟用。",
@@ -1197,7 +1194,6 @@
   "In Patch Notes, use the controller's right stick to scroll text and the D-pad to select buttons or history entries. Back closes the window.": "更新說明中，用右搖桿捲動文字，方向鍵選擇按鈕或歷史項目。返回關閉視窗。",
   "Audio settings let you enable each cue, choose its sound, adjust its volume and preview it. Keep useful waypoint or focus cues without hearing every objective update.": "音效設定可逐項啟用提示、選擇聲音、調整音量並試聽。可保留路標或焦點提示，不必聽到每次目標進度。",
   "All QT sound cues start enabled for new settings. Your saved sound choices and opt-outs are preserved across updates.": "新設定預設開啟所有 QT 提示音。更新會保留儲存的音效選擇與關閉狀態。",
-  "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper outside combat. Repeated thanks are limited; disable it in Emotes.": "自動增益感謝會稍作停頓，再於非戰鬥時對可辨識的附近幫助者使用 /thank、/bow 或 /applaud。會限制重複感謝，可在表情動作中關閉。",
   "Set My chat bubble to Show only when in a party to see your own bubble only while grouped, including raids. This does not change outgoing quest reporting.": "將我的泡泡設為僅在隊伍中顯示，即只在組隊時顯示自己的泡泡，也包含團隊。這不會改變送出的任務回報。",
   "The Data Broker launcher supplies QT to compatible toolbar addons. It does not create a toolbar itself and is separate from the minimap button.": "Data Broker 入口讓相容工具列插件提供 QT 功能。它本身不建立工具列，也獨立於小地圖按鈕。",
   "Choose the Data Broker launcher's left- and right-click actions separately. You can open PQL, settings or another supported QT destination from your toolbar.": "可分別選擇 Data Broker 的左鍵與右鍵動作。從工具列開啟日誌、設定或其他支援的 QT 畫面。",
@@ -1253,5 +1249,8 @@
   "Lowest level first": "等級由低到高",
   "Highest level first": "等級由高到低",
   "Quest title": "任務名稱",
-  "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "組合區域、等級、持有情況和進度篩選，尋找隊伍需要的任務。區域依據已知任務區域資料或暴雪提供的下一個目的地，並不代表全部目標位置。未知區域和等級各有專用篩選。依等級排序時，未知等級排在最後，任務鏈步驟順序保持不變。"
+  "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "組合區域、等級、持有情況和進度篩選，尋找隊伍需要的任務。區域依據已知任務區域資料或暴雪提供的下一個目的地，並不代表全部目標位置。未知區域和等級各有專用篩選。依等級排序時，未知等級排在最後，任務鏈步驟順序保持不變。",
+  "After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited.": "附近玩家為你施放持續時間較長的增益後，隨機等待片刻再向對方道謝。戰鬥中也可使用，前提是能讀取增益與施法者資訊，且聊天功能可用。重複增益會合併處理，道謝頻率也有限制。",
+  "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes.": "增益自動道謝會稍等片刻，再對附近可辨識的施法者使用 /thank、/bow 或 /applaud，戰鬥中也可生效。重複道謝有頻率限制；可在表情設定中關閉。",
+  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "目前介面狀態下，QuestTogether 的部分顯示功能暫時無法使用。"
 }

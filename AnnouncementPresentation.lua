@@ -1021,8 +1021,7 @@ function QuestTogether:BuildPingResponseMessage(pongData)
 	local zoneName = tostring(pongData.zoneName or "")
 	local mapID = self:SafeToNumber(pongData.mapID)
 	if
-		not self:IsRuntimeRestricted()
-		and mapID
+		mapID
 		and mapID > 0
 		and mapID == math.floor(mapID)
 		and self.API.GetMapInfo

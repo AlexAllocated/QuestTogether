@@ -281,7 +281,7 @@ end)
 
 QT:RegisterTest("ready announcements replace a captured placeholder with a loaded local title", function()
 	local a = Fixture()
-	a.pendingQuestRemovals, a.questsCompleted = {}, {}
+	a.pendingQuestRemovals, a.questsCompleted, a.pendingQuestAcceptances = {}, {}, {}
 	local tracker = { [12345] = { title = "Quest 12345", isReadyForTurnIn = false } }
 	a.snapshots[12345] = { title = "Correct local title" }
 	function a:GetPlayerTracker()
@@ -302,6 +302,7 @@ QT:RegisterTest("ready announcements replace a captured placeholder with a loade
 	function a:PublishAnnouncementEvent(kind, text)
 		self.sent = { kind = kind, text = text }
 	end
+	a.API.GetQuestLogInfo = function() return { questID = 12345 } end
 	a.API.GetNumQuestLeaderBoards = function()
 		return 0
 	end

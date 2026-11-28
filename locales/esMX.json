@@ -107,7 +107,6 @@
   "Adjust the Party Objective Tracker background from transparent to opaque. Quest text and player indicators keep their normal visibility.": "Ajusta el fondo del rastreador de objetivos del grupo de transparente a opaco. El texto y los indicadores de jugadores mantienen su visibilidad normal.",
   "Adjust the volume of all QT sound cues.": "Ajusta el volumen de todos los avisos sonoros de QT.",
   "Adjust this event's volume relative to QT's master volume.": "Ajusta el volumen de este evento con respecto al volumen general de QT.",
-  "After a short, random pause, thank a nearby player who gives you a lasting buff outside combat. Repeated buffs are grouped and thanks are rate-limited.": "Agradece a los jugadores cercanos que te den un beneficio duradero fuera de combate, después de una breve pausa aleatoria. Si recibes varios beneficios seguidos, se agradecen juntos; los agradecimientos tienen un intervalo mínimo.",
   "After approval": "Después de la aprobación",
   "All QuestTogether players": "Todos los jugadores de QuestTogether",
   "All cues use original QuestTogether sounds.": "Todos los avisos usan sonidos originales de QuestTogether.",
@@ -254,7 +253,6 @@
   "Click to show map markers.": "Haz clic para mostrar los marcadores del mapa.",
   "Close": "Cerrar",
   "Close chain": "Cerrar cadena",
-  "Close the world map to finish loading quests.": "Cierra el mapa del mundo para terminar de cargar las misiones.",
   "Closing the separate QT chat window sends later QT logs back to main chat.": "Cerrar la ventana de chat separada de QT envía los registros posteriores de QT al chat principal.",
   "Cluster nearby players on the world map": "Agrupar jugadores cercanos en el mapa del mundo",
   "Collapse cluster": "Contraer grupo",
@@ -772,7 +770,6 @@
   "QuestTogether Profiles": "Perfiles de QuestTogether",
   "QuestTogether VIP": "VIP de QuestTogether",
   "QuestTogether appears in compatible toolbars when another addon provides LibDataBroker. No extra dependency is required.": "QuestTogether aparece en las barras compatibles cuando otro addon incluye LibDataBroker. No necesitas instalar ninguna dependencia adicional.",
-  "QuestTogether detects limited functionality in the current instance.": "QuestTogether detecta funcionalidad limitada en la estancia actual.",
   "QuestTogether developer": "Desarrollador de QuestTogether",
   "QuestTogether disabled.": "QuestTogether desactivado.",
   "QuestTogether enabled.": "QuestTogether activado.",
@@ -1197,7 +1194,6 @@
   "In Patch Notes, use the controller's right stick to scroll text and the D-pad to select buttons or history entries. Back closes the window.": "En las notas, el stick derecho desplaza el texto y la cruceta selecciona botones o entradas del historial. Atrás cierra la ventana.",
   "Audio settings let you enable each cue, choose its sound, adjust its volume and preview it. Keep useful waypoint or focus cues without hearing every objective update.": "En Audio puedes activar cada aviso, elegir sonido, volumen y escucharlo. Conserva avisos de puntos u objetivo sin oír cada actualización de progreso.",
   "All QT sound cues start enabled for new settings. Your saved sound choices and opt-outs are preserved across updates.": "Los avisos sonoros QT vienen activados en ajustes nuevos. Las elecciones guardadas y los avisos desactivados se conservan tras actualizar.",
-  "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper outside combat. Repeated thanks are limited; disable it in Emotes.": "El agradecimiento automático espera brevemente y usa /thank, /bow o /applaud para un benefactor cercano identificable fuera de combate. Limita las repeticiones; desactívalo en Emociones.",
   "Set My chat bubble to Show only when in a party to see your own bubble only while grouped, including raids. This does not change outgoing quest reporting.": "Elige mostrar tu burbuja solo en grupo para verla únicamente mientras estás agrupado, también en bandas. No cambia los informes de misiones enviados.",
   "The Data Broker launcher supplies QT to compatible toolbar addons. It does not create a toolbar itself and is separate from the minimap button.": "El acceso Data Broker ofrece QT a complementos de barras compatibles. No crea una barra por sí mismo y es independiente del botón del minimapa.",
   "Choose the Data Broker launcher's left- and right-click actions separately. You can open PQL, settings or another supported QT destination from your toolbar.": "Configura por separado los clics izquierdo y derecho del acceso Data Broker. Abre el registro, los ajustes u otro destino QT disponible desde tu barra.",
@@ -1253,5 +1249,8 @@
   "Lowest level first": "Menor nivel primero",
   "Highest level first": "Mayor nivel primero",
   "Quest title": "Título de misión",
-  "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "Combina filtros de zona, nivel, posesión y progreso para encontrar las misiones que necesita tu grupo. La zona usa datos conocidos de la misión o el siguiente destino de Blizzard, no todas las ubicaciones de sus objetivos. Las zonas y niveles desconocidos tienen filtros propios. Al ordenar por nivel, los desconocidos quedan al final y los pasos de las cadenas mantienen su orden."
+  "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "Combina filtros de zona, nivel, posesión y progreso para encontrar las misiones que necesita tu grupo. La zona usa datos conocidos de la misión o el siguiente destino de Blizzard, no todas las ubicaciones de sus objetivos. Las zonas y niveles desconocidos tienen filtros propios. Al ordenar por nivel, los desconocidos quedan al final y los pasos de las cadenas mantienen su orden.",
+  "After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited.": "Agradece tras una breve pausa aleatoria a un jugador cercano que te dé un beneficio duradero. Funciona también en combate si se pueden identificar el beneficio y quien lo lanzó, y el chat está disponible. Los beneficios repetidos se agrupan y se limita la frecuencia de agradecimiento.",
+  "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes.": "El agradecimiento automático espera un momento y usa /thank, /bow o /applaud con alguien cercano que pueda identificarse, incluso en combate. Se limita la repetición; puedes desactivarlo en Gestos.",
+  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "Algunos elementos de QuestTogether no están disponibles temporalmente en el estado actual de la interfaz."
 }

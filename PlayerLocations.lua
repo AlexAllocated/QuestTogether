@@ -220,7 +220,7 @@ function QT:RestorePlayerLocationCache()
 end
 
 function QT:ReadLocalPlayerLocation()
-	if not self.isEnabled or self.isLoggingOut or self:IsRuntimeRestricted() then
+	if not self.isEnabled or self.isLoggingOut then
 		return nil
 	end
 	local mapID = Number(self, self.API.GetBestMapForUnit("player"), 1, 1000000, true)
@@ -568,7 +568,6 @@ function QT:GetVisiblePlayerLocations(surface)
 		(surface ~= "map" and surface ~= "minimap")
 		or not self.isEnabled
 		or self.isLoggingOut
-		or self:IsRuntimeRestricted()
 		or self:GetOption("showPlayerLocations") ~= true
 	then
 		return {}
@@ -642,9 +641,6 @@ end
 -- QTCI metadata; unknown custom races retain their readable sender labels.
 function QT:GetPlayerTooltipIdentity(row)
 	local race, class = row.race, row.className
-	if self:IsRuntimeRestricted() then
-		return race, class
-	end
 	local name = self:NormalizeMemberName(row.name)
 	local metadata = name and self:GetPlayerCapabilities(name)
 	if metadata and metadata.raceID and metadata.raceID > 0 and self.API.GetLocalizedRaceName then

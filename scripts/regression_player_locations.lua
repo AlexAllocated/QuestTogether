@@ -670,14 +670,14 @@ QT:RegisterTest("location permission retry expiry belongs to each surface and re
 	Equal(a:BroadcastPlayerLocation(), false, "reset must not retain old publication history")
 end, { offline = true })
 
-QT:RegisterTest("location restrictions and unreadable positions retain the last point without renewing it", function()
+QT:RegisterTest("unreadable positions during combat retain the last point without renewing it", function()
 	local a, b = Fixture(), Fixture("Friend-Realm")
 	a.other = b
 	assert(a:BroadcastPlayerLocation())
 	local reads = a.reads
-	a.restricted, a.now, b.now = true, 105, 105
+	a.restricted, a.position, a.now, b.now = true, nil, 105, 105
 	Equal(a:BroadcastPlayerLocation(), false)
-	Equal(a.reads, reads)
+	assert(a.reads > reads, "combat still attempts the position read")
 	Equal(#b:GetVisiblePlayerLocations("map"), 1)
 	a.restricted, a.position, a.now, b.now = false, { x = math.huge, y = 0 }, 110, 110
 	Equal(a:BroadcastPlayerLocation(), false)
@@ -728,14 +728,16 @@ QT:RegisterTest("location runtime ticks tolerate lost heartbeats and publish onl
 	Tick(180)
 	Equal(b:GetVisiblePlayerLocations("map")[1].x, 0.7)
 	Equal(b:GetVisiblePlayerLocations("map")[1].receivedAt, 180)
-	a.restricted = true
+	a.restricted, a.position = true, nil
 	local reads, sends = a.reads, #a.sent
 	for now = 185, 775, 5 do
 		Tick(now)
 		Equal(#b:GetVisiblePlayerLocations("map"), 1)
 	end
-	Equal(a.reads, reads)
-	Equal(#a.sent, sends)
+	assert(a.reads > reads)
+	for i = sends + 1, #a.sent do
+		assert(a.sent[i].frame.operation ~= "LOC", "position outage must not publish cached location")
+	end
 	Tick(780)
 	Equal(#b:GetVisiblePlayerLocations("map"), 0)
 end)
@@ -746,7 +748,7 @@ QT:RegisterTest("location privacy changes withdraw immediately while fresh posit
 		local a, b = legacy and SurfacePermissionFixture() or Fixture(), Fixture("Friend-Realm")
 		a.other = b
 		assert(a:BroadcastPlayerLocation())
-		a.restricted, a.now, b.now = true, 101, 101
+		a.restricted, a.position, a.now, b.now = true, nil, 101, 101
 		if action == "disable" then
 			assert(a:BroadcastPlayerLocation(true, true))
 		elseif legacy then
@@ -757,7 +759,7 @@ QT:RegisterTest("location privacy changes withdraw immediately while fresh posit
 		Equal(#b:GetVisiblePlayerLocations("map"), 0)
 		Equal(#b:GetVisiblePlayerLocations("minimap"), 0)
 		Equal(LatestLocation(a).mask, 0)
-		Equal(a.reads, 1)
+		assert(a.reads >= 1)
 	end
 end)
 
@@ -765,7 +767,7 @@ QT:RegisterTest("partial location privacy withdrawal retries failed routes durin
 	local a, party, channel = SurfacePermissionFixture(), Fixture("Party-Realm"), Fixture("Channel-Realm")
 	a.inParty, a.peersByRoute = true, { PARTY = party, MESH = channel }
 	assert(a:BroadcastPlayerLocation())
-	a.restricted, a.now, a.failedRoutes = true, 101, { PARTY = true }
+	a.restricted, a.position, a.now, a.failedRoutes = true, nil, 101, { PARTY = true }
 	assert(a:SetSurfaceShareMask(2))
 	Equal(#party:GetVisiblePlayerLocations("map"), 1)
 	Equal(#channel:GetVisiblePlayerLocations("map"), 0)
@@ -777,7 +779,7 @@ QT:RegisterTest("partial location privacy withdrawal retries failed routes durin
 	assert(a:BroadcastPlayerLocation())
 	Equal(#party:GetVisiblePlayerLocations("map"), 0)
 	Equal(#party:GetVisiblePlayerLocations("minimap"), 0)
-	Equal(a.reads, 1)
+	assert(a.reads >= 1)
 	a.restricted, a.now, a.position = false, 120, { x = 0.7, y = 0.8 }
 	assert(a:BroadcastPlayerLocation())
 	Equal(#party:GetVisiblePlayerLocations("map"), 0)

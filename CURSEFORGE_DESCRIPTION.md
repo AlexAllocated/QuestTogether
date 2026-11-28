@@ -6,7 +6,7 @@ QuestTogether helps you quest with other players: compare quest logs, share elig
 
 ## Play with a controller
 
-Controller support is included in the stable release for WoW Forever 1.60.1 builds 70888 and 70938. Enable WoW's Gamepad UI and leave **Enable native gamepad navigation** checked under QT's General settings. Other clients keep their existing mouse and keyboard controls.
+Controller support is included in the stable release for WoW Forever’s native Gamepad UI. Enable WoW's Gamepad UI and leave **Enable native gamepad navigation** checked under QT's General settings. Other clients keep their existing mouse and keyboard controls.
 
 With the default controller layout, QT adds a quest-book PQL macro to **LT + RT + D-pad Up on normal action page 1** when that slot is empty. Move or remove it with WoW's action-bar editor. QT preserves existing actions and does not put a moved or removed button back while the macro still exists.
 

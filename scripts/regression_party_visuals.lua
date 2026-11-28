@@ -245,7 +245,7 @@ QT:RegisterTest(
 	end
 )
 QT:RegisterTest(
-	"party visual queries are bounded and ignored disabled and restricted peers cannot exchange rosters",
+	"party visual queries are bounded and ignored and disabled peers cannot exchange rosters",
 	function()
 		local a, b = Peer(), Peer("Leader-Realm")
 		Start(a, b)
@@ -255,10 +255,6 @@ QT:RegisterTest(
 		Eq(a:GetPlayerPartyVisualInfo(b.name), nil)
 		Eq(Deliver(a, b.wire[2], b.name), false)
 		a.ignored = nil
-		a.blocked = true
-		Eq(a:RequestPartyVisualRoster(b.name), false)
-		Eq(Deliver(a, b.wire[2], b.name), false)
-		a.blocked = false
 		a.isEnabled = false
 		Eq(Deliver(a, b.wire[1], b.name), false)
 		b.now = b.now + 21
@@ -935,6 +931,14 @@ QT:RegisterTest("party reload uses the live solo or unknown-size grouped evidenc
 		restored.now = 135
 		Eq(restored:GetPlayerPartyVisualInfo(name), nil)
 	end
+end)
+
+
+QT:RegisterTest("party visual roster data remains usable during UI restrictions", function()
+	local a, b = Peer(), Peer("Leader-Realm")
+	a.blocked, b.blocked = true, true
+	Start(a, b)
+	assert(a:GetPlayerPartyVisualInfo(b.name))
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_party_visuals.lua")

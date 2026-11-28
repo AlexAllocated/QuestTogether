@@ -13,7 +13,7 @@ end
 -- Focus is an independently sampled topic paired with the LFQP revision.
 function QT:BuildQuestPartnerQuestPayload(state, looking)
 	local questID
-	if looking and self:CanPublishPlayerLocation() and not self:IsRuntimeRestricted() then
+	if looking and self:CanPublishPlayerLocation() then
 		local getter = self.API.GetActiveTrackedQuestID
 		if self:CanAccessValue(getter) and type(getter) == "function" then
 			local ok, value = pcall(getter)
@@ -103,9 +103,6 @@ function QT:GetPlayerPartnerQuestID(name)
 		return nil
 	end
 	if self:IsSelfSender(name) then
-		if self:IsRuntimeRestricted() then
-			return nil
-		end
 		local getter = self.API.GetActiveTrackedQuestID
 		if not self:CanAccessValue(getter) or type(getter) ~= "function" then
 			return nil

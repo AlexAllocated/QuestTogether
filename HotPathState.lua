@@ -181,8 +181,8 @@ function QuestTogether:SetPendingWaypointIntent(intent)
 end
 
 function QuestTogether:ResetRuntimeWorkStateStore()
-	if self.StopMapWorkWakeup then
-		self:StopMapWorkWakeup()
+	if self.StopDeferredWorkWakeup then
+		self:StopDeferredWorkWakeup()
 	end
 	local runtimeState = self:GetRuntimeWorkStateStore()
 	runtimeState.pendingWaypointIntent = nil

@@ -1495,7 +1495,7 @@ function QT:GetHintCatalog()
 			id = "hint207",
 			actions = { "emotes" },
 			text = L(
-				"Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper outside combat. Repeated thanks are limited; disable it in Emotes."
+				"Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes."
 			),
 		},
 		{

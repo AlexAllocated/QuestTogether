@@ -12,7 +12,7 @@ end
 
 local function Equal(actual, expected)
 	if actual ~= expected then
-		error("expected " .. tostring(expected) .. ", got " .. tostring(actual))
+		error("expected " .. tostring(expected) .. ", got " .. tostring(actual), 2)
 	end
 end
 
@@ -2696,7 +2696,6 @@ QuestTogether:RegisterTest(
 				"recycled GUID",
 				"wrong name",
 				"not player",
-				"restricted",
 				"chat restricted",
 				"unknown",
 				"error",
@@ -3366,7 +3365,26 @@ local function ReceiveSnapshotComparisonRequest(addon, id)
 	return ReceiveComparison(addon, id, { partyOnly = true })
 end
 
-QuestTogether:RegisterTest("queued comparisons recover after long combat map and encounter restrictions", function()
+QuestTogether:RegisterTest("comparison replies read fresh snapshots with the world map open", function()
+	local a, clock = NewSnapshotComparisonFixture()
+	a.API.IsWorldMapVisible = function() return true end
+	assert(ReceiveSnapshotComparisonRequest(a, "visible-map"))
+	clock:Advance(1)
+	assert(a.questReads > 0)
+	Equal(#a.responses, 1)
+	Equal(a.responses[1].record.entries[1].questId, 123)
+	Equal(ResponseCount(a), 0)
+	-- Visibility is not a substitute for readable data or native permission.
+	a:InvalidateQuestCompareSnapshot()
+	a.snapshotUnavailable = true
+	Equal(a:GetQuestCompareSnapshot(), nil)
+	a.restrictions.map = true
+	local reads = a.questReads
+	Equal(a:GetQuestCompareSnapshot(), nil)
+	Equal(a.questReads, reads)
+end)
+
+QuestTogether:RegisterTest("comparison replies continue during combat map and encounter restrictions", function()
 	for _, restriction in ipairs({ "combat", "map", "encounter" }) do
 		local a, clock = NewSnapshotComparisonFixture()
 		a.restrictions[restriction] = true
@@ -3374,9 +3392,9 @@ QuestTogether:RegisterTest("queued comparisons recover after long combat map and
 		for _ = 1, 12 do
 			clock:Advance(1)
 		end
-		Equal(ResponseCount(a), 1)
-		Equal(a.questReads, 0)
-		Equal(#a.responses, 0)
+		Equal(ResponseCount(a), 0)
+		assert(a.questReads > 0)
+		Equal(#a.responses, 1)
 		a.restrictions[restriction] = nil
 		clock:Advance(1)
 		Equal(#a.responses, 1)
@@ -3385,7 +3403,7 @@ QuestTogether:RegisterTest("queued comparisons recover after long combat map and
 	end
 end)
 
-QuestTogether:RegisterTest("restriction deferrals preserve the bounded unavailable snapshot retry budget", function()
+QuestTogether:RegisterTest("unavailable snapshots exhaust the bounded retry budget even during combat", function()
 	local a, clock = NewSnapshotComparisonFixture()
 	a.snapshotUnavailable = true
 	ReceiveSnapshotComparisonRequest(a, "unavailable")
@@ -3396,7 +3414,7 @@ QuestTogether:RegisterTest("restriction deferrals preserve the bounded unavailab
 	for _ = 1, 12 do
 		clock:Advance(1)
 	end
-	Equal(a.questReads, 3)
+	Equal(a.questReads, 5)
 	a.restrictions.combat = nil
 	clock:Advance(1)
 	clock:Advance(1)
@@ -3405,8 +3423,14 @@ QuestTogether:RegisterTest("restriction deferrals preserve the bounded unavailab
 	Equal(a.responses[1].operation, "ERROR")
 end)
 
-QuestTogether:RegisterTest("restricted comparison jobs still expire without reading or sending", function()
+QuestTogether:RegisterTest("parked comparison jobs still expire without reading or sending", function()
 	local a, clock = NewSnapshotComparisonFixture()
+	-- Hold preparation explicitly to exercise expiry/cancellation independently of UI state.
+	local policy = a.IsWorkBlocked
+	function a:IsWorkBlocked(kind)
+		if kind == "quest_snapshot_refresh" then return self.restrictions.combat or self.restrictions.map end
+		return policy(self, kind)
+	end
 	a.restrictions.map = true
 	ReceiveSnapshotComparisonRequest(a, "expired")
 	clock:Advance(179)
@@ -3420,8 +3444,14 @@ QuestTogether:RegisterTest("restricted comparison jobs still expire without read
 	Equal(#clock.timers, 0)
 end)
 
-QuestTogether:RegisterTest("restricted comparison callbacks cannot revive canceled or disabled work", function()
+QuestTogether:RegisterTest("parked comparison callbacks cannot revive canceled or disabled work", function()
 	local a, clock = NewSnapshotComparisonFixture()
+	-- Hold preparation explicitly to exercise expiry/cancellation independently of UI state.
+	local policy = a.IsWorkBlocked
+	function a:IsWorkBlocked(kind)
+		if kind == "quest_snapshot_refresh" then return self.restrictions.combat or self.restrictions.map end
+		return policy(self, kind)
+	end
 	a.restrictions.combat = true
 	ReceiveSnapshotComparisonRequest(a, "old")
 	local old = a.questCompareResponseCache
@@ -3841,8 +3871,14 @@ QuestTogether:RegisterTest("comparison transactions isolate equal request IDs by
 	Equal(ResponseCount(a), 5)
 end)
 
-QuestTogether:RegisterTest("restricted comparison requests share the runtime clock and cannot survive reset", function()
+QuestTogether:RegisterTest("parked comparison requests share the runtime clock and cannot survive reset", function()
 	local a, clock = NewSnapshotComparisonFixture()
+	-- Hold preparation explicitly to exercise expiry/cancellation independently of UI state.
+	local policy = a.IsWorkBlocked
+	function a:IsWorkBlocked(kind)
+		if kind == "quest_snapshot_refresh" then return self.restrictions.combat or self.restrictions.map end
+		return policy(self, kind)
+	end
 	a.restrictions.combat = true
 	ReceiveSnapshotComparisonRequest(a, "first")
 	ReceiveSnapshotComparisonRequest(a, "second")
@@ -4309,12 +4345,12 @@ QuestTogether:RegisterTest("QT-last directory lifecycle preserves human channel 
 	addon:UpdateGeographicSubscriptions()
 	addon:UpdateAnnouncementChannelOrder()
 	Equal(#addon.swaps, before)
-	Equal(leaves.QuestTogether3Z99, nil)
-	addon.blocked = false
+	Equal(leaves.QuestTogether3Z99, 1, "directory reconciliation is independent of protected channel reordering")
+	addon.blocked, addon.now = false, addon.now + 2
 	Equal(addon:EnsureMeshDirectoryJoined(addon.announcementChannelName), true)
 	addon:UpdateGeographicSubscriptions()
 	Equal(addon.announcementChannelLocalID, 9)
-	Equal(addon.announcementChannelBindings.QuestTogether3Z13, 10)
+	Equal(addon.announcementChannelBindings.QuestTogether3Z13, addon.API.GetChannelName("QuestTogether3Z13"))
 	Equal(leaves.QuestTogether3Z99, 1)
 	SettleOrdering()
 	CheckHumanChat("AfterLogin,")

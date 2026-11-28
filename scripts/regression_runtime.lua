@@ -586,7 +586,7 @@ QT:RegisterTest("shared diagnostic window export retains newest events within it
 	assert(exported:find("event-599:", 1, true) < exported:find("event-600:", 1, true))
 end)
 
--- Map closure is observed by an addon-owned frame. No Blizzard frame or
+-- Restriction recovery is observed by an addon-owned frame. No Blizzard frame or
 -- callback registry is modified by this fixture or the production watcher.
 local function NewMapWakeFixture()
 	local addon = NewRuntime()
@@ -602,7 +602,7 @@ local function NewMapWakeFixture()
 	function addon:IsRuntimeRestrictionTypeActive(kind)
 		return kind == "encounter" and self.encounter
 	end
-	function addon:CreateMapWorkWakeFrame()
+	function addon:CreateDeferredWorkWakeFrame()
 		self.createdFrames = self.createdFrames + 1
 		return {
 			SetScript = function(frame, name, callback)
@@ -611,7 +611,7 @@ local function NewMapWakeFixture()
 		}
 	end
 	function addon:Tick(elapsed)
-		local frame = self.mapWorkWakeFrame
+		local frame = self.deferredWorkWakeFrame
 		if frame and frame.OnUpdate then
 			frame.OnUpdate(frame, elapsed or 0.2)
 		end
@@ -619,28 +619,44 @@ local function NewMapWakeFixture()
 	return addon
 end
 
-QT:RegisterTest("closing the map resumes parked work through the actual watcher", function()
+QT:RegisterTest("readable quest and unit data remain available in all UI contexts", function()
+	local a = NewMapWakeFixture()
+	for _, kind in ipairs({ "quest_snapshot_refresh", "quest_log_drain", "task_area_refresh", "quest_progress_read" }) do
+		Equal(a:IsWorkBlocked(kind), false, kind)
+	end
+	Equal(a:IsWorkBlocked("nameplate_tooltip_resolve"), false)
+	a.API.IsWorldMapVisible = function() error("visibility unavailable") end
+	Equal(a:IsWorkBlocked("quest_snapshot_refresh"), false)
+	Equal(a:IsWorkBlocked("quest_progress_read"), false)
+	Equal(a:IsWorkBlocked("nameplate_tooltip_resolve"), false)
+	a.encounter = true
+	Equal(a:IsWorkBlocked("quest_snapshot_refresh"), false)
+	Equal(a:IsWorkBlocked("quest_progress_read"), false)
+end)
+
+QT:RegisterTest("clearing a native restriction resumes parked work through the actual watcher", function()
 	local addon, calls = NewMapWakeFixture(), 0
+	addon.encounter = true
 	addon:ScheduleDeferredWork("nameplate_tooltip_resolve", "plate", function()
 		calls = calls + 1
 	end, 0)
 	Equal(calls, 0)
 	Equal(addon.createdFrames, 1)
 	addon:Tick(1)
-	Equal(calls, 0, "map-visible work must stay blocked")
-	addon.mapVisible = false
+	Equal(calls, 0, "native-restricted work must stay blocked")
+	addon.encounter = false
 	addon:Tick(0.1)
 	Equal(calls, 0, "watcher respects its polling interval")
 	addon:Tick(0.1)
 	Equal(calls, 1)
-	Equal(addon.mapWorkWakeFrame.OnUpdate, nil)
+	Equal(addon.deferredWorkWakeFrame.OnUpdate, nil)
 	Equal(next(addon.state.entries), nil)
 end)
 
 QT:RegisterTest("map-close recovery keeps combat and encounter restrictions intact", function()
 	local addon, scans, plates = NewMapWakeFixture(), 0, 0
 	addon.combat, addon.encounter = true, true
-	addon:ScheduleDeferredWork("quest_log_drain", "scan", function()
+	addon:ScheduleDeferredWork("foreign_frame_mutation", "scan", function()
 		scans = scans + 1
 	end, 0)
 	addon:ScheduleDeferredWork("nameplate_refresh", "plates", function()
@@ -660,44 +676,97 @@ QT:RegisterTest("map-close recovery keeps combat and encounter restrictions inta
 	Equal(scans, 1)
 end)
 
-QT:RegisterTest("combat progress reads retain map encounter and mutation restrictions", function()
+QT:RegisterTest("restriction recovery resumes UI work without a final native event", function()
+	local addon, calls = NewMapWakeFixture(), 0
+	addon.mapVisible, addon.combat = false, true
+	addon:ScheduleDeferredWork("foreign_frame_mutation", "frame", function() calls = calls + 1 end, 0)
+	addon:Tick()
+	Equal(calls, 0)
+	addon.combat = false
+	-- A loading transition may clear the native state without this session
+	-- receiving the release event. Read current policy instead of waiting forever.
+	addon:Tick()
+	Equal(calls, 1)
+	Equal(next(addon.state.entries), nil)
+end)
+
+QT:RegisterTest("restriction recovery survives map combat and encounter overlap", function()
+	local addon, scans, plates = NewMapWakeFixture(), 0, 0
+	addon.combat, addon.encounter = true, true
+	addon:ScheduleDeferredWork("foreign_frame_mutation", "scan", function() scans = scans + 1 end, 0)
+	addon:ScheduleDeferredWork("nameplate_refresh", "plates", function() plates = plates + 1 end, 0)
+	addon.mapVisible = false
+	addon:Tick()
+	Equal(scans, 0)
+	Equal(plates, 0)
+	addon.encounter = false
+	addon:Tick()
+	Equal(plates, 1)
+	Equal(scans, 0)
+	addon.combat = false
+	addon:Tick()
+	Equal(scans, 1)
+	addon:Tick()
+	Equal(scans, 1)
+	Equal(plates, 1)
+end)
+
+QT:RegisterTest("restriction recovery waits for world entry and original deadlines", function()
+	local addon, calls = NewMapWakeFixture(), 0
+	addon.mapVisible, addon.encounter = false, true
+	addon:ScheduleDeferredWork("foreign_frame_mutation", "due", function() calls = calls + 1 end, 0)
+	addon:ScheduleDeferredWork("foreign_frame_mutation", "delayed", function() calls = calls + 10 end, 1)
+	addon.isLoggingOut, addon.encounter = true, false
+	addon:Tick()
+	Equal(calls, 0)
+	addon.isLoggingOut = false
+	addon:Tick()
+	Equal(calls, 1)
+	addon.delayed[1]()
+	Equal(calls, 11)
+	addon:Tick()
+	Equal(addon.deferredWorkWakeFrame.OnUpdate, nil)
+end)
+
+QT:RegisterTest("quest reads bypass native UI state while actions retain mutation restrictions", function()
 	local a = NewMapWakeFixture()
 	a.mapVisible, a.combat = false, true
 	assert(not a:IsWorkBlocked("quest_progress_read"))
-	for _, kind in ipairs({ "quest_log_drain", "quest_snapshot_refresh", "quest_share", "foreign_frame_mutation", "waypoint_mutation" }) do
+	for _, kind in ipairs({ "quest_share", "foreign_frame_mutation", "waypoint_mutation" }) do
 		assert(a:IsWorkBlocked(kind))
 	end
 	for _, restricted in ipairs({ "encounter", "challenge", "pvp", "map" }) do
 		function a:IsRuntimeRestrictionTypeActive(kind) return kind == restricted end
-		assert(a:IsWorkBlocked("quest_progress_read"))
+		assert(not a:IsWorkBlocked("quest_progress_read"))
 	end
 	function a:IsRuntimeRestrictionTypeActive() return false end
 	a.mapVisible = true
-	assert(a:IsWorkBlocked("quest_progress_read"))
+	assert(not a:IsWorkBlocked("quest_progress_read"))
 end)
 
-QT:RegisterTest("map watcher stops on disable and cannot revive another work lifetime", function()
+QT:RegisterTest("restriction watcher stops on disable and cannot revive another work lifetime", function()
 	local addon, calls = NewMapWakeFixture(), 0
+	addon.encounter = true
 	addon:ScheduleDeferredWork("nameplate_refresh", "plates", function()
 		calls = calls + 1
 	end, 0)
-	local oldUpdate = addon.mapWorkWakeFrame.OnUpdate
+	local oldUpdate = addon.deferredWorkWakeFrame.OnUpdate
 	addon.isEnabled = false
 	addon:Tick()
-	Equal(addon.mapWorkWakeFrame.OnUpdate, nil)
+	Equal(addon.deferredWorkWakeFrame.OnUpdate, nil)
 	addon.isEnabled = true
 	addon.state = { entries = {}, generations = {} }
 	addon:ScheduleDeferredWork("nameplate_refresh", "new", function()
 		calls = calls + 1
 	end, 0)
-	oldUpdate(addon.mapWorkWakeFrame, 1)
-	assert(addon.mapWorkWakeFrame.OnUpdate, "stale callback must not stop current watcher")
-	addon.mapVisible = false
+	oldUpdate(addon.deferredWorkWakeFrame, 1)
+	assert(addon.deferredWorkWakeFrame.OnUpdate, "stale callback must not stop current watcher")
+	addon.encounter = false
 	addon:Tick()
 	Equal(calls, 1, "only new lifetime may run")
 end)
 
-QT:RegisterTest("unreadable map visibility keeps deferred tooltip work blocked", function()
+QT:RegisterTest("unreadable map visibility only selects the restricted tooltip source", function()
 	local addon, calls = NewMapWakeFixture(), 0
 	addon.API.IsWorldMapVisible = function()
 		error("inaccessible visibility")
@@ -706,12 +775,12 @@ QT:RegisterTest("unreadable map visibility keeps deferred tooltip work blocked",
 		calls = calls + 1
 	end, 0)
 	addon:Tick()
-	Equal(calls, 0)
+	Equal(calls, 1)
 	addon.API.IsWorldMapVisible = function()
 		return nil
 	end
 	addon:Tick()
-	Equal(calls, 0, "unknown visibility must not release pending work")
+	Equal(calls, 1, "visibility does not stop structured unit reads")
 	addon.API.IsWorldMapVisible = function()
 		return false
 	end

@@ -879,7 +879,7 @@ QT:RegisterTest("restriction event routes native payload before ordinary deferre
 	function a:HideLocationTargetButton() events[#events + 1] = "target" end
 	function a:FlushDeferredWork() events[#events + 1] = "flush" end
 	a:ADDON_RESTRICTION_STATE_CHANGED("ADDON_RESTRICTION_STATE_CHANGED", "combatType", "activatingState")
-	assert(table.concat(events, ",") == "close,thanks,target,flush")
+	assert(table.concat(events, ",") == "close,target,flush")
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_ui_runtime.lua")

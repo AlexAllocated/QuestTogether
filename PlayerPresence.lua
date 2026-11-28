@@ -296,7 +296,7 @@ function QT:AnnounceQuestPartnerSearch()
 	if
 		not self.isEnabled
 		or self.isLoggingOut
-		or self:IsRuntimeRestricted()
+		or self:IsRuntimeRestrictionTypeActive("chat")
 		or self:GetOption("lookingForQuestPartners") ~= true
 		or not self:ShouldDisplayAnnouncementType("LOOKING_FOR_QUEST_PARTNERS")
 	then

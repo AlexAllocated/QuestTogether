@@ -705,7 +705,7 @@ function QT:CreateTestNetwork(options)
 		function peer:CreateRuntimeCoordinatorFrame()
 			return network:CreateFrame(self)
 		end
-		peer.CreateMapWorkWakeFrame = peer.CreateRuntimeCoordinatorFrame
+		peer.CreateDeferredWorkWakeFrame = peer.CreateRuntimeCoordinatorFrame
 		peer.CreateRuntimeUIWorkFrame = peer.CreateRuntimeCoordinatorFrame
 		function peer:Print(text)
 			self.output[#self.output + 1] = text

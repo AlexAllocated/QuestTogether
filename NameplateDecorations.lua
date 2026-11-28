@@ -105,9 +105,6 @@ function QuestTogether:ShouldApplyResolvedQuestVisualState(unitToken, unitFrame,
 	if not self.isEnabled then
 		return false
 	end
-	if self:IsNameplateAugmentationBlockedInCurrentContext() then
-		return false
-	end
 	if isQuestObjective ~= true then
 		return false
 	end
@@ -1029,7 +1026,6 @@ function QuestTogether:RefreshQTPlayerNameplate(plate, unitToken, unitFrame)
 	if
 		self.isEnabled
 		and self:GetOption("nameplatePlayerIconEnabled") == true
-		and not self:IsNameplateAugmentationBlockedInCurrentContext()
 		and self:CanAccessForeignFrame(plate, true)
 		and self:CanAccessForeignFrame(unitFrame)
 		and self:GetFriendlyPlayerNameplateVisibility() == true

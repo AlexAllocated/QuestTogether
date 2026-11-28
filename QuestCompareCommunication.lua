@@ -213,7 +213,35 @@ function QuestTogether:GetQuestCompareCommunicationDiagnostics()
 		responseJobsPreparing = 0,
 		responseJobsSubmitted = 0,
 		oldestResponseJobAge = 0,
+		viewActive = false,
+		viewTargeted = false,
+		viewLocalLoading = false,
+		viewRemoteLoading = 0,
+		viewRemoteReady = 0,
+		viewRemoteTimeout = 0,
+		viewRemoteUnavailable = 0,
+		viewOrphanedLoads = 0,
 	}
+	local session = rawget(self, "partyQuestCompareSession")
+	if session then
+		result.viewActive, result.viewTargeted = true, session.mode == "target"
+		for _, member in ipairs(session.members) do
+			if member.isLocal then
+				result.viewLocalLoading = member.state == "loading"
+			elseif member.state == "loading" then
+				result.viewRemoteLoading = result.viewRemoteLoading + 1
+				if not member.syncOwned and not member.requesting and not self:GetPendingQuestCompare(member.requestId) then
+					result.viewOrphanedLoads = result.viewOrphanedLoads + 1
+				end
+			elseif member.state == "ready" then
+				result.viewRemoteReady = result.viewRemoteReady + 1
+			elseif member.state == "timeout" then
+				result.viewRemoteTimeout = result.viewRemoteTimeout + 1
+			else
+				result.viewRemoteUnavailable = result.viewRemoteUnavailable + 1
+			end
+		end
+	end
 	for _, pending in pairs(rawget(self, "pendingQuestCompareRequests") or {}) do
 		result.pendingRequests = result.pendingRequests + 1
 		local key = pending.historyQuestIds and "pendingHistory"

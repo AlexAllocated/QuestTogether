@@ -41,7 +41,7 @@ local function Active(a)
 		and a:GetOption("autoThankBuffs") == true
 end
 local function Restricted(a)
-	return a:IsRuntimeRestricted() or a:IsRuntimeRestrictionTypeActive("chat")
+	return a:IsRuntimeRestrictionTypeActive("chat")
 end
 local function Snapshot(a)
 	local rows = Call(a, "GetAutoThanksAuras")
@@ -109,7 +109,6 @@ function QT:SuspendAutoThanks()
 end
 function QT:PLAYER_REGEN_DISABLED()
 	self:DismissManagedWindowsForCombat()
-	self:SuspendAutoThanks()
 end
 function QT:InitializeAutoThanks()
 	self:ResetAutoThanks()

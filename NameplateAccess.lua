@@ -212,29 +212,10 @@ function QuestTogether:GetAccessibleNameplateFrameForUnit(unitToken, requireShow
 	return namePlateFrameBase, unitFrame
 end
 
--- Quest objective detection is explicitly open-world-only. The tooltip-driven
--- quest cache follows the same instance policy as Plater's update_quest_cache
--- in local retail Plater.lua:11373-11376.
+-- Location alone does not make a nameplate inaccessible. Native restrictions
+-- and each frame's forbidden/protected state determine what can be displayed.
 function QuestTogether:IsNameplateAugmentationBlockedInCurrentContext()
-	local isInInstance = self.API and self.API.IsInInstance and self.API.IsInInstance()
-	return isInInstance and true or false
-end
-
-function QuestTogether:GetNameplateContextInfo()
-	local isInInstance = self.API and self.API.IsInInstance and self.API.IsInInstance() and true or false
-	local instanceType = ""
-	local instanceInfo = self.API and self.API.GetInstanceInfo and self.API.GetInstanceInfo() or nil
-	if type(instanceInfo) == "table" then
-		instanceType = string.lower(SafeText(instanceInfo.instanceType, ""))
-	end
-	if instanceType == "none" then
-		instanceType = ""
-	end
-
-	return {
-		isInInstance = isInInstance,
-		instanceType = instanceType,
-	}
+	return self:IsWorkBlocked("nameplate_refresh")
 end
 
 -- Personal bubbles are fully addon-owned. Nearby-player bubbles attach to
@@ -247,13 +228,7 @@ function QuestTogether:IsAnnouncementBubbleAugmentationBlockedInCurrentContext(u
 end
 
 function QuestTogether:IsNearbyPlayerAnnouncementBubbleAugmentationBlockedInCurrentContext()
-	local contextInfo = self.GetNameplateContextInfo and self:GetNameplateContextInfo() or nil
-	if type(contextInfo) ~= "table" or contextInfo.isInInstance ~= true then
-		return false
-	end
-
-	local instanceType = SafeText(contextInfo.instanceType, "")
-	return instanceType == "party" or instanceType == "raid" or instanceType == "arena" or instanceType == "pvp"
+	return self:IsAnnouncementBubbleAugmentationBlockedInCurrentContext("nameplate")
 end
 
 local function BuildCapabilityStatusLabel(isAvailable)
@@ -330,7 +305,7 @@ function QuestTogether:GetNameplateCapabilityNoticeReport()
 	end
 
 	local mode = hasLimitedFunctionality and "limited" or "full"
-	local header = hasLimitedFunctionality and L("QuestTogether detects limited functionality in the current instance.")
+	local header = hasLimitedFunctionality and L("Some QuestTogether presentation is temporarily unavailable in the current UI state.")
 		or L("Full QuestTogether functionality is available again.")
 	local capabilityKey = header .. "\n" .. table.concat(keyParts, "\n")
 	return {

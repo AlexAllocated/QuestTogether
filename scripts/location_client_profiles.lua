@@ -116,7 +116,7 @@ cursorX = secret
 assert(addon:GetPlayerLocationHoverCursorPosition() == nil)
 cursorX = 300
 restricted = true
-assert(addon:GetPlayerLocationHoverCursorPosition() == nil)
+assert(addon:GetPlayerLocationHoverCursorPosition() ~= nil)
 assert(not addon:IsPlayerLocationPinUnderCursor(hoverPin, hoverX, hoverY))
 restricted = false
 local displayedMapID = 1
@@ -790,11 +790,12 @@ local reads, nativeFrameReads = conversions, frameReads
 local nativePinLevelReads = pinLevelReads
 before = playerMapReads
 assert(addon:GetLocationPinSurface("minimap") == nil and addon:GetLocationPinSurface("map") == nil)
-assert(addon:GetPlayerLocationPriorityOrigin() == nil)
 assert(conversions == reads)
 assert(frameReads == nativeFrameReads, "restricted geometry must not read native frames")
 assert(pinLevelReads == nativePinLevelReads, "restricted geometry must not read native pin levels")
 assert(playerMapReads == before, "restricted geometry must not query a fallback map")
+assert(addon:GetPlayerLocationPriorityOrigin() ~= nil, "readable ranking coordinates do not mutate UI")
+assert(conversions > reads and playerMapReads > before)
 assert(forbiddenReads == 0)
 assert(inaccessibleReads == 0)
 -- Secure-button retirement follows per-object permission, independently of

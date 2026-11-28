@@ -124,17 +124,6 @@ end
 function QuestTogether:RefreshNameplateAugmentation()
 	self:MaybeAnnounceNameplateCapabilityContextChange()
 	self:RefreshActiveAnnouncementBubbles()
-
-	if self:IsNameplateAugmentationBlockedInCurrentContext() then
-		self:ClearNameplateQuestDetectionCache()
-		wipe(self:GetNameplateStateStore().questStateByUnitToken)
-		wipe(self:GetNameplateStateStore().questGuidByUnitToken)
-		self:ForEachVisibleNamePlate(function(frame)
-			self:HideNameplateIcon(frame)
-		end)
-		return
-	end
-
 	self:ForEachVisibleNamePlate(function(frame)
 		self:RefreshNameplateIcon(frame)
 	end)
@@ -178,18 +167,6 @@ function QuestTogether:ScheduleDeferredNameplateQuestStateRefresh(reason, delayS
 end
 
 function QuestTogether:ScheduleNameplateContextRefresh(reason, delaySeconds)
-	if
-		self:GetRuntimeFlag("nameplateQuestTextCacheSuppressed", false)
-		and not self:IsNameplateAugmentationBlockedInCurrentContext()
-	then
-		-- Instance policy discarded the known quest text. Presentation alone
-		-- cannot recover it, even with readable outdoor tooltips. Reuse the
-		-- guarded snapshot work and coalesce world/zone events until it runs.
-		if not self:GetRuntimeFlag("pendingDeferredNameplateQuestStateRefresh", false) then
-			self:ScheduleDeferredNameplateQuestStateRefresh(reason, delaySeconds)
-		end
-		return
-	end
 	self:ScheduleNameplatePresentationRefresh(reason, delaySeconds)
 end
 
@@ -211,17 +188,6 @@ function QuestTogether:OnNameplateAdded(unitToken)
 	) + 1
 	self:GetNameplateStateStore().refreshPendingByUnitToken[unitToken] = nil
 	self:ClearNameplateTooltipResolveRetryCount(unitToken)
-	if self:IsNameplateAugmentationBlockedInCurrentContext() then
-		self:ForgetResolvedNameplateQuestState(unitToken)
-		local namePlateFrameBase = self:GetAccessibleNameplateFrameForUnit(unitToken, false)
-		if namePlateFrameBase then
-			-- Nameplate frames are recycled across zone and instance transitions.
-			-- In blocked contexts like arenas, clear any stale quest visuals immediately.
-			self:HideNameplateIcon(namePlateFrameBase)
-			self:HideAnnouncementBubble(namePlateFrameBase)
-		end
-		return
-	end
 
 	local namePlateFrameBase = self:GetAccessibleNameplateFrameForUnit(unitToken, false)
 
@@ -404,7 +370,6 @@ function QuestTogether:HandleNameplateEvent(eventName, ...)
 end
 
 function QuestTogether:EnableNameplateAugmentation()
-	self:SetRuntimeFlag("nameplateQuestTextCacheSuppressed", false)
 	if not self.nameplateEventFrame then
 		self.nameplateEventFrame = CreateFrame("Frame")
 		self.nameplateRegisteredEvents = self.nameplateRegisteredEvents or {}
@@ -523,7 +488,6 @@ function QuestTogether:HideAllNameplateVisuals()
 end
 
 function QuestTogether:DisableNameplateAugmentation()
-	self:SetRuntimeFlag("nameplateQuestTextCacheSuppressed", false)
 	self.pendingNameplateVisualCleanup = not self:HideAllNameplateVisuals()
 	self.qtPlayerIconStateByFrame = nil
 	if self.pendingNameplateVisualCleanup then

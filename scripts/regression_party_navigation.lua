@@ -1941,4 +1941,26 @@ QT:RegisterTest("party navigation crosses the shared protocol atomically and ref
 	Equal(installed, 1, "duplicate fragments must not dispatch another navigation snapshot")
 end, { offline = true })
 
+
+QT:RegisterTest("combat navigation reports fresh focus without applying deferred follow actions", function()
+	local a, b = Pair()
+	assert(a:FollowPartyQuestFocus(b.name))
+	local token, writes = a.partyNavigationState.followToken, #a.writes
+	a.blocked = true
+	a.native.questID, a.native.x = 2, 0.8
+	a:OnPartyNavigationTrackingChanged()
+	a:Tick(1)
+	local message = a.wire[#a.wire]
+	Equal(message.data.questID, 2)
+	Equal(message.data.x, 0.8)
+	assert(message.options.isCurrent())
+	Equal(a.partyNavigationState.followToken, token)
+	Equal(#a.writes, writes)
+	Equal(a.dialogCount, nil)
+	assert(a.partyNavigationState.checkExternal, "reporting cannot consume deferred user intent")
+	a.unreadable = true
+	Equal(a:SamplePartyNavigation(), nil)
+	Equal(a.partyNavigationState.followToken, token)
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_party_navigation.lua")

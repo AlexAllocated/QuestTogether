@@ -205,13 +205,13 @@ QT:RegisterTest("auto thanks native respects tests profile options lifecycle and
 		Equal(h.api.PerformAutoThanks("thank", "Friend-Realm"), false)
 		Equal(h.reads, 0); Equal(h.identityReads, 0); Equal(#h.emotes, 0)
 	end
-	for _, state in ipairs({ "disabled", "option", "restricted", "chat", "unknownRestriction", "unknownOption" }) do
+	for _, state in ipairs({ "disabled", "option", "chat", "unknownRestriction", "unknownOption" }) do
 		local h = Fixture()
 		if state == "disabled" then h.addon.isEnabled = false
 		elseif state == "option" then h.options.autoThankBuffs = false
 		elseif state == "restricted" then h.restricted = true
 		elseif state == "chat" then h.chatRestricted = true
-		elseif state == "unknownRestriction" then h.restricted = h.secret
+		elseif state == "unknownRestriction" then h.chatRestricted = h.secret
 		elseif state == "unknownOption" then h.options.autoThankBuffs = h.secret end
 		Equal(h.api.GetAutoThanksAuras(), nil); Equal(h.api.GetAutoThanksTarget(FRIEND, "party1", nil), nil)
 		Equal(h.api.PerformAutoThanks("thank", "Friend-Realm"), false)
@@ -282,6 +282,21 @@ QT:RegisterTest("auto thanks native reports call outcomes without claiming deliv
 	Check(false, "ignored")
 	h.options.autoThankBuffs = false
 	Check(false, "not_ready")
+end, { offline = true })
+
+
+QT:RegisterTest("auto thanks native ignores UI restrictions but honors chat and unreadable auras", function()
+	local h = Fixture()
+	h.restricted = true
+	h:Aura(1, "party1")
+	Equal(#h.api.GetAutoThanksAuras(), 1)
+	Equal(h.api.GetAutoThanksTarget(FRIEND, "party1", "Friend-Realm"), "Friend-Realm")
+	assert(h.api.PerformAutoThanks("thank", "Friend-Realm"))
+	Equal(#h.emotes, 1)
+	h.chatRestricted = true
+	Equal(h.api.GetAutoThanksAuras(), nil)
+	Equal(h.api.PerformAutoThanks("thank", "Friend-Realm"), false)
+	Equal(#h.emotes, 1)
 end, { offline = true })
 
 _G.QuestTogether:RecordTestModule("scripts/regression_auto_thanks_native.lua")

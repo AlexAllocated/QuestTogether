@@ -207,7 +207,7 @@ QT:RegisterTest("monitored quest and party counts share version heartbeats and e
 	b.now = 100 -- A backwards clock cannot revive a cached count.
 	Equal(b:GetPlayerMonitoredQuestCount(a.name), nil)
 	a.blocked = true
-	Equal(a:GetLocalPartySize(), nil)
+	Equal(a:GetLocalPartySize(), 0)
 end)
 
 QT:RegisterTest("peer tooltip stats validate payloads and compact versions preserve counts until departure or expiry", function()
