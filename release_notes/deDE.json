@@ -1,22 +1,15 @@
 {
-  "source_sha256": "1e592bf5cf26b143dfe2dcf3ec5ab828a7d8f966e05ddd31fa39df0254ab8498",
+  "source_sha256": "21207d496166014eeca1b5ceea1bff8d833c03d9d72f891eeb4a4bf1f87eb0ac",
   "notes": {
-    "version": "10.2.2",
-    "welcome": "Questfortschritt und Gruppeninfos bleiben aktuell – auch bei geöffneter Karte und im Kampf.",
+    "version": "10.2.3",
+    "welcome": "Ein schneller Fix, damit im Chat wieder eure Quests im Mittelpunkt stehen.",
     "sections": [
       {
-        "title": "Questfortschritt und Gruppenvergleich",
+        "title": "Schluss mit dem Warnungs-Spam",
         "items": [
-          "Eine geöffnete Karte oder ein laufender Kampf hält lesbare Questdaten nicht mehr auf. Fortschritt, Abschlussverlauf und Antworten auf Questvergleiche werden weiter verarbeitet.",
-          "Wenn eine Vergleichsanfrage scheitert oder nicht mehr gültig ist, bleibt die PQL-Spalte des anderen Spielers nicht mehr in bestimmten Fällen dauerhaft beim Laden hängen. Vorübergehend unlesbare Questdaten ersetzen außerdem nicht mehr den letzten gültigen Fortschritt.",
-          "Standort, Gruppenzugehörigkeit und Questfokus können auch bei eingeschränkter Oberfläche weiter gemeldet werden. Für Aktionen, die den Fokus ändern, gelten weiterhin die jeweiligen Einschränkungen."
-        ]
-      },
-      {
-        "title": "Namensplaketten und Dankesgesten",
-        "items": [
-          "Die Quest-Erkennung an Namensplaketten wird nicht mehr allein durch das Betreten eines Dungeons oder das Öffnen der Karte abgeschaltet. Verfügbare Einheitendaten werden genutzt; tatsächliche Zugriffs- und Oberflächenbeschränkungen bleiben berücksichtigt.",
-          "Ist der automatische Dank aktiviert, verwirft der Kampfbeginn keine ausstehende Dankesgeste mehr. Sind Stärkungszauber und Zaubernder erkennbar und ist der Chat verfügbar, kann QT sich auch im Kampf bedanken. Die bisherigen Abstände zwischen Dankesgesten bleiben bestehen."
+          "Die wiederholten Meldungen über eingeschränkte und wieder verfügbare Funktionen beim Betreten oder Verlassen eines Kampfes erscheinen nicht mehr im Chat.",
+          "QT protokolliert Warnungen und Fehler jetzt im Debug-Protokoll, statt sie im Chat auszugeben oder an Fehlerfenster weiterzureichen. Normale Questmeldungen und Aktionsbestätigungen bleiben erhalten.",
+          "Ihr müsst keine Einstellungen ändern. Mit /qt debug könnt ihr das Protokoll bei Bedarf einsehen."
         ]
       }
     ]

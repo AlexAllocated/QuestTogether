@@ -1,22 +1,15 @@
 {
-  "source_sha256": "1e592bf5cf26b143dfe2dcf3ec5ab828a7d8f966e05ddd31fa39df0254ab8498",
+  "source_sha256": "21207d496166014eeca1b5ceea1bff8d833c03d9d72f891eeb4a4bf1f87eb0ac",
   "notes": {
-    "version": "10.2.2",
-    "welcome": "Acompanhe suas missões e seu grupo sem pausas desnecessárias, mesmo em combate ou com o mapa aberto.",
+    "version": "10.2.3",
+    "welcome": "Uma correção rápida para deixar o bate-papo livre para suas aventuras.",
     "sections": [
       {
-        "title": "Progresso e comparação de missões",
+        "title": "Chega de avisos repetidos",
         "items": [
-          "O combate e o mapa aberto não interrompem mais, por si só, as atualizações de dados de missão acessíveis. Isso inclui progresso, histórico de conclusões e respostas às comparações.",
-          "Corrigidos casos em que uma solicitação de comparação com falha ou já encerrada deixava a coluna de outro jogador no PQL carregando indefinidamente. Dados temporariamente inacessíveis também deixam de substituir o último progresso válido.",
-          "Informações de localização, participação no grupo e missão em foco podem continuar sendo enviadas durante restrições da interface. As ações que alteram seu foco continuam sujeitas às próprias restrições."
-        ]
-      },
-      {
-        "title": "Placas de nome e agradecimentos",
-        "items": [
-          "A detecção de missões nas placas de nome não é mais desativada apenas por entrar em uma masmorra ou abrir o mapa. QT usa os dados de unidade disponíveis e respeita as restrições reais de acesso e interface.",
-          "Com o agradecimento automático ativado, entrar em combate não cancela mais um agradecimento pendente. QT pode agradecer por um benefício durante o combate se conseguir identificar o efeito e quem o lançou e o bate-papo estiver disponível. Os intervalos habituais continuam valendo."
+          "Removidos os avisos de indisponibilidade e recuperação de funções que podiam lotar o bate-papo ao entrar ou sair de combate.",
+          "Avisos e erros do QT ficam agora no registro de depuração, sem aparecer no bate-papo nem ser encaminhados a janelas de erro. Os anúncios de missões e as confirmações de ações continuam normalmente.",
+          "Não é preciso alterar nenhuma opção. Use /qt debug quando quiser consultar o registro."
         ]
       }
     ]

@@ -1,22 +1,15 @@
 {
-  "source_sha256": "1e592bf5cf26b143dfe2dcf3ec5ab828a7d8f966e05ddd31fa39df0254ab8498",
+  "source_sha256": "21207d496166014eeca1b5ceea1bff8d833c03d9d72f891eeb4a4bf1f87eb0ac",
   "notes": {
-    "version": "10.2.2",
-    "welcome": "Sigue al día con tus misiones y tu grupo, incluso con el mapa abierto o en combate.",
+    "version": "10.2.3",
+    "welcome": "Un arreglo rápido para que el chat vuelva a centrarse en tus misiones.",
     "sections": [
       {
-        "title": "Progreso y comparación de misiones",
+        "title": "Adiós a los avisos repetidos",
         "items": [
-          "El mapa abierto y el combate ya no detienen por sí solos la lectura del progreso, el historial de misiones completadas ni las respuestas a comparaciones. QT sigue procesando los datos que están disponibles.",
-          "Corregidos casos en los que una solicitud de comparación fallida o caducada dejaba la columna de otro jugador del PQL cargando indefinidamente. Si los datos de una misión no se pueden leer temporalmente, se conserva el último progreso válido.",
-          "La ubicación, la pertenencia al grupo y el seguimiento de misiones pueden seguir comunicándose aunque haya restricciones de interfaz. Las acciones que cambian tu seguimiento conservan sus propias restricciones."
-        ]
-      },
-      {
-        "title": "Placas de nombre y agradecimientos",
-        "items": [
-          "La detección de misiones en las placas de nombre ya no se desactiva solo por entrar en una mazmorra o abrir el mapa. Se aprovechan los datos de unidad disponibles y se respetan las restricciones reales de acceso e interfaz.",
-          "Si tienes activados los agradecimientos automáticos, entrar en combate ya no cancela uno pendiente. QT puede agradecer un beneficio durante el combate cuando reconoce el efecto y a quien lo lanzó y el chat está disponible. Se mantienen los intervalos habituales entre agradecimientos."
+          "Se han eliminado los avisos de disponibilidad y recuperación de funciones que podían inundar el chat al entrar o salir de combate.",
+          "Los avisos y errores de QT se guardan ahora en el registro de depuración, sin mostrarse en el chat ni enviarse a ventanas de error. Los anuncios de misiones y las confirmaciones de acciones siguen funcionando con normalidad.",
+          "No tienes que cambiar ningún ajuste. Puedes consultar el registro cuando quieras con /qt debug."
         ]
       }
     ]

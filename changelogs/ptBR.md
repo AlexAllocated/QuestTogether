@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.3
+
+Uma correção rápida para deixar o bate-papo livre para suas aventuras.
+
+### Chega de avisos repetidos
+
+- Removidos os avisos de indisponibilidade e recuperação de funções que podiam lotar o bate-papo ao entrar ou sair de combate.
+- Avisos e erros do QT ficam agora no registro de depuração, sem aparecer no bate-papo nem ser encaminhados a janelas de erro. Os anúncios de missões e as confirmações de ações continuam normalmente.
+- Não é preciso alterar nenhuma opção. Use /qt debug quando quiser consultar o registro.
+
 ## 10.2.2
 
 Acompanhe suas missões e seu grupo sem pausas desnecessárias, mesmo em combate ou com o mapa aberto.

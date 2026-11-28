@@ -3,22 +3,15 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.2.2",
-	welcome = "Keep quest and party updates flowing, even with the map open or combat underway.",
+	version = "10.2.3",
+	welcome = "A quick fix to keep your chat focused on questing.",
 	sections = {
 		{
-			title = "Quest progress and party comparisons",
+			title = "No more warning spam",
 			items = {
-				"Readable quest progress, completion history and comparison replies now keep updating while the map is open or during combat, instead of waiting for the interface to clear.",
-				"Fixed cases where a failed or retired comparison request could leave another player’s PQL column stuck on Loading. Temporarily unreadable quest data also keeps its last valid progress until it can be read again.",
-				"Location, party membership and focus reports can continue during UI restrictions. Actions that change your focus still respect their own restrictions.",
-			},
-		},
-		{
-			title = "Nameplates and buff thanks",
-			items = {
-				"Quest nameplate detection is no longer disabled simply because you entered a dungeon or opened the map. It uses available unit data while respecting actual frame and data restrictions.",
-				"With auto-thanks enabled, entering combat no longer cancels a pending thank-you. QT can thank a buff caster during combat when their identity and the buff are readable and chat is available; existing cooldowns still apply.",
+				"Fixed the repeated availability warnings and recovery messages that could flood chat when entering or leaving combat.",
+				"QT warnings and errors now stay in the debug log instead of appearing in chat or being forwarded to error popups. Normal quest announcements and action confirmations continue as usual.",
+				"No settings changes are needed. Use /qt debug whenever you want to inspect the log.",
 			},
 		},
 	},

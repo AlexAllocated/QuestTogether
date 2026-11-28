@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.3
+
+Un correctif rapide pour retrouver un canal de discussion tranquille.
+
+### Fin des avertissements en boucle
+
+- Les changements temporaires de disponibilité des fonctions, notamment en entrant ou en sortant de combat, ne déclenchent plus une série de messages dans le chat.
+- Les avertissements et erreurs de QT restent désormais dans le journal de débogage : ils ne sont plus envoyés dans le chat ni transmis aux fenêtres d’erreur. Les annonces de quêtes et les confirmations d’action habituelles restent actives.
+- Aucun réglage à modifier. Saisissez /qt debug pour consulter le journal quand vous le souhaitez.
+
 ## 10.2.2
 
 Gardez le fil des quêtes et du groupe, carte ouverte comme en combat.

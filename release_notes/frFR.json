@@ -1,22 +1,15 @@
 {
-  "source_sha256": "1e592bf5cf26b143dfe2dcf3ec5ab828a7d8f966e05ddd31fa39df0254ab8498",
+  "source_sha256": "21207d496166014eeca1b5ceea1bff8d833c03d9d72f891eeb4a4bf1f87eb0ac",
   "notes": {
-    "version": "10.2.2",
-    "welcome": "Gardez le fil des quêtes et du groupe, carte ouverte comme en combat.",
+    "version": "10.2.3",
+    "welcome": "Un correctif rapide pour retrouver un canal de discussion tranquille.",
     "sections": [
       {
-        "title": "Progression et comparaison des quêtes",
+        "title": "Fin des avertissements en boucle",
         "items": [
-          "La carte ouverte et le combat ne mettent plus systématiquement en pause les données de quête lisibles : progression, historique des quêtes terminées et réponses aux comparaisons continuent d’être traités.",
-          "Correction de cas où une demande de comparaison échouée ou devenue caduque laissait la colonne d’un autre joueur du PQL bloquée sur le chargement. Si une donnée devient temporairement illisible, la dernière progression valide est conservée en attendant.",
-          "La position, la composition du groupe et le suivi de quête peuvent continuer à être transmis lorsque l’interface est restreinte. Les actions qui modifient votre suivi gardent leurs propres restrictions."
-        ]
-      },
-      {
-        "title": "Plaques de nom et remerciements",
-        "items": [
-          "Entrer dans un donjon ou ouvrir la carte ne suffit plus à désactiver la détection des quêtes sur les plaques de nom. QT exploite les données d’unité disponibles, sans ignorer les restrictions réelles d’accès ou d’interface.",
-          "Avec les remerciements automatiques activés, entrer en combat n’annule plus un remerciement en attente. QT peut remercier le lanceur d’un bonus en combat si son identité et le bonus sont lisibles et que le chat est disponible. Les délais habituels restent appliqués."
+          "Les changements temporaires de disponibilité des fonctions, notamment en entrant ou en sortant de combat, ne déclenchent plus une série de messages dans le chat.",
+          "Les avertissements et erreurs de QT restent désormais dans le journal de débogage : ils ne sont plus envoyés dans le chat ni transmis aux fenêtres d’erreur. Les annonces de quêtes et les confirmations d’action habituelles restent actives.",
+          "Aucun réglage à modifier. Saisissez /qt debug pour consulter le journal quand vous le souhaitez."
         ]
       }
     ]

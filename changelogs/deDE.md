@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.3
+
+Ein schneller Fix, damit im Chat wieder eure Quests im Mittelpunkt stehen.
+
+### Schluss mit dem Warnungs-Spam
+
+- Die wiederholten Meldungen über eingeschränkte und wieder verfügbare Funktionen beim Betreten oder Verlassen eines Kampfes erscheinen nicht mehr im Chat.
+- QT protokolliert Warnungen und Fehler jetzt im Debug-Protokoll, statt sie im Chat auszugeben oder an Fehlerfenster weiterzureichen. Normale Questmeldungen und Aktionsbestätigungen bleiben erhalten.
+- Ihr müsst keine Einstellungen ändern. Mit /qt debug könnt ihr das Protokoll bei Bedarf einsehen.
+
 ## 10.2.2
 
 Questfortschritt und Gruppeninfos bleiben aktuell – auch bei geöffneter Karte und im Kampf.

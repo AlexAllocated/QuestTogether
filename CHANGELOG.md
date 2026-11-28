@@ -4,6 +4,16 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.2.3
+
+A quick fix to keep your chat focused on questing.
+
+### No more warning spam
+
+- Fixed the repeated availability warnings and recovery messages that could flood chat when entering or leaving combat.
+- QT warnings and errors now stay in the debug log instead of appearing in chat or being forwarded to error popups. Normal quest announcements and action confirmations continue as usual.
+- No settings changes are needed. Use /qt debug whenever you want to inspect the log.
+
 ## 10.2.2
 
 Keep quest and party updates flowing, even with the map open or combat underway.

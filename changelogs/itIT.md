@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.3
+
+Una correzione rapida per tornare a seguire le missioni senza riempire la chat di avvisi.
+
+### Basta avvisi ripetuti
+
+- Eliminati i messaggi sulla disponibilità e sul ripristino delle funzioni che potevano invadere la chat entrando o uscendo dal combattimento.
+- Avvisi ed errori di QT restano ora nel registro di debug: non vengono più mostrati in chat né inoltrati alle finestre di errore. Gli annunci delle missioni e le conferme delle azioni continuano a funzionare normalmente.
+- Non occorre cambiare le impostazioni. Puoi consultare il registro in qualsiasi momento con /qt debug.
+
 ## 10.2.2
 
 Missioni e gruppo restano aggiornati anche con la mappa aperta o durante un combattimento.

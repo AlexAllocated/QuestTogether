@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.3
+
+Un arreglo rápido para que el chat vuelva a centrarse en tus misiones.
+
+### Adiós a los avisos repetidos
+
+- Se han eliminado los avisos de disponibilidad y recuperación de funciones que podían inundar el chat al entrar o salir de combate.
+- Los avisos y errores de QT se guardan ahora en el registro de depuración, sin mostrarse en el chat ni enviarse a ventanas de error. Los anuncios de misiones y las confirmaciones de acciones siguen funcionando con normalidad.
+- No tienes que cambiar ningún ajuste. Puedes consultar el registro cuando quieras con /qt debug.
+
 ## 10.2.2
 
 Sigue al día con tus misiones y tu grupo, incluso con el mapa abierto o en combate.
