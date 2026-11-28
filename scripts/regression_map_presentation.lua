@@ -14,7 +14,8 @@ local function Fixture()
 	function a:IsSelfSender(name) return name == "Me" end
 	function a:IsGroupedSender(name) return name == self.party end
 	function a:GetOption(key) return self.options[key] end
-	function a:Print(message) self.message = message end
+	function a:Print() error("map failures must not print") end
+	function a:RecordDiagnosticWarning(_, message) self.message = message end
 	function a:RefreshPlayerLocationPins() self.refreshes = (self.refreshes or 0) + 1 end
 	function a:GetPlayerLocationMapNavigationTarget(_, mapID) return self.navigationTarget or mapID end
 	function a:ProjectPlayerLocationPin(_, row, geometry)

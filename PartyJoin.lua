@@ -148,7 +148,7 @@ function QT:PrunePartyJoin()
 		state.outgoing = nil
 		self:CancelCommRequest(outgoing.id, "cancelled")
 		if now >= outgoing.expires then
-			self:Print(L("Join request expired."))
+			self:RecordDiagnosticWarning("partyjoin", L("Join request expired."))
 		end
 	end
 	if changed then
@@ -398,17 +398,17 @@ function QT:RequestPartyJoin(target)
 		return false
 	end
 	if ReadInfo(self) ~= false then
-		self:Print(L("Leave your current party before requesting to join another."))
+		self:RecordDiagnosticWarning("partyjoin", L("Leave your current party before requesting to join another."))
 		return false
 	end
 	self:PrunePartyJoin()
 	local state, now = self:GetPartyJoinState(), Now(self)
 	if not self:ShouldRequestPartyJoin(target) then
-		self:Print(L("This player cannot currently accept join requests. Try whispering them."))
+		self:RecordDiagnosticWarning("partyjoin", L("This player cannot currently accept join requests. Try whispering them."))
 		return false
 	end
 	if state.outgoing or (state.lastRequest and now - state.lastRequest < 15) then
-		self:Print(L("Please wait before sending another join request."))
+		self:RecordDiagnosticWarning("partyjoin", L("Please wait before sending another join request."))
 		return false
 	end
 	local request =
@@ -418,7 +418,7 @@ function QT:RequestPartyJoin(target)
 		if state.outgoing == request then
 			state.outgoing = nil
 		end
-		self:Print(L("Unable to send join request."))
+		self:RecordDiagnosticWarning("partyjoin", L("Unable to send join request."))
 		return false
 	end
 	self:Print(L("Join request sent to ") .. target .. ".")
@@ -556,7 +556,7 @@ function QT:HandlePartyJoinMessage(data, sender)
 				if state.outgoing == request then
 					state.outgoing = nil
 				end
-				self:Print(L("Unable to send join request."))
+				self:RecordDiagnosticWarning("partyjoin", L("Unable to send join request."))
 				return false
 			end
 			return true
@@ -576,9 +576,9 @@ function QT:HandlePartyJoinMessage(data, sender)
 			elseif status == "declined" then
 				self:Print(L("Join request declined."))
 			elseif status == "expired" then
-				self:Print(L("Join request expired."))
+				self:RecordDiagnosticWarning("partyjoin", L("Join request expired."))
 			else
-				self:Print(L("This player cannot currently invite you."))
+				self:RecordDiagnosticWarning("partyjoin", L("This player cannot currently invite you."))
 			end
 		end
 		return true

@@ -716,11 +716,14 @@ end)
 
 local function NewAdFixture()
 	local addon = setmetatable(
-		{ messages = {}, sends = {}, lastAdvertisementIndex = false },
+		{ messages = {}, warnings = {}, sends = {}, lastAdvertisementIndex = false },
 		{ __index = QuestTogether }
 	)
 	function addon:Print(message)
 		self.messages[#self.messages + 1] = message
+	end
+	function addon:RecordDiagnosticWarning(_, message)
+		self.warnings[#self.warnings + 1] = message
 	end
 	function addon:IsRuntimeRestrictionTypeActive()
 		return self.blocked == true
@@ -876,7 +879,7 @@ QuestTogether:RegisterTest("invalid restricted and failed ads never retry or adv
 		local addon = NewAdFixture()
 		AssertFalse(addon:HandleSlashCommand("ad " .. input))
 		AssertEquals(#addon.sends, 0)
-		AssertEquals(#addon.messages, 1)
+		AssertEquals(#addon.messages + #addon.warnings, 1)
 	end
 	for _, failure in ipairs({ "blocked", "fail", "throw", "noSender", "noResolver", "badResolver" }) do
 		local addon = NewAdFixture()
@@ -895,7 +898,8 @@ QuestTogether:RegisterTest("invalid restricted and failed ads never retry or adv
 		end
 		AssertFalse(addon:HandleSlashCommand("ad 1"))
 		AssertEquals(addon.lastAdvertisementIndex, 3)
-		AssertEquals(#addon.messages, 1)
+		AssertEquals(#addon.messages, 0)
+		AssertEquals(#addon.warnings, 1)
 		AssertEquals(#addon.sends, (failure == "fail" or failure == "throw") and 1 or 0)
 	end
 end)
@@ -4472,20 +4476,48 @@ QuestTogether:RegisterTest(
 	end
 )
 
-QuestTogether:RegisterTest("instance changes alone never issue capability warnings", function()
-	local warnings = 0
-	WithPatchedMethod(QuestTogether, "PrintChatLogWarningMessage", function() warnings = warnings + 1 end, function()
-		for _, kind in ipairs({ "party", "raid", "arena", "pvp", "scenario" }) do
-			QuestTogether.API = CreateApiWithOverrides({
-				IsInInstance = function() return true end,
-				GetInstanceInfo = function() return { instanceType = kind } end,
-			})
-			AssertFalse(QuestTogether:IsNameplateAugmentationBlockedInCurrentContext())
-			AssertFalse(QuestTogether:IsNearbyPlayerAnnouncementBubbleAugmentationBlockedInCurrentContext())
-			QuestTogether:MaybeAnnounceNameplateCapabilityContextChange()
+QuestTogether:RegisterTest("nameplate refreshes stay silent through repeated restrictions and recovery", function()
+	local restriction, messages, bubbleRefreshes, plateRefreshes = false, 0, 0, 0
+	local plate, flags = {}, {}
+	local addon = setmetatable({ isEnabled = true }, { __index = QuestTogether })
+	function addon:GetOption(key)
+		return key == "nameplateQuestIconEnabled" or key == "showChatBubbles"
+	end
+	function addon:ShouldShowOwnChatBubble() return true end
+	function addon:IsRuntimeRestricted() return restriction ~= false end
+	function addon:IsRuntimeRestrictionTypeActive(kind) return restriction == kind end
+	function addon:GetRuntimeFlag(key, fallback)
+		if flags[key] == nil then return fallback end
+		return flags[key]
+	end
+	function addon:SetRuntimeFlag(key, value) flags[key] = value end
+	function addon:RefreshActiveAnnouncementBubbles() bubbleRefreshes = bubbleRefreshes + 1 end
+	function addon:ForEachVisibleNamePlate(callback) callback(plate) end
+	function addon:RefreshNameplateIcon(frame)
+		AssertEquals(frame, plate)
+		plateRefreshes = plateRefreshes + 1
+	end
+	for _, method in ipairs({ "PrintChatLogWarningMessage", "PrintChatLogWarningDetailMessage",
+		"PrintChatLogInfoMessage", "PrintChatLogInfoDetailMessage", "PrintChatLogSystemMessage", "PrintRaw" }) do
+		addon[method] = function() messages = messages + 1 end
+	end
+	local refreshes = 0
+	for _ = 1, 3 do
+		for _, kind in ipairs({ "combat", "encounter", "challenge", "pvp", "map" }) do
+			for _, active in ipairs({ true, false }) do
+				restriction = active and kind or false
+				-- The passive report still exposes the real restriction state.
+				AssertEquals(addon:GetNameplateCapabilityNoticeReport().mode, active and "limited" or "full")
+				for _ = 1, 2 do
+					addon:RefreshNameplateAugmentation()
+					refreshes = refreshes + 1
+				end
+			end
 		end
-	end)
-	AssertEquals(warnings, 0)
+	end
+	AssertEquals(messages, 0, "ordinary restriction transitions must not print capability notices")
+	AssertEquals(bubbleRefreshes, refreshes, "silencing notices must not skip bubble updates")
+	AssertEquals(plateRefreshes, refreshes, "silencing notices must not skip nameplate updates")
 end)
 
 QuestTogether:RegisterTest("console announcement message includes icon and player name", function()
@@ -4585,7 +4617,7 @@ local function NewQuestShareMenuFixture()
 		capable = true,
 		pushable = true,
 		sends = {},
-		messages = {},
+		warnings = {},
 		statuses = {},
 		reads = 0,
 	}
@@ -4667,9 +4699,10 @@ local function NewQuestShareMenuFixture()
 	function addon:IsRuntimeRestrictionTypeActive(kind)
 		return state.restriction == kind
 	end
-	function addon:Print(message)
-		state.messages[#state.messages + 1] = message
+	function addon:RecordDiagnosticWarning(_, message)
+		state.warnings[#state.warnings + 1] = message
 	end
+	function addon:Print() error("quest failures must not print to chat") end
 	function addon:PrintQuestStatus(id, title)
 		state.statuses[#state.statuses + 1] = { id, title }
 	end
@@ -4727,7 +4760,7 @@ QuestTogether:RegisterTest("quest clicks offer details sharing journal and party
 	root.buttons[2].callback()
 	AssertEquals(#state.sends, 1)
 	AssertEquals(state.sends[1], 9)
-	AssertEquals(#state.messages, 0, "a native attempt is not a confirmed acceptance")
+	AssertEquals(#state.warnings, 0, "a native attempt is not a confirmed acceptance")
 	root.buttons[3].callback()
 	AssertEquals(#state.opened, 1)
 	AssertEquals(state.opened[1], 12345, "journal uses quest ID, not its changed log index")
@@ -4762,7 +4795,7 @@ QuestTogether:RegisterTest("quest details work for unowned quests without sharin
 	AssertEquals(state.journalReads, reads, "quest details must not require a quest-log entry")
 	AssertEquals(#state.opened, 0)
 	AssertEquals(#state.sends, 0)
-	AssertEquals(#state.messages, 0)
+	AssertEquals(#state.warnings, 0)
 end)
 
 QuestTogether:RegisterTest("quest details recheck stale restrictions and unavailable client data", function()
@@ -4773,13 +4806,13 @@ QuestTogether:RegisterTest("quest details recheck stale restrictions and unavail
 		state.detailsCapable = kind ~= "unavailable"
 		root.buttons[1].callback()
 		AssertEquals(#state.detailsOpened, 0)
-		AssertEquals(#state.messages, 1)
+		AssertEquals(#state.warnings, 1)
 		root.buttons = {}
 		addon:PopulateChatLogQuestMenu(root, 12345, nil)
 		AssertFalse(root.buttons[1].enabled)
 		root.buttons[1].tooltip({
 			SetText = function(_, text)
-				AssertEquals(text, state.messages[1] .. "\n\n|cff909090Quest ID: 12345|r")
+				AssertEquals(text, state.warnings[1] .. "\n\n|cff909090Quest ID: 12345|r")
 			end,
 		})
 		state.combat, state.restriction, state.detailsCapable = false, nil, true
@@ -4790,7 +4823,7 @@ QuestTogether:RegisterTest("quest details recheck stale restrictions and unavail
 	local addon, state = NewQuestShareMenuFixture()
 	state.detailsFail = true
 	AssertFalse(addon:OpenQuestDetailsFromChatLog(12345))
-	AssertEquals(state.messages[1], "Unable to show details for that quest.")
+	AssertEquals(state.warnings[1], "Unable to show details for that quest.")
 	for _, id in ipairs({ 0, -1, 1.5, 2147483648, math.huge, "invalid", false }) do
 		AssertEquals(addon:GetQuestDetailsAvailability(id), nil)
 	end
@@ -4872,13 +4905,13 @@ QuestTogether:RegisterTest("quest share menu disables unavailable actions and re
 		change(addon, state)
 		root.buttons[2].callback()
 		AssertEquals(#state.sends, 0, "stale menu must not authorize sharing")
-		AssertEquals(#state.messages, 1)
+		AssertEquals(#state.warnings, 1)
 		root.buttons, root.dividers = {}, {}
 		addon:PopulateChatLogQuestMenu(root, 12345, "[Test Quest]")
 		AssertFalse(root.buttons[2].enabled)
 		local tooltip = {
 			SetText = function(_, message)
-				AssertEquals(message, state.messages[1] .. "\n\n|cff909090Quest ID: 12345|r")
+				AssertEquals(message, state.warnings[1] .. "\n\n|cff909090Quest ID: 12345|r")
 			end,
 		}
 		root.buttons[2].tooltip(tooltip)
@@ -4924,20 +4957,20 @@ QuestTogether:RegisterTest("quest log rechecks stale entries and reports unavail
 		change(state)
 		root.buttons[3].callback()
 		AssertEquals(#state.opened, 0)
-		AssertEquals(#state.messages, 1)
+		AssertEquals(#state.warnings, 1)
 		root.buttons = {}
 		addon:PopulateChatLogQuestMenu(root, 12345, "[Test Quest]")
 		AssertFalse(root.buttons[3].enabled)
 		root.buttons[3].tooltip({
 			SetText = function(_, reason)
-				AssertEquals(reason, state.messages[1] .. "\n\n|cff909090Quest ID: 12345|r")
+				AssertEquals(reason, state.warnings[1] .. "\n\n|cff909090Quest ID: 12345|r")
 			end,
 		})
 	end
 	local addon, state = NewQuestShareMenuFixture()
 	state.journalFails = true
 	AssertFalse(addon:OpenQuestJournalFromChatLog(12345))
-	AssertEquals(state.messages[1], "Unable to open that quest in your quest log.")
+	AssertEquals(state.warnings[1], "Unable to open that quest in your quest log.")
 	for _, id in ipairs({ 0, -1, 1.5, math.huge, "invalid", false }) do
 		AssertEquals(addon:GetQuestJournalAvailability(id), nil)
 	end
@@ -4980,7 +5013,7 @@ QuestTogether:RegisterTest("quest sharing blocks every runtime restriction and n
 		root.buttons[2].callback()
 		AssertEquals(#state.sends, 0)
 		AssertEquals(state.reads, reads, "restricted actions must stop before reading quests")
-		AssertEquals(#state.messages, 1)
+		AssertEquals(#state.warnings, 1)
 		state.combat, state.mapVisible, state.restriction = false, false, nil
 		AssertEquals(next(addon:GetDeferredWorkStateStore().entries), nil)
 		AssertTrue(addon:ShareQuestFromChatLog(12345), "a fresh unrestricted click may share")
@@ -4992,10 +5025,10 @@ QuestTogether:RegisterTest("quest sharing and unavailable menu failures are repo
 	local addon, state = NewQuestShareMenuFixture()
 	state.sendFails = true
 	AssertFalse(addon:ShareQuestFromChatLog(12345))
-	AssertEquals(state.messages[1], "Unable to share that quest.")
+	AssertEquals(state.warnings[1], "Unable to share that quest.")
 	state.menuFails = true
 	addon:HandleChatLogQuestLink(nil, nil, { options = "12345" }, { button = "RightButton" })
-	AssertEquals(state.messages[2], "Quest menu is unavailable.")
+	AssertEquals(state.warnings[2], "Quest menu is unavailable.")
 	AssertEquals(#state.statuses, 0)
 end)
 
@@ -5197,9 +5230,10 @@ QuestTogether:RegisterTest("open ping waypoint prefers TomTom and falls back to 
 	AssertEquals(calls[3], "track:true")
 end)
 
-QuestTogether:RegisterTest("chat coordinate link reports a rejected waypoint", function()
+QuestTogether:RegisterTest("chat coordinate link logs a rejected waypoint without chat output", function()
 	local messages = {}
-	QuestTogether.Print = function(_, message)
+	QuestTogether.Print = function() error("waypoint failures must not print") end
+	QuestTogether.RecordDiagnosticWarning = function(_, _, message)
 		messages[#messages + 1] = message
 	end
 	QuestTogether.OpenPingWaypoint = function()

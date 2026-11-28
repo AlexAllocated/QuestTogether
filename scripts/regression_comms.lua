@@ -3699,6 +3699,8 @@ end)
 
 local function NewBubbleSlashFixture(regional, hasTarget)
 	local addon = NewBubblePreviewFixture()
+	addon.warnings = {}
+	function addon:RecordDiagnosticWarning(_, message) self.warnings[#self.warnings + 1] = message end
 	addon.messages = {}
 	addon.Print = function(_, message)
 		addon.messages[#addon.messages + 1] = message
@@ -3827,7 +3829,8 @@ QuestTogether:RegisterTest("bubbletest slash rejects malformed names empty text 
 		addon:HandleSlashCommand("bubbletest " .. arguments)
 		Equal(#addon.bubbles, 0)
 		Equal(#addon.wire, 0)
-		Equal(addon.messages[#addon.messages], "No visible nearby player matched that name.")
+		Equal(#addon.messages, 0)
+		Equal(addon.warnings[#addon.warnings], "No visible nearby player matched that name.")
 	end
 end)
 

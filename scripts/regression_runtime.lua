@@ -118,6 +118,52 @@ local function NewDebugSession()
 	return addon
 end
 
+QT:RegisterTest("warnings and caught errors stay in bounded diagnostics without player output", function()
+	local addon = NewDebugSession()
+	local messages = 0
+	function addon:Print() messages = messages + 1 end
+	function addon:PrintRaw() messages = messages + 1 end
+	function addon:PrintChatLogRaw() messages = messages + 1 end
+	addon:RecordDiagnosticWarning("fixture", "unavailable")
+	function addon:GetQuestShareAvailability() return nil, "share blocked" end
+	assert(not addon:ShareQuestFromChatLog(1))
+	function addon:GetQuestJournalAvailability() return 1 end
+	addon.API.OpenQuestJournal = function() return false end
+	assert(not addon:OpenQuestJournalFromChatLog(1))
+	addon:PrintChatLogWarningMessage("legacy warning")
+	addon:PrintChatLogWarningDetailMessage("legacy detail")
+	local ok = addon:RunGuardedCallback("fixture", function() error("caught fixture error") end)
+	Equal(ok, false)
+	Equal(addon.diagnosticErrorCount, 1)
+	assert(addon:GetDebugLogText("WARNING", ""):find("legacy warning", 1, true))
+	assert(addon:GetDebugLogText("WARNING", ""):find("legacy detail", 1, true))
+	assert(addon:GetDebugLogText("ERROR", ""):find("caught fixture error", 1, true))
+	-- A console that cannot open must not dump its report into ordinary chat.
+	addon:GetDebugController():Fallback("private diagnostic report")
+	Equal(messages, 0)
+	assert(addon:GetDebugLogText("DEBUG", ""):find("private diagnostic report", 1, true))
+	Equal(#addon.opened, 0)
+end)
+
+QT:RegisterTest("bootstrap event failures are logged once and later events still run", function()
+	local addon = NewDebugSession()
+	local callback, successful = nil, 0
+	addon.eventFrame = {
+		SetScript = function(_, _, value) callback = value end,
+		RegisterEvent = function() end,
+	}
+	function addon:Print() error("events must not print diagnostics") end
+	function addon:FIXTURE_FAILURE() error("event fixture failure") end
+	function addon:FIXTURE_SUCCESS() successful = successful + 1 end
+	addon:RegisterBootstrapEvents()
+	callback(addon.eventFrame, "FIXTURE_FAILURE")
+	callback(addon.eventFrame, "FIXTURE_SUCCESS")
+	Equal(addon.diagnosticErrorCount, 1)
+	Equal(successful, 1)
+	assert(addon:GetDebugLogText("ERROR", ""):find("event fixture failure", 1, true))
+	Equal(#addon.opened, 0)
+end)
+
 QT:RegisterTest("debug test command presents fresh results and preserves unrelated history", function()
 	local addon = NewDebugSession()
 	addon:LogDebugLine("keep domain event", { category = "QUEST" })
@@ -254,9 +300,9 @@ QT:RegisterTest("cancelled live test runs retain partial results and reject stal
 	Equal(addon.suppressLocalAnnouncementDisplayDuringTests, false)
 end)
 
-QT:RegisterTest("headless debug tests leave visible history and filters untouched", function()
+QT:RegisterTest("headless debug tests retain history and filters without player output", function()
 	local addon = NewDebugSession()
-	function addon:Print() end
+	function addon:Print() error("headless diagnostics must not print") end
 	addon:LogDebugLine("keep history", { category = "QUEST" })
 	addon:SetDebugLogCategoryFilter("QUEST")
 	addon:SetDebugLogSearchFilter("history")
@@ -268,8 +314,9 @@ QT:RegisterTest("headless debug tests leave visible history and filters untouche
 	Equal(failed, 0)
 	Equal(result.total, 1)
 	Equal(#addon.opened, 0)
-	Equal(addon:GetDebugLogText("ALL", ""), log)
-	Equal(addon.diagnosticLogSequence, sequence)
+	assert(addon:GetDebugLogText("ALL", ""):find(log, 1, true))
+	assert(addon:GetDebugLogText("DEBUG", ""):find("1 passed, 0 failed", 1, true))
+	assert(addon.diagnosticLogSequence > sequence)
 	Equal(addon:GetDebugLogCategoryFilter(), "QUEST")
 	Equal(addon:GetDebugLogSearchFilter(), "history")
 end)

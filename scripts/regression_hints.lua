@@ -44,6 +44,8 @@ local function Fixture(global)
 		self.messages[#self.messages + 1] = text
 		return true
 	end
+	a.warnings = {}
+	function a:RecordDiagnosticWarning(_, text) self.warnings[#self.warnings + 1] = text end
 	function a:Print(text)
 		self.notices[#self.notices + 1] = text
 	end
@@ -290,7 +292,7 @@ QT:RegisterTest("startup hints retry missing chat output with a bound and never 
 	clock:Drain()
 	assert(a.outputAttempts == 3 and #a.messages == 0 and not a.db.global.hintPool)
 	a:HandleSlashCommand("tip")
-	assert(a.notices[1] == QT.Translate("Tips are unavailable right now.") and not a.db.global.hintPool)
+	assert(#a.notices == 0 and a.warnings[1] == QT.Translate("Tips are unavailable right now.") and not a.db.global.hintPool)
 	a.failOutput = false
 	a:HandleSlashCommand("hint")
 	assert(#a.messages == 1 and a.db.global.hintPool.last == "hint001")

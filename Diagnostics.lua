@@ -223,6 +223,10 @@ function QuestTogether:ShowDiagnostics(questId)
 	return self:GetDebugController():ShowDiagnostics(questId)
 end
 
+function QuestTogether:RecordDiagnosticWarning(context, message)
+	self:Debug(self:SafeToString(context, "unknown") .. ": " .. self:SafeToString(message, "<inaccessible>"), "WARNING")
+end
+
 function QuestTogether:RecordDiagnosticError(context, errorValue)
 	local detail = self:SafeToString(errorValue, "<inaccessible>")
 	self.diagnosticErrorCount = (self.diagnosticErrorCount or 0) + 1

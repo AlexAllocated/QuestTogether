@@ -122,7 +122,7 @@ end
 
 function QuestTogether:OpenQuestJournalFromMinimap()
 	if self:IsRuntimeRestricted() then
-		self:Print(L("Opening the quest log is unavailable while restricted."))
+		self:RecordDiagnosticWarning("minimap", L("Opening the quest log is unavailable while restricted."))
 		return false
 	end
 	if
@@ -131,7 +131,7 @@ function QuestTogether:OpenQuestJournalFromMinimap()
 		or not self.API.OpenQuestJournalWindow
 		or self.API.OpenQuestJournalWindow() ~= true
 	then
-		self:Print(L("Unable to open your quest log on this client."))
+		self:RecordDiagnosticWarning("minimap", L("Unable to open your quest log on this client."))
 		return false
 	end
 	return true

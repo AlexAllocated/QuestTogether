@@ -174,7 +174,7 @@ function QuestTogether:PreviewBubbleAnnouncement(rest)
 		return
 	end
 	if not self.SendBubbleAnnouncementTest then
-		self:Print(L("Bubble test is unavailable."))
+		self:RecordDiagnosticWarning("commands", L("Bubble test is unavailable."))
 		return
 	end
 
@@ -209,7 +209,7 @@ function QuestTogether:PreviewBubbleAnnouncement(rest)
 
 	local ok, senderNameOrError = self:SendBubbleAnnouncementTest(testText, senderName)
 	if not ok then
-		self:Print(senderNameOrError)
+		self:RecordDiagnosticWarning("commands", senderNameOrError)
 		return
 	end
 	self:Print(L("Ran local bubble preview for ") .. tostring(self:GetShortDisplayName(senderNameOrError)))
@@ -248,7 +248,7 @@ function QuestTogether:HandleSlashCommand(input)
 	end
 	if command == "tip" or command == "hint" then
 		if not self:ShowHint() then
-			self:Print(L("Tips are unavailable right now."))
+			self:RecordDiagnosticWarning("commands", L("Tips are unavailable right now."))
 		end
 		return
 	end
@@ -290,7 +290,7 @@ function QuestTogether:HandleSlashCommand(input)
 	if (command == "diagnostics" or command == "diag") and string.lower(self:SafeTrimString(rest, "")) == "cursor" then
 		local captured, reason = self:CapturePlayerNoteCursorDiagnostics()
 		if not captured and reason then
-			self:Print(reason)
+			self:RecordDiagnosticWarning("commands", reason)
 		end
 		return captured
 	end
@@ -346,15 +346,15 @@ function QuestTogether:HandleSlashCommand(input)
 		end
 		local boolValue = self:ParseBoolean(optionValueText)
 		if boolValue == nil then
-			self:Print(L("Only boolean values are supported here: true/false, on/off, 1/0"))
+			self:RecordDiagnosticWarning("commands", L("Only boolean values are supported here: true/false, on/off, 1/0"))
 			return
 		end
 		if self:GetOption(optionKey) == nil then
-			self:Print(L("Unknown option key: ") .. tostring(optionKey))
+			self:RecordDiagnosticWarning("commands", L("Unknown option key: ") .. tostring(optionKey))
 			return
 		end
 		if type(self.DEFAULTS.profile[optionKey]) ~= "boolean" then
-			self:Print(L("This command only changes on/off settings."))
+			self:RecordDiagnosticWarning("commands", L("This command only changes on/off settings."))
 			return
 		end
 		self:SetOption(optionKey, boolValue)
@@ -386,13 +386,13 @@ function QuestTogether:HandleSlashCommand(input)
 			or not self.SendPingRequest
 			or (rest ~= "" and string.lower(rest) ~= "global")
 		then
-			self:Print(L("Ping is unavailable."))
+			self:RecordDiagnosticWarning("commands", L("Ping is unavailable."))
 			return
 		end
 
 		local ok, requestIdOrError = self:SendPingRequest()
 		if not ok then
-			self:Print(tostring(requestIdOrError))
+			self:RecordDiagnosticWarning("commands", tostring(requestIdOrError))
 			return
 		end
 
@@ -401,6 +401,6 @@ function QuestTogether:HandleSlashCommand(input)
 	end
 
 	if not self:SendQTChannelChat(input) then
-		self:Print(L("Unable to send QuestTogether chat. Make sure the addon is enabled and try again."))
+		self:RecordDiagnosticWarning("commands", L("Unable to send QuestTogether chat. Make sure the addon is enabled and try again."))
 	end
 end

@@ -9,7 +9,7 @@ end
 
 function QT:ShowPartyChatReminderPreview()
 	if self:IsWorkBlocked("foreign_frame_mutation") then
-		self:Print(L("Party chat preview is unavailable while UI restrictions are active."))
+		self:RecordDiagnosticWarning("partychatreminder", L("Party chat preview is unavailable while UI restrictions are active."))
 		return false
 	end
 	local request = { preview = true, names = { L("Example Player") .. " 1", L("Example Player") .. " 2" } }

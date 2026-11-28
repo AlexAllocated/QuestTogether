@@ -699,7 +699,7 @@ function QuestTogether:ShowPersonalBubbleSettingsPreview()
 		if dialog and self.LibChev.CanMutateOwnedRegion(dialog) then
 			dialog:Hide()
 		end
-		self:Print(L("Bubble settings preview is unavailable on this client."))
+		self:RecordDiagnosticWarning("personalbubbles", L("Bubble settings preview is unavailable on this client."))
 		return false
 	end
 	dialog:ClearAllPoints()

@@ -122,7 +122,6 @@ function QuestTogether:FindNearbyPlayerUnitTokenForSender(senderGUID, senderName
 end
 
 function QuestTogether:RefreshNameplateAugmentation()
-	self:MaybeAnnounceNameplateCapabilityContextChange()
 	self:RefreshActiveAnnouncementBubbles()
 	self:ForEachVisibleNamePlate(function(frame)
 		self:RefreshNameplateIcon(frame)
@@ -374,15 +373,7 @@ function QuestTogether:EnableNameplateAugmentation()
 		self.nameplateEventFrame = CreateFrame("Frame")
 		self.nameplateRegisteredEvents = self.nameplateRegisteredEvents or {}
 		self.nameplateEventFrame:SetScript("OnEvent", function(_, eventName, ...)
-			if self.RunGuardedCallback then
-				local ok, err =
-					self:RunGuardedCallback("nameplate:" .. eventName, self.HandleNameplateEvent, self, eventName, ...)
-				if not ok and type(geterrorhandler) == "function" then
-					geterrorhandler()(err)
-				end
-			else
-				self:HandleNameplateEvent(eventName, ...)
-			end
+			self:RunGuardedCallback("nameplate:" .. eventName, self.HandleNameplateEvent, self, eventName, ...)
 		end)
 	end
 

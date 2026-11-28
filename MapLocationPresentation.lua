@@ -111,7 +111,7 @@ function QT:FindPlayerOnMap(name)
 	self:ClearPlayerMapSelection()
 	self:ClearPlayerLocationClusterExpansion()
 	local function Failed(message)
-		if message then self:Print(message) end
+		if message then self:RecordDiagnosticWarning("maplocationpresentation", message) end
 		if hadSelection then self:RefreshPlayerLocationPins() end
 		return false
 	end

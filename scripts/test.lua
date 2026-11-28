@@ -422,8 +422,13 @@ if mode == "locale" then
 end
 CheckLiveStructuredStores()
 assert(#engineBoundaryCalls == 0, "live-test isolation failure: " .. table.concat(engineBoundaryCalls, ", "))
--- The shared headless runner already prints failures and the summary through
--- QT's console adapter; avoid duplicating its presentation here.
+-- In-game diagnostics never echo to chat. The offline process owns its output.
+if mode ~= "live" and mode ~= "live-reverse" then
+	for _, failure in ipairs(result.failures or {}) do
+		print("FAIL: " .. failure.name .. ": " .. failure.error)
+	end
+	print(string.format("Test summary: %d passed, %d failed", result.passed, result.failed))
+end
 print("registered=" .. tostring(result.total))
 print("presentationLocale=" .. QuestTogether.locale .. " cases=" .. presentationCases)
 if caseTimings then

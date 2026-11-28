@@ -246,6 +246,8 @@ local function BuildCapabilityStatusLine(label, isAvailable)
 	return renderedLabel .. renderedStatus, plainLabel .. ": " .. plainStatus
 end
 
+-- Passive inspection only. Temporary restrictions are normal gameplay state,
+-- not actionable warnings, and must never produce automatic chat notices.
 function QuestTogether:GetNameplateCapabilityNoticeReport()
 	if not self.isEnabled then
 		return nil
@@ -314,81 +316,6 @@ function QuestTogether:GetNameplateCapabilityNoticeReport()
 		lines = lines,
 		key = capabilityKey,
 	}
-end
-
-function QuestTogether:MaybeAnnounceNameplateCapabilityContextChange()
-	local noticeKey = "nameplateCapabilityNoticeKey"
-	local noticeModeKey = "nameplateCapabilityNoticeMode"
-	if not self.isEnabled then
-		self:SetRuntimeFlag(noticeKey, nil)
-		self:SetRuntimeFlag(noticeModeKey, nil)
-		return false
-	end
-
-	local report = self:GetNameplateCapabilityNoticeReport()
-	if type(report) ~= "table" or type(report.key) ~= "string" or report.key == "" then
-		self:SetRuntimeFlag(noticeKey, nil)
-		self:SetRuntimeFlag(noticeModeKey, nil)
-		return false
-	end
-
-	local previousKey = self:GetRuntimeFlag(noticeKey, nil)
-	local previousMode = self:GetRuntimeFlag(noticeModeKey, nil)
-	if previousKey == report.key and previousMode == report.mode then
-		return false
-	end
-
-	self:SetRuntimeFlag(noticeKey, report.key)
-	self:SetRuntimeFlag(noticeModeKey, report.mode)
-
-	local shouldAnnounce = report.mode == "limited" or previousMode == "limited"
-	if not shouldAnnounce then
-		return false
-	end
-
-	if report.mode == "limited" then
-		if self.PrintChatLogWarningMessage then
-			self:PrintChatLogWarningMessage(report.header)
-			if type(report.lines) == "table" then
-				for index = 1, #report.lines do
-					local line = report.lines[index]
-					if type(line) == "string" and line ~= "" then
-						if self.PrintChatLogWarningDetailMessage then
-							self:PrintChatLogWarningDetailMessage(line)
-						else
-							self:PrintChatLogWarningMessage(line)
-						end
-					end
-				end
-			end
-		elseif self.PrintChatLogSystemMessage then
-			self:PrintChatLogSystemMessage(report.header)
-		else
-			self:PrintRaw("QuestTogether: " .. report.header)
-		end
-		return true
-	end
-
-	if self.PrintChatLogInfoMessage then
-		self:PrintChatLogInfoMessage(report.header)
-		if type(report.lines) == "table" then
-			for index = 1, #report.lines do
-				local line = report.lines[index]
-				if type(line) == "string" and line ~= "" then
-					if self.PrintChatLogInfoDetailMessage then
-						self:PrintChatLogInfoDetailMessage(line)
-					else
-						self:PrintChatLogInfoMessage(line)
-					end
-				end
-			end
-		end
-	elseif self.PrintChatLogSystemMessage then
-		self:PrintChatLogSystemMessage(report.header)
-	else
-		self:PrintRaw("QuestTogether: " .. report.header)
-	end
-	return true
 end
 
 function QuestTogether:IsNameplateUnitPlayer(unitToken)

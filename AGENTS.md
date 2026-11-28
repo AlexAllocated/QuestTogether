@@ -64,3 +64,8 @@ API utility is separate paid tooling and is not part of the release-note workflo
 - Preserve the native security, cancellation, privacy and freshness contracts
   when refactoring. Tests and previews own their state and must never inherit
   live mutable state or replace Blizzard APIs in game.
+
+- QT warnings and errors belong in the bounded debug log, never automatic chat
+  output or error popups. Record caught failures through the diagnostic helpers;
+  do not forward them to the native error handler. Keep ordinary announcements,
+  help, and action confirmations separate from diagnostics.

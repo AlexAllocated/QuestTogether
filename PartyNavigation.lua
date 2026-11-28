@@ -312,24 +312,24 @@ function QT:HandlePartyQuestFocusCommand(text)
 		return false
 	end
 	if not self.isEnabled then
-		self:Print(L("QuestTogether is disabled."))
+		self:RecordDiagnosticWarning("partynavigation", L("QuestTogether is disabled."))
 		return false
 	end
 	if self:IsRuntimeRestricted() then
-		self:Print(L("Quest focus cannot be followed right now."))
+		self:RecordDiagnosticWarning("partynavigation", L("Quest focus cannot be followed right now."))
 		return false
 	end
 	local name, reason = self:ResolvePartyQuestFocusTarget(text)
 	if not name then
-		self:Print(reason == "ambiguous" and L("That name matches more than one party member. Use their full name.")
+		self:RecordDiagnosticWarning("partynavigation", reason == "ambiguous" and L("That name matches more than one party member. Use their full name.")
 			or L("Target a party member, or use /qt focus <name>."))
 		return false
 	end
 	if not self:FollowPartyQuestFocus(name) then
 		if self:WouldPartyQuestFollowCycle(name) then
-			self:Print(L("Following would create a loop"))
+			self:RecordDiagnosticWarning("partynavigation", L("Following would create a loop"))
 		else
-			self:Print(L("Quest focus cannot be followed right now."))
+			self:RecordDiagnosticWarning("partynavigation", L("Quest focus cannot be followed right now."))
 		end
 		return false
 	end
@@ -647,7 +647,10 @@ function QT:SuggestPartyFocus(name, questID)
 		{ { distribution = "WHISPER", target = name, requiresGroup = true } }, {
 			owner = state, expires = now + 15, isCurrent = Current,
 			onComplete = function(sent)
-				if Current() then self:Print(sent and L("Quest focus suggestion sent.") or L("Unable to send quest focus suggestion.")) end
+				if Current() then
+					if sent then self:Print(L("Quest focus suggestion sent."))
+					else self:RecordDiagnosticWarning("focus_suggestion", L("Unable to send quest focus suggestion.")) end
+				end
 			end,
 		})
 end

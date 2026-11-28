@@ -337,17 +337,7 @@ local function DispatchEvent(addon, eventName, ...)
 		return
 	end
 
-	local ok, err
-	if addon.RunGuardedCallback then
-		ok, err = addon:RunGuardedCallback(eventName, handler, addon, eventName, ...)
-	else
-		ok, err = pcall(handler, addon, eventName, ...)
-	end
-	if not ok then
-		if type(geterrorhandler) == "function" then
-			geterrorhandler()(err)
-		end
-	end
+	addon:RunGuardedCallback(eventName, handler, addon, eventName, ...)
 end
 
 -- Bootstrap lifecycle and diagnostic events outlive the enabled runtime. Keep

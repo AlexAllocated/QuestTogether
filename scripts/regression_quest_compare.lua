@@ -1489,7 +1489,8 @@ QuestTogether:RegisterTest("compare preview refuses restricted creation without 
 	local a = PreviewFixture()
 	a.blocked = true
 	local printed
-	function a:Print(message)
+	function a:Print() error("preview failures must not print") end
+	function a:RecordDiagnosticWarning(_, message)
 		printed = message
 	end
 	Equal(a:OpenPartyQuestComparePreview(), false)
@@ -3625,7 +3626,8 @@ QuestTogether:RegisterTest(
 			a.openedQuests[#a.openedQuests + 1] = id
 			return true
 		end
-		function a:Print(text)
+		function a:Print() error("journal failures must not print") end
+		function a:RecordDiagnosticWarning(_, text)
 			self.lastMessage = text
 		end
 		a:OpenPartyQuestCompare()
@@ -3697,7 +3699,7 @@ QuestTogether:RegisterTest(
 QuestTogether:RegisterTest("themed request previews cannot consume live requests or change preferences", function()
 	local a = Fixture()
 	AttachUI(a)
-	function a:Print(text)
+	function a:RecordDiagnosticWarning(_, text)
 		self.previewWarning = text
 	end
 	local liveShare, liveJoin = {}, {}

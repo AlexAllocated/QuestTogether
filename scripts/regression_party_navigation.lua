@@ -480,10 +480,13 @@ QT:RegisterTest("party focus commands start the existing follower and reject inv
 	assert(a:HandlePartyQuestFocusCommand(b.name), "repeating the shortcut must remain a start operation, not a toggle")
 	Equal(a:GetPartyQuestFollowTarget(), b.name)
 	Equal(#a.writes, 1, "an already matching focus must not cause another native quest change")
-	local before = a.partyNavigationState.followToken
+	local before, messageCount = a.partyNavigationState.followToken, #a.messages
+	local warning
+	function a:RecordDiagnosticWarning(_, text) warning = text end
 	assert(not a:HandlePartyQuestFocusCommand("Unknown Player"))
 	Equal(a.partyNavigationState.followToken, before)
-	assert(#a.messages > 0, "an invalid shortcut must give local feedback")
+	Equal(#a.messages, messageCount, "invalid shortcut must not print a warning")
+	assert(warning, "invalid shortcut must record diagnostic feedback")
 end)
 
 QT:RegisterTest("party focus command honors lifecycle restrictions expiry previews and follow loops", function()

@@ -1161,14 +1161,6 @@ QuestTogether:RegisterNativeAPI("chat", {
 		-- Transport owns the error boundary and records native exceptions.
 		return C_ChatInfo.SendAddonMessage(prefix, message, channel, target)
 	end,
-	ReportLuaError = function(message)
-		if type(geterrorhandler) == "function" then
-			local handler = geterrorhandler()
-			if type(handler) == "function" then
-				handler(message)
-			end
-		end
-	end,
 	SendLocalChatMessage = function(message, distribution)
 		if distribution ~= "SAY" and distribution ~= "YELL" then
 			return false

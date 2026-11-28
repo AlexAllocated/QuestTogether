@@ -115,7 +115,7 @@ function QuestTogether:GetDebugController()
 			return owner:BuildDiagnosticReport(questId)
 		end,
 		print = function(text)
-			owner:Print(text)
+			owner:Debug(text, "debug")
 		end,
 		reload = function()
 			if owner.API and type(owner.API.ReloadUI) == "function" then

@@ -177,11 +177,11 @@ end
 
 function QuestTogether:OpenPartyQuestCompare(preferredName)
 	if not self.isEnabled then
-		self:Print(L("Enable QuestTogether to compare party quests."))
+		self:RecordDiagnosticWarning("questcompare", L("Enable QuestTogether to compare party quests."))
 		return false
 	end
 	if self:IsWorkBlocked("foreign_frame_mutation") then
-		self:Print(L("Quest comparison is unavailable while restricted. Try again when restrictions end."))
+		self:RecordDiagnosticWarning("questcompare", L("Quest comparison is unavailable while restricted. Try again when restrictions end."))
 		return false
 	end
 	if not self:CreatePartyQuestCompareWindow() then
@@ -201,11 +201,11 @@ end
 
 function QuestTogether:OpenPlayerQuestCompare(name)
 	if not self.isEnabled then
-		self:Print(L("Enable QuestTogether to compare quests."))
+		self:RecordDiagnosticWarning("questcompare", L("Enable QuestTogether to compare quests."))
 		return false
 	end
 	if self:IsWorkBlocked("foreign_frame_mutation") then
-		self:Print(L("Quest comparison is unavailable while restricted. Try again when restrictions end."))
+		self:RecordDiagnosticWarning("questcompare", L("Quest comparison is unavailable while restricted. Try again when restrictions end."))
 		return false
 	end
 	if not self:CanAccessValue(name) or type(name) ~= "string" then

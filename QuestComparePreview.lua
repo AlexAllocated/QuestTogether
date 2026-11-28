@@ -750,7 +750,7 @@ end
 
 function QuestTogether:OpenPartyQuestComparePreview(mode)
 	if self:IsWorkBlocked("foreign_frame_mutation") then
-		self:Print(L("Quest comparison preview is unavailable while restricted. Try again when restrictions end."))
+		self:RecordDiagnosticWarning("questcomparepreview", L("Quest comparison preview is unavailable while restricted. Try again when restrictions end."))
 		return false
 	end
 	local preview = rawget(self, "partyQuestComparePreview")

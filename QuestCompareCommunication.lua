@@ -439,12 +439,8 @@ function QuestTogether:RequestQuestCompare(speakerName, receiver)
 		if receiver then
 			receiver.onTimeout()
 		elseif self.isEnabled then
-			self:PrintConsoleAnnouncement(
-				string.format(L("Quest comparison timed out (%d quests received)."), 0),
-				target,
-				pending.classFile,
-				"QUEST_PROGRESS"
-			)
+			self:RecordDiagnosticWarning("quest_compare",
+				string.format(L("Quest comparison timed out (%d quests received)."), 0))
 		end
 	end
 	local ok = self:Request("QCMP", {

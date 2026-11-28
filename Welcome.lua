@@ -175,7 +175,7 @@ function Addon:OpenReleaseNotes(automatic)
 	local notes, version = self:GetCurrentReleaseNotes()
 	if not notes or not self:CanPresentReleaseNotes() then
 		if not automatic then
-			self:Print(L("Patch notes are unavailable right now. Try again when UI restrictions end."))
+			self:RecordDiagnosticWarning("welcome", L("Patch notes are unavailable right now. Try again when UI restrictions end."))
 		end
 		return false
 	end
@@ -190,7 +190,7 @@ function Addon:OpenReleaseNotes(automatic)
 	if not ok or shown ~= true then
 		self.releaseNotesBrowser = previousBrowser
 		if not automatic then
-			self:Print(L("Unable to open patch notes right now."))
+			self:RecordDiagnosticWarning("welcome", L("Unable to open patch notes right now."))
 		end
 		return false
 	end

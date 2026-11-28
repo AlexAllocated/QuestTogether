@@ -232,7 +232,7 @@ function QuestTogether:HandleChatLogQuestLink(_link, text, linkData, contextData
 		return LinkProcessorResponse.Handled
 	end
 	if not self:ShowChatLogQuestMenu(contextData and contextData.frame, questId, self:SafeTrimString(text, "")) then
-		self:Print(L("Quest menu is unavailable."))
+		self:RecordDiagnosticWarning("chatactions", L("Quest menu is unavailable."))
 	end
 	return LinkProcessorResponse.Handled
 end
@@ -273,11 +273,11 @@ function QuestTogether:ShareQuestFromChatLog(questId)
 	-- or queue this manual action for a later party/restriction state.
 	local index, reason = self:GetQuestShareAvailability(questId)
 	if not index then
-		self:Print(reason)
+		self:RecordDiagnosticWarning("chatactions", reason)
 		return false
 	end
 	if not self.API.PushQuestToParty(index) then
-		self:Print(L("Unable to share that quest."))
+		self:RecordDiagnosticWarning("chatactions", L("Unable to share that quest."))
 		return false
 	end
 	return true
@@ -306,11 +306,11 @@ function QuestTogether:OpenQuestJournalFromChatLog(questId)
 	-- deferred journal entries after the player has moved on.
 	local id, reason = self:GetQuestJournalAvailability(questId)
 	if not id then
-		self:Print(reason)
+		self:RecordDiagnosticWarning("chatactions", reason)
 		return false
 	end
 	if self.API.OpenQuestJournal(id) ~= true then
-		self:Print(L("Unable to open that quest in your quest log."))
+		self:RecordDiagnosticWarning("chatactions", L("Unable to open that quest in your quest log."))
 		return false
 	end
 	return true
@@ -333,11 +333,11 @@ end
 function QuestTogether:OpenQuestDetailsFromChatLog(questId, fallbackTitle)
 	local id, reason = self:GetQuestDetailsAvailability(questId)
 	if not id then
-		self:Print(reason)
+		self:RecordDiagnosticWarning("chatactions", reason)
 		return false
 	end
 	if self:ShowQuestDetails(id, fallbackTitle) ~= true then
-		self:Print(L("Unable to show details for that quest."))
+		self:RecordDiagnosticWarning("chatactions", L("Unable to show details for that quest."))
 		return false
 	end
 	return true
@@ -406,7 +406,7 @@ function QuestTogether:HandleChatLogCoordLink(_link, _text, linkData, _contextDa
 	end
 
 	if not self:OpenPingWaypoint(mapID, coordX, coordY) then
-		self:Print(L("Unable to set that waypoint."))
+		self:RecordDiagnosticWarning("chatactions", L("Unable to set that waypoint."))
 	end
 	return LinkProcessorResponse.Handled
 end

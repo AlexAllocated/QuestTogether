@@ -90,7 +90,7 @@ end
 
 function QuestTogether:ShowDialogPreview(kind)
 	if self:IsWorkBlocked("foreign_frame_mutation") then
-		self:Print(L("Dialog previews are unavailable while UI restrictions are active."))
+		self:RecordDiagnosticWarning("questdialogs", L("Dialog previews are unavailable while UI restrictions are active."))
 		return false
 	end
 	if kind == "unfollow" then

@@ -18,7 +18,7 @@ local function Fixture(version, global)
 	local addon = setmetatable({
 		version = version or "5.9.2",
 		db = { global = global or {}, profile = { enabled = true } },
-		messages = {},
+		messages = {}, warnings = {},
 		presentations = {},
 		eventsCreated = 0,
 	}, { __index = QT })
@@ -47,6 +47,7 @@ local function Fixture(version, global)
 	function addon:Enable()
 		self.isEnabled = true
 	end
+	function addon:RecordDiagnosticWarning(_, message) self.warnings[#self.warnings + 1] = message end
 	function addon:Print(message)
 		self.messages[#self.messages + 1] = message
 	end
@@ -232,7 +233,8 @@ QT:RegisterTest("release notes reject missing mismatched and invalid content wit
 		Equal(a.eventsCreated, 0)
 		Equal(a.db.global.releaseNotesSeenVersion, nil)
 		Equal(a:OpenReleaseNotes(), false)
-		Equal(#a.messages, 1)
+		Equal(#a.messages, 0)
+		Equal(#a.warnings, 1)
 	end
 end)
 

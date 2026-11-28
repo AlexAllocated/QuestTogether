@@ -631,11 +631,15 @@ function QT:RequestRemoteDiagnostics(input)
 		target = target:match('^"([^"]+)"$')
 	end
 	if not target or target == "" then
-		self:Print(L("Ping is unavailable."))
+		self:RecordDiagnosticWarning("developerdiagnostics", L("Ping is unavailable."))
 		return false
 	end
 	local ok, detail = self:SendPingRequest(target, true)
-	self:Print(ok and L("Ping sent.") or detail or L("Ping is unavailable."))
+	if ok then
+		self:Print(L("Ping sent."))
+	else
+		self:RecordDiagnosticWarning("ping", detail or L("Ping is unavailable."))
+	end
 	return ok
 end
 

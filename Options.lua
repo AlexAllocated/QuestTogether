@@ -395,7 +395,7 @@ local function CreateColorSwatch(parent, optionKey, labelText, tooltipText, fall
 
 	swatchButton:SetScript("OnClick", function()
 		if not (ColorPickerFrame and ColorPickerFrame.SetupColorPickerAndShow) then
-			QuestTogether:Print(L("Color picker is unavailable right now."))
+			QuestTogether:RecordDiagnosticWarning("options", L("Color picker is unavailable right now."))
 			return
 		end
 		local applyOption = QuestTogether:CreateProfileOptionEditCallback(optionKey)
@@ -1473,7 +1473,7 @@ function QuestTogether:InitializeProfilesWindow(parentCategory)
 				info.func = function()
 					local ok, err = QuestTogether:SetActiveProfile(profileKey)
 					if not ok then
-						QuestTogether:Print(SafeText(err, L("Unknown error")))
+						QuestTogether:RecordDiagnosticWarning("options", SafeText(err, L("Unknown error")))
 					end
 					QuestTogether:RefreshProfilesWindow()
 				end
@@ -1517,7 +1517,7 @@ function QuestTogether:InitializeProfilesWindow(parentCategory)
 		local sourceProfileKey = QuestTogether.profileUIState.copyFromProfileKey
 		local ok, err = QuestTogether:CopyProfileIntoActiveProfile(sourceProfileKey)
 		if not ok then
-			QuestTogether:Print(SafeText(err, L("Unknown error")))
+			QuestTogether:RecordDiagnosticWarning("options", SafeText(err, L("Unknown error")))
 			return
 		end
 		QuestTogether:Print(L("Copied profile settings from ") .. SafeText(sourceProfileKey, "") .. ".")
@@ -1545,13 +1545,13 @@ function QuestTogether:InitializeProfilesWindow(parentCategory)
 		local requestedProfileName = createProfileEdit:GetText() or ""
 		local ok, err = QuestTogether:CreateProfile(requestedProfileName, QuestTogether:GetCurrentProfileKey())
 		if not ok then
-			QuestTogether:Print(SafeText(err, L("Unknown error")))
+			QuestTogether:RecordDiagnosticWarning("options", SafeText(err, L("Unknown error")))
 			return
 		end
 
 		local switchOk, switchErr = QuestTogether:SetActiveProfile(requestedProfileName)
 		if not switchOk then
-			QuestTogether:Print(SafeText(switchErr, L("Unknown error")))
+			QuestTogether:RecordDiagnosticWarning("options", SafeText(switchErr, L("Unknown error")))
 			return
 		end
 
@@ -1574,7 +1574,7 @@ function QuestTogether:InitializeProfilesWindow(parentCategory)
 	resetButton:SetScript("OnClick", function()
 		local ok, err = QuestTogether:ResetActiveProfile()
 		if not ok then
-			QuestTogether:Print(SafeText(err, L("Unknown error")))
+			QuestTogether:RecordDiagnosticWarning("options", SafeText(err, L("Unknown error")))
 			return
 		end
 		QuestTogether:Print(L("Reset profile ") .. SafeText(QuestTogether:GetCurrentProfileKey(), "") .. L(" to defaults."))
@@ -1616,7 +1616,7 @@ function QuestTogether:InitializeProfilesWindow(parentCategory)
 		local deleteProfileKey = QuestTogether.profileUIState.deleteProfileKey
 		local ok, err = QuestTogether:DeleteProfile(deleteProfileKey)
 		if not ok then
-			QuestTogether:Print(SafeText(err, L("Unknown error")))
+			QuestTogether:RecordDiagnosticWarning("options", SafeText(err, L("Unknown error")))
 			return
 		end
 		QuestTogether:Print(L("Deleted profile ") .. SafeText(deleteProfileKey, "") .. ".")
@@ -1807,7 +1807,7 @@ function QuestTogether:InitializeWhereToAnnounceWindow(parentCategory)
 	self:AttachSettingsTooltip(openHudEditMode, L("Open HUD Edit Mode"), L("Use HUD Edit Mode to move your personal bubble and adjust its size and duration from the QuestTogether Bubble settings panel."))
 	openHudEditMode:SetScript("OnClick", function()
 		if not QuestTogether:OpenHudEditMode() then
-			QuestTogether:Print(L("HUD Edit Mode is unavailable right now."))
+			QuestTogether:RecordDiagnosticWarning("options", L("HUD Edit Mode is unavailable right now."))
 		end
 	end)
 
@@ -2436,7 +2436,7 @@ function QuestTogether:OpenSettingsCategory(key)
 	end
 	local category = self[field]
 	if not (Settings and type(Settings.OpenToCategory) == "function" and category and type(category.GetID) == "function") then
-		self:Print(L("Settings API is unavailable; unable to open options."))
+		self:RecordDiagnosticWarning("options", L("Settings API is unavailable; unable to open options."))
 		return false
 	end
 	local ok, id = pcall(category.GetID, category)
@@ -2629,7 +2629,7 @@ function QuestTogether:InitializeOptionsWindow()
 		if elapsed >= 1 then elapsed = 0; self:RefreshHomeWindow() end
 	end)
 	if not (Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory) then
-		self:Print(L("Settings API is unavailable; addon options could not be registered."))
+		self:RecordDiagnosticWarning("options", L("Settings API is unavailable; addon options could not be registered."))
 		self.optionsCategory = nil
 		return
 	end

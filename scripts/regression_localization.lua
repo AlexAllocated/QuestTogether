@@ -71,12 +71,15 @@ local function ClientLocale()
 	return QT:GetEventLocale()
 end
 
-QT:RegisterTest("client locale translates automatic warnings and capability notices", function()
+QT:RegisterTest("client locale keeps translated warnings in diagnostics and capability reports passive", function()
 	local locale = ClientLocale()
 	local function T(key)
 		return QT.TranslateForLocale(key, locale)
 	end
-	local output = {}
+	local output, warnings = {}, {}
+	QT.RecordDiagnosticWarning = function(_, context, text)
+		warnings[#warnings + 1] = text
+	end
 	QT.PrintChatLogRaw = function(_, text)
 		output[#output + 1] = text
 	end
@@ -85,9 +88,10 @@ QT:RegisterTest("client locale translates automatic warnings and capability noti
 	end
 	QT:PrintChatLogWarningMessage(T("Quest status unavailable."))
 	QT:PrintChatLogInfoMessage(T("Full QuestTogether functionality is available again."))
-	assert(output[1] == "|cffff8800" .. T("Warning:") .. "|r |cffffd200" .. T("Quest status unavailable.") .. "|r")
+	assert(#warnings == 1 and warnings[1] == T("Quest status unavailable."))
+	assert(#output == 1)
 	assert(
-		output[2]
+		output[1]
 			== "|cff33ff99"
 				.. T("Info:")
 				.. "|r |cffffd200"

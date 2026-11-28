@@ -3401,7 +3401,8 @@ local function FindMenuFixture()
 	function a:ShouldRequestPartyJoin() return false end
 	function a:PopulatePlayerNotesMenu() end
 	function a:PopulatePartyFocusMenu() end
-	function a:Print(message) self.lastMessage = message end
+	function a:Print() error("map failures must not print") end
+	function a:RecordDiagnosticWarning(_, message) self.lastMessage = message end
 	function a:RefreshPlayerLocationPins() self.refreshes = (self.refreshes or 0) + 1 end
 	a.API.OpenPlayerLocationMap = function(mapID)
 		a.openedMaps = (a.openedMaps or 0) + 1

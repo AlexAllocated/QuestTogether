@@ -25,14 +25,9 @@ function QuestTogether:PrintChatLogSystemMessage(message)
 	self:PrintChatLogRaw("|cff33ff99QuestTogether|r: " .. self:SafeToString(message, ""))
 end
 
+-- Retain these entry points for callers; warnings never use a chat sink.
 function QuestTogether:PrintChatLogWarningMessage(message)
-	local warningPrefix = "|cffff8800" .. L("Warning:") .. "|r"
-	local iconTag = self.GetDefaultAnnouncementIconChatTag and self:GetDefaultAnnouncementIconChatTag(14) or ""
-	if iconTag ~= "" then
-		warningPrefix = iconTag .. warningPrefix
-	end
-
-	self:PrintChatLogRaw(warningPrefix .. " |cffffd200" .. self:SafeToString(message, "") .. "|r")
+	self:RecordDiagnosticWarning("chat", message)
 end
 
 function QuestTogether:PrintChatLogInfoMessage(message)
@@ -46,7 +41,7 @@ function QuestTogether:PrintChatLogInfoMessage(message)
 end
 
 function QuestTogether:PrintChatLogWarningDetailMessage(message)
-	self:PrintChatLogRaw("|cffff8800 - |r" .. self:SafeToString(message, ""))
+	self:RecordDiagnosticWarning("chat", message)
 end
 
 function QuestTogether:PrintChatLogInfoDetailMessage(message)

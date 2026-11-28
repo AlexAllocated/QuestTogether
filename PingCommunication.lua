@@ -54,7 +54,7 @@ function QT:SendPingRequest(target, debugRequest)
 		end
 		pending.reportExpired = true
 		if pending.debugRequest and not pending.reportReceived then
-			self:Print(L("Diagnostics unavailable."))
+			self:RecordDiagnosticWarning("pingcommunication", L("Diagnostics unavailable."))
 		end
 	end
 	local routes = data.targetName and { { distribution = "WHISPER", target = data.targetName } }

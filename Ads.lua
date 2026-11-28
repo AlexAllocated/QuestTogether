@@ -82,20 +82,20 @@ function QT:HandleAdvertisementCommand(input)
 	end
 	id = ok and self:SafeToNumber(id) or nil
 	if not localChat and (not id or id <= 0 or id % 1 ~= 0) then
-		self:Print(L("That chat channel is not joined. Use its current number or name."))
+		self:RecordDiagnosticWarning("ads", L("That chat channel is not joined. Use its current number or name."))
 		return false
 	end
 	local send = api.SendChannelChatMessage
 	if localChat then send = api.SendLocalChatMessage end
 	if self:IsRuntimeRestrictionTypeActive("chat") or type(send) ~= "function" then
-		self:Print(L("The ad could not be sent. Try again when chat is available."))
+		self:RecordDiagnosticWarning("ads", L("The ad could not be sent. Try again when chat is available."))
 		return false
 	end
 	local message, index = self:PickAdvertisement()
 	-- Send synchronously from the slash/macro invocation. Never queue or retry ads.
 	local sentOK, sent = pcall(send, message, localChat and mode or id)
 	if not sentOK or sent ~= true then
-		self:Print(L("The ad could not be sent. Try again when chat is available."))
+		self:RecordDiagnosticWarning("ads", L("The ad could not be sent. Try again when chat is available."))
 		return false
 	end
 	table.remove(self.advertisementPool)
