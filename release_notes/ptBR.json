@@ -1,14 +1,22 @@
 {
-  "source_sha256": "61d32cbd7316d4ab14a5c3a02a9b132072a353c5ad80607d52c01910eaf75de8",
+  "source_sha256": "1e592bf5cf26b143dfe2dcf3ec5ab828a7d8f966e05ddd31fa39df0254ab8498",
   "notes": {
-    "version": "10.2.1",
-    "welcome": "Acompanhe o progresso do grupo mesmo durante o combate.",
+    "version": "10.2.2",
+    "welcome": "Acompanhe suas missões e seu grupo sem pausas desnecessárias, mesmo em combate ou com o mapa aberto.",
     "sections": [
       {
-        "title": "Rastreador de objetivos do grupo",
+        "title": "Progresso e comparação de missões",
         "items": [
-          "O rastreador de objetivos do grupo agora permanece visível quando o combate começa e continua mostrando as atualizações de progresso disponíveis.",
-          "Arrastar, redimensionar e editar o painel são ações interrompidas durante o combate. As outras janelas do QT continuam fechando automaticamente."
+          "O combate e o mapa aberto não interrompem mais, por si só, as atualizações de dados de missão acessíveis. Isso inclui progresso, histórico de conclusões e respostas às comparações.",
+          "Corrigidos casos em que uma solicitação de comparação com falha ou já encerrada deixava a coluna de outro jogador no PQL carregando indefinidamente. Dados temporariamente inacessíveis também deixam de substituir o último progresso válido.",
+          "Informações de localização, participação no grupo e missão em foco podem continuar sendo enviadas durante restrições da interface. As ações que alteram seu foco continuam sujeitas às próprias restrições."
+        ]
+      },
+      {
+        "title": "Placas de nome e agradecimentos",
+        "items": [
+          "A detecção de missões nas placas de nome não é mais desativada apenas por entrar em uma masmorra ou abrir o mapa. QT usa os dados de unidade disponíveis e respeita as restrições reais de acesso e interface.",
+          "Com o agradecimento automático ativado, entrar em combate não cancela mais um agradecimento pendente. QT pode agradecer por um benefício durante o combate se conseguir identificar o efeito e quem o lançou e o bate-papo estiver disponível. Os intervalos habituais continuam valendo."
         ]
       }
     ]

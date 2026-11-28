@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.2
+
+Acompanhe suas missões e seu grupo sem pausas desnecessárias, mesmo em combate ou com o mapa aberto.
+
+### Progresso e comparação de missões
+
+- O combate e o mapa aberto não interrompem mais, por si só, as atualizações de dados de missão acessíveis. Isso inclui progresso, histórico de conclusões e respostas às comparações.
+- Corrigidos casos em que uma solicitação de comparação com falha ou já encerrada deixava a coluna de outro jogador no PQL carregando indefinidamente. Dados temporariamente inacessíveis também deixam de substituir o último progresso válido.
+- Informações de localização, participação no grupo e missão em foco podem continuar sendo enviadas durante restrições da interface. As ações que alteram seu foco continuam sujeitas às próprias restrições.
+
+### Placas de nome e agradecimentos
+
+- A detecção de missões nas placas de nome não é mais desativada apenas por entrar em uma masmorra ou abrir o mapa. QT usa os dados de unidade disponíveis e respeita as restrições reais de acesso e interface.
+- Com o agradecimento automático ativado, entrar em combate não cancela mais um agradecimento pendente. QT pode agradecer por um benefício durante o combate se conseguir identificar o efeito e quem o lançou e o bate-papo estiver disponível. Os intervalos habituais continuam valendo.
+
 ## 10.2.1
 
 Acompanhe o progresso do grupo mesmo durante o combate.

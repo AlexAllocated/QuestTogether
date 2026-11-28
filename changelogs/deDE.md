@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.2
+
+Questfortschritt und Gruppeninfos bleiben aktuell – auch bei geöffneter Karte und im Kampf.
+
+### Questfortschritt und Gruppenvergleich
+
+- Eine geöffnete Karte oder ein laufender Kampf hält lesbare Questdaten nicht mehr auf. Fortschritt, Abschlussverlauf und Antworten auf Questvergleiche werden weiter verarbeitet.
+- Wenn eine Vergleichsanfrage scheitert oder nicht mehr gültig ist, bleibt die PQL-Spalte des anderen Spielers nicht mehr in bestimmten Fällen dauerhaft beim Laden hängen. Vorübergehend unlesbare Questdaten ersetzen außerdem nicht mehr den letzten gültigen Fortschritt.
+- Standort, Gruppenzugehörigkeit und Questfokus können auch bei eingeschränkter Oberfläche weiter gemeldet werden. Für Aktionen, die den Fokus ändern, gelten weiterhin die jeweiligen Einschränkungen.
+
+### Namensplaketten und Dankesgesten
+
+- Die Quest-Erkennung an Namensplaketten wird nicht mehr allein durch das Betreten eines Dungeons oder das Öffnen der Karte abgeschaltet. Verfügbare Einheitendaten werden genutzt; tatsächliche Zugriffs- und Oberflächenbeschränkungen bleiben berücksichtigt.
+- Ist der automatische Dank aktiviert, verwirft der Kampfbeginn keine ausstehende Dankesgeste mehr. Sind Stärkungszauber und Zaubernder erkennbar und ist der Chat verfügbar, kann QT sich auch im Kampf bedanken. Die bisherigen Abstände zwischen Dankesgesten bleiben bestehen.
+
 ## 10.2.1
 
 Behalte den Fortschritt deiner Gruppe auch im Kampf im Blick.

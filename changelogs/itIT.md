@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.2
+
+Missioni e gruppo restano aggiornati anche con la mappa aperta o durante un combattimento.
+
+### Avanzamento e confronto delle missioni
+
+- La mappa aperta e il combattimento non sospendono più da soli l’elaborazione dei dati leggibili: avanzamento, cronologia delle missioni completate e risposte ai confronti continuano ad aggiornarsi.
+- Risolti alcuni casi in cui una richiesta di confronto fallita o non più valida lasciava la colonna di un altro giocatore nel PQL in caricamento continuo. Se un dato diventa temporaneamente illeggibile, QT conserva l’ultimo avanzamento valido.
+- Posizione, appartenenza al gruppo e missione seguita possono continuare a essere comunicati durante le restrizioni dell’interfaccia. Le azioni che cambiano la missione seguita mantengono le proprie restrizioni.
+
+### Barre dei nomi e ringraziamenti
+
+- La rilevazione delle missioni sulle barre dei nomi non viene più disattivata soltanto perché entri in una spedizione o apri la mappa. QT usa i dati disponibili sulle unità rispettando le effettive restrizioni di accesso e dell’interfaccia.
+- Se i ringraziamenti automatici sono attivi, l’inizio del combattimento non annulla più un ringraziamento in attesa. QT può ringraziare chi ti ha dato un beneficio anche in combattimento, se effetto e autore sono identificabili e la chat è disponibile. Gli intervalli abituali restano invariati.
+
 ## 10.2.1
 
 Tieni d’occhio i progressi del gruppo anche in combattimento.

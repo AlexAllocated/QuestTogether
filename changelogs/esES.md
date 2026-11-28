@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.2
+
+Sigue al día con tus misiones y tu grupo, incluso con el mapa abierto o en combate.
+
+### Progreso y comparación de misiones
+
+- El mapa abierto y el combate ya no detienen por sí solos la lectura del progreso, el historial de misiones completadas ni las respuestas a comparaciones. QT sigue procesando los datos que están disponibles.
+- Corregidos casos en los que una solicitud de comparación fallida o caducada dejaba la columna de otro jugador del PQL cargando indefinidamente. Si los datos de una misión no se pueden leer temporalmente, se conserva el último progreso válido.
+- La ubicación, la pertenencia al grupo y el seguimiento de misiones pueden seguir comunicándose aunque haya restricciones de interfaz. Las acciones que cambian tu seguimiento conservan sus propias restricciones.
+
+### Placas de nombre y agradecimientos
+
+- La detección de misiones en las placas de nombre ya no se desactiva solo por entrar en una mazmorra o abrir el mapa. Se aprovechan los datos de unidad disponibles y se respetan las restricciones reales de acceso e interfaz.
+- Si tienes activados los agradecimientos automáticos, entrar en combate ya no cancela uno pendiente. QT puede agradecer un beneficio durante el combate cuando reconoce el efecto y a quien lo lanzó y el chat está disponible. Se mantienen los intervalos habituales entre agradecimientos.
+
 ## 10.2.1
 
 Sigue viendo el progreso de tu grupo durante el combate.

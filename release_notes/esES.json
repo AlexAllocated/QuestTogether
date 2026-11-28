@@ -1,14 +1,22 @@
 {
-  "source_sha256": "61d32cbd7316d4ab14a5c3a02a9b132072a353c5ad80607d52c01910eaf75de8",
+  "source_sha256": "1e592bf5cf26b143dfe2dcf3ec5ab828a7d8f966e05ddd31fa39df0254ab8498",
   "notes": {
-    "version": "10.2.1",
-    "welcome": "Sigue viendo el progreso de tu grupo durante el combate.",
+    "version": "10.2.2",
+    "welcome": "Sigue al día con tus misiones y tu grupo, incluso con el mapa abierto o en combate.",
     "sections": [
       {
-        "title": "Seguimiento de objetivos del grupo",
+        "title": "Progreso y comparación de misiones",
         "items": [
-          "El seguimiento de objetivos del grupo permanece visible al entrar en combate y sigue mostrando las actualizaciones de progreso disponibles.",
-          "Al entrar en combate se detienen el arrastre, el cambio de tamaño y la edición. Las demás ventanas de QT siguen cerrándose automáticamente."
+          "El mapa abierto y el combate ya no detienen por sí solos la lectura del progreso, el historial de misiones completadas ni las respuestas a comparaciones. QT sigue procesando los datos que están disponibles.",
+          "Corregidos casos en los que una solicitud de comparación fallida o caducada dejaba la columna de otro jugador del PQL cargando indefinidamente. Si los datos de una misión no se pueden leer temporalmente, se conserva el último progreso válido.",
+          "La ubicación, la pertenencia al grupo y el seguimiento de misiones pueden seguir comunicándose aunque haya restricciones de interfaz. Las acciones que cambian tu seguimiento conservan sus propias restricciones."
+        ]
+      },
+      {
+        "title": "Placas de nombre y agradecimientos",
+        "items": [
+          "La detección de misiones en las placas de nombre ya no se desactiva solo por entrar en una mazmorra o abrir el mapa. Se aprovechan los datos de unidad disponibles y se respetan las restricciones reales de acceso e interfaz.",
+          "Si tienes activados los agradecimientos automáticos, entrar en combate ya no cancela uno pendiente. QT puede agradecer un beneficio durante el combate cuando reconoce el efecto y a quien lo lanzó y el chat está disponible. Se mantienen los intervalos habituales entre agradecimientos."
         ]
       }
     ]

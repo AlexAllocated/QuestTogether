@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.2.2
+
+Gardez le fil des quêtes et du groupe, carte ouverte comme en combat.
+
+### Progression et comparaison des quêtes
+
+- La carte ouverte et le combat ne mettent plus systématiquement en pause les données de quête lisibles : progression, historique des quêtes terminées et réponses aux comparaisons continuent d’être traités.
+- Correction de cas où une demande de comparaison échouée ou devenue caduque laissait la colonne d’un autre joueur du PQL bloquée sur le chargement. Si une donnée devient temporairement illisible, la dernière progression valide est conservée en attendant.
+- La position, la composition du groupe et le suivi de quête peuvent continuer à être transmis lorsque l’interface est restreinte. Les actions qui modifient votre suivi gardent leurs propres restrictions.
+
+### Plaques de nom et remerciements
+
+- Entrer dans un donjon ou ouvrir la carte ne suffit plus à désactiver la détection des quêtes sur les plaques de nom. QT exploite les données d’unité disponibles, sans ignorer les restrictions réelles d’accès ou d’interface.
+- Avec les remerciements automatiques activés, entrer en combat n’annule plus un remerciement en attente. QT peut remercier le lanceur d’un bonus en combat si son identité et le bonus sont lisibles et que le chat est disponible. Les délais habituels restent appliqués.
+
 ## 10.2.1
 
 Gardez un œil sur la progression du groupe pendant les combats.

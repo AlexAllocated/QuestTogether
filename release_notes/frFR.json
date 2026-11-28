@@ -1,14 +1,22 @@
 {
-  "source_sha256": "61d32cbd7316d4ab14a5c3a02a9b132072a353c5ad80607d52c01910eaf75de8",
+  "source_sha256": "1e592bf5cf26b143dfe2dcf3ec5ab828a7d8f966e05ddd31fa39df0254ab8498",
   "notes": {
-    "version": "10.2.1",
-    "welcome": "Gardez un œil sur la progression du groupe pendant les combats.",
+    "version": "10.2.2",
+    "welcome": "Gardez le fil des quêtes et du groupe, carte ouverte comme en combat.",
     "sections": [
       {
-        "title": "Suivi des objectifs du groupe",
+        "title": "Progression et comparaison des quêtes",
         "items": [
-          "Le suivi des objectifs du groupe reste désormais visible au début du combat et continue d’afficher les mises à jour de progression disponibles.",
-          "Le déplacement, le redimensionnement et les commandes de modification s’arrêtent en combat. Les autres fenêtres QT se ferment toujours automatiquement."
+          "La carte ouverte et le combat ne mettent plus systématiquement en pause les données de quête lisibles : progression, historique des quêtes terminées et réponses aux comparaisons continuent d’être traités.",
+          "Correction de cas où une demande de comparaison échouée ou devenue caduque laissait la colonne d’un autre joueur du PQL bloquée sur le chargement. Si une donnée devient temporairement illisible, la dernière progression valide est conservée en attendant.",
+          "La position, la composition du groupe et le suivi de quête peuvent continuer à être transmis lorsque l’interface est restreinte. Les actions qui modifient votre suivi gardent leurs propres restrictions."
+        ]
+      },
+      {
+        "title": "Plaques de nom et remerciements",
+        "items": [
+          "Entrer dans un donjon ou ouvrir la carte ne suffit plus à désactiver la détection des quêtes sur les plaques de nom. QT exploite les données d’unité disponibles, sans ignorer les restrictions réelles d’accès ou d’interface.",
+          "Avec les remerciements automatiques activés, entrer en combat n’annule plus un remerciement en attente. QT peut remercier le lanceur d’un bonus en combat si son identité et le bonus sont lisibles et que le chat est disponible. Les délais habituels restent appliqués."
         ]
       }
     ]
