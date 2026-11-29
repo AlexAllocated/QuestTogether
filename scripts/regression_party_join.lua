@@ -464,6 +464,7 @@ local function Frame()
 		"SetTexCoord",
 		"SetVertexColor",
 		"SetTextColor",
+		"SetShadowColor",
 		"SetJustifyV",
 		"SetMaxLines",
 		"SetWordWrap",

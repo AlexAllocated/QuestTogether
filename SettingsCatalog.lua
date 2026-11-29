@@ -49,8 +49,6 @@ QuestTogether.DEFAULTS = {
 		questTrackerMode = "hover",
 		questTrackerHideSolo = true,
 		questTrackerSnapToBlizzard = true,
-		questTrackerHideBlizzardTooltip = true,
-		questTrackerTooltipPlacement = "top",
 		questFocusOpacity = 75,
 		reduceMotion = false,
 		compareAutoRefresh = false,
@@ -283,9 +281,6 @@ local validators = {
 	end,
 	questTrackerMode = function(a, v)
 		return a:IsQuestTrackerMode(v) and v or nil
-	end,
-	questTrackerTooltipPlacement = function(a, v)
-		return a:IsQuestTrackerTooltipPlacement(v) and v or nil
 	end,
 	questFocusOpacity = function(a, v)
 		local n = a:SafeToNumber(v)
@@ -571,11 +566,6 @@ presentation = {
 		),
 		category = "InitializeTrackerSettingsWindow",
 	},
-	questTrackerHideBlizzardTooltip = {
-		label = L("Hide Blizzard quest tooltip"),
-		tooltip = L("Hide Blizzard's quest tooltip while Party Objective Tracker shows the hovered quest."),
-		category = "InitializeTrackerSettingsWindow",
-	},
 	audioEnabled = {
 		label = L("Enable QT sounds"),
 		tooltip = L("Turn all QT sound cues on or off."),
@@ -633,7 +623,7 @@ presentation = {
 	},
 	reduceMotion = {
 		label = L("Reduce motion"),
-		tooltip = L("Expand objectives and quest chains, and scroll immediately, without animated transitions."),
+		tooltip = L("Show or hide the Party Objective Tracker, expand objectives and quest chains, and scroll immediately, without movement or fade animations."),
 		category = "InitializeAccessibilityWindow",
 	},
 	nativeGamepadNavigation = {

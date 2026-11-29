@@ -24,27 +24,8 @@ function QT:GetQuestTrackerModeLabel()
 	end
 end
 function QT:IsQuestTrackerSnapped()
-	return self:GetOption("questTrackerSnapToBlizzard") ~= false
-end
-function QT:GetQuestTrackerTooltipPlacementOptions()
-	return {
-		{ value = "top", text = L("Top") },
-		{ value = "bottom", text = L("Bottom") },
-		{ value = "side", text = L("Side") },
-	}
-end
-function QT:IsQuestTrackerTooltipPlacement(value)
-	return value == "top" or value == "bottom" or value == "side"
-end
-function QT:GetQuestTrackerTooltipPlacement()
-	local value = self:GetOption("questTrackerTooltipPlacement")
-	return self:IsQuestTrackerTooltipPlacement(value) and value or "top"
-end
-function QT:GetQuestTrackerTooltipPlacementLabel()
-	local placement = self:GetQuestTrackerTooltipPlacement()
-	for _, option in ipairs(self:GetQuestTrackerTooltipPlacementOptions()) do
-		if option.value == placement then return option.text end
-	end
+	local mode = self:GetQuestTrackerMode()
+	return (mode == "focus" or mode == "both") and self:GetOption("questTrackerSnapToBlizzard") ~= false
 end
 function QT:GetQuestFocusOpacity()
 	local n = self:SafeToNumber(self:GetOption("questFocusOpacity")) or 75
@@ -64,7 +45,7 @@ function QT:CaptureQuestFocusEditLayout()
 	end
 	local layouts = type(profile.windowLayouts) == "table" and profile.windowLayouts or {}
 	self.questFocusEditBaseline =
-		{ profile = profile, layout = self:DeepCopy(layouts.questFocus), opacity = self:GetQuestFocusOpacity(), mode = self:GetQuestTrackerMode(), hideSolo = self:GetOption("questTrackerHideSolo") == true, snap = self:IsQuestTrackerSnapped(), hideTooltip = self:GetOption("questTrackerHideBlizzardTooltip") == true, tooltipPlacement = self:GetQuestTrackerTooltipPlacement() }
+		{ profile = profile, layout = self:DeepCopy(layouts.questFocus), opacity = self:GetQuestFocusOpacity(), mode = self:GetQuestTrackerMode(), hideSolo = self:GetOption("questTrackerHideSolo") == true, snap = self:GetOption("questTrackerSnapToBlizzard") ~= false }
 end
 function QT:RevertQuestFocusEditLayout()
 	local baseline = self.questFocusEditBaseline
@@ -73,7 +54,7 @@ function QT:RevertQuestFocusEditLayout()
 	end
 	self.db.profile.windowLayouts = self.db.profile.windowLayouts or {}
 	self.db.profile.windowLayouts.questFocus = self:DeepCopy(baseline.layout)
-	self:SetOptions({ questFocusOpacity = baseline.opacity, questTrackerMode = baseline.mode, questTrackerHideSolo = baseline.hideSolo, questTrackerSnapToBlizzard = baseline.snap, questTrackerHideBlizzardTooltip = baseline.hideTooltip, questTrackerTooltipPlacement = baseline.tooltipPlacement })
+	self:SetOptions({ questFocusOpacity = baseline.opacity, questTrackerMode = baseline.mode, questTrackerHideSolo = baseline.hideSolo, questTrackerSnapToBlizzard = baseline.snap })
 	local frame = rawget(self, "questFocusWindow")
 	if frame then
 		local info = self.managedWindows[frame]
@@ -216,7 +197,7 @@ function QT:ResetQuestFocusEditLayout()
 	local frame = rawget(self, "questFocusWindow")
 	self.db.profile.windowLayouts = self.db.profile.windowLayouts or {}
 	self.db.profile.windowLayouts.questFocus = nil
-	self:SetOptions({ questFocusOpacity = 75, questTrackerMode = self.DEFAULTS.profile.questTrackerMode, questTrackerHideSolo = true, questTrackerSnapToBlizzard = true, questTrackerHideBlizzardTooltip = self.DEFAULTS.profile.questTrackerHideBlizzardTooltip, questTrackerTooltipPlacement = "top" })
+	self:SetOptions({ questFocusOpacity = 75, questTrackerMode = self.DEFAULTS.profile.questTrackerMode, questTrackerHideSolo = true, questTrackerSnapToBlizzard = true })
 	if frame and self.managedWindows[frame] then
 		self.managedWindows[frame].resetRequested = true
 		self:ApplyWindowLayout(frame, true)
@@ -233,7 +214,7 @@ function QT:RefreshQuestFocusEditControls(frame, editing)
 	end
 	local panel = frame.editControls
 	if not panel then
-		panel = self:CreateHUDEditDialog(L("Party Objective Tracker"), { { key = "ModeDropdown", kind = "dropdown" }, { key = "HideSoloCheckbox", kind = "checkbox" }, { key = "SnapCheckbox", kind = "checkbox" }, { key = "TooltipPlacementDropdown", kind = "dropdown" }, { key = "HideTooltipCheckbox", kind = "checkbox" }, "WidthSlider", "HeightSlider", "OpacitySlider" }, {
+		panel = self:CreateHUDEditDialog(L("Party Objective Tracker"), { { key = "ModeDropdown", kind = "dropdown" }, { key = "HideSoloCheckbox", kind = "checkbox" }, { key = "SnapCheckbox", kind = "checkbox" }, "WidthSlider", "HeightSlider", "OpacitySlider" }, {
 			close = function()
 				self:DeselectQuestFocusWindow()
 			end,
@@ -313,10 +294,11 @@ function QT:RefreshQuestFocusEditControls(frame, editing)
 			or self:IsWorkBlocked("foreign_frame_mutation") then return end
 		self:SetOption("questTrackerHideSolo", value)
 	end)
-	local snap = self:IsQuestTrackerSnapped()
+	local snap = self:GetOption("questTrackerSnapToBlizzard") ~= false
 	self:ConfigureHUDEditCheckbox(panel.SnapCheckbox, L("Snap to Blizzard's Objective Tracker"), snap, function(value)
 		if self.db.profile ~= profile or not self.questFocusEditing or not frame.editSelected
-			or self:IsWorkBlocked("foreign_frame_mutation") or not self:CanMutateOwnedUI(frame) then return end
+			or self:IsWorkBlocked("foreign_frame_mutation") or not self:CanMutateOwnedUI(frame)
+			or (self:GetQuestTrackerMode() ~= "focus" and self:GetQuestTrackerMode() ~= "both") then return end
 		self:StopWindowInteraction(frame)
 		self:SetOption("questTrackerSnapToBlizzard", value)
 		-- Enabling replaces the old position with the native tracker anchor.
@@ -324,27 +306,17 @@ function QT:RefreshQuestFocusEditControls(frame, editing)
 		self:ApplyQuestTrackerDefaultAnchor(frame)
 		self:SaveWindowLayout(frame)
 	end)
-	local hideTooltip = self:GetOption("questTrackerHideBlizzardTooltip") == true
-	local tooltipPlacement = self:GetQuestTrackerTooltipPlacement()
-	self:ConfigureHUDEditDropdown(panel.TooltipPlacementDropdown, L("Tooltip placement"), self:GetQuestTrackerTooltipPlacementOptions(),
-		function() return self:GetQuestTrackerTooltipPlacement() end, function(value)
-			if self.db.profile ~= profile or not self.questFocusEditing or not frame.editSelected
-				or self:IsWorkBlocked("foreign_frame_mutation") then return end
-			self:SetOption("questTrackerTooltipPlacement", value)
-		end)
-	self:ConfigureHUDEditCheckbox(panel.HideTooltipCheckbox, L("Hide Blizzard quest tooltip"), hideTooltip, function(value)
-		if self.db.profile ~= profile or not self.questFocusEditing or not frame.editSelected
-			or self:IsWorkBlocked("foreign_frame_mutation") then return end
-		self:SetOption("questTrackerHideBlizzardTooltip", value)
-	end)
+	local focusMode = self:GetQuestTrackerMode() == "focus" or self:GetQuestTrackerMode() == "both"
+	panel.SnapCheckbox.Checkbox:SetEnabled(focusMode)
+	panel.SnapCheckbox:SetAlpha(focusMode and 1 or 0.5)
 	local baseline = self.questFocusEditBaseline
 	local layout = self.db.profile.windowLayouts and self.db.profile.windowLayouts.questFocus
 	local pending = baseline
-			and (not SameLayout(layout, baseline.layout) or self:GetQuestFocusOpacity() ~= baseline.opacity or self:GetQuestTrackerMode() ~= baseline.mode or hideSolo ~= baseline.hideSolo or snap ~= baseline.snap or hideTooltip ~= baseline.hideTooltip or tooltipPlacement ~= baseline.tooltipPlacement)
+			and (not SameLayout(layout, baseline.layout) or self:GetQuestFocusOpacity() ~= baseline.opacity or self:GetQuestTrackerMode() ~= baseline.mode or hideSolo ~= baseline.hideSolo or snap ~= baseline.snap)
 		or false
 	panel.SaveButton:SetEnabled(pending)
 	panel.RevertButton:SetEnabled(pending)
-	panel.ResetButton:SetEnabled(not SameLayout(layout, nil) or self:GetQuestFocusOpacity() ~= 75 or self:GetQuestTrackerMode() ~= self.DEFAULTS.profile.questTrackerMode or not hideSolo or not snap or hideTooltip ~= self.DEFAULTS.profile.questTrackerHideBlizzardTooltip or tooltipPlacement ~= "top")
+	panel.ResetButton:SetEnabled(not SameLayout(layout, nil) or self:GetQuestFocusOpacity() ~= 75 or self:GetQuestTrackerMode() ~= self.DEFAULTS.profile.questTrackerMode or not hideSolo or not snap)
 	panel.SaveStatus:SetText(
 		pending and L("Changes applied automatically. Save Changes sets the point Revert returns to.")
 			or L("QuestTogether settings saved. Blizzard's Save button is not needed.")

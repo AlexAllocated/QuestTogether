@@ -4,7 +4,7 @@ local Equal = QT.LibChev.AssertEqual
 local function Fixture()
 	local a = setmetatable({
 		isEnabled = true,
-		db = { profile = { questTrackerMode = "both", questFocusOpacity = 75 } },
+		db = { profile = { questTrackerMode = "both", questFocusOpacity = 75, reduceMotion = true } },
 		partyMemberOrder = { "Me", "Friend" },
 		jobs = {},
 		sent = {},
@@ -72,6 +72,12 @@ local function Fixture()
 	end
 	function a:GetHoveredTrackerQuestID()
 		return self.hover, self.hoverBlock, self.hoverNative
+	end
+	function a:IsNativeGamepadMode() return self.controller == true end
+	function a:GetWindowDragCursor() return self.cursorX, self.cursorY end
+	function a:Tick(dt)
+		local frame = self.questFocusWindow
+		if frame and frame.scripts.OnUpdate then frame.scripts.OnUpdate(frame, dt) end
 	end
 	function a:GetQuestFocusNativeTooltip()
 		return self.nativeTooltip
@@ -219,7 +225,7 @@ QT:RegisterTest(
 		Equal(frame.rows[2].statusSymbol:IsShown(), false)
 		local track = frame.rows[4].progressTrack
 		Equal(frame.rows[4].progressFill:GetWidth(), track:GetWidth() / 8)
-		Equal(frame.rows[3].background.textureColor[4], 0.25)
+		Equal(frame.rows[3].background.textureColor[4], 0.08)
 		for _, row in ipairs(frame.rows) do
 			for _, edge in ipairs(row.panelEdges) do
 				Equal(edge:IsShown(), false)
@@ -329,21 +335,21 @@ QT:RegisterTest("focus HUD edit layout restores per profile and opacity affects 
 	a:QueueQuestFocusRefresh()
 	a:Drain()
 	Equal(frame.background[1].textureColor[1], 0.94)
-	Equal(frame.rows[1].title.textColor[1], 0.32)
+	Equal(frame.rows[1].title.textColor[1], (a:GetWindowClassTextColor("PRIEST")))
 	for _, light in ipairs({ false, true }) do
 		a.db.profile.lightMode = light
 		a:SetOption("questFocusOpacity", 0)
 		a:Drain()
 		Equal(frame.background[1].textureColor[4], 0)
 		local tintAlpha = frame.rows[1].background.textureColor[4]
-		Equal(tintAlpha, 0.25)
+		Equal(tintAlpha, 0.08)
 		local paperAlpha = frame.rows[1].paper.textureColor[4]
 		Equal(paperAlpha, 0)
-		assert(math.abs(tintAlpha + paperAlpha * (1 - tintAlpha) - 0.25) < 0.00001)
+		assert(math.abs(tintAlpha + paperAlpha * (1 - tintAlpha) - 0.08) < 0.00001)
 		Equal(frame.rows[1].title.textColor[1], 1)
 		Equal(frame.rows[2].title.textColor[1], 0.93)
 		Equal(frame.heading.textColor[1], 1)
-		for _, sample in ipairs({ { 25, 0.25 }, { 50, 0.25 }, { 75, 0.25 }, { 100, 0.25 } }) do
+		for _, sample in ipairs({ { 25, 0.08 }, { 50, 0.08 }, { 75, 0.08 }, { 100, 0.08 } }) do
 			a:SetOption("questFocusOpacity", sample[1])
 			a:Drain()
 			Equal(frame.background[1].textureColor[4], sample[1] / 100)
@@ -585,8 +591,10 @@ QT:RegisterTest("tracker snapping follows native geometry and controls manual mo
 	Equal(a:IsQuestTrackerSnapped(), false)
 	assert(frame.grip:IsShown())
 	panel.ResetButton.scripts.OnClick(); a:Drain()
+	Equal(a:IsQuestTrackerSnapped(), false, "default hover mode has no static snap")
+	Equal(frame.grip:IsShown(), true)
+	a:SetOption("questTrackerMode", "focus"); a:Drain()
 	Equal(a:IsQuestTrackerSnapped(), true)
-	Equal(frame.grip:IsShown(), false)
 	Anchor("TOPLEFT", 510, 1200)
 	panel.SaveButton.scripts.OnClick(); a:Drain()
 	checkbox:SetChecked(false); checkbox.scripts.OnClick(checkbox); a:Drain()
@@ -871,34 +879,26 @@ QT:RegisterTest("quest tracker display modes choose focus hover and hidden witho
 	menu.entries[4].choose(); a:Drain()
 	Equal(a:GetQuestTrackerMode(), "both")
 	Equal(a.questFocusState.id, 42)
-	local placementMenu = panel.TooltipPlacementDropdown.Dropdown
-	Equal(#placementMenu.entries, 3)
-	Equal(placementMenu.entries[1].text, "Top")
-	assert(placementMenu.entries[1].selected())
-	placementMenu.entries[2].choose(); a:Drain()
-	Equal(a:GetQuestTrackerTooltipPlacement(), "bottom")
+	Equal(panel.TooltipPlacementDropdown, nil)
+	Equal(panel.HideTooltipCheckbox, nil)
 	assert(panel:IsShown(), "switching displayed quest must not close the mode editor")
 	panel.RevertButton.scripts.OnClick(); a:Drain()
 	Equal(a:GetQuestTrackerMode(), "hidden")
-	Equal(a:GetQuestTrackerTooltipPlacement(), "top")
 	assert(panel:IsShown())
 	panel.ResetButton.scripts.OnClick(); a:Drain()
 	Equal(a:GetQuestTrackerMode(), "hover")
-	Equal(a:GetQuestTrackerTooltipPlacement(), "top")
+	Equal(a:IsQuestTrackerSnapped(), false)
+	Equal(panel.SnapCheckbox.Checkbox.enabled, false)
 	menu.entries[2].choose(); a:Drain()
-	placementMenu.entries[3].choose(); a:Drain()
+	Equal(panel.SnapCheckbox.Checkbox.enabled, true)
 	panel.SaveButton.scripts.OnClick(); a:Drain()
 	menu.entries[3].choose(); a:Drain()
-	placementMenu.entries[1].choose(); a:Drain()
 	panel.RevertButton.scripts.OnClick(); a:Drain()
 	Equal(a:GetQuestTrackerMode(), "focus")
-	Equal(a:GetQuestTrackerTooltipPlacement(), "side")
 	local oldChoice = menu.entries[1].choose
-	local oldPlacement = placementMenu.entries[2].choose
-	a.db.profile = { questTrackerMode = "both", questFocusOpacity = 75 }
-	oldChoice(); oldPlacement(); a:Drain()
+	a.db.profile = { questTrackerMode = "both", questFocusOpacity = 75, reduceMotion = true }
+	oldChoice(); a:Drain()
 	Equal(a:GetQuestTrackerMode(), "both", "old menus cannot change another profile")
-	Equal(a:GetQuestTrackerTooltipPlacement(), "top", "stale placement menu cannot change another profile")
 end)
 
 QT:RegisterTest("quest tracker solo option follows actual grouping and keeps Edit Mode reachable", function()
@@ -933,23 +933,12 @@ QT:RegisterTest("quest tracker solo option follows actual grouping and keeps Edi
 	local panel = a.questFocusWindow.editControls
 	local checkbox = panel.HideSoloCheckbox.Checkbox
 	Equal(checkbox:GetChecked(), true)
-	local hideTooltip = panel.HideTooltipCheckbox.Checkbox
-	Equal(hideTooltip:GetChecked(), true)
-	hideTooltip:SetChecked(false); hideTooltip.scripts.OnClick(hideTooltip); a:Drain()
-	Equal(a:GetOption("questTrackerHideBlizzardTooltip"), false)
 	checkbox:SetChecked(false); checkbox.scripts.OnClick(checkbox); a:Drain()
 	Equal(a:GetOption("questTrackerHideSolo"), false)
 	panel.RevertButton.scripts.OnClick(); a:Drain()
 	Equal(a:GetOption("questTrackerHideSolo"), true)
-	Equal(a:GetOption("questTrackerHideBlizzardTooltip"), true)
 	panel.ResetButton.scripts.OnClick(); a:Drain()
 	Equal(a:GetOption("questTrackerHideSolo"), true)
-	Equal(a:GetOption("questTrackerHideBlizzardTooltip"), true)
-	Equal(panel.ResetButton.enabled, false, "default tooltip visibility must not leave Reset enabled")
-	hideTooltip:SetChecked(false); hideTooltip.scripts.OnClick(hideTooltip); a:Drain()
-	Equal(panel.ResetButton.enabled, true, "show-both is a resettable nondefault choice")
-	panel.ResetButton.scripts.OnClick(); a:Drain()
-	Equal(a:GetOption("questTrackerHideBlizzardTooltip"), true)
 	Equal(panel.ResetButton.enabled, false)
 	panel.SaveButton.scripts.OnClick(); a:Drain()
 	checkbox:SetChecked(false); checkbox.scripts.OnClick(checkbox); a:Drain()
@@ -959,9 +948,7 @@ end)
 
 local function TooltipFixture()
 	local a = Fixture()
-	-- Geometry cases explicitly opt into showing both tooltips; new profiles
-	-- hide the matching native tooltip instead.
-	a.db.profile.questTrackerHideBlizzardTooltip = false
+	a.cursorX, a.cursorY = 700, 650
 	a.root.top = 900
 	a.hover = 42
 	a.hoverBlock = a:CreateTestUIRegion(a, a.root)
@@ -981,170 +968,246 @@ local function TooltipFixture()
 	return a, tip
 end
 
-QT:RegisterTest("POT docks to matching native quest tooltips and restores its ordinary anchor without saving hover geometry", function()
-	local a, tip = TooltipFixture()
-	local writes = tip.writes
-	a:UpdateQuestFocusWindow(); a:Drain()
-	local frame = a.questFocusWindow
-	local function Anchor(point, x, y)
-		local p, relative, rp, px, py = frame:GetPoint(1)
-		Equal(p, point); Equal(relative, a.root); Equal(rp, "BOTTOMLEFT")
-		Equal(px, x); Equal(py, y)
-	end
-	Equal(a:GetQuestTrackerTooltipPlacement(), "top")
-	Equal(frame.strata, "LOW", "quest-tooltip docking must not raise POT over other windows")
-	Anchor("TOPLEFT", 850 - frame.panel:GetWidth(), 650 + frame.panel:GetHeight())
-	assert(frame.panel:GetHeight() < 250 and frame:GetHeight() == 600,
-		"top placement must use compact visible content, not the configured maximum")
-	tip.top = 895
-	a:UpdateQuestFocusWindow(); a:Drain()
-	Anchor("TOPLEFT", 850 - frame.panel:GetWidth(), 715)
-	a:SetOption("questTrackerTooltipPlacement", "bottom"); tip.top = 650; a:Drain()
-	Anchor("TOPLEFT", 850 - frame.panel:GetWidth(), 470)
-	tip.top = 190
-	a:UpdateQuestFocusWindow(); a:Drain()
-	Anchor("TOPLEFT", 850 - frame.panel:GetWidth(), 190 + frame.panel:GetHeight())
-	-- Mixed scales must still align the actual right edges in screen space.
-	a.root:SetScale(0.8); tip.scale, tip.top = 1.25, 500
-	a:UpdateQuestFocusWindow(); a:Drain()
-	local _, _, _, mixedX, mixedY = frame:GetPoint(1)
-	local fs, ts = frame:GetEffectiveScale(), tip:GetEffectiveScale()
-	assert(math.abs((mixedX + frame.panel:GetWidth()) * fs - (tip.left + tip:GetWidth()) * ts) < 0.001)
-	assert(math.abs(mixedY * fs - (tip.top - tip:GetHeight()) * ts) < 0.001)
-	a.root:SetScale(1); tip.scale, tip.top = 1, 650
-	a:SetOption("questTrackerTooltipPlacement", "side"); a:Drain()
-	Anchor("TOPLEFT", 206, 650)
-	Equal(tip.writes, writes, "show-both docking only reads native UI")
-	Equal(a.db.profile.windowLayouts, nil, "hover docking must not persist a new placement")
-	tip.left, tip.top = 50, 190
-	a:UpdateQuestFocusWindow()
-	local _, _, _, x, y = frame:GetPoint(1)
-	Equal(x, 354, "left edge flips POT to the right")
-	assert(y >= frame.panel:GetHeight(), "visible content stays above the screen bottom")
-	Equal(frame:GetHeight(), 600, "maximum height survives transient docking")
-	tip.left, tip.top, tip.scale = 400, 500, 1.5
-	a:UpdateQuestFocusWindow()
-	Anchor("TOPLEFT", 256, 750)
-	tip:Hide()
-	a:UpdateQuestFocusWindow(); a:Drain()
-	Anchor("TOPRIGHT", 900, 800)
-	Equal(frame.questTooltipDocked, nil)
-	Equal(frame.strata, "LOW", "undocking must retain ordinary HUD ordering")
-	-- The same quest can be both hovered and focused: it must undock even
-	-- though no model/revision change forces a render.
-	tip:Show(); tip.scale, tip.left, tip.top = 1, 550, 650
-	a:UpdateQuestFocusWindow(); a:Drain()
-	a.hover = nil
-	a:UpdateQuestFocusWindow(); a:Drain()
-	Anchor("TOPRIGHT", 900, 800)
-	Equal(a.questFocusState.id, 42)
-	a.hover = 42
-	a:UpdateQuestFocusWindow(); a:Drain()
-	a:SetOption("questTrackerSnapToBlizzard", false); a:Drain()
-	Equal(frame.questTooltipDocked, nil, "manual placement is respected")
-	local before = { frame:GetPoint(1) }
-	tip.left = 200
-	a:UpdateQuestFocusWindow()
-	local after = { frame:GetPoint(1) }
-	for i = 1, 5 do Equal(after[i], before[i]) end
-end)
-
-QT:RegisterTest("POT replaces its suppressed tooltip and follows the same hover without native geometry", function()
-	for _, placement in ipairs({ "top", "bottom", "side" }) do
+QT:RegisterTest("POT hover anchors to the quest block independently of focus snapping", function()
+	for _, snap in ipairs({ true, false }) do
 		local a, tip = TooltipFixture()
-		a.db.profile.questTrackerHideBlizzardTooltip = true
-		a.db.profile.questTrackerTooltipPlacement = placement
-		local hide = tip.Hide
-		function tip:Hide()
-			hide(self)
-			self.tooltipOwner, self.left, self.top = nil, nil, nil
-		end
+		a.db.profile.questTrackerSnapToBlizzard = snap
 		a:UpdateQuestFocusWindow(); a:Drain()
 		local frame = a.questFocusWindow
-		local function Anchor(right, top)
-			local point, relative, rp, x, y = frame:GetPoint(1)
-			Equal(point, "TOPLEFT"); Equal(relative, a.root); Equal(rp, "BOTTOMLEFT")
-			Equal(x + frame.panel:GetWidth(), right); Equal(y, top)
-		end
 		Equal(tip:IsShown(), false)
-		assert(frame.questTooltipDocked and a.questFocusState.nativeTooltipAnchor)
-		Anchor(850, 650)
-		local writes = tip.writes
-		for _ = 1, 3 do a:UpdateQuestFocusWindow(); a:Drain(); Anchor(850, 650) end
-		Equal(tip.writes, writes, "hidden tooltip must not be shown or manipulated to retain docking")
-		a.hoverBlock.left, a.hoverBlock.top = 950, 600
-		a:UpdateQuestFocusWindow(); Anchor(900, 600)
-		Equal(a.db.profile.windowLayouts, nil)
-		a.hover = nil
-		a:UpdateQuestFocusWindow(); a:Drain()
-		Equal(frame.questTooltipDocked, nil)
-		Equal(a.questFocusState.nativeTooltipAnchor, nil)
-		Equal(select(1, frame:GetPoint(1)), "TOPRIGHT")
-		Equal(tip.writes, writes)
+		Equal(frame.panel.strata, "TOOLTIP")
+		local point, relative, rp, x, y = frame.panel:GetPoint(1)
+		Equal(point, "TOPLEFT"); Equal(relative, a.root); Equal(rp, "BOTTOMLEFT")
+		Equal(x + frame.panel:GetWidth(), a.hoverBlock.left); Equal(y, a.hoverBlock.top)
+		a.cursorX, a.cursorY = 300, 200
+		a:Tick(0.1)
+		Equal(select(4, frame.panel:GetPoint(1)), x, "moving inside a block does not move its tooltip")
+		local anchor = { frame:GetPoint(1) }
+		a.hoverBlock.left, a.hoverBlock.top = 20, 40
+		a:Tick(0.1)
+		local _, _, _, edgeX, edgeY = frame.panel:GetPoint(1)
+		assert(edgeX >= 0 and edgeX + frame.panel:GetWidth() <= 1200)
+		assert(edgeY <= 900 and edgeY - frame.panel:GetHeight() >= 0)
+		for i, v in ipairs(anchor) do Equal(({ frame:GetPoint(1) })[i], v) end
+		Equal(a.db.profile.windowLayouts, nil, "hover must not save its position")
+		a.hover = nil; a:UpdateQuestFocusWindow(); a:Drain()
+		Equal(select(2, frame.panel:GetPoint(1)), frame)
+		Equal(frame.panel.strata, "LOW")
 	end
 end)
 
-QT:RegisterTest("suppressed POT anchors retire on reused owners profiles restrictions and visibility changes", function()
-	for _, change in ipairs({
-		function(a, tip) tip.tooltipOwner = a:CreateTestUIRegion(a) end,
-		function(a, tip) tip:Show(); tip.tooltipOwner = a:CreateTestUIRegion(a) end,
-		function(a) a.hoverBlock.id = 99 end,
-		function(a) a.hoverBlock:Hide() end,
-		function(a) a.hoverBlock = a:CreateTestUIRegion(a); a.hoverBlock.id = 42 end,
-		function(a) a.db.profile.questTrackerHideBlizzardTooltip = false end,
-		function(a) a.db.profile = { questTrackerMode = "both", questTrackerHideBlizzardTooltip = true } end,
-		function(a) a.questFocusWindow.panel:Hide() end,
-		function(a, tip) tip.GetOwner = function() error("unavailable owner") end end,
-	}) do
-		local a, tip = TooltipFixture()
-		a.db.profile.questTrackerHideBlizzardTooltip = true
-		a:UpdateQuestFocusWindow(); a:Drain()
-		assert(a.questFocusState.nativeTooltipAnchor)
-		change(a, tip)
-		a:UpdateQuestFocusWindow(); a:Drain()
-		Equal(a.questFocusState.nativeTooltipAnchor, nil)
-		Equal(a.questFocusWindow.questTooltipDocked, nil)
-	end
+QT:RegisterTest("POT full block hover includes objectives but excludes focus and item controls", function()
 	local a = TooltipFixture()
-	a.db.profile.questTrackerHideBlizzardTooltip = true
+	local module = a:CreateTestUIRegion(a, a.root)
+	local block = a.hoverBlock
+	block:SetParent(module)
+	block.parentModule, block.used = module, true
+	block:SetSize(240, 220)
+	block.HeaderButton = a:CreateTestUIRegion(a, block, "Button")
+	block.poiButton = a:CreateTestUIRegion(a, block, "Button")
+	block.ItemButton = a:CreateTestUIRegion(a, block, "Button")
+	block.poiButton.left, block.poiButton.top = 870, 655
+	block.poiButton:SetSize(35, 35)
+	block.ItemButton.left, block.ItemButton.top = 1090, 550
+	block.ItemButton:SetSize(40, 40)
+	local icon = a:CreateTestUIRegion(a, block.ItemButton)
+	function module:EnumerateActiveBlocks(callback) callback(block) end
+	local foci = { a.root }
+	function a:GetQuestFocusHoverSources() return foci, { quest = module } end
+	a.GetHoveredTrackerQuestID = QT.GetHoveredTrackerQuestID
+	a.cursorX, a.cursorY = 950, 480 -- objective area, not a mouse-enabled header
+	Equal(a:GetHoveredTrackerQuestID(), 42)
+	a.root:SetScale(0.8); a.cursorX, a.cursorY = 760, 384
+	Equal(a:GetHoveredTrackerQuestID(), 42, "hit testing uses physical screen coordinates")
+	a.root:SetScale(1); a.cursorX, a.cursorY = 950, 480
 	a:UpdateQuestFocusWindow(); a:Drain()
-	a.restricted = true
-	a:UpdateQuestFocusWindow()
-	Equal(a.questFocusState.nativeTooltipAnchor, nil)
-	a.restricted = false
-	a:UpdateQuestFocusWindow()
-	Equal(a.questFocusWindow.questTooltipDocked, nil)
+	Equal(a.questFocusState.id, 42)
+	foci = { block.HeaderButton }; Equal(a:GetHoveredTrackerQuestID(), 42)
+	foci = { block, icon }; Equal(a:GetHoveredTrackerQuestID(), nil)
+	foci = { block.poiButton }; Equal(a:GetHoveredTrackerQuestID(), nil)
+	Equal(a:ResolveQuestTrackerHoverFrame(block.poiButton, { quest = module }), nil,
+		"controller focus controls use the same exclusion")
+	foci = { a.root }; a.cursorX, a.cursorY = 1110, 530
+	Equal(a:GetHoveredTrackerQuestID(), nil, "item rectangle excluded even with background foci")
+	a.cursorX, a.cursorY = 900, 640
+	Equal(a:GetHoveredTrackerQuestID(), nil, "overlapping focus button rectangle excluded")
+	a.cursorX, a.cursorY = 950, 480
+	foci = { a:CreateTestUIRegion(a, a.root) }
+	Equal(a:GetHoveredTrackerQuestID(), nil, "another window occludes the tracker")
+	foci = { a.root }; block.used = false
+	Equal(a:GetHoveredTrackerQuestID(), nil)
+	block.used = true; module:Hide(); Equal(a:GetHoveredTrackerQuestID(), nil)
+	module:Show(); block:Hide(); Equal(a:GetHoveredTrackerQuestID(), nil)
+	block:Show(); block.id = 73; Equal(a:GetHoveredTrackerQuestID(), 73, "pooled blocks resolve current identity")
+	block.forbidden = true; Equal(a:GetHoveredTrackerQuestID(), nil)
+	block.forbidden = false; a.restricted = true; Equal(a:GetHoveredTrackerQuestID(), nil)
 end)
 
-QT:RegisterTest("suppressed POT tooltip placement respects mixed scales screen edges and manual positioning", function()
+QT:RegisterTest("POT controller hover retains native placement after suppression and handles UI scale", function()
 	local a, tip = TooltipFixture()
+	a.controller = true
 	a.root:SetScale(0.8); tip.scale, tip.left, tip.top = 1.25, 300, 500
-	a.db.profile.questTrackerHideBlizzardTooltip = true
-	local right, top = (tip.left + tip:GetWidth()) * tip:GetEffectiveScale(), tip.top * tip:GetEffectiveScale()
+	local right, top = a.hoverBlock.left * a.hoverBlock:GetEffectiveScale(), a.hoverBlock.top * a.hoverBlock:GetEffectiveScale()
+	local hide = tip.Hide
+	function tip:Hide() hide(self); self.tooltipOwner, self.left, self.top = nil, nil, nil end
 	a:UpdateQuestFocusWindow(); a:Drain()
 	local frame = a.questFocusWindow
-	local _, _, _, x, y = frame:GetPoint(1)
-	assert(math.abs((x + frame.panel:GetWidth()) * frame:GetEffectiveScale() - right) < 0.001)
-	assert(math.abs(y * frame:GetEffectiveScale() - top) < 0.001)
-	a:SetOption("questTrackerSnapToBlizzard", false); a:Drain()
-	Equal(frame.questTooltipDocked, nil)
-	local before = { frame:GetPoint(1) }
-	a.hoverBlock.top = 300
-	a:UpdateQuestFocusWindow()
-	local after = { frame:GetPoint(1) }
-	for i = 1, 5 do Equal(after[i], before[i]) end
-	local screen = { left = 0, right = 800, bottom = 0, top = 600 }
-	local rect = { left = 600, right = 900, bottom = -100, top = 80 }
-	local px, py, scale = a:PlaceQuestTrackerAtTooltip(screen, rect, 340, 220, 4, nil, "replace")
-	Equal(scale, 1); Equal(px, 460); Equal(py, 220)
-	local source = { left = 650, right = 780, bottom = 40, top = 130 }
-	px, py, scale = a:PlaceQuestTrackerAtTooltip(screen, rect, 340, 220, 4, source, "replace")
-	assert(py - 220 * scale >= source.top + 4 or py <= source.bottom - 4)
+	for _ = 1, 3 do
+		a:UpdateQuestFocusWindow(); a:Drain()
+		local _, _, _, x, y = frame.panel:GetPoint(1)
+		assert(math.abs((x + frame.panel:GetWidth()) * frame:GetEffectiveScale() - right) < 0.001)
+		assert(math.abs(y * frame:GetEffectiveScale() - top) < 0.001)
+	end
+	a.hover = nil; a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(select(2, frame.panel:GetPoint(1)), frame)
+end)
+
+QT:RegisterTest("POT eases hover movement returns home and delays dismissal without retaining interests", function()
+	local a = TooltipFixture()
+	a.db.profile.reduceMotion = false
+	a.hover = nil
+	a:UpdateQuestFocusWindow(); a:Drain()
+	local frame = a.questFocusWindow
+	Equal(frame:GetAlpha(), 0)
+	a:Tick(0.08); assert(frame:GetAlpha() > 0 and frame:GetAlpha() < 1)
+	a:Tick(0.2); Equal(frame:GetAlpha(), 1)
+	local homeX = frame.presentation.x
+	a.hover = 42; a:UpdateQuestFocusWindow(); a:Drain()
+	a:Tick(0.04)
+	assert(frame.presentation.x > homeX and frame.presentation.x < 560)
+	a:Tick(0.2); Equal(frame.presentation.x, 560)
+	a.hover = 84; a.hoverBlock.id = 84; a.hoverBlock.left = 600
+	a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.04)
+	assert(frame.presentation.x > 260 and frame.presentation.x < 560)
+	a.hover = nil; a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.2)
+	Equal(select(2, frame.panel:GetPoint(1)), frame)
+	Equal(frame.heading.text, "Focused quest 42")
+	a.hover = 84; a.focus = nil
+	a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.2)
+	a.hover = nil; a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(a.questFocusState, nil, "requests retire before the leave delay ends")
+	a:Tick(0.1); Equal(frame:GetAlpha(), 1)
+	a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.1)
+	Equal(frame:GetAlpha(), 1, "polling must not restart the delay")
+	a:Tick(0.1); assert(frame:GetAlpha() < 1)
+	a:Tick(0.2); Equal(frame:IsShown(), false)
+	Equal(frame.scripts.OnUpdate, nil)
+end)
+
+QT:RegisterTest("POT focus changes fade old content then reveal the latest quest and cancel stale transitions", function()
+	local a = Fixture()
+	a.db.profile.reduceMotion = false
+	a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.2)
+	local frame = a.questFocusWindow
+	a.focus = 43; a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(frame.heading.text, "Focused quest 42")
+	a:Tick(0.06); assert(frame:GetAlpha() > 0 and frame:GetAlpha() < 1)
+	a.focus = 44; a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.1)
+	Equal(frame.heading.text, "Focused quest 44")
+	Equal(frame:GetAlpha(), 0)
+	a:Tick(0.2); Equal(frame:GetAlpha(), 1)
+	a.focus = nil; a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.1)
+	Equal(frame:GetAlpha(), 1, "clearing focus observes the dismissal delay too")
+	a:Tick(0.16)
+	assert(frame:GetAlpha() < 1 and frame:IsShown())
+	a.focus = 44; a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.2)
+	Equal(frame:GetAlpha(), 1); assert(frame:IsShown())
+	a.focus = 45; a:UpdateQuestFocusWindow(); a:Drain()
+	a.db.profile = { questTrackerMode = "hidden" }
+	a:Tick(0.2); Equal(frame:IsShown(), false); Equal(frame.presentation, nil)
+end)
+
+QT:RegisterTest("POT leaves the native tooltip visible until matching content can render", function()
+	local a, tip = TooltipFixture()
+	a.hover = nil; a:UpdateQuestFocusWindow(); a:Drain()
+	local frame = a.questFocusWindow
+	frame.heading.forbidden = true
+	a.hover, a.hoverBlock.id = 84, 84
+	a:UpdateQuestFocusWindow(); a:Drain(); a:Tick(0.2)
+	Equal(tip:IsShown(), true)
+	Equal(frame.presentation.id, 42)
+	frame.heading.forbidden = false
+	a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(frame.heading.text, "Focused quest 84")
+	Equal(tip:IsShown(), false)
+end)
+
+QT:RegisterTest("POT reduced motion skips movement fades and the hover leave delay", function()
+	local a = TooltipFixture()
+	a.db.profile.questTrackerMode = "hover"
+	a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(a.questFocusWindow:GetAlpha(), 1)
+	a.hover = nil; a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(a.questFocusWindow:IsShown(), false)
+	Equal(a.questFocusWindow.scripts.OnUpdate, nil)
+end)
+
+QT:RegisterTest("POT restores native quest tooltips when switching to hidden or focus display", function()
+	for _, mode in ipairs({ "hidden", "focus" }) do
+		local a, tip = TooltipFixture()
+		local module = a:CreateTestUIRegion(a, a.root)
+		a.hoverBlock.parentModule = module
+		local rebuilt = 0
+		function module:OnBlockHeaderEnter(block)
+			Equal(block, a.hoverBlock)
+			rebuilt = rebuilt + 1
+			tip.tooltipOwner = block
+			tip:Show()
+		end
+		a:UpdateQuestFocusWindow(); a:Drain()
+		Equal(tip:IsShown(), false)
+		-- Native Hide is allowed to clear its owner; rebuild current data.
+		tip.tooltipOwner = nil
+		a:SetOption("questTrackerMode", mode); a:Drain()
+		Equal(tip:IsShown(), true)
+		Equal(rebuilt, 1)
+		for _ = 1, 3 do a:UpdateQuestFocusWindow(); a:Drain() end
+		Equal(rebuilt, 1, "restoration runs once")
+		Equal(tip:IsShown(), true, "non-hover modes leave the native tooltip alone")
+		a:SetOption("questTrackerMode", "both"); a:UpdateQuestFocusWindow(); a:Drain()
+		Equal(tip:IsShown(), false)
+	end
+end)
+
+QT:RegisterTest("POT tooltip restoration rejects retired headers and defers inaccessible native UI", function()
+	for _, change in ipairs({
+		function(a) a.hover = nil end,
+		function(a) a.hoverBlock.id = 99 end,
+		function(a) a.hoverBlock:Hide() end,
+		function(a) a.hoverBlock.parentModule = a:CreateTestUIRegion(a) end,
+		function(a, tip) tip.tooltipOwner = a:CreateTestUIRegion(a) end,
+		function(a, tip) tip:Show() end,
+		function(a, tip) tip.GetOwner = function() error("unreadable") end end,
+	}) do
+		local a, tip = TooltipFixture()
+		local module = a:CreateTestUIRegion(a, a.root)
+		a.hoverBlock.parentModule = module
+		local rebuilt = 0
+		function module:OnBlockHeaderEnter() rebuilt = rebuilt + 1 end
+		a:UpdateQuestFocusWindow(); a:Drain()
+		change(a, tip)
+		a:SetOption("questTrackerMode", "hidden"); a:Drain()
+		Equal(a.questFocusSuppressedTooltip, nil)
+		Equal(rebuilt, 0, "must not restore a reused or departed tooltip")
+		Equal(a.invalidCalls, nil)
+	end
+	local a, tip = TooltipFixture()
+	local module = a:CreateTestUIRegion(a, a.root)
+	a.hoverBlock.parentModule = module
+	local rebuilt = 0
+	function module:OnBlockHeaderEnter() rebuilt = rebuilt + 1; tip:Show() end
+	a:UpdateQuestFocusWindow(); a:Drain()
+	a.restricted = true
+	a:SetOption("questTrackerMode", "focus"); a:Drain()
+	Equal(rebuilt, 0)
+	a.restricted = false
+	a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(rebuilt, 1)
+	Equal(tip:IsShown(), true)
 end)
 
 QT:RegisterTest("POT native tooltip suppression cannot hide unrelated pooled protected or restricted UI", function()
-	-- The hide preference never replaces the rules deciding whether POT can
-	-- present this quest. Exercise the real update path for each exclusion.
+	-- Only replace a tooltip when POT is presenting that exact hover.
 	for _, configure in ipairs({
 		function(a) a.db.profile.questTrackerMode = "hidden" end,
 		function(a) a.db.profile.questTrackerMode = "focus"; a.focus = nil end,
@@ -1155,13 +1218,11 @@ QT:RegisterTest("POT native tooltip suppression cannot hide unrelated pooled pro
 		function(a) a.manager = a:CreateTestUIRegion(a) end,
 	}) do
 		local gated, native = TooltipFixture()
-		gated.db.profile.questTrackerHideBlizzardTooltip = true
 		configure(gated)
 		gated:UpdateQuestFocusWindow(); gated:Drain()
 		Equal(native:IsShown(), true, "native tooltip must remain when POT is not presenting that hover")
 	end
 	local a, tip = TooltipFixture()
-	a:SetOption("questTrackerHideBlizzardTooltip", true)
 	-- A child button can share a quest ancestor while its tooltip is an item.
 	tip.tooltipOwner = a:CreateTestUIRegion(a, a.hoverBlock)
 	a:UpdateQuestFocusWindow(); a:Drain()
@@ -1178,7 +1239,6 @@ QT:RegisterTest("POT native tooltip suppression cannot hide unrelated pooled pro
 	tip.protected = true
 	a:UpdateQuestFocusWindow(); a:Drain()
 	Equal(tip:IsShown(), true)
-	assert(a.questFocusWindow.questTooltipDocked, "unsafe hiding falls back to show-both layout")
 	tip.protected, tip.forbidden = false, true
 	a:UpdateQuestFocusWindow(); a:Drain()
 	Equal(tip.shown, true)
@@ -1197,14 +1257,14 @@ QT:RegisterTest("POT native tooltip suppression cannot hide unrelated pooled pro
 	Equal(tip:IsVisible(), true, "a shown POT frame with invisible content must not suppress the native tooltip")
 	a.questFocusWindow.panel:Show()
 	local stale = a.questFocusState
-	a.db.profile = { questTrackerMode = "both", questTrackerHideBlizzardTooltip = true }
-	a:UpdateQuestTrackerTooltipAnchor(a.questFocusWindow, stale)
+	a.db.profile = { questTrackerMode = "both", reduceMotion = true }
+	a:SuppressQuestFocusTooltip(a.questFocusWindow, stale)
 	Equal(tip:IsShown(), true, "an obsolete profile must not hide a native tooltip before the next render")
 	a:UpdateQuestFocusWindow(); a:Drain()
 	Equal(tip:IsShown(), false, "the current visible POT still replaces its matching tooltip")
 	tip:Show()
 	a.db.profile.questTrackerMode = "hidden"
-	a:UpdateQuestTrackerTooltipAnchor(a.questFocusWindow, a.questFocusState)
+	a:SuppressQuestFocusTooltip(a.questFocusWindow, a.questFocusState)
 	Equal(tip:IsShown(), true, "changing display mode must take effect before any queued render")
 	-- Blizzard owns the next Show; disable/leave must never resurrect it.
 	local writes = tip.writes
@@ -1212,47 +1272,6 @@ QT:RegisterTest("POT native tooltip suppression cannot hide unrelated pooled pro
 	a:UpdateQuestFocusWindow(); a:Drain()
 	Equal(tip.writes, writes)
 	Equal(a.questFocusWindow:IsShown(), false)
-end)
-
-QT:RegisterTest("POT tooltip placement uses vertical fallback or bounded scale without overlap", function()
-	local screen = { left = 0, right = 800, top = 700, bottom = 0 }
-	local tip = { left = 250, right = 650, top = 300, bottom = 100 }
-	local topX, topY, topScale = QT:PlaceQuestTrackerAtTooltip(screen, tip, 340, 220, 4)
-	Equal(topX + 340, tip.right)
-	Equal(topY - 220, tip.top)
-	Equal(topScale, 1)
-	-- Opposite vertical edge wins over a perfectly usable side when the
-	-- configured edge has no room, without shrinking a full-size alternative.
-	tip.left, tip.right, tip.top, tip.bottom = 500, 750, 650, 450
-	local belowX, belowY, belowScale = QT:PlaceQuestTrackerAtTooltip(screen, tip, 340, 220, 4, nil, "top")
-	Equal(belowX + 340, tip.right); Equal(belowY, tip.bottom); Equal(belowScale, 1)
-	tip.top, tip.bottom = 250, 50
-	local aboveX, aboveY, aboveScale = QT:PlaceQuestTrackerAtTooltip(screen, tip, 340, 220, 4, nil, "bottom")
-	Equal(aboveX + 340, tip.right); Equal(aboveY - 220, tip.top); Equal(aboveScale, 1)
-	tip.left, tip.right, tip.top, tip.bottom = 0, 180, 300, 100
-	local edgeX, edgeY = QT:PlaceQuestTrackerAtTooltip(screen, tip, 340, 220, 4)
-	Equal(edgeX, 0, "screen bounds take priority when right alignment cannot fit")
-	Equal(edgeY - 220, tip.top)
-	tip.left, tip.right, tip.top, tip.bottom = 250, 650, 300, 100
-	local x, y, factor = QT:PlaceQuestTrackerAtTooltip(screen, tip, 340, 220, 4, nil, "side")
-	Equal(factor, 1)
-	assert(x >= 0 and x + 340 <= screen.right)
-	assert(y - 220 >= tip.top + 4, "narrow screens put POT above the tooltip")
-	tip.left, tip.right, tip.top, tip.bottom = 350, 750, 650, 50
-	x, y, factor = QT:PlaceQuestTrackerAtTooltip(screen, tip, 500, 400, 4, nil, "side")
-	assert(factor >= 0.6 and factor < 1)
-	assert(x >= 0 and x + 500 * factor <= tip.left - 4)
-	assert(y <= screen.top and y - 400 * factor >= screen.bottom)
-	tip.left, tip.right, tip.top, tip.bottom = 0, 800, 700, 0
-	Equal(QT:PlaceQuestTrackerAtTooltip(screen, tip, 340, 200, 4, nil, "side"), nil, "no unreadably tiny fallback")
-	tip.left, tip.right, tip.top, tip.bottom = 10, 310, 500, 320
-	local source = { left = 320, right = 550, top = 550, bottom = 400 }
-	x, y, factor = QT:PlaceQuestTrackerAtTooltip(screen, tip, 340, 220, 4, source, "side")
-	Equal(factor, 1)
-	assert(y <= source.bottom - 4 or y - 220 >= source.top + 4, "never cover the hovered native row")
-	tip.left, tip.right = 850, 1200
-	x, y, factor = QT:PlaceQuestTrackerAtTooltip(screen, tip, 340, 220, 4, nil, "side")
-	assert(x >= screen.left and x + 340 * factor <= screen.right, "offscreen tooltips cannot drag POT offscreen")
 end)
 
 QT:RegisterTest("native quest hover events coalesce and revalidate after leave disable and edit mode", function()
@@ -1264,16 +1283,17 @@ QT:RegisterTest("native quest hover events coalesce and revalidate after leave d
 	Equal(#a.jobs, 1)
 	a.hover = nil
 	a:Drain()
-	Equal(frame.questTooltipDocked, nil)
+	Equal(select(2, frame.panel:GetPoint(1)), frame)
 	a.hover = 42
 	events:TriggerEvent("OnQuestBlockHeader.OnEnter")
 	a.isEnabled = false
 	a:ResetQuestFocusWindow(); a:Drain()
 	Equal(frame:IsShown(), false)
 	a.isEnabled = true
+	tip:Show()
 	a.manager = a:CreateTestUIRegion(a)
 	a:UpdateQuestFocusWindow(); a:Drain()
-	Equal(frame.questTooltipDocked, nil, "Edit Mode retains normal full placement bounds")
+	Equal(select(2, frame.panel:GetPoint(1)), frame, "Edit Mode retains normal full placement bounds")
 	Equal(tip:IsShown(), true)
 end)
 

@@ -61,28 +61,6 @@ local function MinimumWidth(memberCount, columns)
 	end
 	return math.max(MIN_WIDTH, QUEST_WIDTH + width + ACTION_WIDTH + 62)
 end
-local COLORS = {
-	Have = { 0.24, 0.20, 0.14 },
-	Completed = { 0.12, 0.38, 0.18 },
-	Absent = { 0.38, 0.32, 0.24 },
-	Ready = { 0.12, 0.38, 0.18 },
-	Missing = { 0.55, 0.25, 0.06 },
-	Unavailable = { 0.54, 0.18, 0.18 },
-	Loading = { 0.38, 0.32, 0.24 },
-	Unknown = { 0.38, 0.32, 0.24 },
-}
-
-local DARK_COLORS = {
-	Have = { 0.86, 0.86, 0.84 },
-	Completed = { 0.40, 0.90, 0.48 },
-	Absent = { 0.68, 0.70, 0.73 },
-	Ready = { 0.40, 0.90, 0.48 },
-	Missing = { 1, 0.68, 0.30 },
-	Unavailable = { 0.91, 0.49, 0.49 },
-	Loading = { 0.68, 0.70, 0.73 },
-	Unknown = { 0.68, 0.70, 0.73 },
-}
-
 -- Compact cells must not depend on optional font glyphs. Native artwork keeps
 -- turn-in readiness distinct from completed history, even in a narrow column.
 local COMPACT_STATUS = {
@@ -201,6 +179,7 @@ local function Label(parent, x, y, width, text, font)
 	label:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
 	label:SetWidth(width)
 	label:SetJustifyH("LEFT")
+	label:SetShadowColor(0, 0, 0, 0)
 	label:SetText(text or "")
 	return label
 end
@@ -365,7 +344,7 @@ local function PaintChainLoading(row)
 	end
 end
 
-local function SetChainLoading(addon, row, loading, dark)
+local function SetChainLoading(addon, row, loading)
 	if not loading then StopChainLoading(row); row.chainIcon:Show(); return end
 	local button = row.chain
 	local session, profile = row.session, addon.db and addon.db.profile
@@ -376,7 +355,7 @@ local function SetChainLoading(addon, row, loading, dark)
 	button.loadingElapsed, button.loadingStep = button.loadingElapsed or 0, button.loadingStep or 0
 	row.chainIcon:Hide()
 	for _, dot in ipairs(row.chainDots) do
-		dot:SetColorTexture(dark and 1 or 0.55, dark and 0.82 or 0.38, dark and 0.24 or 0.16)
+		dot:SetColorTexture(unpack(addon:GetScrollWindowTheme().connector))
 		dot:Show()
 	end
 	PaintChainLoading(row)
@@ -401,8 +380,8 @@ local function SetChainLoading(addon, row, loading, dark)
 end
 
 local function DrawCompareRows(self, frame, session, rows, width, actionX)
-	local dark = self:GetScrollWindowTheme().dark
-	local colors = dark and DARK_COLORS or COLORS
+	local theme = self:GetScrollWindowTheme()
+	local dark, colors = theme.dark, theme.status
 	local followTarget = self.GetPartyQuestFollowTarget and self:GetPartyQuestFollowTarget()
 	local focusIDs = {}
 	for i, member in ipairs(session.members) do
@@ -428,10 +407,13 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			row:Show()
 			row.clip:Show()
 			row:SetWidth(width)
+			row.keyboardStripe:SetColorTexture(unpack(theme.connector))
 			if Selectable(data) and frame.keyboardSession == session and session.keyboardRowId == RowID(data) then
 				row.keyboardHighlight:Show()
+				row.keyboardStripe:Show()
 			else
 				row.keyboardHighlight:Hide()
+				row.keyboardStripe:Hide()
 			end
 			row:SetHeight(CompareRowHeight(rows, slot.index))
 			local expanded = data.kind == "chainGroup" and data.expanded or not data.kind and session.expandedQuestIds and session.expandedQuestIds[data.questId]
@@ -442,21 +424,21 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			row.groupRail:Hide(); row.groupEnd:Hide()
 			if data.chainGroupMember or (data.kind == "chainGroup" and groupContinues) then
 				local railTop = data.kind == "chainGroup" and 26 or 0
-				local r, g, b = dark and 0.66 or 0.45, dark and 0.53 or 0.31, dark and 0.30 or 0.12
+				local r, g, b = unpack(theme.connector)
 				row.groupRail:ClearAllPoints(); row.groupRail:SetPoint("TOPLEFT", CHAIN_GROUP_RAIL_X, -railTop)
 				row.groupRail:SetSize(1, row:GetHeight() - railTop)
-				row.groupRail:SetColorTexture(r, g, b, 0.55); row.groupRail:Show()
+				row.groupRail:SetColorTexture(r, g, b, 1); row.groupRail:Show()
 				if data.chainGroupMember and not groupContinues then
 					row.groupEnd:ClearAllPoints(); row.groupEnd:SetPoint("TOPLEFT", CHAIN_GROUP_RAIL_X, 1 - row:GetHeight())
 					row.groupEnd:SetSize(CHAIN_GROUP_INDENT - 4, 1)
-					row.groupEnd:SetColorTexture(r, g, b, 0.55); row.groupEnd:Show()
+					row.groupEnd:SetColorTexture(r, g, b, 1); row.groupEnd:Show()
 				end
 			end
 			local first = not ObjectiveDetail(previous) or previous.questId ~= data.questId
 			local last = not ObjectiveDetail(following) or following.questId ~= data.questId
 			local top, bottom = LayoutDetailsPanel(row, width, ObjectiveDetail(data), first, last, expanded, dark)
 			LayoutChainSection(row, data, previous, following, width, groupIndent, dark)
-			row.expander:SetTextColor(dark and 0.92 or 0.4, dark and 0.78 or 0.25, dark and 0.45 or 0.08)
+			row.expander:SetTextColor(unpack(theme.heading))
 			row.expander:SetText((not data.kind or data.kind == "chainGroup") and (expanded and "-" or "+") or "")
 			row.expander:ClearAllPoints(); row.expander:SetPoint("TOPLEFT", 6 + groupIndent, -8)
 			row.title:SetText(QuestTitle(data))
@@ -474,9 +456,9 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			row.branch:Hide(); row.branchStem:Hide()
 			if data.kind == "chainStep" then
 				row.branch:ClearAllPoints(); row.branch:SetPoint("TOPLEFT", indent - 15, -18)
-				row.branch:SetSize(10, 1); row.branch:SetColorTexture(0.55, 0.42, 0.20, 0.65); row.branch:Show()
+				row.branch:SetSize(10, 1); row.branch:SetColorTexture(unpack(theme.connector)); row.branch:Show()
 				row.branchStem:ClearAllPoints(); row.branchStem:SetPoint("TOPLEFT", indent - 15, 0)
-				row.branchStem:SetSize(1, 19); row.branchStem:SetColorTexture(0.55, 0.42, 0.20, 0.65); row.branchStem:Show()
+				row.branchStem:SetSize(1, 19); row.branchStem:SetColorTexture(unpack(theme.connector)); row.branchStem:Show()
 			end
 			local own = session.byName[session.playerName]
 			local journalVisible = questRow and own and own.entries[data.questId] ~= nil
@@ -487,9 +469,9 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			row.title:SetWidth(questRow and math.max(80, QUEST_WIDTH - indent - controlsWidth) or (actionX - indent - 16))
 			row.chain:ClearAllPoints()
 			row.chain:SetPoint("TOPLEFT", QUEST_WIDTH - (journalVisible and 58 or 32), -4)
-			if data.chainExpanded then row.chainIcon:SetVertexColor(1, 0.82, 0.24)
-			else row.chainIcon:SetVertexColor(0.80, 0.80, 0.76) end
-			SetChainLoading(self, row, chainVisible and chainLoading, dark)
+			if data.chainExpanded then row.chainIcon:SetVertexColor(unpack(theme.heading))
+			else row.chainIcon:SetVertexColor(unpack(theme.muted)) end
+			SetChainLoading(self, row, chainVisible and chainLoading)
 			row.chain:SetEnabled(chainVisible and not chainLoading and not self:IsWorkBlocked("foreign_frame_mutation"))
 			if chainVisible then row.chain:Show() else row.chain:Hide() end
 			if journalVisible then
@@ -506,7 +488,7 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			if ObjectiveDetail(data) then
 				row.accent:Hide()
 				local r, g, b = MemberColor(self, data.classFile)
-				ColorPanel(row.background, r, g, b, 0.20)
+				ColorPanel(row.background, r, g, b, 0.08)
 			else
 				if expanded then
 					row.accent:SetColorTexture(0.46, 0.30, 0.08, 1)
@@ -519,26 +501,20 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 					dark and 1 or 0.4,
 					dark and 0.85 or 0.28,
 					dark and 0.55 or 0.12,
-					data.chainAnchor and 0.25 or (expanded or data.kind == "chainGroup") and 0.16
-						or data.chainInstanceId and 0.12 or (chainRow and 0.08 or (slot.index % 2 == 0 and 0.055 or 0.015))
+					data.chainAnchor and 0.12 or (expanded or data.kind == "chainGroup") and 0.09
+						or data.chainInstanceId and 0.07 or (chainRow and 0.08 or (slot.index % 2 == 0 and 0.055 or 0.015))
 				)
 			end
 			Style.LayoutProgressBar(row, data, dark, 64 + groupIndent, 22 + top, actionX - 80 - groupIndent)
 			if data.kind == "member" then
-				row.title:SetTextColor(MemberColor(self, data.classFile, 0.32))
+				row.title:SetTextColor(self:GetWindowClassTextColor(data.classFile))
 			elseif data.kind == "chainStep" and data.spoilerHidden then
-				local shade = dark and 0.64 or 0.42
-				row.title:SetTextColor(shade, shade, shade)
+				row.title:SetTextColor(unpack(theme.unreached))
 			elseif questRow and data.questDifficultyColor then
 				local color = data.questDifficultyColor
-				local shade = dark and 1 or 0.5
-				row.title:SetTextColor(color.r * shade, color.g * shade, color.b * shade)
-			elseif dark then
-				row.title:SetTextColor(0.93, 0.92, 0.88)
-			elseif data.kind == "objective" then
-				row.title:SetTextColor(0.23, 0.17, 0.10)
+				row.title:SetTextColor(self:GetWindowTextColor(color.r, color.g, color.b))
 			else
-				row.title:SetTextColor(0.18, 0.12, 0.06)
+				row.title:SetTextColor(unpack(theme.body))
 			end
 			for j, status in ipairs(data.cells) do
 				if not row.cells[j] then
@@ -606,7 +582,7 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 				row.cells[j]:SetPoint("TOPLEFT", column.left + 4, -12)
 				row.cells[j]:SetWidth(column.width - ((status == "Have" or status == "Ready") and 36 or 8))
 				local r, g, b = MemberColor(self, session.members[j].classFile)
-				row.cellShades[j]:SetColorTexture(r, g, b, 0.20)
+				row.cellShades[j]:SetColorTexture(r, g, b, 0.08)
 				row.cellShades[j]:Show()
 				row.cells[j]:SetText(column.collapsed and (COMPACT_STATUS[status] or "?") or statusText)
 				row.cells[j]:SetTextColor(unpack(colors[status] or colors.Unknown))
@@ -1610,8 +1586,13 @@ function Presenter:CreatePartyQuestCompareWindow()
 			row.progressFill:SetHeight(3)
 			row.keyboardHighlight = row:CreateTexture(nil, "OVERLAY")
 			row.keyboardHighlight:SetAllPoints()
-			row.keyboardHighlight:SetColorTexture(0.95, 0.72, 0.20, 0.18)
+			row.keyboardHighlight:SetColorTexture(0.95, 0.72, 0.20, 0.09)
 			row.keyboardHighlight:Hide()
+			row.keyboardStripe = row:CreateTexture(nil, "OVERLAY")
+			row.keyboardStripe:SetPoint("TOPLEFT", 1, 0)
+			row.keyboardStripe:SetPoint("BOTTOMLEFT", 1, 0)
+			row.keyboardStripe:SetWidth(3)
+			row.keyboardStripe:Hide()
 			row.hover = row:CreateTexture(nil, "BORDER")
 			row.hover:SetAllPoints()
 			ColorPanel(row.hover, 0.35, 0.24, 0.10, 0.08)
@@ -2061,7 +2042,7 @@ function Presenter:RenderPartyQuestCompare()
 		local isLeader = member.name == leaderName and not column.collapsed
 		if isLeader then frame.headerCrowns[i]:Show() else frame.headerCrowns[i]:Hide() end
 		local r, g, b = MemberColor(self, member.classFile)
-		header:SetTextColor(r, g, b)
+		header:SetTextColor(self:GetWindowClassTextColor(member.classFile))
 		frame.headerAccents[i]:SetColorTexture(r, g, b, 1)
 		frame.headerAccents[i]:Show()
 		header:ClearAllPoints()

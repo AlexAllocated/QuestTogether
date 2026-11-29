@@ -48,6 +48,33 @@ return pushable end or nil,
 	end or nil
 	return function(addon)
 		do
+			local keys = { "issecurevariable", "ObjectiveTrackerFrame", "ScenarioObjectiveTracker", "C_UnitAuras" }
+			local saved = {}; for _, key in ipairs(keys) do saved[key] = _G[key] end
+			local ok, err = pcall(function()
+				-- No diagnostic may invoke native layout or inspect quest/aura data.
+				ObjectiveTrackerFrame = setmetatable({}, { __index = function() error("native field read") end })
+				ScenarioObjectiveTracker = inaccessible
+				C_UnitAuras = {}
+				local calls = 0
+				issecurevariable = function(object, field)
+					calls = calls + 1
+					if object == ObjectiveTrackerFrame and field == "dirtyCallback" then return false, "QuestTogether" end
+					if field == "dirty" then return false, secret end
+					if field == "modules" then error("unavailable") end
+					return true
+				end
+				local report = addon.API.GetObjectiveTrackerDiagnostics()
+				assert(report.available and report["container.dirtyCallback"] == "tainted:QuestTogether")
+				assert(report["container.dirty"] == "tainted" and report["container.modules"] == "unavailable")
+				assert(report["auras.GetAuraDataByIndex"] == "secure" and report.scenario == "unavailable")
+				assert(calls == 7)
+				issecurevariable = nil
+				assert(addon.API.GetObjectiveTrackerDiagnostics().available == false)
+			end)
+			for _, key in ipairs(keys) do _G[key] = saved[key] end
+			assert(ok, err)
+		end
+		do
 			-- Only plain character addresses may escape social APIs. These fixtures
 			-- deliberately contain account data and inaccessible fields that the
 			-- discovery adapters must never inspect or serialize.

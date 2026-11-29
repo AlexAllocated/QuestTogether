@@ -476,7 +476,11 @@ local function ApplyTheme(addon, frame)
 		Call(addon, piece, "SetVertexColor", unpack(theme.tint))
 	end
 	Call(addon, frame.title, "SetTextColor", unpack(theme.heading))
+	Call(addon, frame.title, "SetShadowColor", 0, 0, 0, theme.dark and 0.75 or 0)
 	for index, row in ipairs(frame.historyRows) do
+		for _, label in ipairs({ row.version, row.date, row.label }) do
+			Call(addon, label, "SetShadowColor", 0, 0, 0, theme.dark and 0.75 or 0)
+		end
 		Call(addon, row.version, "SetTextColor", unpack(theme.heading))
 		Call(addon, row.date, "SetTextColor", unpack(theme.muted))
 		Call(addon, row.label, "SetTextColor", unpack(theme.body))
@@ -491,9 +495,11 @@ local function ApplyTheme(addon, frame)
 	end
 	for _, label in ipairs(frame.labels) do
 		Call(addon, label, "SetTextColor", unpack(theme[label.themeRole or "body"]))
+		Call(addon, label, "SetShadowColor", 0, 0, 0, theme.dark and 0.75 or 0)
 	end
 	for _, label in ipairs(frame.partnerExamples.themeLabels) do
 		Call(addon, label, "SetTextColor", unpack(theme[label.themeRole]))
+		Call(addon, label, "SetShadowColor", 0, 0, 0, theme.dark and 0.75 or 0)
 	end
 end
 

@@ -34,7 +34,7 @@ private `.local` notes are historical context, not the source of truth.
 | PartyQuestSync | Small-party lifetime, atomic quest-list snapshots, exact revisions, lifecycle replay and paced background interests | Window visibility, native sends or independent timers |
 | PartyQuestProgress | Party-owned remote objective snapshots, ordered announcement deltas, per-peer detail requests and shared PQL/HUD subscriptions | Display filtering, independent polling, or assuming objective indices match across players |
 | QuestProgressStyle | Shared rounded detail sections and objective progress bars for PQL and HUD | Quest state, requests, or window lifecycle |
-| QuestFocusWindow / QuestFocusTooltip / QuestFocusEditMode | Party Objective Tracker HUD, native focus/tooltip observation, local detail reads, owned Edit Mode controls and revert baseline | Blizzard tracker rows, shared native layout registries or a separate objective cache |
+| QuestFocusWindow / QuestFocusTooltip / QuestFocusPresentation / QuestFocusEditMode | Party Objective Tracker HUD, native focus/tooltip observation, local detail reads, owned Edit Mode controls and revert baseline | Blizzard tracker rows, shared native layout registries or a separate objective cache |
 | PartyFocusIndicators | Clickable class-colored party-focus dots and hover tips beside native quest buttons; bounded read-only block lookup and owned overlay geometry | Native tracker scripts, text, pools or layout; another focus store or network request |
 | QuestCompare | Atomic party log assembly, local snapshots and negotiated revision reuse | Native UI mutation or independent transport pumps |
 | QuestChainProviders | Optional public QuestieDB/native adapters, scheduled relationship indexing, on-demand metadata and atomic generation-scoped snapshots | Provider internals, copied databases, active-log evidence or eligibility policy |
@@ -164,26 +164,24 @@ private `.local` notes are historical context, not the source of truth.
   actual data accessibility. Local
   announcements enter that same progress reducer before local chat/bubbles;
   a later quest-log read repairs the rest of the local snapshot.
-  When the native tooltip remains visible, snapped POT attaches to the tooltip owned by the
-  exact hovered quest block. The profile-owned `questTrackerTooltipPlacement`
-  offers Top (default), Bottom and Side in settings and Edit Mode. Top and Bottom
-  align the right edges, using the opposite vertical edge if the chosen edge has
-  insufficient room; Side retains the lateral layout. Screen bounds, visible content size, mixed scales
-  and the source row constrain placement; narrow screens can use vertical
-  placement or a bounded temporary scale reduction. Hover geometry is never
-  saved; leaving restores the ordinary anchor and Edit Mode keeps its placement
-  bounds. Native enter events only schedule a fresh, guarded read; the existing
-  runtime observer handles leaving. `questTrackerHideBlizzardTooltip` defaults
-  on and is shared by Groups & Sharing and Edit Mode. Existing explicit false
-  choices remain unchanged; Reset to Default restores hiding. It may hide only the
-  matching unprotected quest/campaign progress tooltip while POT is shown and
-  restrictions permit. Successful suppression keeps a private snapshot of the
-  tooltip geometry for that exact quest/header hover. Snapped POT replaces the
-  tooltip at its top-right edge, follows header movement and scale, and remains
-  bounded by the screen and hovered row. The snapshot retires on hover/owner,
-  profile, visibility, mode or restriction changes; it never shows or reanchors
-  the hidden native tooltip. Failed suppression retains adjacency. Reward, item and
-  unrelated tooltips remain untouched; QT never forces a reused tooltip to show.
+  `QuestFocusPresentation` owns eased movement, fades and delayed hover dismissal.
+  The managed root keeps the saved focus geometry; only its visible child panel
+  moves beside the hovered block, top-aligned on its left like the native tooltip,
+  with a right-side fallback and screen clamping. Focus snapping applies
+  only to focus/both modes. Hover replaces the exact matching, accessible native
+  quest/campaign tooltip regardless of snapping; item and reward tooltips stay
+  untouched. Mouse and controller hover use the same current block geometry.
+  Read-only active-block hit testing includes noninteractive objectives while
+  excluding native focus and item buttons and their children. Background-only
+  hit testing never reads through another window. Switching to a non-hover mode rebuilds a previously suppressed native tooltip
+  through its header handler only if that exact quest/header is still hovered
+  and no other tooltip has claimed the display. Stale tooltip contents are never shown. Native enter events schedule a fresh read; the runtime
+  observer reconciles leaving. Focus changes retire old model interests immediately
+  but retain the old pixels until faded, then render the current model and fade in.
+  Hover transitions move the same panel, returning to the focus position on leave
+  or fading out after a short delay when no focus is available. Reduced motion and
+  Edit Mode use immediate presentation. Disable/profile changes retire animations.
+  Hover panels do not capture mouse input; static panels retain scrolling.
 
 - Native tracker party-focus markers use `GetPartyQuestFocusID` for up to four
   other members of the current small party, independent of following and POT
@@ -1337,3 +1335,20 @@ peers and action feedback remain preview-owned; previews never send party reques
 Communication session/sequence reads do not initialize transport or install chat
 observers. Transport composition happens at lifecycle, mesh setup and submission
 boundaries; observer registration/recovery belongs to lifecycle and whisper admission.
+
+### Themed text contrast
+
+`WindowTheme.lua` owns text roles and semantic status palettes for QT and linked
+DialogueUI light/dark surfaces. Class and quest-difficulty text use its luminance
+adjustment instead of multiplying RGB channels by arbitrary brightness factors.
+Decorative class accents remain separate from text; native dark buttons, menus
+and tooltips retain their own foreground colors. Light parchment labels omit the
+black shadow used on dark surfaces. PQL class fills and selection washes stay
+subtle, with a solid keyboard-selection stripe and named status labels so neither
+navigation nor quest state relies only on color.
+
+Regression checks require 4.5:1 text contrast against reference tinted surfaces
+(relative luminance .29 for light and .08 for dark), including class/difficulty
+extremes and all status roles. These checks are not a guarantee for arbitrary game
+scenery behind a transparent POT: that user-selected mode retains bright text and
+shadows. Textured edges, client scaling and font rendering still need visual QA.

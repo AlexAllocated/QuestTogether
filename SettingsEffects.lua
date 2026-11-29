@@ -153,9 +153,7 @@ function QuestTogether:ApplySettingsTransaction(changed, context)
 			"questTrackerMode",
 			"questFocusOpacity",
 			"questTrackerHideSolo",
-			"questTrackerSnapToBlizzard",
-			"questTrackerHideBlizzardTooltip",
-			"questTrackerTooltipPlacement"
+			"questTrackerSnapToBlizzard"
 		)
 	then
 		Invoke(self, "QueueQuestFocusRefresh", true)

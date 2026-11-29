@@ -388,6 +388,8 @@ function QuestTogether:NormalizeSettingsProfile()
 	-- Retire the unreleased tracker checkbox in favor of one display policy.
 	if profile.showQuestFocusWindow == false then profile.questTrackerMode = "hidden" end
 	profile.showQuestFocusWindow = nil
+	profile.questTrackerHideBlizzardTooltip = nil
+	profile.questTrackerTooltipPlacement = nil
 	self:MigratePlayerLocationOptions(profile)
 	self:MigrateOwnChatBubbleMode(profile)
 	self:MigrateFocusSuggestionOption(profile)

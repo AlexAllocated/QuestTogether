@@ -186,6 +186,8 @@ function QuestTogether:BuildDiagnosticReport(questId, extraFields)
 	for key, value in pairs(partyMap or {}) do Add("partyMap." .. key, value) end
 	local nativePartyMap = self.GetPartyMapNativeStatus and self:GetPartyMapNativeStatus()
 	for key, value in pairs(nativePartyMap or {}) do Add("partyMap.native." .. key, value) end
+	local tracker = self.API.GetObjectiveTrackerDiagnostics and self.API.GetObjectiveTrackerDiagnostics()
+	for key, value in pairs(tracker or {}) do Add("nativeTracker." .. key, value) end
 	Add("log.lines", #self:GetDebugLogStore())
 	Add("log.limit", self.DEBUG_LOG_MAX_LINES)
 	Add("log.dropped", self.diagnosticDroppedLogLines or 0)

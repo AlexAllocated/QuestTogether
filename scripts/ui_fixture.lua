@@ -500,13 +500,20 @@ function QT:CreateTestUIRegion(owner, parent, kind)
 			self.buttonTextures[method] = texture
 		end
 	end
+	function frame:GetAlpha()
+		self:CheckRead()
+		return self.alpha or 1
+	end
+	function frame:SetAlpha(value)
+		self:Check()
+		self.alpha = value
+	end
 	function frame:SetFrameStrata(value)
 		self:Check()
 		self.strata = value
 	end
 	-- Known presentation-only methods; behavioral calls above are never no-ops.
 	for _, method in ipairs({
-		"SetAlpha",
 		"SetShadowColor",
 		"SetShadowOffset",
 		"SetMovable",

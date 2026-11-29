@@ -10,6 +10,34 @@ QuestTogether:RegisterNativeAPI("ui", {
 	Delay = function(seconds, callback)
 		C_Timer.After(seconds, callback)
 	end,
+	GetObjectiveTrackerDiagnostics = function()
+		-- Inspect ownership, not quest/aura contents. A failing deferred native
+		-- refresh can leave dirty set, so this is useful after combat too.
+		local check = issecurevariable
+		if not CanAccessForeignValue(check) or type(check) ~= "function" then return { available = false } end
+		local result = { available = true }
+		local function Inspect(prefix, object, fields)
+			if not CanAccessForeignTable(object) then result[prefix] = "unavailable"; return end
+			for _, field in ipairs(fields) do
+				local ok, secure, owner = pcall(check, object, field)
+				local status = "unavailable"
+				if ok and CanAccessForeignValue(secure) then
+					if secure == true then status = "secure"
+					elseif secure == false then
+						status = "tainted"
+						if CanAccessForeignValue(owner) and type(owner) == "string" and #owner <= 128
+							and owner:match("^[%w_%-]+$") then status = status .. ":" .. owner end
+					end
+				end
+				result[prefix .. "." .. field] = status
+			end
+		end
+		Inspect("globals", _G, { "RunNextFrame", "ShouldShowMawBuffs" })
+		Inspect("auras", C_UnitAuras, { "GetAuraDataByIndex" })
+		Inspect("container", ObjectiveTrackerFrame, { "dirty", "dirtyCallback", "Update", "modules" })
+		Inspect("scenario", ScenarioObjectiveTracker, { "dirty", "LayoutContents", "Update", "parentContainer" })
+		return result
+	end,
 	GetEditModeManagerFrame = function()
 		return EditModeManagerFrame
 	end,

@@ -876,52 +876,14 @@ QuestTogether.trackerSettingsFrame.scripts.OnShow()
 assert(hideSolo:GetChecked() == false, "checkbox follows the active profile")
 print("Party Objective Tracker solo visibility uses the shared setting and refreshes across profiles")
 
-local hideTooltip = assert(QuestTogether.trackerSettingsControls.questTrackerHideBlizzardTooltip)
-QuestTogether:RefreshTrackerSettingsWindow()
-assert(hideTooltip:GetChecked() == true, "new profiles hide the matching Blizzard quest tooltip while POT is visible")
-hideTooltip:SetChecked(false)
-hideTooltip.scripts.OnClick(hideTooltip)
-assert(QuestTogether:GetOption("questTrackerHideBlizzardTooltip") == false)
-QuestTogether:SetOption("questTrackerHideBlizzardTooltip", true)
-QuestTogether:RefreshTrackerSettingsWindow()
-assert(hideTooltip:GetChecked() == true, "settings reflects the tooltip option changed in Edit Mode")
-QuestTogether.db.profile = QuestTogether:DeepCopy(QuestTogether.DEFAULTS.profile)
+assert(QuestTogether.trackerSettingsControls.questTrackerHideBlizzardTooltip == nil)
+assert(QuestTogether.questTrackerTooltipPlacementDropdown == nil)
 QuestTogether.db.profile.questTrackerHideBlizzardTooltip = false
-QuestTogether.trackerSettingsFrame.scripts.OnShow()
-assert(hideTooltip:GetChecked() == false, "tooltip checkbox follows the active profile")
-QuestTogether:ApplyDefaults(QuestTogether.db.profile, QuestTogether.DEFAULTS.profile)
-QuestTogether:NormalizeSettingsProfile()
-assert(QuestTogether:GetOption("questTrackerHideBlizzardTooltip") == false, "saved show-both choices survive defaults and normalization")
-QuestTogether.db.profile.questTrackerHideBlizzardTooltip = nil
-QuestTogether:NormalizeSettingsProfile()
-assert(QuestTogether:GetOption("questTrackerHideBlizzardTooltip") == true, "unset tooltip choices receive the new default")
-print("Party Objective Tracker tooltip visibility uses the shared setting and refreshes across profiles")
-
-local placement = assert(QuestTogether.questTrackerTooltipPlacementDropdown)
-QuestTogether:RefreshTrackerSettingsWindow()
-assert(placement.Dropdown.text == "Top", "POT tooltip placement defaults to top")
-assert(#placement.Dropdown.menu == 3)
-for index, value in ipairs({ "top", "bottom", "side" }) do
-	placement.Dropdown.menu[index].func()
-	assert(QuestTogether:GetQuestTrackerTooltipPlacement() == value)
-	QuestTogether:NormalizeSettingsProfile()
-	assert(QuestTogether:GetQuestTrackerTooltipPlacement() == value, "saved placement survives normalization")
-end
-assert(QuestTogether:ValidateSetting("questTrackerTooltipPlacement", "invalid") == nil)
-for _, value in ipairs({ false, "invalid" }) do
-	QuestTogether.db.profile.questTrackerTooltipPlacement = value or nil
-	assert(QuestTogether:GetQuestTrackerTooltipPlacement() == "top")
-	QuestTogether:NormalizeSettingsProfile()
-	assert(QuestTogether:GetOption("questTrackerTooltipPlacement") == "top")
-end
-QuestTogether:SetOption("questTrackerTooltipPlacement", "bottom")
-QuestTogether:RefreshTrackerSettingsWindow()
-assert(placement.Dropdown.text == "Bottom", "settings reflects Edit Mode placement changes")
-QuestTogether.db.profile = QuestTogether:DeepCopy(QuestTogether.DEFAULTS.profile)
 QuestTogether.db.profile.questTrackerTooltipPlacement = "side"
-QuestTogether.trackerSettingsFrame.scripts.OnShow()
-assert(placement.Dropdown.text == "Side", "placement dropdown follows the active profile")
-print("Party Objective Tracker tooltip placement validates choices and refreshes across profiles")
+QuestTogether:NormalizeSettingsProfile()
+assert(QuestTogether.db.profile.questTrackerHideBlizzardTooltip == nil)
+assert(QuestTogether.db.profile.questTrackerTooltipPlacement == nil)
+print("Retired Party Objective Tracker tooltip options are removed at the profile boundary")
 
 local audio = assert(QuestTogether.audioControls)
 assert(QuestTogether.audioCategory and #audio.rows == 9)

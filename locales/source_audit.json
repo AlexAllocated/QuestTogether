@@ -566,6 +566,7 @@
     "NativeUI.lua": [
       "Addon loading is unavailable.",
       "QuestTogether and its test companion must be the same version.",
+      "Update",
       "Version"
     ],
     "NearbyStreams.lua": [
@@ -794,7 +795,6 @@
       "TOPLEFT"
     ],
     "PresetWindow.lua": [
-      "ADD",
       "BACKGROUND",
       "BOTTOMLEFT",
       "BOTTOMRIGHT",
@@ -803,6 +803,7 @@
       "ENTER",
       "ESCAPE",
       "Frame",
+      "HIGHLIGHT",
       "LEFT",
       "NUMPADENTER",
       "OVERLAY",
@@ -1055,10 +1056,14 @@
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "QuestFocusTooltip.lua": [
+    "QuestFocusPresentation.lua": [
       "BOTTOMLEFT",
+      "LOW",
+      "TOOLTIP",
+      "TOPLEFT"
+    ],
+    "QuestFocusTooltip.lua": [
       "Hide",
-      "TOPLEFT",
       "quest tooltip hover"
     ],
     "QuestFocusWindow.lua": [

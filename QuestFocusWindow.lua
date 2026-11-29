@@ -43,7 +43,7 @@ function QT:ObserveLocalQuestFocusProgress(event)
 	end
 end
 
-function QT:ResetQuestFocusWindow(keepEditSelection)
+function QT:ResetQuestFocusWindow(keepEditSelection, keepPresentation)
 	if not keepEditSelection then self:DeselectQuestFocusWindow() end
 	local state = rawget(self, "questFocusState")
 	self.questFocusState = nil
@@ -52,9 +52,11 @@ function QT:ResetQuestFocusWindow(keepEditSelection)
 	end
 	local frame = rawget(self, "questFocusWindow")
 	if frame then
-		self:ClearQuestTrackerTooltipAnchor(frame)
 		frame.offset = 0
-		self:HideOwnedUI(frame)
+		if not keepPresentation then
+			self:StopQuestFocusPresentation(frame)
+			self:HideOwnedUI(frame)
+		end
 	end
 end
 
@@ -79,26 +81,82 @@ function QT:GetQuestFocusHoverSources()
 			campaign = CampaignQuestObjectiveTracker,
 			world = WorldQuestObjectiveTracker,
 			bonus = BonusObjectiveTracker,
-		}
+		}, WorldFrame
+end
+
+local function Parent(addon, frame)
+	if not addon:CanAccessForeignFrame(frame) then return end
+	local getter = addon:GetAccessibleFrameMember(frame, "GetParent")
+	if type(getter) ~= "function" then return end
+	local ok, parent = pcall(getter, frame)
+	if ok and addon:CanAccessValue(parent) and parent ~= frame then return parent end
+end
+
+local function ContainsFrame(addon, ancestor, frame)
+	if not ancestor then return false end
+	for _ = 1, 16 do
+		if not frame then return false end
+		if frame == ancestor then return true end
+		frame = Parent(addon, frame)
+	end
+	return false
+end
+
+local function ExcludedControl(addon, block, frame)
+	return ContainsFrame(addon, addon:GetAccessibleFrameMember(block, "poiButton"), frame)
+		or ContainsFrame(addon, addon:GetAccessibleFrameMember(block, "ItemButton"), frame)
 end
 
 function QT:ResolveQuestTrackerHoverFrame(frame, modules)
+	local source = frame
 	for _ = 1, 12 do
 		if not self:CanAccessForeignFrame(frame, true) then return end
 		local module = self:GetAccessibleFrameMember(frame, "parentModule")
 		if module then
 			for _, allowed in pairs(modules) do
 				if module == allowed and self:CanAccessForeignFrame(module, true) then
+					if ExcludedControl(self, frame, source) then return nil, nil, nil, true end
 					return self:NormalizeQuestID(self:GetAccessibleFrameMember(frame, "id")), frame,
 						module == modules.quest or module == modules.campaign
 				end
 			end
 		end
-		local parent = self:GetAccessibleFrameMember(frame, "GetParent")
-		if type(parent) ~= "function" then return end
-		local read, value = pcall(parent, frame)
-		if not read or not self:CanAccessValue(value) or value == frame then return end
-		frame = value
+		frame = Parent(self, frame)
+	end
+end
+
+-- Objective text need not receive mouse input. Inspect visible native blocks
+-- beneath background mouse foci instead of installing an overlay or hooks.
+function QT:FindQuestTrackerBlockAtCursor(foci, modules, worldFrame)
+	local x, y = self:GetWindowDragCursor()
+	if not x or not y or x ~= x or y ~= y or math.abs(x) == math.huge or math.abs(y) == math.huge then return end
+	local root = self:GetOwnedUIParent()
+	local function UnderPointer(frame)
+		local rect = self:GetQuestFocusRect(frame)
+		return rect and x >= rect.left and x <= rect.right and y <= rect.top and y >= rect.bottom
+	end
+	for _, key in ipairs({ "quest", "campaign", "world", "bonus" }) do
+		local module = modules[key]
+		local exposed = self:CanAccessForeignFrame(module, true)
+		for i = 1, math.min(#foci, 8) do
+			local focus = foci[i]
+			if not self:CanAccessValue(focus) or (focus ~= root and focus ~= worldFrame
+				and not ContainsFrame(self, focus, module)) then exposed = false; break end
+		end
+		local enumerate = exposed and self:GetAccessibleFrameMember(module, "EnumerateActiveBlocks")
+		if type(enumerate) == "function" then
+			local found
+			local ok = pcall(enumerate, module, function(block)
+				if found or not self:CanAccessForeignFrame(block, true)
+					or self:GetAccessibleFrameMember(block, "parentModule") ~= module
+					or self:GetAccessibleFrameMember(block, "used") ~= true or not UnderPointer(block) then return end
+				if UnderPointer(self:GetAccessibleFrameMember(block, "poiButton"))
+					or UnderPointer(self:GetAccessibleFrameMember(block, "ItemButton")) then return end
+				local id = self:NormalizeQuestID(self:GetAccessibleFrameMember(block, "id"))
+				if id then found = { id, block, key == "quest" or key == "campaign" } end
+			end)
+			if ok and found then return unpack(found) end
+		end
 	end
 end
 
@@ -106,7 +164,7 @@ function QT:GetHoveredTrackerQuestID()
 	if self:IsWorkBlocked("foreign_frame_mutation") then
 		return nil
 	end
-	local ok, foci, modules = pcall(self.GetQuestFocusHoverSources, self)
+	local ok, foci, modules, worldFrame = pcall(self.GetQuestFocusHoverSources, self)
 	if not ok or not self:CanAccessTable(foci) or not self:CanAccessTable(modules) then
 		return nil
 	end
@@ -114,10 +172,14 @@ function QT:GetHoveredTrackerQuestID()
 		local id, block, native, ownsHover = self:GetGamepadTrackerQuestHover(modules)
 		if ownsHover then return id, block, native end
 	end
+	local hovered
 	for i = 1, math.min(#foci, 8) do
-		local id, block, native = self:ResolveQuestTrackerHoverFrame(foci[i], modules)
-		if id then return id, block, native end
+		local id, block, native, excluded = self:ResolveQuestTrackerHoverFrame(foci[i], modules)
+		if excluded then return end
+		if id and not hovered then hovered = { id, block, native } end
 	end
+	if hovered then return unpack(hovered) end
+	return self:FindQuestTrackerBlockAtCursor(foci, modules, worldFrame)
 end
 
 function QT:IsQuestTrackerHiddenWhileSolo()
@@ -129,13 +191,13 @@ function QT:IsQuestTrackerHiddenWhileSolo()
 end
 
 function QT:UpdateQuestFocusWindow()
+	self:RestoreQuestFocusTooltip()
 	if not self.isEnabled or self.isLoggingOut then
 		self:ResetQuestFocusWindow()
 		return
 	end
 	if self:IsWorkBlocked("foreign_frame_mutation") or self:IsWorkBlocked("quest_snapshot_refresh") then
 		local state = rawget(self, "questFocusState")
-		if state then state.nativeTooltipAnchor = nil end
 		if self:GetQuestTrackerMode() == "hidden" or self:IsQuestTrackerHiddenWhileSolo()
 			or (state and (state.profile ~= self.db.profile or state.mode ~= self:GetQuestTrackerMode())) then
 			self:ResetQuestFocusWindow()
@@ -154,7 +216,7 @@ function QT:UpdateQuestFocusWindow()
 			end
 		end
 		if state and state.dirty then
-			self:RenderQuestFocusWindow(state, true)
+			self:PresentQuestFocusWindow(state, true)
 		end
 		return
 	end
@@ -168,19 +230,21 @@ function QT:UpdateQuestFocusWindow()
 	end
 	local names, own = self:GetQuestFocusMembers()
 	local id, hoverBlock, hoverNative
-	if mode == "hover" or mode == "both" then id, hoverBlock, hoverNative = self:GetHoveredTrackerQuestID() end
+	if not editing and (mode == "hover" or mode == "both") then id, hoverBlock, hoverNative = self:GetHoveredTrackerQuestID() end
 	local hoverID = id
 	if not id and (mode == "focus" or mode == "both") then
 		id = own and self:NormalizeQuestID(self:GetPartyQuestFocusID(own))
 	end
 	if not id and not editing then
-		self:ResetQuestFocusWindow()
+		self:ResetQuestFocusWindow(false, true)
+		self:FadeQuestFocusWindow()
 		return
 	end
 	local roster = table.concat(names, "\n")
 	local state = rawget(self, "questFocusState")
 	if not state or state.id ~= id or state.roster ~= roster or state.profile ~= self.db.profile or state.mode ~= mode then
-		self:ResetQuestFocusWindow(editing and state and state.profile == self.db.profile)
+		self:ResetQuestFocusWindow(editing and state and state.profile == self.db.profile,
+			state and state.profile == self.db.profile and state.mode == mode or not state)
 		state = { id = id, mode = mode, roster = roster, profile = self.db.profile, members = {}, localDirty = true, dirty = true }
 		self.questFocusState = state
 		for _, name in ipairs(names) do
@@ -233,11 +297,9 @@ function QT:UpdateQuestFocusWindow()
 	if state.editing ~= editing then
 		state.editing, state.dirty = editing, true
 	end
+	if state.hoverID ~= hoverID then state.dirty = true end
 	state.hoverID, state.hoverBlock, state.hoverNative = hoverID, hoverBlock, hoverNative
-	if state.dirty or state.restrictedPresentation then
-		self:RenderQuestFocusWindow(state)
-	end
-	self:UpdateQuestTrackerTooltipAnchor(rawget(self, "questFocusWindow"), state)
+	self:PresentQuestFocusWindow(state)
 end
 
 function QT:GetQuestTrackerAnchorFrame()
@@ -348,9 +410,8 @@ function QT:CreateQuestFocusWindow()
 	local frame = self:CreateOwnedUIFrame(self.CreateOwnedWindowFrame, "Frame", self:GetOwnedUIParent())
 	frame:Hide()
 	frame:SetSize(340, 600)
-	-- This is a HUD, not a tooltip: character/bag windows and their tooltips
-	-- must cover it. Quest-hover docking avoids overlap through placement,
-	-- without raising the tracker above unrelated native UI.
+	-- The saved HUD anchor stays on this frame. Its noninteractive panel can
+	-- travel to the pointer without changing the saved position.
 	frame:SetFrameStrata("LOW")
 	frame:SetFrameLevel(10)
 	frame:SetClampedToScreen(true)
@@ -393,7 +454,7 @@ function QT:CreateQuestFocusWindow()
 	frame.viewport:SetScript("OnSizeChanged", function()
 		self:QueueQuestFocusRefresh()
 	end)
-	frame.viewport:EnableMouseWheel(true)
+	frame.viewport:EnableMouseWheel(false)
 	frame.viewport:SetScript("OnMouseWheel", function(_, delta)
 		Scroll(frame.offset - delta * 30)
 	end)
@@ -569,9 +630,11 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	frame.heading:SetShadowColor(0, 0, 0, brightText and 1 or 0)
 	frame.heading:SetShadowOffset(1, -1)
 	local top = math.max(18, math.min(36, frame.heading:GetStringHeight())) + 22
+	local bottom = theme.artwork and not theme.dark and 28 or 12
 	frame.viewport:SetPoint("TOPLEFT", frame.panel, "TOPLEFT", 12, -top)
 	if not restricted then
 		frame.bar:SetPoint("TOPRIGHT", frame.panel, "TOPRIGHT", -6, -top)
+		frame.bar:SetPoint("BOTTOMRIGHT", frame.panel, "BOTTOMRIGHT", -6, bottom)
 	end
 	local rows = self:BuildQuestFocusRows(state)
 	-- Keep native frame construction outside restricted updates. Existing rows
@@ -624,12 +687,12 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			style.LayoutDetailsPanel(row, width, true, member, last, false, theme.dark, true, opacity, true)
 			local r, g, b = self:GetWindowClassColor(data.classFile)
 			-- Class fill stays readable independently of the main background slider.
-			style.ColorPanel(row.background, r, g, b, 0.25)
+			style.ColorPanel(row.background, r, g, b, 0.08)
 			style.ShowPanel(row.hover, false)
 			row.accent:Hide()
 			style.LayoutProgressBar(row, data, theme.dark, inset, padding + textHeight + 3, width - inset - 10)
 			if member and data.classFile then
-				row.title:SetTextColor(self:GetWindowClassColor(data.classFile, brightText and 1 or 0.32))
+				row.title:SetTextColor(self:GetWindowClassTextColor(data.classFile, brightText))
 			else
 				row.title:SetTextColor(unpack(brightText and { 0.93, 0.92, 0.88 } or theme.body))
 			end
@@ -643,17 +706,17 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	-- Measure at the full inner width first. Only overflowing content needs a
 	-- scrollbar gutter; remeasure wrapped text and bars at that narrower width.
 	local width = math.max(100, frame:GetWidth() - 24)
-	local extent = math.max(1, frame:GetHeight() - top - 12)
+	local extent = math.max(1, frame:GetHeight() - top - bottom)
 	local y = LayoutRows(width)
 	local gutter = y > extent and 12 or 0
 	if gutter > 0 then
 		y = LayoutRows(width - gutter)
 	end
 	local editing = state.editing and not restricted
-	local height = editing and frame:GetHeight() or math.min(frame:GetHeight(), top + 12 + math.max(1, y))
+	local height = editing and frame:GetHeight() or math.min(frame:GetHeight(), top + bottom + math.max(1, y))
 	frame.panel:SetSize(frame:GetWidth(), height)
-	extent = math.max(1, height - top - 12)
-	frame.viewport:SetPoint("BOTTOMRIGHT", frame.panel, "BOTTOMRIGHT", -12 - gutter, 12)
+	extent = math.max(1, height - top - bottom)
+	frame.viewport:SetPoint("BOTTOMRIGHT", frame.panel, "BOTTOMRIGHT", -12 - gutter, bottom)
 	for i = #rows + 1, #frame.rows do
 		frame.rows[i]:Hide()
 	end
@@ -669,6 +732,8 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	end
 	self:RefreshQuestFocusSelection(frame, editing)
 	frame:EnableMouse(editing)
+	frame.viewport:EnableMouseWheel(not state.hoverID)
+	if state.hoverID then frame.bar:Hide() end
 	frame.grip[editing and not self:IsQuestTrackerSnapped() and "Show" or "Hide"](frame.grip)
 	if not restricted then
 		frame:Show()
@@ -676,4 +741,5 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	elseif frame.editControls then
 		self:HideOwnedUI(frame.editControls)
 	end
+	return true
 end

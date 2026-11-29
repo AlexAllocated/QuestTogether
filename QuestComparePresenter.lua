@@ -51,6 +51,8 @@ local serviceMethods = {
 	"ApplyWindowThemeBackground",
 	"CreateWindowThemeBackground",
 	"GetWindowClassColor",
+	"GetWindowClassTextColor",
+	"GetWindowTextColor",
 	"GetWindowController",
 	"HasPendingPartyQuestProgress",
 	"HideOwnedUI",

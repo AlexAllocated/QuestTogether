@@ -3186,9 +3186,9 @@ QuestTogether:RegisterTest(
 		end
 		a:OpenPartyQuestComparePreview()
 		local preview, frame = a.partyQuestComparePreview, a.partyQuestComparePreview.partyQuestCompareWindow
-		Equal(frame.headers[1].textColor[1], 245 / 255 * 0.48)
-		Equal(frame.headers[2].textColor[1], 63 / 255 * 0.48)
-		Equal(frame.headers[3].textColor[1], 199 / 255 * 0.48)
+		Equal(frame.headers[1].textColor[1], (a:GetWindowClassTextColor("PALADIN")))
+		Equal(frame.headers[2].textColor[1], (a:GetWindowClassTextColor("MAGE")))
+		Equal(frame.headers[3].textColor[1], (a:GetWindowClassTextColor("WARRIOR")))
 		for i = 1, 3 do
 			local shade = frame.rows[1].cellShades[i]
 			Equal(frame.focusButtons[i].points[1][2], shade.points[1][2])
@@ -3204,7 +3204,7 @@ QuestTogether:RegisterTest(
 		Equal(objective.progressFill.width / objective.progressTrack.width, 0.25)
 		assert(not objective.cellShades[1]:IsShown())
 		assert(not objective.accent:IsShown() and not frame.rows[2].accent:IsShown())
-		Equal(frame.rows[2].title.textColor[1], 245 / 255 * 0.32)
+		Equal(frame.rows[2].title.textColor[1], (a:GetWindowClassTextColor("PALADIN")))
 		assert(frame.rows[1].accent:IsShown()) -- Selected parent remains identifiable.
 		assert(frame.rows[2].panelEdges[3]:IsShown()) -- Inset begins below the parent.
 		assert(frame.rows[2].panelCorners[1]:IsShown() and frame.rows[2].panelCorners[2]:IsShown())
@@ -3233,7 +3233,7 @@ QuestTogether:RegisterTest(
 		for _, part in ipairs(frame.rows[2].background.panelParts or {}) do
 			assert(not part:IsShown())
 		end
-		Equal(objective.title.textColor[1], 0.18)
+		Equal(objective.title.textColor[1], a:GetScrollWindowTheme().body[1])
 		Equal(#a.wire, 0)
 	end,
 	{ offline = true }

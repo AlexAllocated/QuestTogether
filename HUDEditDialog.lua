@@ -8,11 +8,9 @@ local SETTING_HELP = {
 	WidthSlider = { L("Width"), L("Set the width of the Party Objective Tracker. Longer text wraps to fit; this does not resize Blizzard's tracker.") },
 	HeightSlider = { L("Max height"), L("Limit the Party Objective Tracker height. Longer objective lists scroll within it instead of growing beyond this height.") },
 	OpacitySlider = { L("Background opacity"), L("Adjust the Party Objective Tracker background from transparent to opaque. Quest text and player indicators keep their normal visibility.") },
-	ModeDropdown = { L("Display"), L("Choose whether the Party Objective Tracker shows your focused quest, the quest you hover, or both. In Focus and Hover, hovering temporarily overrides focus.") },
+	ModeDropdown = { L("Display"), L("Choose a fixed panel for your focused quest, a replacement for Blizzard's quest tooltip beside the hovered tracker block, or both. Hover anywhere over a quest's title or objectives, excluding its focus and item buttons. Focus and Hover returns the panel to your focus position when you leave; hover-only panels fade away after a short delay.") },
 	HideSoloCheckbox = { L("Hide when not in a party"), L("Hide the Party Objective Tracker while solo. Its placement preview remains visible in HUD Edit Mode.") },
-	SnapCheckbox = { L("Snap to Blizzard's Objective Tracker"), L("Attach the Party Objective Tracker to Blizzard's quest tracker and position it around hovered quest tooltips. Turn this off to place QT's tracker freely.") },
-	TooltipPlacementDropdown = { L("Tooltip placement"), L("Choose whether Party Objective Tracker appears above, below, or beside Blizzard's quest tooltip when snapping is enabled. QT uses another side if the chosen placement would go off-screen.") },
-	HideTooltipCheckbox = { L("Hide Blizzard quest tooltip"), L("Hide Blizzard's quest tooltip while Party Objective Tracker shows the hovered quest.") },
+	SnapCheckbox = { L("Snap to Blizzard's Objective Tracker"), L("Snap the focused quest panel beside Blizzard's objective tracker. Turn this off to position it freely in HUD Edit Mode. Hovered quests always appear beside their tracker block; snapping only applies to Focused Quest and Focus and Hover.") },
 }
 
 function QuestTogether:EnsureHUDEditSelection(hostFrame, label)

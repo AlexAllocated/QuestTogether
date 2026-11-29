@@ -1242,7 +1242,6 @@ function QuestTogether:RefreshTrackerSettingsWindow()
 	RefreshCheckboxOptions(ui, self)
 	if self.questFocusOpacitySlider then self.questFocusOpacitySlider:RefreshValue() end
 	if self.questTrackerModeDropdown then RefreshDropdownControl(self.questTrackerModeDropdown, self:GetQuestTrackerModeLabel()) end
-	if self.questTrackerTooltipPlacementDropdown then RefreshDropdownControl(self.questTrackerTooltipPlacementDropdown, self:GetQuestTrackerTooltipPlacementLabel()) end
 	ui:Layout()
 end
 
@@ -2240,7 +2239,7 @@ function QuestTogether:InitializeTrackerSettingsWindow(parentCategory)
 	ui:Check("showTrackerFocusIndicators")
 	ui:Text(L("Party Objective Tracker"), true)
 	self.questTrackerModeDropdown = CreateDropdown(content, L("Display"),
-		L("Choose whether the Party Objective Tracker shows your focused quest, the quest you hover, or both. In Focus and Hover, hovering temporarily overrides focus."),
+		L("Choose a fixed panel for your focused quest, a replacement for Blizzard's quest tooltip beside the hovered tracker block, or both. Hover anywhere over a quest's title or objectives, excluding its focus and item buttons. Focus and Hover returns the panel to your focus position when you leave; hover-only panels fade away after a short delay."),
 		16, 0, 240, function(dropdown)
 			for _, option in ipairs(self:GetQuestTrackerModeOptions()) do
 				local value = option.value
@@ -2251,25 +2250,11 @@ function QuestTogether:InitializeTrackerSettingsWindow(parentCategory)
 				}
 			end
 		end)
-	self.questTrackerTooltipPlacementDropdown = CreateDropdown(content, L("Tooltip placement"),
-		L("Choose whether Party Objective Tracker appears above, below, or beside Blizzard's quest tooltip when snapping is enabled. QT uses another side if the chosen placement would go off-screen."),
-		16, 0, 240, function(dropdown)
-			for _, option in ipairs(self:GetQuestTrackerTooltipPlacementOptions()) do
-				local value = option.value
-				dropdown.entries[#dropdown.entries + 1] = {
-					text = option.text,
-					checked = function() return self:GetQuestTrackerTooltipPlacement() == value end,
-					func = function() self:ApplyOptionsDropdownSelection("questTrackerTooltipPlacement", value) end,
-				}
-			end
-		end)
 	self.questFocusOpacitySlider = self:CreateQuestFocusSlider(content, L("Background opacity"), 16, 0, 0, 100, 5,
 		function() return self:GetQuestFocusOpacity() end, function(value) self:SetOption("questFocusOpacity", value) end, true,
 		L("Adjust the Party Objective Tracker background from transparent to opaque. Quest text and player indicators keep their normal visibility."))
 	ui:Add(self.questTrackerModeDropdown, "dropdown")
-	ui:Add(self.questTrackerTooltipPlacementDropdown, "dropdown")
 	ui:Check("questTrackerHideSolo")
-	ui:Check("questTrackerHideBlizzardTooltip")
 	ui:Add(self.questFocusOpacitySlider, "slider", 24)
 	ui:Action("edit", L("Open HUD Edit Mode"), L("Open the tracker placement preview to move or resize it, adjust its background, or snap it to Blizzard's objective tracker."), function() self:OpenHudEditMode() end)
 	self.trackerSettingsFrame, self.trackerSettingsControls = frame, ui

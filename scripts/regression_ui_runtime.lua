@@ -907,7 +907,7 @@ QT:RegisterTest("DialogueUI theme follows external light and dark without changi
 	id = 1
 	a:ApplyScrollDialogTheme(dialog)
 	assert(dialog.dialogueUIBackground[1].texture:find("Theme_Brown", 1, true))
-	assert(dialog.title.textColor[1] == 0.19)
+	assert(dialog.title.textColor[1] == a:GetScrollWindowTheme().heading[1])
 	id = nil
 	a:ApplyScrollDialogTheme(dialog)
 	assert(dialog.scrollPieces[1]:IsShown() and not dialog.dialogueUIBackground[1]:IsShown())
@@ -993,6 +993,41 @@ QT:RegisterTest("DialogueUI dialogue parchment preserves atlas sections and fits
 	a.options.useDialogueUITheme = false
 	a:ApplyWindowThemeBackground(frame, {original}, a:GetScrollWindowTheme())
 	assert(original:IsShown() and not pieces[1]:IsShown() and pieces == frame.dialogueUIBackground)
+end)
+
+
+
+QT:RegisterTest("theme text keeps contrast across parchment charcoal and semantic colors", function()
+	local a = Fixture()
+	local function Luminance(rgb)
+		local function Linear(v) return v <= .04045 and v / 12.92 or ((v + .055) / 1.055) ^ 2.4 end
+		return .2126 * Linear(rgb[1]) + .7152 * Linear(rgb[2]) + .0722 * Linear(rgb[3])
+	end
+	local function Check(rgb, dark)
+		local text = Luminance(rgb)
+		-- Conservative reference surfaces include row tint/selection, not just
+		-- the bare parchment. Transparency over the game world is not bounded.
+		local contrast = dark and (text + .05) / (.08 + .05) or (.29 + .05) / (text + .05)
+		assert(contrast >= 4.5, "theme text contrast: " .. contrast)
+	end
+	local colors = { {1, 0, 0}, {1, .5, 0}, {1, 1, 0}, {0, 1, 0}, {.5, .5, .5},
+		{.25, .78, .92}, {.96, .55, .73}, {.22, .44, .87}, {1, 1, 1}, {0, 0, 0} }
+	for mode = 1, 4 do
+		a.options.useDialogueUITheme = mode > 2
+		a.options.lightMode = mode == 1
+		a.API.GetDialogueUITheme = function() return mode - 2 end
+		local theme = a:GetScrollWindowTheme()
+		for _, role in ipairs({ "heading", "body", "muted", "unreached" }) do Check(theme[role], theme.dark) end
+		for _, rgb in pairs(theme.status) do Check(rgb, theme.dark) end
+		for _, rgb in ipairs(colors) do
+			Check({ a:GetWindowTextColor(unpack(rgb)) }, theme.dark)
+		end
+		-- Controls with native dark artwork are not part of the parchment palette.
+		local dialog = a:CreateScrollDialog(660, 310, "Sample")
+		local button = a:CreateOwnedDropdownButton(dialog, "settings", true)
+		button:SetEnabled(true)
+		assert(button.Text.textColor[1] == 1)
+	end
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_ui_runtime.lua")

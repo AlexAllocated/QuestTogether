@@ -138,6 +138,7 @@ PartyNavigation.lua
 PartyFocusIndicators.lua
 QuestFocusWindow.lua
 QuestFocusTooltip.lua
+QuestFocusPresentation.lua
 GamepadTracker.lua
 QuestFocusEditMode.lua
 QuestComparePreview.lua

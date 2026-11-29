@@ -9,27 +9,84 @@ local DARK = {
 	tint = { 0.14, 0.17, 0.21 },
 	heading = { 1, 0.85, 0.55 },
 	body = { 0.93, 0.92, 0.88 },
-	muted = { 0.88, 0.85, 0.76 },
+	muted = { 0.80, 0.80, 0.77 },
 }
 local LIGHT = {
 	dark = false,
 	texture = TEXTURE,
 	tint = { 1, 1, 1 },
-	heading = { 0.22, 0.13, 0.06 },
-	body = { 0.23, 0.17, 0.10 },
-	muted = { 0.27, 0.19, 0.10 },
+	heading = { 0.18, 0.10, 0.04 },
+	body = { 0.19, 0.14, 0.08 },
+	muted = { 0.25, 0.22, 0.18 },
 }
 
 local DIALOGUE_LIGHT = {
 	dark = false, texture = TEXTURE, tint = { 1, 1, 1 },
 	artwork = "Interface\\AddOns\\DialogueUI\\Art\\Theme_Brown\\Parchment.png",
-	heading = { 0.19, 0.17, 0.13 }, body = { 0.19, 0.17, 0.13 }, muted = { 0.50, 0.36, 0.24 },
+	heading = { 0.13, 0.10, 0.06 }, body = { 0.16, 0.13, 0.09 }, muted = { 0.25, 0.22, 0.18 },
 }
 local DIALOGUE_DARK = {
 	dark = true, texture = TEXTURE, tint = { 0.14, 0.17, 0.21 },
 	artwork = "Interface\\AddOns\\DialogueUI\\Art\\Theme_Dark\\Parchment.png",
-	heading = { 0.9, 0.9, 0.9 }, body = { 0.7, 0.7, 0.7 }, muted = { 0.5, 0.5, 0.5 },
+	heading = { 0.96, 0.96, 0.96 }, body = { 0.90, 0.90, 0.90 }, muted = { 0.78, 0.78, 0.78 },
 }
+
+-- Text uses bounded relative luminance instead of a fixed RGB multiplier:
+-- the same multiplier leaves blue too dark on charcoal and yellow too pale
+-- on parchment. Keep hue while lifting dark text or deepening light text.
+-- Reference surfaces include tinted rows (dark <= .08, light >= .29).
+local function Linear(value)
+	return value <= 0.04045 and value / 12.92 or ((value + 0.055) / 1.055) ^ 2.4
+end
+local function SRGB(value)
+	return value <= 0.0031308 and value * 12.92 or 1.055 * value ^ (1 / 2.4) - 0.055
+end
+local function TextColor(r, g, b, dark)
+	local red, green, blue = Linear(r), Linear(g), Linear(b)
+	local luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
+	if dark and luminance < 0.55 then
+		local mix = (0.55 - luminance) / (1 - luminance)
+		return SRGB(red + (1 - red) * mix), SRGB(green + (1 - green) * mix), SRGB(blue + (1 - blue) * mix)
+	elseif not dark and luminance > 0.025 then
+		local scale = 0.025 / luminance
+		return SRGB(red * scale), SRGB(green * scale), SRGB(blue * scale)
+	end
+	return r, g, b
+end
+local function Palette(dark)
+	local source = dark and {
+		Have = { .90, .90, .88 }, Completed = { .40, .90, .48 },
+		Ready = { .40, .90, .48 }, Missing = { 1, .68, .30 },
+		Unavailable = { 1, .55, .55 }, Unknown = { .78, .79, .81 },
+	} or {
+		Have = { .20, .15, .09 }, Completed = { .06, .28, .12 },
+		Ready = { .06, .28, .12 }, Missing = { .40, .19, .02 },
+		Unavailable = { .48, .10, .13 }, Unknown = { .25, .22, .18 },
+	}
+	for key, rgb in pairs(source) do source[key] = { TextColor(rgb[1], rgb[2], rgb[3], dark) } end
+	source.Absent, source.Loading = source.Unknown, source.Unknown
+	return source
+end
+local lightStatus, darkStatus = Palette(false), Palette(true)
+for _, theme in ipairs({ LIGHT, DARK, DIALOGUE_LIGHT, DIALOGUE_DARK }) do
+	for _, role in ipairs({ "heading", "body", "muted" }) do
+		local rgb = theme[role]
+		theme[role] = { TextColor(rgb[1], rgb[2], rgb[3], theme.dark) }
+	end
+	theme.status = theme.dark and darkStatus or lightStatus
+	theme.unreached = { TextColor(.5, .5, .5, theme.dark) }
+	theme.connector = theme.dark and { .78, .66, .43 } or { .32, .21, .08 }
+end
+
+function QuestTogether:GetWindowTextColor(r, g, b, dark)
+	if dark == nil then dark = self:GetScrollWindowTheme().dark end
+	return TextColor(r, g, b, dark)
+end
+
+function QuestTogether:GetWindowClassTextColor(classFile, dark)
+	local r, g, b = self:GetWindowClassColor(classFile, 1)
+	return self:GetWindowTextColor(r, g, b, dark)
+end
 
 function QuestTogether:GetScrollWindowTheme()
 	if self:GetOption("useDialogueUITheme") then
@@ -368,7 +425,10 @@ function QuestTogether:ApplyScrollDialogTheme(frame)
 		if self.LibChev.CanMutateOwnedRegion(piece) then piece:SetVertexColor(unpack(theme.tint)) end
 	end
 	for _, item in ipairs(frame.themeLabels or {}) do
-		if self.LibChev.CanMutateOwnedRegion(item.region) then item.region:SetTextColor(unpack(theme[item.role])) end
+		if self.LibChev.CanMutateOwnedRegion(item.region) then
+			item.region:SetTextColor(unpack(theme[item.role]))
+			item.region:SetShadowColor(0, 0, 0, theme.dark and 0.75 or 0)
+		end
 	end
 	if frame.memberPanel and self.LibChev.CanMutateOwnedRegion(frame.memberPanel) then
 		frame.memberPanel:SetColorTexture(0, 0, 0, theme.dark and 0.22 or 0.08)
@@ -517,7 +577,7 @@ function QuestTogether:ColorRoundedWindowBackground(pieces, color, alpha)
 	end
 end
 
--- Class accents/text use the same contrast in every themed QT window.
+-- Decorative class accents retain their native tint. Text has its own contrast treatment.
 function QuestTogether:GetWindowClassColor(classFile, lightBrightness)
 	local code = self:GetClassColorCode(classFile)
 	local brightness = self:GetScrollWindowTheme().dark and 1 or lightBrightness or 0.48
