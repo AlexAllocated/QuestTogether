@@ -711,28 +711,58 @@ assert(broker.reload:IsShown())
 QuestTogether.dataBrokerReloadRequired = reloadRequired
 QuestTogether:RefreshDataBrokerWindow()
 print("Organized feature settings reflect defaults and custom profiles without changing settings")
+-- The native adapter must not treat disabled-addon SavedVariables as a theme.
+local savedAddons, savedDB = C_AddOns, DialogueUI_DB
+local loaded = false
+C_AddOns = { IsAddOnLoaded = function(name) assert(name == "DialogueUI"); return loaded end }
+DialogueUI_DB = { Theme = 2 }
+local readTheme = QuestTogether.NativeAdapters.ui.GetDialogueUITheme
+assert(readTheme() == nil)
+loaded = true
+assert(readTheme() == 2)
+DialogueUI_DB.Theme = 1; assert(readTheme() == 1)
+DialogueUI_DB.FrameSize = 3
+local _, parchmentScale = readTheme()
+assert(math.abs(parchmentScale - 546.13 / 1024 * 1.25) < 0.00001)
+DialogueUI_DB.MobileDeviceMode = true
+_, parchmentScale = readTheme()
+assert(math.abs(parchmentScale - 546.13 / 1024 * 1.4) < 0.00001)
+DialogueUI_DB.FrameSize, DialogueUI_DB.MobileDeviceMode = nil, nil
+DialogueUI_DB.Theme = 9; assert(readTheme() == nil)
+DialogueUI_DB = nil; assert(readTheme() == nil)
+DialogueUI_DB = setmetatable({}, { __index = function() error("unreadable settings") end })
+assert(readTheme() == nil)
+C_AddOns.IsAddOnLoaded = function() error("unavailable addon status") end
+assert(readTheme() == nil)
+C_AddOns, DialogueUI_DB = savedAddons, savedDB
 local theme = assert(appearance.themeDropdown)
 assert(home.lightMode == nil, "the old Light mode checkbox must not remain beside the dropdown")
 assert(theme.template == "SettingsDropdownWithButtonsTemplate" and theme.title.text == "Theme")
 assert(theme.Dropdown.menuAnchor[1] == "TOPRIGHT" and theme.Dropdown.menuAnchor[3] == "BOTTOMRIGHT")
-assert(#theme.Dropdown.menu == 2 and theme.Dropdown.menu[1].text == "Dark" and theme.Dropdown.menu[2].text == "Light")
+assert(#theme.Dropdown.menu == 3 and theme.Dropdown.menu[1].text == "QT Dark" and theme.Dropdown.menu[2].text == "QT Light")
+local noticeCount, showNotice = 0, QuestTogether.ShowDialogueUIThemeNotice
+QuestTogether.ShowDialogueUIThemeNotice = function() noticeCount = noticeCount + 1 end
+theme.Dropdown.menu[3].func()
+assert(noticeCount == 1 and QuestTogether:GetWindowThemeChoice() == "qt_dark")
+assert(theme.Dropdown.text == "QT Dark" and not appearance.dialogueUIHint:IsShown())
+QuestTogether.ShowDialogueUIThemeNotice = showNotice
 local themesRefreshed, refreshThemes = 0, QuestTogether.RefreshWindowThemes
 QuestTogether.RefreshWindowThemes = function() themesRefreshed = themesRefreshed + 1 end
 assert(QuestTogether:SetOption("lightMode", "true") == false, "theme preference requires a boolean")
 assert(QuestTogether:GetOption("lightMode") == false and themesRefreshed == 0,
 	"invalid theme values must not change the preference or refresh windows")
-local themeWrites, setOption = 0, QuestTogether.SetOption
-QuestTogether.SetOption = function(self, key, value)
-	if key == "lightMode" then themeWrites = themeWrites + 1 end
-	return setOption(self, key, value)
+local themeWrites, setOptions = 0, QuestTogether.SetOptions
+QuestTogether.SetOptions = function(self, values, key)
+	if values.lightMode ~= nil then themeWrites = themeWrites + 1 end
+	return setOptions(self, values, key)
 end
 theme.Dropdown.menu[2].func()
-assert(QuestTogether:GetOption("lightMode") == true and theme.Dropdown.text == "Light")
-assert(theme.Dropdown.menu[2].selected() and not theme.IncrementButton:IsEnabled())
+assert(QuestTogether:GetOption("lightMode") == true and theme.Dropdown.text == "QT Light")
+assert(theme.Dropdown.menu[2].selected() and theme.IncrementButton:IsEnabled())
 assert(themeWrites == 1 and themesRefreshed > 0)
 local firstRefreshes = themesRefreshed
 theme.DecrementButton.scripts.OnClick()
-assert(QuestTogether:GetOption("lightMode") == false and theme.Dropdown.text == "Dark")
+assert(QuestTogether:GetOption("lightMode") == false and theme.Dropdown.text == "QT Dark")
 assert(theme.Dropdown.menu[1].selected() and not theme.DecrementButton:IsEnabled())
 assert(themeWrites == 2 and themesRefreshed > firstRefreshes, "each selection must save once and apply theme effects")
 QuestTogether.RefreshWindowThemes = refreshThemes
@@ -740,9 +770,9 @@ QuestTogether.db.profile = QuestTogether:DeepCopy(QuestTogether.DEFAULTS.profile
 QuestTogether.db.profile.lightMode = true
 local writesBeforeRefresh = themeWrites
 QuestTogether.accessibilityFrame.scripts.OnShow()
-assert(theme.Dropdown.text == "Light" and theme.Dropdown.menu[2].selected())
+assert(theme.Dropdown.text == "QT Light" and theme.Dropdown.menu[2].selected())
 assert(themeWrites == writesBeforeRefresh, "profile refresh must not write the theme selection back")
-QuestTogether.SetOption = setOption
+QuestTogether.SetOptions = setOptions
 local wasEnabled = QuestTogether.isEnabled
 QuestTogether.isEnabled = not wasEnabled
 QuestTogether.optionsFrame.scripts.OnUpdate(QuestTogether.optionsFrame, 1)
@@ -1425,6 +1455,9 @@ for _, control in ipairs(checkboxes) do
 		assert(QuestTogether:GetOption(control.qtOptionKey) == value and control:GetChecked() == value)
 	end
 end
+local savedThemeAdapter = QuestTogether.API.GetDialogueUITheme
+QuestTogether.API.GetDialogueUITheme = function() return 1 end
+QuestTogether:RefreshAccessibilityWindow()
 for _, control in ipairs(menus) do
 	for index = 1, #control.Dropdown.menu do
 		local entry = control.Dropdown.menu[index]
@@ -1433,6 +1466,7 @@ for _, control in ipairs(menus) do
 			"dropdown value mismatch: " .. control.title.text .. " / " .. entry.text .. " actual=" .. tostring(control.Dropdown.text) .. " restricted=" .. tostring(QuestTogether:IsRuntimeRestricted()))
 	end
 end
+QuestTogether.API.GetDialogueUITheme = savedThemeAdapter
 for _, control in ipairs(sliders) do
 	local inner = control.Slider
 	for _, value in ipairs({ inner.minimum, inner.maximum }) do

@@ -146,6 +146,7 @@ function QuestTogether:CreatePartyQuestComparePreview()
 	-- quest setter cross the preview boundary; party traffic and saves stay private.
 	local preview = self:NewPartyQuestPresenter({
 		API = {
+			GetDialogueUITheme = function() return owner.API.GetDialogueUITheme() end,
 			GetTime = function() return owner:GetPartyQuestCompareTime() end,
 			IsPartyQuestKeyboardInputBlocked = function(frame)
 				return not owner.API.IsPartyQuestKeyboardInputBlocked or owner.API.IsPartyQuestKeyboardInputBlocked(frame)
@@ -525,7 +526,7 @@ function QuestTogether:CreatePartyQuestComparePreview()
 		return owner:IsWorkBlocked(kind)
 	end
 	function preview:GetOption(key)
-		if key == "lightMode" or key == "reduceMotion" or key == "windowScale" then
+		if key == "lightMode" or key == "useDialogueUITheme" or key == "reduceMotion" or key == "windowScale" then
 			return owner:GetOption(key)
 		end
 		return self.options[key]
@@ -770,6 +771,7 @@ function QuestTogether:OpenPartyQuestComparePreview(mode)
 	end
 	frame.title:SetText(chainPreview and L("Party Quest Log — Chain Preview") or L("Party Quest Log — Debug Preview"))
 	preview:RefreshPartyQuestCompare()
+	preview:RenderPartyQuestCompare()
 	frame:Show()
 	return true
 end

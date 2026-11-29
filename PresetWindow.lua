@@ -114,7 +114,7 @@ function QT:OpenPresetWindow()
 		frame.close:SetPoint("TOPRIGHT", -16, -7); frame.close:SetSize(26, 26)
 		frame.close:SetScript("OnClick", function() self:ClosePresetWindow() end)
 		frame.apply = self:CreateOwnedUIFrame(self.CreateOwnedWindowFrame, "Button", frame, "UIPanelButtonTemplate")
-		frame.apply:SetPoint("BOTTOMRIGHT", -frame.contentInset, frame.contentBottom - 28)
+		frame.apply:SetPoint("BOTTOMRIGHT", -frame.contentInset, frame.contentBottom)
 		frame.apply:SetSize(240, 28)
 		self:AttachSettingsTooltip(frame.apply, L("Apply preset"),
 			L("Apply the selected feature settings to your current profile. Layouts, bindings and personal data are kept. The checkbox above controls the default for future characters."))
@@ -155,7 +155,7 @@ function QT:OpenPresetWindow()
 		end
 		frame.LayoutManagedWindow = function()
 			if not self:CanMutateOwnedUI(frame) then return end
-			local hintBottom = frame.contentBottom + 12
+			local hintBottom = frame.contentBottom + frame.apply:GetHeight() + 12
 			frame.hint:ClearAllPoints(); frame.hint:SetPoint("BOTTOMLEFT", frame.contentInset, hintBottom)
 			local futureBottom = hintBottom + frame.hint:GetStringHeight() + 10
 			frame.future:ClearAllPoints(); frame.future:SetPoint("BOTTOMLEFT", frame.contentInset, futureBottom)

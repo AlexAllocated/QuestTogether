@@ -10,7 +10,7 @@ function QT:GetGamepadLauncherAnchor()
     return self.gamepadLauncherAnchor
 end
 function QT:ConfigureStandardGamepadWindow(frame, role, close, initial, scroll)
-	self:GuardGamepadWindowActions(frame, {frame.close, frame.Close, frame.cancel, frame.save, frame.delete,
+	self:GuardGamepadWindowActions(frame, {frame.close, frame.Close, frame.copy, frame.cancel, frame.save, frame.delete,
         frame.activate, frame.discord, frame.clear, frame.SaveButton, frame.RevertButton, frame.ResetButton})
     if self:IsNativeGamepadMode() then
         for _, control in pairs({frame.dragHandle, frame.resizeGrip, frame.Drag, frame.Resize, frame.DragHandle}) do

@@ -193,6 +193,8 @@ function QuestTogether:OpenPartyQuestCompare(preferredName)
 	if not self:RefreshPartyQuestCompare(preferredName, nil, true) then
 		return false
 	end
+	-- Paint the current session before showing the window; later updates stay coalesced.
+	self:RenderPartyQuestCompare()
 	self.partyQuestCompareWindow:Show()
 	if self.RequestPartyQuestGamepadFocus then self:RequestPartyQuestGamepadFocus(self.partyQuestCompareWindow) end
 	self:RequestPartyQuestKeyboardFocus(self.partyQuestCompareWindow)
@@ -223,6 +225,8 @@ function QuestTogether:OpenPlayerQuestCompare(name)
 	if not self:RefreshPartyQuestCompare(nil, targetName, true) then
 		return false
 	end
+	-- Paint the current session before showing the window; later updates stay coalesced.
+	self:RenderPartyQuestCompare()
 	self.partyQuestCompareWindow:Show()
 	if self.RequestPartyQuestGamepadFocus then self:RequestPartyQuestGamepadFocus(self.partyQuestCompareWindow) end
 	self:RequestPartyQuestKeyboardFocus(self.partyQuestCompareWindow)

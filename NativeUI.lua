@@ -4,6 +4,7 @@ local Access = QuestTogether.NativeAccess
 local CanAccessForeignValue, CanAccessForeignTable = Access.Value, Access.Table
 local SafeText = Access.Text
 local tostring = SafeText
+local DIALOGUE_UI_FRAME_SCALES = { [0] = 0.9, [1] = 1, [2] = 1.1, [3] = 1.25, [4] = 1.4 }
 
 QuestTogether:RegisterNativeAPI("ui", {
 	Delay = function(seconds, callback)
@@ -403,6 +404,24 @@ QuestTogether:RegisterNativeAPI("ui", {
 			return false, ok and QuestTogether:CanAccessValue(reason) and type(reason) == "string" and reason or nil
 		end
 		return true
+	end,
+	GetDialogueUITheme = function()
+		local loader = C_AddOns and C_AddOns.IsAddOnLoaded or IsAddOnLoaded
+		if type(loader) ~= "function" then return nil end
+		local ok, loaded = pcall(loader, "DialogueUI")
+		if not ok or not CanAccessForeignValue(loaded) or not loaded then return nil end
+		local db = _G.DialogueUI_DB
+		if not CanAccessForeignTable(db) then return nil end
+		local read, theme, size, mobile = pcall(function() return db.Theme, db.FrameSize, db.MobileDeviceMode end)
+		if not read or not CanAccessForeignValue(theme) then return nil end
+		-- Match DialogueUI's parchment scale, including its larger mobile mode.
+		-- This changes the skin only; QT still owns its content size and layout.
+		if theme == 1 or theme == 2 then
+			local factor = CanAccessForeignValue(size) and type(size) == "number" and DIALOGUE_UI_FRAME_SCALES[size] or 1.1
+			if CanAccessForeignValue(mobile) and mobile == true then factor = 1.4 end
+			return theme, 546.13 / 1024 * factor
+		end
+		return nil
 	end,
 	IsAddOnLoaded = function(requestedAddonName)
 		if C_AddOns and C_AddOns.IsAddOnLoaded then

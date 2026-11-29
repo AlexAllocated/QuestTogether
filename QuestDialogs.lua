@@ -11,17 +11,17 @@ function QuestTogether:PlayPromptAttentionAudio(frame, identity, preview)
 	self:PlayAudioCue("attention", identity)
 end
 
-function QuestTogether:ShowDiscordLinkDialog(url)
+function QuestTogether:ShowCopyLinkDialog(url, title)
 	if self:IsWorkBlocked("foreign_frame_mutation") then
 		return false
 	end
-	local frame = rawget(self, "discordLinkDialog")
+	local frame = rawget(self, "copyLinkDialog")
 	if not frame then
-		frame = self:CreateScrollDialog(660, 280, L("QuestTogether Discord — Feedback & Support"))
+		frame = self:CreateScrollDialog(660, 280, title)
 		if not frame then
 			return false
 		end
-		self.discordLinkDialog = frame
+		self.copyLinkDialog = frame
 		local hint = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 		hint:SetPoint("TOPLEFT", frame.contentInset, -frame.contentTop)
 		hint:SetWidth(frame.contentWidth)
@@ -78,6 +78,7 @@ function QuestTogether:ShowDiscordLinkDialog(url)
 	if not self:ApplyScrollDialogTheme(frame) or not self.LibChev.CanMutateOwnedRegion(frame.box) then
 		return false
 	end
+	frame.title:SetText(title)
 	frame.url = url
 	frame.box:SetText(url)
 	frame:Show()
@@ -85,6 +86,50 @@ function QuestTogether:ShowDiscordLinkDialog(url)
 	if not self:IsNativeGamepadMode() then frame.box:SetFocus() end
 	frame.box:HighlightText()
 	self:PresentStandardGamepadWindow(frame, "discord", nil, frame.close)
+	return true
+end
+
+function QuestTogether:ShowDiscordLinkDialog(url)
+	return self:ShowCopyLinkDialog(url, L("QuestTogether Discord — Feedback & Support"))
+end
+
+function QuestTogether:ShowDialogueUIThemeNotice()
+	if self:IsWorkBlocked("foreign_frame_mutation") then return false end
+	local frame = rawget(self, "dialogueUIThemeNotice")
+	if not frame then
+		frame = self:CreateScrollDialog(660, 310, L("DialogueUI theme"))
+		if not frame then return false end
+		self.dialogueUIThemeNotice = frame
+		local body = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+		body:SetPoint("TOPLEFT", frame.contentInset, -frame.contentTop)
+		body:SetWidth(frame.contentWidth)
+		body:SetJustifyH("LEFT")
+		body:SetWordWrap(true)
+		body:SetText(L("Install and enable DialogueUI, then reload to use this theme. Your current theme has not changed. DialogueUI controls whether the linked theme is light or dark."))
+		self:AddScrollDialogLabel(frame, body)
+		frame.copy = self:CreateOwnedWindowFrame("Button", nil, frame, "UIPanelButtonTemplate")
+		frame.copy:SetPoint("BOTTOMLEFT", frame.contentInset, frame.contentBottom)
+		frame.copy:SetSize(300, 26)
+		frame.copy:SetText(L("Copy CurseForge URL"))
+		frame.copy:SetScript("OnClick", function()
+			self:DismissManagedWindow(frame)
+			self:ShowCopyLinkDialog("https://www.curseforge.com/wow/addons/dialogueui", L("DialogueUI theme"))
+		end)
+		frame.close = self:CreateOwnedWindowFrame("Button", nil, frame, "UIPanelButtonTemplate")
+		frame.close:SetPoint("BOTTOMRIGHT", -frame.contentInset, frame.contentBottom)
+		frame.close:SetSize(110, 26)
+		frame.close:SetText(L("Close"))
+		frame.close:SetScript("OnClick", function() self:DismissManagedWindow(frame) end)
+		frame.LayoutManagedWindow = function()
+			frame:SetHeight(frame.contentTop + body:GetStringHeight() + 32 + 26 + frame.contentBottom)
+			self:FitScrollDialog(frame)
+		end
+		frame:LayoutManagedWindow()
+	end
+	if not self:ApplyScrollDialogTheme(frame) then return false end
+	frame:Show()
+	frame:Raise()
+	self:PresentStandardGamepadWindow(frame, "dialogueui_theme", nil, frame.copy)
 	return true
 end
 

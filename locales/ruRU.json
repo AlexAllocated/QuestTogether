@@ -214,7 +214,6 @@
   "Choose how much QuestTogether you want to see. Every choice is a set of ordinary settings you can change later.": "Выберите, сколько элементов QuestTogether вы хотите видеть. Каждый набор состоит из обычных настроек, которые можно изменить позже.",
   "Choose how to open QT and navigate its windows with a controller.": "Выберите способы открытия QT и управления его окнами с геймпада.",
   "Choose how your party's objectives and quest focus appear, and whose focus you follow.": "Настройте отображение целей и фокуса заданий группы и выберите, за чьим фокусом следовать.",
-  "Choose light parchment with dark text or dark parchment with light text for QT windows.": "Выберите светлый пергамент с тёмным текстом или тёмный пергамент со светлым текстом для окон QT.",
   "Choose map overlays, player markers and shared waypoints. Display settings are independent of what you share.": "Настройте дополнения к картам, метки игроков и общие путевые точки. Отображение не влияет на то, чем вы делитесь.",
   "Choose sounds for QT events. All event cues are enabled by default; your saved choices are preserved. Turn off individual cues below or use the master switch to silence QT.": "Выберите звуки событий QT. По умолчанию включены все сигналы; сохранённые настройки остаются. Отключите отдельные звуки ниже или заглушите QT главным переключателем.",
   "Choose the Light theme in Appearance & Accessibility for light parchment and dark text in QT's parchment windows.": "Выберите светлую тему в разделе «Оформление и доступность», чтобы окна QT использовали светлый пергамент и тёмный текст.",
@@ -280,7 +279,6 @@
   "Custom": "Свои настройки",
   "Customize quest objective visuals on Blizzard nameplates.": "Настройте отображение целей заданий на индикаторах Blizzard.",
   "DEBUG PREVIEW · %d mock players · %d quests shown · Actions are simulated · Refresh resets mock data": "ОТЛАДОЧНЫЙ ПРЕДПРОСМОТР · %d тестовых игроков · показано заданий: %d · Действия симулируются · Обновление сбрасывает тестовые данные",
-  "Dark": "Тёмная",
   "Data Broker": "Data Broker",
   "Date unavailable": "Дата недоступна",
   "Debug": "Отладка",
@@ -489,7 +487,6 @@
   "Level ": "Уровень ",
   "Level %s %s %s": "Уровень %s %s %s",
   "Level exceeds the maximum of %d.": "Уровень превышает максимальный (%d).",
-  "Light": "Светлая",
   "Likely different layer (experimental)": "Вероятно, другой слой (экспериментально)",
   "Limit the Party Objective Tracker height. Longer objective lists scroll within it instead of growing beyond this height.": "Ограничьте высоту списка целей группы. Длинные списки прокручиваются внутри, не превышая эту высоту.",
   "Little Sidekick": "Юный спутник",
@@ -1251,5 +1248,12 @@
   "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "Сочетайте фильтры зоны, уровня, наличия и прогресса, чтобы находить нужные группе задания. Зона определяется по известным данным задания или следующему пункту назначения Blizzard, а не по всем местам выполнения целей. Для неизвестных зон и уровней есть отдельные фильтры. При сортировке по уровню неизвестные помещаются в конец; порядок этапов цепочек не меняется.",
   "After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited.": "Поблагодарить находящегося рядом игрока за длительный положительный эффект после небольшой случайной паузы. Работает и в бою, если можно определить эффект и его источник и доступен чат. Повторные эффекты объединяются, а частота благодарностей ограничена.",
   "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes.": "Автоматическая благодарность после небольшой паузы использует /thank, /bow или /applaud в адрес определённого помощника рядом, в том числе в бою. Повторения ограничены; отключить можно в разделе эмоций.",
-  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "Некоторые элементы QuestTogether временно недоступны в текущем состоянии интерфейса."
+  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "Некоторые элементы QuestTogether временно недоступны в текущем состоянии интерфейса.",
+  "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "Выберите тёмную или светлую тему QT либо тему DialogueUI. Связанная тема использует установленные текстуры DialogueUI и следует его настройке светлого или тёмного оформления.",
+  "Copy CurseForge URL": "Копировать ссылку CurseForge",
+  "DialogueUI theme": "Тема DialogueUI",
+  "Install and enable DialogueUI, then reload to use this theme. Your current theme has not changed. DialogueUI controls whether the linked theme is light or dark.": "Установите и включите DialogueUI, затем перезагрузите интерфейс, чтобы использовать эту тему. Текущая тема не изменена. Светлое или тёмное оформление связанной темы выбирается в DialogueUI.",
+  "Light or dark is controlled in DialogueUI’s settings. If DialogueUI is disabled or unavailable, QT uses your last QT theme.": "Светлое или тёмное оформление выбирается в настройках DialogueUI. Если DialogueUI отключён или недоступен, QT использует вашу последнюю тему QT.",
+  "QT Dark": "QT: тёмная",
+  "QT Light": "QT: светлая"
 }

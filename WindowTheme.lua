@@ -1,6 +1,7 @@
 local QuestTogether = _G.QuestTogether
 local L = QuestTogether.Translate
 QuestTogether.SCROLL_DIALOG_INSET = 48
+QuestTogether.WINDOW_ACTION_BOTTOM = 64
 local TEXTURE = "Interface\\AddOns\\QuestTogether\\Media\\QuestCompareScroll"
 local DARK = {
 	dark = true,
@@ -19,8 +20,141 @@ local LIGHT = {
 	muted = { 0.27, 0.19, 0.10 },
 }
 
+local DIALOGUE_LIGHT = {
+	dark = false, texture = TEXTURE, tint = { 1, 1, 1 },
+	artwork = "Interface\\AddOns\\DialogueUI\\Art\\Theme_Brown\\Parchment.png",
+	heading = { 0.19, 0.17, 0.13 }, body = { 0.19, 0.17, 0.13 }, muted = { 0.50, 0.36, 0.24 },
+}
+local DIALOGUE_DARK = {
+	dark = true, texture = TEXTURE, tint = { 0.14, 0.17, 0.21 },
+	artwork = "Interface\\AddOns\\DialogueUI\\Art\\Theme_Dark\\Parchment.png",
+	heading = { 0.9, 0.9, 0.9 }, body = { 0.7, 0.7, 0.7 }, muted = { 0.5, 0.5, 0.5 },
+}
+
 function QuestTogether:GetScrollWindowTheme()
+	if self:GetOption("useDialogueUITheme") then
+		local id = self.API.GetDialogueUITheme()
+		if id == 1 then return DIALOGUE_LIGHT end
+		if id == 2 then return DIALOGUE_DARK end
+	end
 	return self:GetOption("lightMode") == true and LIGHT or DARK
+end
+
+function QuestTogether:GetWindowThemeChoice()
+	if self:GetOption("useDialogueUITheme") then return "dialogueui" end
+	return self:GetOption("lightMode") and "qt_light" or "qt_dark"
+end
+
+function QuestTogether:GetWindowThemeLabel(choice)
+	if choice == "qt_light" then return L("QT Light") end
+	if choice == "qt_dark" then return L("QT Dark") end
+	return self.API.GetDialogueUITheme() and "DialogueUI" or "|cff888888DialogueUI|r"
+end
+
+function QuestTogether:SelectWindowTheme(choice)
+	if choice == "dialogueui" then
+		if not self.API.GetDialogueUITheme() then
+			self:ShowDialogueUIThemeNotice()
+			return false
+		end
+		return self:SetOption("useDialogueUITheme", true)
+	end
+	if choice ~= "qt_light" and choice ~= "qt_dark" then return false end
+	return self:SetOptions({ useDialogueUITheme = false, lightMode = choice == "qt_light" })
+end
+
+-- DialogueUI exposes its saved theme but no public theme-change subscription.
+-- Watch only while linked; never alter its options, callbacks or font objects.
+function QuestTogether:RefreshDialogueUIThemeTracking()
+	local frame = rawget(self, "dialogueUIThemeWatcher")
+	if not self:GetOption("useDialogueUITheme") then
+		if frame then frame:Hide() end
+		return
+	end
+	if not frame then
+		frame = self:CreateOwnedWindowFrame("Frame", nil, self:GetOwnedUIParent())
+		self.dialogueUIThemeWatcher = frame
+		frame:SetScript("OnUpdate", function(watcher, elapsed)
+			watcher.elapsed = watcher.elapsed + elapsed
+			if watcher.elapsed < 1 then return end
+			watcher.elapsed = 0
+			local id, scale = self.API.GetDialogueUITheme()
+			if watcher.themeID == id and watcher.artScale == scale then return end
+			watcher.themeID, watcher.artScale = id, scale
+			self:RefreshWindowThemes()
+		end)
+	end
+	frame.elapsed = 0
+	frame.themeID, frame.artScale = self.API.GetDialogueUITheme()
+	frame:Show()
+end
+
+-- The dialogue atlas contains its scroll in the upper 1024 x 1152 region.
+-- Preserve the curled ends and stretch each side once, rather than tiling the
+-- generic settings-panel border. Horizontal slices also fit wide QT windows.
+function QuestTogether:CreateWindowThemeBackground(frame)
+	local pieces = {}
+	local xs, ys = {96 / 1024, 256 / 1024, 768 / 1024, 928 / 1024},
+		{96 / 2048, 256 / 2048, 896 / 2048, 1056 / 2048}
+	for row = 1, 3 do
+		for col = 1, 3 do
+			local piece = frame:CreateTexture(nil, "BACKGROUND", nil, -7)
+			pieces[#pieces + 1] = piece
+			piece:SetTexCoord(xs[col], xs[col + 1], ys[row], ys[row + 1])
+			piece:Hide()
+		end
+	end
+	local function Layout()
+		if not self.LibChev.CanMutateOwnedRegion(frame) then return end
+		local _, scale
+		if self:GetOption("useDialogueUITheme") then _, scale = self.API.GetDialogueUITheme() end
+		scale = scale or 546.13 / 1024 * 1.1
+		local sideInset, topInset, bottomInset = 48 * scale, 48 * scale, 24 * scale
+		local edgeX = math.min(160 * scale, (frame:GetWidth() + 2 * sideInset) / 2)
+		local edgeY = math.min(160 * scale, (frame:GetHeight() + topInset + bottomInset) / 2)
+		for row = 1, 3 do
+			for col = 1, 3 do
+				local piece = pieces[(row - 1) * 3 + col]
+				local side = col == 3 and "RIGHT" or "LEFT"
+				local edgeName = row == 3 and "BOTTOM" or "TOP"
+				local x = col == 1 and -sideInset or col == 3 and sideInset or edgeX - sideInset
+				local y = row == 1 and topInset or row == 3 and -bottomInset or -edgeY + topInset
+				piece:ClearAllPoints()
+				piece:SetPoint(edgeName .. side, frame, edgeName .. side, x, y)
+				if col == 2 and row == 2 then
+					piece:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -edgeX + sideInset, edgeY - bottomInset)
+				elseif col == 2 then
+					piece:SetPoint(edgeName .. "RIGHT", frame, edgeName .. "RIGHT", -edgeX + sideInset, y)
+					piece:SetHeight(edgeY)
+				elseif row == 2 then
+					piece:SetPoint("BOTTOM" .. side, frame, "BOTTOM" .. side, x, edgeY - bottomInset)
+					piece:SetWidth(edgeX)
+				else
+					piece:SetSize(edgeX, edgeY)
+				end
+			end
+		end
+	end
+	pieces.Layout = Layout
+	frame:HookScript("OnSizeChanged", Layout)
+	Layout()
+	frame.dialogueUIBackground = pieces
+	return pieces
+end
+
+function QuestTogether:ApplyWindowThemeBackground(frame, originals, theme, opacity)
+	local pieces = frame.dialogueUIBackground
+	if not pieces and not theme.artwork then return end
+	if not pieces and theme.artwork then pieces = self:CreateWindowThemeBackground(frame) end
+	if pieces and theme.artwork then pieces.Layout() end
+	for _, piece in ipairs(pieces or {}) do
+		if theme.artwork then
+			piece:SetTexture(theme.artwork)
+			piece:SetVertexColor(1, 1, 1, opacity or 1)
+			piece:Show()
+		else piece:Hide() end
+	end
+	for _, original in ipairs(originals) do original:SetShown(not theme.artwork) end
 end
 
 function QuestTogether:UsesClassicMenuArtwork()
@@ -229,6 +363,7 @@ end
 function QuestTogether:ApplyScrollDialogTheme(frame)
 	if self:IsWorkBlocked("foreign_frame_mutation") or not self.LibChev.CanMutateOwnedRegion(frame) then return false end
 	local theme = self:GetScrollWindowTheme()
+	self:ApplyWindowThemeBackground(frame, frame.scrollPieces or {}, theme)
 	for _, piece in ipairs(frame.scrollPieces or {}) do
 		if self.LibChev.CanMutateOwnedRegion(piece) then piece:SetVertexColor(unpack(theme.tint)) end
 	end
@@ -307,7 +442,7 @@ function QuestTogether:CreateScrollDialog(width, height, title)
 	frame:SetSize(width, height)
 	frame.contentInset = self.SCROLL_DIALOG_INSET
 	frame.contentWidth = width - frame.contentInset * 2
-	frame.contentTop, frame.contentBottom = 76, 64
+	frame.contentTop, frame.contentBottom = 76, self.WINDOW_ACTION_BOTTOM
 	frame:SetPoint("CENTER")
 	frame:SetFrameStrata("DIALOG")
 	frame:SetToplevel(true)
@@ -385,7 +520,7 @@ end
 -- Class accents/text use the same contrast in every themed QT window.
 function QuestTogether:GetWindowClassColor(classFile, lightBrightness)
 	local code = self:GetClassColorCode(classFile)
-	local brightness = self:GetOption("lightMode") ~= true and 1 or lightBrightness or 0.48
+	local brightness = self:GetScrollWindowTheme().dark and 1 or lightBrightness or 0.48
 	return tonumber(code:sub(5, 6), 16) / 255 * brightness,
 		tonumber(code:sub(7, 8), 16) / 255 * brightness,
 		tonumber(code:sub(9, 10), 16) / 255 * brightness

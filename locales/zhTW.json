@@ -214,7 +214,6 @@
   "Choose how much QuestTogether you want to see. Every choice is a set of ordinary settings you can change later.": "選擇你想看到多少 QuestTogether 功能。每個預設都是一組一般設定，之後可以個別修改。",
   "Choose how to open QT and navigate its windows with a controller.": "選擇開啟 QT 的方式，以及如何用控制器操作其視窗。",
   "Choose how your party's objectives and quest focus appear, and whose focus you follow.": "選擇隊伍目標與任務焦點的顯示方式，以及要跟隨誰的焦點。",
-  "Choose light parchment with dark text or dark parchment with light text for QT windows.": "為 QT 視窗選擇淺色羊皮紙搭配深色文字，或深色羊皮紙搭配淺色文字。",
   "Choose map overlays, player markers and shared waypoints. Display settings are independent of what you share.": "選擇地圖疊加內容、玩家標記與共享路點。顯示設定與對外共享的內容互不影響。",
   "Choose sounds for QT events. All event cues are enabled by default; your saved choices are preserved. Turn off individual cues below or use the master switch to silence QT.": "選擇 QT 事件聲音。預設啟用所有事件提示音，並保留你已儲存的選擇。可在下方個別關閉，或用總開關讓 QT 靜音。",
   "Choose the Light theme in Appearance & Accessibility for light parchment and dark text in QT's parchment windows.": "在外觀與輔助功能中選擇淺色主題，讓 QT 羊皮紙視窗使用淺色背景與深色文字。",
@@ -280,7 +279,6 @@
   "Custom": "自訂",
   "Customize quest objective visuals on Blizzard nameplates.": "自訂 Blizzard 名條上的任務目標視覺效果。",
   "DEBUG PREVIEW · %d mock players · %d quests shown · Actions are simulated · Refresh resets mock data": "偵錯預覽 · %d 名模擬玩家 · 顯示 %d 個任務 · 動作為模擬 · 重新整理會重設模擬資料",
-  "Dark": "深色",
   "Data Broker": "Data Broker",
   "Date unavailable": "日期無法使用",
   "Debug": "偵錯",
@@ -489,7 +487,6 @@
   "Level ": "等級 ",
   "Level %s %s %s": "%s級 %s %s",
   "Level exceeds the maximum of %d.": "等級已超過上限（%d級）。",
-  "Light": "淺色",
   "Likely different layer (experimental)": "可能處於不同分層（實驗性）",
   "Limit the Party Objective Tracker height. Longer objective lists scroll within it instead of growing beyond this height.": "限制隊伍目標追蹤器的高度。較長的目標清單會在內部捲動，不會繼續向下延伸。",
   "Little Sidekick": "小小夥伴",
@@ -1251,5 +1248,12 @@
   "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "組合區域、等級、持有情況和進度篩選，尋找隊伍需要的任務。區域依據已知任務區域資料或暴雪提供的下一個目的地，並不代表全部目標位置。未知區域和等級各有專用篩選。依等級排序時，未知等級排在最後，任務鏈步驟順序保持不變。",
   "After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited.": "附近玩家為你施放持續時間較長的增益後，隨機等待片刻再向對方道謝。戰鬥中也可使用，前提是能讀取增益與施法者資訊，且聊天功能可用。重複增益會合併處理，道謝頻率也有限制。",
   "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes.": "增益自動道謝會稍等片刻，再對附近可辨識的施法者使用 /thank、/bow 或 /applaud，戰鬥中也可生效。重複道謝有頻率限制；可在表情設定中關閉。",
-  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "目前介面狀態下，QuestTogether 的部分顯示功能暫時無法使用。"
+  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "目前介面狀態下，QuestTogether 的部分顯示功能暫時無法使用。",
+  "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "選擇 QT 深色、QT 淺色或跟隨 DialogueUI。連動主題使用已安裝的 DialogueUI 美術資源，並跟隨其深色／淺色設定。",
+  "Copy CurseForge URL": "複製 CurseForge 網址",
+  "DialogueUI theme": "DialogueUI 主題",
+  "Install and enable DialogueUI, then reload to use this theme. Your current theme has not changed. DialogueUI controls whether the linked theme is light or dark.": "安裝並啟用 DialogueUI，然後重載介面即可使用此主題。目前主題未變更。連動主題的深色或淺色由 DialogueUI 控制。",
+  "Light or dark is controlled in DialogueUI’s settings. If DialogueUI is disabled or unavailable, QT uses your last QT theme.": "深色或淺色由 DialogueUI 的設定控制。如果 DialogueUI 已停用或無法使用，QT 會使用你上次選擇的 QT 主題。",
+  "QT Dark": "QT 深色",
+  "QT Light": "QT 淺色"
 }

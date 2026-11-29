@@ -214,7 +214,6 @@
   "Choose how much QuestTogether you want to see. Every choice is a set of ordinary settings you can change later.": "Choisissez la place de QuestTogether dans votre interface. Chaque configuration regroupe des options ordinaires que vous pourrez modifier ensuite.",
   "Choose how to open QT and navigate its windows with a controller.": "Choisissez comment ouvrir QT et parcourir ses fenêtres à la manette.",
   "Choose how your party's objectives and quest focus appear, and whose focus you follow.": "Choisissez comment afficher les objectifs et la quête suivie du groupe, ainsi que le membre dont vous suivez la sélection.",
-  "Choose light parchment with dark text or dark parchment with light text for QT windows.": "Choisissez un parchemin clair avec du texte sombre ou un parchemin sombre avec du texte clair pour les fenêtres de QT.",
   "Choose map overlays, player markers and shared waypoints. Display settings are independent of what you share.": "Choisissez les affichages sur les cartes, les marqueurs de joueurs et les points de passage partagés. L’affichage est indépendant de ce que vous partagez.",
   "Choose sounds for QT events. All event cues are enabled by default; your saved choices are preserved. Turn off individual cues below or use the master switch to silence QT.": "Choisissez les sons des événements QT. Tous sont activés par défaut ; vos choix enregistrés sont conservés. Désactivez chaque son ci-dessous ou coupez QT avec l’interrupteur principal.",
   "Choose the Light theme in Appearance & Accessibility for light parchment and dark text in QT's parchment windows.": "Choisissez le thème clair dans Apparence et accessibilité pour afficher du parchemin clair et du texte sombre dans les fenêtres de QT.",
@@ -280,7 +279,6 @@
   "Custom": "Personnalisée",
   "Customize quest objective visuals on Blizzard nameplates.": "Personnalisez l’apparence des objectifs de quête sur les barres d’info Blizzard.",
   "DEBUG PREVIEW · %d mock players · %d quests shown · Actions are simulated · Refresh resets mock data": "APERÇU DE DÉBOGAGE · %d joueurs fictifs · %d quêtes affichées · Les actions sont simulées · Actualiser réinitialise les données fictives",
-  "Dark": "Sombre",
   "Data Broker": "Data Broker",
   "Date unavailable": "Date indisponible",
   "Debug": "Débogage",
@@ -489,7 +487,6 @@
   "Level ": "Niveau ",
   "Level %s %s %s": "Niveau %s %s %s",
   "Level exceeds the maximum of %d.": "Le niveau dépasse le maximum de %d.",
-  "Light": "Clair",
   "Likely different layer (experimental)": "Couche probablement différente (expérimental)",
   "Limit the Party Objective Tracker height. Longer objective lists scroll within it instead of growing beyond this height.": "Limiter la hauteur du suivi des objectifs du groupe. Les longues listes défilent à l’intérieur sans dépasser cette hauteur.",
   "Little Sidekick": "Petit compagnon",
@@ -1251,5 +1248,12 @@
   "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "Combinez les filtres de zone, de niveau, de possession et de progression pour trouver les quêtes utiles au groupe. La zone provient des données connues ou de la prochaine destination indiquée par Blizzard, pas de tous les objectifs. Les zones et niveaux inconnus ont leurs propres filtres. Le tri par niveau place les niveaux inconnus à la fin sans modifier les étapes des suites de quêtes.",
   "After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited.": "Remercie, après une courte pause aléatoire, un joueur proche qui vous accorde une amélioration durable. Fonctionne aussi en combat si l’amélioration et son lanceur sont identifiables et si la discussion est disponible. Les améliorations répétées sont regroupées et les remerciements limités.",
   "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes.": "Le remerciement automatique attend brièvement, puis utilise /thank, /bow ou /applaud envers un joueur proche identifiable, même en combat. Les répétitions sont limitées ; désactivez-le dans Emotes.",
-  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "Certains éléments de QuestTogether sont temporairement indisponibles dans l’état actuel de l’interface."
+  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "Certains éléments de QuestTogether sont temporairement indisponibles dans l’état actuel de l’interface.",
+  "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "Choisissez QT sombre, QT clair ou le thème de DialogueUI. Le thème lié utilise les graphismes installés de DialogueUI et suit son réglage clair/sombre.",
+  "Copy CurseForge URL": "Copier l’URL CurseForge",
+  "DialogueUI theme": "Thème DialogueUI",
+  "Install and enable DialogueUI, then reload to use this theme. Your current theme has not changed. DialogueUI controls whether the linked theme is light or dark.": "Installez et activez DialogueUI, puis rechargez l’interface pour utiliser ce thème. Votre thème actuel n’a pas changé. Le mode clair ou sombre du thème lié se règle dans DialogueUI.",
+  "Light or dark is controlled in DialogueUI’s settings. If DialogueUI is disabled or unavailable, QT uses your last QT theme.": "Le mode clair ou sombre se règle dans DialogueUI. Si DialogueUI est désactivé ou indisponible, QT utilise votre dernier thème QT.",
+  "QT Dark": "QT sombre",
+  "QT Light": "QT clair"
 }

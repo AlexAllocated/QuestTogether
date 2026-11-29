@@ -214,7 +214,6 @@
   "Choose how much QuestTogether you want to see. Every choice is a set of ordinary settings you can change later.": "QuestTogether가 표시할 내용을 선택하세요. 각 프리셋은 나중에 개별적으로 변경할 수 있는 일반 설정의 묶음입니다.",
   "Choose how to open QT and navigate its windows with a controller.": "QT를 여는 방법과 컨트롤러로 창을 탐색하는 방법을 설정합니다.",
   "Choose how your party's objectives and quest focus appear, and whose focus you follow.": "파티 목표와 집중 퀘스트 표시 방식, 누구의 집중 퀘스트를 따라갈지 설정합니다.",
-  "Choose light parchment with dark text or dark parchment with light text for QT windows.": "QT 창에 밝은 양피지와 어두운 글씨 또는 어두운 양피지와 밝은 글씨를 사용하도록 선택합니다.",
   "Choose map overlays, player markers and shared waypoints. Display settings are independent of what you share.": "지도 표시, 플레이어 마커, 공유 경유지를 설정합니다. 표시 설정과 정보 공유 설정은 서로 독립적입니다.",
   "Choose sounds for QT events. All event cues are enabled by default; your saved choices are preserved. Turn off individual cues below or use the master switch to silence QT.": "QT 이벤트의 소리를 선택합니다. 기본적으로 모든 이벤트 소리가 켜지며 저장된 선택은 유지됩니다. 아래에서 개별 소리를 끄거나 전체 스위치로 QT 소리를 끄세요.",
   "Choose the Light theme in Appearance & Accessibility for light parchment and dark text in QT's parchment windows.": "외형 및 접근성에서 밝은 테마를 선택하면 QT 양피지 창에 밝은 배경과 어두운 글자를 사용합니다.",
@@ -280,7 +279,6 @@
   "Custom": "사용자 설정",
   "Customize quest objective visuals on Blizzard nameplates.": "Blizzard 이름표의 퀘스트 목표 시각 효과를 사용자 설정합니다.",
   "DEBUG PREVIEW · %d mock players · %d quests shown · Actions are simulated · Refresh resets mock data": "DEBUG PREVIEW · %d명의 모의 플레이어 · 표시된 퀘스트 %d개 · 동작은 시뮬레이션됨 · 새로고침하면 모의 데이터가 초기화됩니다",
-  "Dark": "어둡게",
   "Data Broker": "Data Broker",
   "Date unavailable": "날짜 없음",
   "Debug": "디버그",
@@ -489,7 +487,6 @@
   "Level ": "레벨 ",
   "Level %s %s %s": "%s레벨 %s %s",
   "Level exceeds the maximum of %d.": "레벨이 최대 레벨(%d)을 초과했습니다.",
-  "Light": "밝게",
   "Likely different layer (experimental)": "다른 레이어로 추정 (실험적)",
   "Limit the Party Objective Tracker height. Longer objective lists scroll within it instead of growing beyond this height.": "파티 목표 추적기의 높이를 제한합니다. 긴 목표 목록은 이 높이를 넘어 늘어나지 않고 내부에서 스크롤됩니다.",
   "Little Sidekick": "꼬마 동료",
@@ -1251,5 +1248,12 @@
   "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "지역, 레벨, 보유 여부, 진행 상황 필터를 조합해 파티에 필요한 퀘스트를 찾으세요. 지역은 알려진 퀘스트 지역이나 블리자드가 제공하는 다음 목적지를 기준으로 하며, 모든 목표 위치를 뜻하지는 않습니다. 지역과 레벨을 알 수 없는 퀘스트에는 별도 필터가 있습니다. 레벨순 정렬 시 알 수 없는 레벨은 마지막에 표시되며 연계 퀘스트 단계 순서는 바뀌지 않습니다.",
   "After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited.": "근처 플레이어가 오래 지속되는 강화 효과를 주면 짧은 무작위 시간 후 감사를 표합니다. 강화 효과와 시전자를 확인할 수 있고 대화가 가능하면 전투 중에도 작동합니다. 반복되는 강화 효과는 묶어서 처리하며 감사 표현의 빈도를 제한합니다.",
   "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes.": "강화 효과 자동 감사는 잠시 기다린 후 근처의 확인 가능한 시전자에게 /thank, /bow 또는 /applaud를 사용합니다. 전투 중에도 작동하며 반복 횟수를 제한합니다. 감정 표현 설정에서 끌 수 있습니다.",
-  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "현재 인터페이스 상태에서는 일부 QuestTogether 표시 기능을 일시적으로 사용할 수 없습니다."
+  "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "현재 인터페이스 상태에서는 일부 QuestTogether 표시 기능을 일시적으로 사용할 수 없습니다.",
+  "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "QT 어둡게, QT 밝게 또는 DialogueUI 테마를 선택하세요. 연동 테마는 설치된 DialogueUI의 그래픽을 사용하며 밝게/어둡게 설정을 따릅니다.",
+  "Copy CurseForge URL": "CurseForge URL 복사",
+  "DialogueUI theme": "DialogueUI 테마",
+  "Install and enable DialogueUI, then reload to use this theme. Your current theme has not changed. DialogueUI controls whether the linked theme is light or dark.": "이 테마를 사용하려면 DialogueUI를 설치하고 활성화한 뒤 인터페이스를 다시 불러오세요. 현재 테마는 변경되지 않았습니다. 연동 테마의 밝게/어둡게 표시는 DialogueUI에서 설정합니다.",
+  "Light or dark is controlled in DialogueUI’s settings. If DialogueUI is disabled or unavailable, QT uses your last QT theme.": "밝게 또는 어둡게 표시는 DialogueUI 설정에서 변경합니다. DialogueUI가 비활성화되었거나 사용할 수 없으면 마지막으로 선택한 QT 테마를 사용합니다.",
+  "QT Dark": "QT 어둡게",
+  "QT Light": "QT 밝게"
 }

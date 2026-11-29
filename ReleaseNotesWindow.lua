@@ -3,7 +3,8 @@ local QuestTogether = _G.QuestTogether
 local LibChev = QuestTogether.LibChev
 local LOGO = "Interface\\AddOns\\QuestTogether\\Media\\QuestTogetherIcon"
 local HEADER_HEIGHT, FOOTER_HEIGHT = 48, 40
-local CONTENT_TOP, CONTENT_BOTTOM = 108, 56
+local ACTION_BOTTOM = QuestTogether.WINDOW_ACTION_BOTTOM
+local CONTENT_TOP, CONTENT_BOTTOM = 108, ACTION_BOTTOM + 24 + 16
 
 -- These factories are addon-owned seams. Tests supply private frames instead
 -- of replacing CreateFrame, UIParent, or any shared Blizzard state.
@@ -342,7 +343,7 @@ local function Create(addon, parent)
 		end
 	end)
 	Call(addon, frame.settings, "SetSize", 130, 24)
-	Call(addon, frame.settings, "SetPoint", "BOTTOMRIGHT", -40, 8)
+	Call(addon, frame.settings, "SetPoint", "BOTTOMRIGHT", -40, ACTION_BOTTOM)
 	frame.presets = Button(addon, frame, frame, L("Presets"), function()
 		if addon:OpenPresetWindow() == true then
 			Call(addon, frame, "Hide")
@@ -356,15 +357,15 @@ local function Create(addon, parent)
 	end)
 	local discordTextWidth = addon:SafeToNumber(Call(addon, frame.discord.label, "GetStringWidth")) or 128
 	Call(addon, frame.discord, "SetSize", math.ceil(discordTextWidth) + 32, 24)
-	Call(addon, frame.discord, "SetPoint", "BOTTOMLEFT", 30, 8)
-	local footerWidth = 30 + 40 + 16
+	Call(addon, frame.discord, "SetPoint", "BOTTOMLEFT", 30, ACTION_BOTTOM)
+	local actionRowWidth = 30 + 40 + 16
 	for _, control in ipairs({ frame.discord, frame.presets, frame.settings }) do
 		local textWidth = addon:SafeToNumber(Call(addon, control.label, "GetStringWidth")) or 128
 		local buttonWidth = math.max(130, math.ceil(textWidth) + 32)
 		Call(addon, control, "SetSize", buttonWidth, 24)
-		footerWidth = footerWidth + buttonWidth
+		actionRowWidth = actionRowWidth + buttonWidth
 	end
-	frame.minimumWidth = math.max(520, footerWidth)
+	frame.minimumWidth = math.max(520, actionRowWidth)
 	frame.navigation = {}
 	for index, text in ipairs({ L("Oldest"), L("Older"), L("History"), L("Newer"), L("Latest") }) do
 		local action = index
@@ -470,6 +471,7 @@ end
 
 local function ApplyTheme(addon, frame)
 	local theme = addon:GetScrollWindowTheme()
+	addon:ApplyWindowThemeBackground(frame, frame.parchmentPieces, theme)
 	for _, piece in ipairs(frame.parchmentPieces) do
 		Call(addon, piece, "SetVertexColor", unpack(theme.tint))
 	end

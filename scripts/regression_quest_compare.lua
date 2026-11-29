@@ -765,6 +765,36 @@ function QuestTogether:CreateTestPartyQuestCompareFixture(entries)
 	return addon
 end
 
+QuestTogether:RegisterTest("PQL paints the selected theme before its first visible frame", function()
+	for _, mode in ipairs({ "party", "target" }) do
+		for _, theme in ipairs({ "qt_dark", "qt_light", "dialogue_light", "dialogue_dark" }) do
+			local a = Fixture(nil, { Quest(1, "First quest") })
+			AttachUI(a)
+			a.options.lightMode = theme == "qt_light"
+			a.options.useDialogueUITheme = theme:find("dialogue", 1, true) ~= nil
+			a.API.GetDialogueUITheme = function() return theme == "dialogue_dark" and 2 or 1 end
+			a.QueuePartyQuestCompareRender = QuestTogether.QueuePartyQuestCompareRender
+			local frame = a:CreatePartyQuestCompareWindow()
+			local shows = 0
+			frame:HookScript("OnShow", function()
+				shows = shows + 1
+				local expected = a:GetScrollWindowTheme()
+				assert(frame.displaySession == a.partyQuestCompareSession, "session must render before Show")
+				Equal(frame.title.textColor[1], expected.heading[1])
+				if expected.artwork then
+					assert(not frame.parchment:IsShown())
+					Equal(frame.dialogueUIBackground[1].texture, expected.artwork)
+					assert(frame.dialogueUIBackground[1]:IsShown())
+				else
+					Equal(frame.parchment.vertexColor[1], expected.tint[1])
+				end
+			end)
+			assert(mode == "party" and a:OpenPartyQuestCompare() or a:OpenPlayerQuestCompare("Friend-Realm"))
+			Equal(shows, 1)
+		end
+	end
+end)
+
 QuestTogether:RegisterTest("native owned scrollbars preserve pixel ranges and retire held input on hide", function()
 	local a = Fixture()
 	local parent = AttachUI(a)
@@ -3801,7 +3831,7 @@ QuestTogether:RegisterTest("layout reset preserves measured dialogs and pending 
 		share,
 		join,
 		a.partyFocusChangePreview,
-		a.discordLinkDialog,
+		a.copyLinkDialog,
 		a.partyChatReminderPreviewFrame,
 	}
 	local sizes = {}

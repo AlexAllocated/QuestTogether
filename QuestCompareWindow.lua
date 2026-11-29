@@ -262,7 +262,7 @@ local function Window(addon, width, height, title, parchment)
 	if parchment then
 		frame.title:SetTextColor(0.22, 0.13, 0.06)
 		local logo = NativeTexture(frame, nil, "ARTWORK", 26, 26)
-		logo:SetPoint("TOPLEFT", 18, 0)
+		logo:SetPoint("TOPLEFT", 18, -12)
 		frame.title:ClearAllPoints()
 		frame.title:SetPoint("LEFT", logo, "RIGHT", 10, 0)
 		frame.title:SetHeight(30)
@@ -401,7 +401,7 @@ local function SetChainLoading(addon, row, loading, dark)
 end
 
 local function DrawCompareRows(self, frame, session, rows, width, actionX)
-	local dark = self:GetOption("lightMode") ~= true
+	local dark = self:GetScrollWindowTheme().dark
 	local colors = dark and DARK_COLORS or COLORS
 	local followTarget = self.GetPartyQuestFollowTarget and self:GetPartyQuestFollowTarget()
 	local focusIDs = {}
@@ -1982,6 +1982,7 @@ function Presenter:RenderPartyQuestCompare()
 	local theme = self:GetScrollWindowTheme()
 	local dark = theme.dark
 	frame.parchment:SetVertexColor(unpack(theme.tint))
+	self:ApplyWindowThemeBackground(frame, {frame.parchment}, theme)
 	frame.title:SetTextColor(unpack(theme.heading))
 	for _, label in ipairs({
 		frame.summary,

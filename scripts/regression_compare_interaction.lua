@@ -191,9 +191,7 @@ QT:RegisterTest("party log opening focus cannot survive outside clicks or a repl
 	frame.search:ClearFocus()
 	a.QueuePartyQuestCompareRender = QT.QueuePartyQuestCompareRender
 	a:OpenPartyQuestCompare()
-	frame.keyboardInput:RunScript("OnUpdate", 0.016)
-	Equal(frame.keyboardSession, nil) -- wait for the new session's first render
-	a:RenderPartyQuestCompare()
+	Equal(frame.displaySession, a.partyQuestCompareSession) -- painted before opening
 	frame.keyboardInput:RunScript("OnUpdate", 0.016)
 	Equal(frame.keyboardSession, a.partyQuestCompareSession)
 	assert(frame.keyboardSession ~= session)

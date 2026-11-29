@@ -48,6 +48,8 @@ local serviceMethods = {
 	"GetQuestChainQuestInfo",
 	"GetQuestChainStarterLocations",
 	"GetScrollWindowTheme",
+	"ApplyWindowThemeBackground",
+	"CreateWindowThemeBackground",
 	"GetWindowClassColor",
 	"GetWindowController",
 	"HasPendingPartyQuestProgress",

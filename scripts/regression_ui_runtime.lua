@@ -882,4 +882,117 @@ QT:RegisterTest("restriction event routes native payload before ordinary deferre
 	assert(table.concat(events, ",") == "close,target,flush")
 end)
 
+
+QT:RegisterTest("DialogueUI theme follows external light and dark without changing native preference", function()
+	local a = Fixture()
+	local id, writes = nil, 0
+	a.API.GetDialogueUITheme = function() return id end
+	function a:SetOptions(values)
+		writes = writes + 1
+		for k, v in pairs(values) do self.options[k] = v end
+		return true
+	end
+	function a:SetOption(k, v) return self:SetOptions({[k] = v}) end
+	function a:ShowDialogueUIThemeNotice() self.notices = (self.notices or 0) + 1 end
+	a.options.lightMode = true
+	assert(a:GetWindowThemeChoice() == "qt_light")
+	assert(not a:SelectWindowTheme("dialogueui") and writes == 0 and a.notices == 1)
+	assert(a:GetWindowThemeChoice() == "qt_light" and not a:GetScrollWindowTheme().dark)
+	id = 2
+	assert(a:SelectWindowTheme("dialogueui") and writes == 1 and a.options.lightMode)
+	assert(a:GetWindowThemeChoice() == "dialogueui" and a:GetScrollWindowTheme().dark)
+	local dialog = a:CreateScrollDialog(660, 310, "Sample")
+	assert(not dialog.scrollPieces[1]:IsShown() and dialog.dialogueUIBackground[1]:IsShown())
+	assert(dialog.dialogueUIBackground[1].texture:find("Theme_Dark", 1, true))
+	id = 1
+	a:ApplyScrollDialogTheme(dialog)
+	assert(dialog.dialogueUIBackground[1].texture:find("Theme_Brown", 1, true))
+	assert(dialog.title.textColor[1] == 0.19)
+	id = nil
+	a:ApplyScrollDialogTheme(dialog)
+	assert(dialog.scrollPieces[1]:IsShown() and not dialog.dialogueUIBackground[1]:IsShown())
+	assert(dialog.scrollPieces[1].vertexColor[1] == 1 and a.options.useDialogueUITheme)
+	assert(a:SelectWindowTheme("qt_dark") and writes == 2)
+	assert(not a.options.useDialogueUITheme and not a.options.lightMode)
+	assert(not a:SelectWindowTheme("invalid") and writes == 2)
+end)
+
+QT:RegisterTest("DialogueUI theme watcher retires with preference and observes late provider arrival", function()
+	local a = Fixture()
+	local id, scale, refreshes = nil, nil, 0
+	a.API.GetDialogueUITheme = function() return id, scale end
+	function a:RefreshWindowThemes() refreshes = refreshes + 1 end
+	function a:RefreshAccessibilityWindow() end
+	a:RefreshDialogueUIThemeTracking()
+	assert(rawget(a, "dialogueUIThemeWatcher") == nil)
+	a.options.useDialogueUITheme = true
+	a:RefreshDialogueUIThemeTracking()
+	local frame = a.dialogueUIThemeWatcher
+	local tick = frame:GetScript("OnUpdate")
+	tick(frame, 1); assert(refreshes == 0)
+	id = 1; tick(frame, 0.5); assert(refreshes == 0)
+	tick(frame, 0.5); assert(refreshes == 1 and not a:GetScrollWindowTheme().dark)
+	tick(frame, 1); assert(refreshes == 1)
+	id = 2; tick(frame, 1); assert(refreshes == 2 and a:GetScrollWindowTheme().dark)
+	scale = 0.75; tick(frame, 1); assert(refreshes == 3, "size-only changes must repaint the skin")
+	a.options = { lightMode = true }
+	a:RefreshDialogueUIThemeTracking()
+	assert(not frame:IsShown() and not a:GetScrollWindowTheme().dark)
+	a.options.useDialogueUITheme = true
+	a:RefreshDialogueUIThemeTracking()
+	assert(frame == a.dialogueUIThemeWatcher and frame:IsShown())
+end)
+
+QT:RegisterTest("DialogueUI missing notice preserves theme and opens selectable CurseForge address", function()
+	local a = Fixture()
+	a.API.GetDialogueUITheme = function() return nil end
+	a.options.lightMode = true
+	assert(not a:SelectWindowTheme("dialogueui"))
+	local frame = a.dialogueUIThemeNotice
+	assert(frame:IsShown() and a:GetWindowThemeChoice() == "qt_light")
+	frame.close:Click()
+	assert(not frame:IsShown() and a:GetWindowThemeChoice() == "qt_light")
+	assert(a:ShowDialogueUIThemeNotice())
+	frame.copy:Click()
+	assert(not frame:IsShown())
+	assert(a.copyLinkDialog.url == "https://www.curseforge.com/wow/addons/dialogueui")
+	assert(a.copyLinkDialog:IsShown() and a:GetWindowThemeChoice() == "qt_light")
+	a.copyLinkDialog.close:Click()
+	assert(a:ShowDiscordLinkDialog("https://example.test/support"))
+	assert(a.copyLinkDialog.title.text == QT.Translate("QuestTogether Discord — Feedback & Support"))
+	assert(a.copyLinkDialog.url == "https://example.test/support")
+	assert((a.invalidCalls or 0) == 0)
+end)
+
+QT:RegisterTest("DialogueUI dialogue parchment preserves atlas sections and fits small and wide windows", function()
+	local a = Fixture()
+	a.options.useDialogueUITheme = true
+	local themeID, artScale = 1, 0.75
+	a.API.GetDialogueUITheme = function() return themeID, artScale end
+	local frame = QT:CreateTestUIRegion(a)
+	frame:SetSize(1280, 720)
+	local original = QT:CreateTestUIRegion(a, frame)
+	a:ApplyWindowThemeBackground(frame, {original}, a:GetScrollWindowTheme(), 0.75)
+	local pieces = frame.dialogueUIBackground
+	assert(#pieces == 9 and not original:IsShown() and pieces[1]:IsShown())
+	assert(pieces[1].texture:find("Theme_Brown\\Parchment.png", 1, true))
+	assert(pieces[1]:GetWidth() == 120 and pieces[1]:GetHeight() == 120)
+	assert(pieces[1].vertexColor[4] == 0.75)
+	assert(pieces[1].texCoords[3] == 96 / 2048 and pieces[1].texCoords[4] == 256 / 2048)
+	assert(pieces[4].texCoords[3] == 256 / 2048 and pieces[4].texCoords[4] == 896 / 2048)
+	assert(pieces[7].texCoords[3] == 896 / 2048 and pieces[7].texCoords[4] == 1056 / 2048)
+	frame:SetSize(100, 40)
+	assert(pieces[1]:GetWidth() == 86 and pieces[1]:GetHeight() == 47)
+	frame:SetSize(1280, 720)
+	assert(pieces[1]:GetWidth() == 120 and pieces[1]:GetHeight() == 120)
+	artScale = 0.6
+	themeID = 2
+	a:ApplyWindowThemeBackground(frame, {original}, a:GetScrollWindowTheme())
+	assert(pieces[1]:GetWidth() == 96 and pieces[1]:GetHeight() == 96)
+	assert(pieces[1].texture:find("Theme_Dark\\Parchment.png", 1, true))
+	a.options.useDialogueUITheme = false
+	a:ApplyWindowThemeBackground(frame, {original}, a:GetScrollWindowTheme())
+	assert(original:IsShown() and not pieces[1]:IsShown() and pieces == frame.dialogueUIBackground)
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_ui_runtime.lua")

@@ -646,7 +646,7 @@ Register("release notes share the scroll theme without resetting browsing or ack
 	Equal(frame.parchmentPieces[1].writes, writes)
 end)
 
-Register("release notes resizing preserves pages and scroll while fixed rolls contain controls", function()
+Register("release notes resizing preserves pages and keeps actions above the footer", function()
 	local a = Fixture()
 	a.db = { global = { releaseNotesSeenVersion = "6.2.3" } }
 	assert(a:RenderReleaseNotesWindow(Notes(40), "6.2.3", false))
@@ -656,7 +656,11 @@ Register("release notes resizing preserves pages and scroll while fixed rolls co
 	Equal(f.parchmentPieces[8].height, 40)
 	Equal(f.logo, nil)
 	assert(f.headerLogo.height + 11 <= 48)
-	assert(f.settings.height + 8 <= 40 and f.discord.height + 8 <= 40)
+	for _, button in ipairs({f.settings, f.discord}) do
+		local _, _, bottom = button:GetPoint()
+		assert(bottom >= f.parchmentPieces[8].height + 16)
+		assert(bottom + button.height + 16 <= f.height - 108 - f.scroll.height)
+	end
 	f.scroll.scripts.OnMouseWheel({}, -4)
 	local offset, count = f.scrollOffset, #a.regions
 	f.dragHandle.scripts.OnDragStart({})
@@ -678,7 +682,7 @@ Register("release notes resizing preserves pages and scroll while fixed rolls co
 	Equal(f.width, 520)
 	Equal(f.height, 380)
 	Equal(f.scrollOffset, offset)
-	Equal(f.scroll.height, 380 - 108 - 56)
+	Equal(f.scroll.height, 380 - 108 - 104)
 	Equal(#a.regions, count)
 	Equal(f.rendering, nil)
 	f.resizeGrip.scripts.OnMouseUp({})
@@ -713,7 +717,7 @@ Register("release notes reflow on reset profile restore and smaller display with
 	Equal(f.width, 520)
 	Equal(f.height, 380)
 	Equal(f.scroll.width, 520 - 76)
-	Equal(f.scroll.height, 380 - 164)
+	Equal(f.scroll.height, 380 - 212)
 	Equal(f.scrollBar.height, f.scroll.height)
 	Equal(f.scrollOffset, offset)
 	Equal(f.notes, notes)
@@ -723,13 +727,13 @@ Register("release notes reflow on reset profile restore and smaller display with
 	a:ResetWindowLayouts()
 	Equal(f.width, 700)
 	Equal(f.height, 650)
-	Equal(f.scroll.height, 650 - 164)
+	Equal(f.scroll.height, 650 - 212)
 	Equal(f.scrollOffset, offset)
 	assert(not f:IsShown(), "reset must not reopen dismissed notes")
 	a.parent.width, a.parent.height = 640, 400
 	a:DISPLAY_SIZE_CHANGED()
 	Equal(f.scroll.width, f.width - 76)
-	Equal(f.scroll.height, f.height - 164)
+	Equal(f.scroll.height, f.height - 212)
 	Equal(f.scrollBar.height, f.scroll.height)
 	assert(f.height * f.scale <= a.parent.height and f.width * f.scale <= a.parent.width)
 	assert(not f:IsShown())

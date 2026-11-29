@@ -22,7 +22,7 @@
 ## SavedVariables: QuestTogetherDB, QuestTogetherVIP
 ## Author: Chev
 ## RequiredDeps:
-## OptionalDeps: QuestieDB
+## OptionalDeps: QuestieDB, DialogueUI
 ## X-Website: https://www.chevtek.io
 ## X-License: GPL-3.0-only
 

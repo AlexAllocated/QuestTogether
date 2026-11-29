@@ -364,6 +364,7 @@ function QT:CreateQuestFocusWindow()
 	frame.panel:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
 	frame.panel:EnableMouse(false)
 	frame.background = self:CreateRoundedWindowBackground(frame.panel)
+	self:CreateWindowThemeBackground(frame.panel)
 	frame.heading = frame.panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
 	frame.heading:SetPoint("TOPLEFT", 12, -12)
 	frame.heading:SetJustifyH("LEFT")
@@ -555,6 +556,7 @@ function QT:RenderQuestFocusWindow(state, restricted)
 		theme.dark and theme.tint or { 0.94, 0.88, 0.73 },
 		self:GetQuestFocusOpacity() / 100
 	)
+	self:ApplyWindowThemeBackground(frame.panel, frame.background, theme, self:GetQuestFocusOpacity() / 100)
 	frame.heading:SetWidth(frame:GetWidth() - 24)
 	if not restricted then
 		state.title = self:GetQuestFocusTitle(state)

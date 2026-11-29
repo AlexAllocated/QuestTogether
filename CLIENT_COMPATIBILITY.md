@@ -740,3 +740,30 @@ repeated updates, row movement, mixed scales, screen edges and stale-hover clean
 Live mouse/controller placement confirmation is still required.
 
 The passive Party Objective Tracker remains visible when combat begins. Its drag, resize and Edit Mode controls stop, while ordinary QT windows still dismiss. Existing readable progress can update on its owned rows during combat; protected/native reads and new control creation retain their guards. This exception does not change Blizzard tracker visibility.
+
+## Optional DialogueUI appearance
+
+In **Appearance & Accessibility → Theme**, **QT Dark** and **QT Light** keep
+QT's original artwork. **DialogueUI** uses the separately installed addon's
+parchment and text colors, following its light/dark choice. Enable DialogueUI
+and reload before selecting it. An unavailable choice is muted and opens an
+installation notice with a selectable [CurseForge address](https://www.curseforge.com/wow/addons/dialogueui);
+it never overwrites the previous selection. The selected linked theme falls
+back to the last QT appearance if DialogueUI is later disabled or removed.
+
+QT reads `DialogueUI_DB.Theme` only when DialogueUI is loaded: `1` is light and
+`2` is dark. While linked, a one-second observer detects changes without
+reloading. There is no public theme-change subscription in the inspected
+DialogueUI source, so QT does not hook private callbacks or write its settings.
+Artwork is referenced from DialogueUI's installed `Art/Theme_Brown` and
+`Art/Theme_Dark` directories; none is redistributed. The dialogue parchment atlas is divided into nine regions, preserving the
+light theme’s curled ends and stretching side notches once without repetition. PQL (including its
+preview), release notes, QT dialogs and the party tracker share this renderer.
+The skin follows DialogueUI’s frame-size setting (including mobile mode) for
+its curls and notches. QT retains its own content layouts, controls, window
+scale and tracker opacity.
+
+Live checks: choose both QT themes, select DialogueUI and switch its light/dark
+setting, then inspect PQL, its preview, a dialog and the party tracker. Disable
+DialogueUI and reload to check the fallback, muted choice, install notice and
+copyable URL. These visual checks are separate from the offline fixtures.

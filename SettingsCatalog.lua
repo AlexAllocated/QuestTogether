@@ -43,6 +43,7 @@ QuestTogether.DEFAULTS = {
 		emoteOnLevelUp = true,
 		compareHideOtherQuests = false,
 		lightMode = false,
+		useDialogueUITheme = false,
 		windowScale = 100,
 		nativeGamepadNavigation = true,
 		questTrackerMode = "hover",

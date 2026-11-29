@@ -564,6 +564,11 @@ function QuestTogether:ApplyOptionsDropdownSelection(optionKey, value)
 	-- This choice opens/closes native chat windows. A stale Settings dropdown
 	-- must recheck restrictions just like the minimap and chat context menus.
 	if optionKey == "chatLogDestination" and self:IsRuntimeRestricted() then return false end
+	if optionKey == "windowTheme" then
+		local applied = self:SelectWindowTheme(value)
+		self:RefreshAccessibilityWindow()
+		return applied
+	end
 	if not self:SetOption(optionKey, value) then return false end
 	self:RefreshOptionsWindow()
 	return true
@@ -1123,7 +1128,8 @@ function QuestTogether:RefreshAccessibilityWindow()
 	local ui = self.accessibilityControls
 	RefreshCheckboxOptions(ui, self)
 	ui.scale:RefreshValue()
-	RefreshDropdownControl(ui.themeDropdown, self:GetOption("lightMode") == true and L("Light") or L("Dark"))
+	RefreshDropdownControl(ui.themeDropdown, self:GetWindowThemeLabel(self:GetWindowThemeChoice()))
+	ui.dialogueUIHint:SetShown(self:GetOption("useDialogueUITheme") == true)
 	ui:Layout()
 end
 
@@ -2532,9 +2538,10 @@ function QuestTogether:InitializeAccessibilityWindow(parentCategory)
 		L("Choose QT's theme, text size and motion, or restore your window layouts."))
 	local content = ui.content
 	ui.themeDropdown = ui:Add(CreateOptionDropdown(content, L("Theme"),
-		L("Choose light parchment with dark text or dark parchment with light text for QT windows."),
-		16, 0, 140, { false, true }, function(value) return value and L("Light") or L("Dark") end,
-		"lightMode", function() return self:GetOption("lightMode") end), "dropdown")
+		L("Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting."),
+		16, 0, 200, { "qt_dark", "qt_light", "dialogueui" }, function(value) return self:GetWindowThemeLabel(value) end,
+		"windowTheme", function() return self:GetWindowThemeChoice() end), "dropdown")
+	ui.dialogueUIHint = ui:Text(L("Light or dark is controlled in DialogueUI’s settings. If DialogueUI is disabled or unavailable, QT uses your last QT theme."))
 	ui.scale = ui:Add(CreateSettingsSlider(content, L("Window scale"),
 		L("Increase text and control size together. The scale is capped when needed to keep the entire window on screen."),
 		16, 0, 80, 150, 5), "slider", 24)

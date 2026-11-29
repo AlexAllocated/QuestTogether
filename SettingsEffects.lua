@@ -142,7 +142,10 @@ function QuestTogether:ApplySettingsTransaction(changed, context)
 	if Has("experimentalLayerDetection", "sharePlayerLocation") then
 		Invoke(self, "ResetPlayerPhases")
 	end
-	if Has("lightMode", "reduceMotion") then
+	if Has("useDialogueUITheme") then
+		Invoke(self, "RefreshDialogueUIThemeTracking")
+	end
+	if Has("lightMode", "useDialogueUITheme", "reduceMotion") then
 		Invoke(self, "RefreshWindowThemes")
 	end
 	if
