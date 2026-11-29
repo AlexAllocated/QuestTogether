@@ -1,14 +1,14 @@
 {
-  "source_sha256": "9f37d11deb0874aad75536d7a4d2c28998a8d9a59caba0368f4605b5dbfe5cad",
+  "source_sha256": "634891eebe3deba5e4b0c300c0ca87539315c1724193e509061c7a27ef6508df",
   "notes": {
-    "version": "10.4.3",
-    "welcome": "Mais maneiras de agradecer e comemorar juntos!",
+    "version": "10.4.4",
+    "welcome": "Comunicação em segundo plano mais discreta e uma busca por jogadores mais fluida.",
     "sections": [
       {
-        "title": "Uma seleção compartilhada de emotes",
+        "title": "Bate-papo e busca por jogadores",
         "items": [
-          "Os agradecimentos automáticos e as comemorações de missões concluídas e avanços de nível agora compartilham 21 emotes, incluindo /drink e /chicken (também disponível como /strut).",
-          "Continue comemorando em movimento: se QT escolher /bow, /curtsey ou /dance enquanto você se move, ele sorteia outro entre os 18 emotes compatíveis com movimento. Suas configurações e os intervalos entre emotes continuam iguais."
+          "QT agora filtra melhor as mensagens repetidas de jogador não encontrado geradas pela comunicação em segundo plano, inclusive quando outro addon muda as cores do bate-papo ou remove um filtro.",
+          "A busca em segundo plano faz uma breve pausa para os jogadores aos quais você enviou sussurros recentemente, sem deixar de procurar outros jogadores. Os erros dos seus próprios sussurros continuam visíveis."
         ]
       }
     ]

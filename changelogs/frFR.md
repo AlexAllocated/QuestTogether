@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.4
+
+Des échanges en arrière-plan plus discrets et une recherche de joueurs plus fluide.
+
+### Discussion et recherche de joueurs
+
+- QT filtre mieux les messages répétés signalant un joueur introuvable lors de ses échanges en arrière-plan, y compris lorsqu’un autre addon modifie les couleurs de discussion ou retire un filtre.
+- La recherche en arrière-plan laisse temporairement de côté les joueurs auxquels vous venez de chuchoter, tout en continuant à en chercher d’autres. Les erreurs liées à vos propres chuchotements restent visibles.
+
 ## 10.4.3
 
 Encore plus de façons de remercier et de fêter vos réussites !

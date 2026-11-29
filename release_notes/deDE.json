@@ -1,14 +1,14 @@
 {
-  "source_sha256": "9f37d11deb0874aad75536d7a4d2c28998a8d9a59caba0368f4605b5dbfe5cad",
+  "source_sha256": "634891eebe3deba5e4b0c300c0ca87539315c1724193e509061c7a27ef6508df",
   "notes": {
-    "version": "10.4.3",
-    "welcome": "Mehr Abwechslung beim Bedanken und gemeinsamen Feiern!",
+    "version": "10.4.4",
+    "welcome": "Weniger Chat-Störungen und eine zuverlässigere Spielersuche im Hintergrund.",
     "sections": [
       {
-        "title": "Freundliche Emotes für jeden Anlass",
+        "title": "Chat und Spielersuche",
         "items": [
-          "Automatisches Bedanken, Questabschlüsse und Stufenaufstiege nutzen jetzt dieselbe Auswahl aus 21 Emotes. Dazu gehören auch /drink und /chicken (mit dem Alias /strut).",
-          "Auch unterwegs geht die Feier weiter: Fällt die Wahl während der Bewegung auf /bow, /curtsey oder /dance, wählt QT erneut zufällig aus 18 bewegungstauglichen Emotes. Deine Emote-Einstellungen und Abklingzeiten bleiben unverändert."
+          "QT fängt Meldungen über nicht gefundene Spieler bei der Hintergrundkommunikation zuverlässiger ab – auch wenn ein anderes Addon die Chatfarben ändert oder einen Chatfilter entfernt.",
+          "Die Spielersuche im Hintergrund pausiert kurz für Spieler, denen ihr gerade geflüstert habt, und sucht währenddessen nach anderen Spielern weiter. Fehlermeldungen zu euren eigenen Flüsternachrichten bleiben sichtbar."
         ]
       }
     ]

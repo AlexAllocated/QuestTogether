@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.4
+
+Comunicazioni in background più discrete e ricerca dei giocatori più fluida.
+
+### Chat e ricerca dei giocatori
+
+- QT filtra meglio i messaggi ripetuti di giocatore non trovato generati dalle comunicazioni in background, anche quando un altro addon modifica i colori della chat o rimuove un filtro.
+- La ricerca in background tralascia per breve tempo i giocatori a cui hai sussurrato di recente, continuando a cercarne altri. Gli errori relativi ai tuoi sussurri restano visibili.
+
 ## 10.4.3
 
 Più modi per ringraziare e festeggiare insieme!

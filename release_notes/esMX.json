@@ -1,14 +1,14 @@
 {
-  "source_sha256": "9f37d11deb0874aad75536d7a4d2c28998a8d9a59caba0368f4605b5dbfe5cad",
+  "source_sha256": "634891eebe3deba5e4b0c300c0ca87539315c1724193e509061c7a27ef6508df",
   "notes": {
-    "version": "10.4.3",
-    "welcome": "¡Más maneras de agradecer y celebrar juntos!",
+    "version": "10.4.4",
+    "welcome": "Comunicación en segundo plano más discreta y una búsqueda de jugadores más fluida.",
     "sections": [
       {
-        "title": "Gestos amistosos para cada ocasión",
+        "title": "Chat y búsqueda de jugadores",
         "items": [
-          "Los agradecimientos automáticos y las celebraciones por completar misiones o subir de nivel ahora comparten 21 gestos, entre ellos /drink y /chicken (también disponible con /strut).",
-          "Puedes seguir celebrando mientras te mueves: si QT elige /bow, /curtsey o /dance en movimiento, selecciona al azar otro de los 18 gestos que permiten desplazarte. Se conservan tus ajustes y los tiempos de espera entre gestos."
+          "QT filtra mejor los mensajes repetidos de jugador no encontrado que puede generar su comunicación en segundo plano, incluso cuando otro addon cambia los colores del chat o elimina un filtro.",
+          "La búsqueda en segundo plano deja por un momento de contactar a los jugadores a quienes les susurraste recientemente, pero sigue buscando a otros. Los errores de tus propios susurros continúan visibles."
         ]
       }
     ]

@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.4
+
+Comunicación en segundo plano más discreta y una búsqueda de jugadores más fluida.
+
+### Chat y búsqueda de jugadores
+
+- QT filtra mejor los mensajes repetidos de jugador no encontrado que puede generar su comunicación en segundo plano, incluso cuando otro addon cambia los colores del chat o elimina un filtro.
+- La búsqueda en segundo plano deja por un momento de contactar a los jugadores a quienes les susurraste recientemente, pero sigue buscando a otros. Los errores de tus propios susurros continúan visibles.
+
 ## 10.4.3
 
 ¡Más maneras de agradecer y celebrar juntos!

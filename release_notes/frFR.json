@@ -1,14 +1,14 @@
 {
-  "source_sha256": "9f37d11deb0874aad75536d7a4d2c28998a8d9a59caba0368f4605b5dbfe5cad",
+  "source_sha256": "634891eebe3deba5e4b0c300c0ca87539315c1724193e509061c7a27ef6508df",
   "notes": {
-    "version": "10.4.3",
-    "welcome": "Encore plus de façons de remercier et de fêter vos réussites !",
+    "version": "10.4.4",
+    "welcome": "Des échanges en arrière-plan plus discrets et une recherche de joueurs plus fluide.",
     "sections": [
       {
-        "title": "Des emotes pour remercier et célébrer",
+        "title": "Discussion et recherche de joueurs",
         "items": [
-          "Les remerciements automatiques, les quêtes terminées et les passages de niveau partagent désormais une sélection de 21 emotes, dont /drink et /chicken (également accessible avec /strut).",
-          "Continuez à célébrer en mouvement : si QT choisit /bow, /curtsey ou /dance pendant que vous bougez, il tire au sort une autre emote parmi les 18 compatibles avec le déplacement. Vos réglages et les délais entre les emotes restent inchangés."
+          "QT filtre mieux les messages répétés signalant un joueur introuvable lors de ses échanges en arrière-plan, y compris lorsqu’un autre addon modifie les couleurs de discussion ou retire un filtre.",
+          "La recherche en arrière-plan laisse temporairement de côté les joueurs auxquels vous venez de chuchoter, tout en continuant à en chercher d’autres. Les erreurs liées à vos propres chuchotements restent visibles."
         ]
       }
     ]

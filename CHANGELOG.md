@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.4.4
+
+Quieter background communication and smoother player discovery.
+
+### Chat and player discovery
+
+- Improved protection against repeated player-not-found messages from QT’s background communication, including when another addon changes chat colors or removes a chat filter.
+- Background discovery briefly leaves recently whispered players alone while continuing to look for other players. Errors from your own whispers remain visible.
+
 ## 10.4.3
 
 More ways to say thanks and celebrate together!

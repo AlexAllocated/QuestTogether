@@ -1,14 +1,14 @@
 {
-  "source_sha256": "9f37d11deb0874aad75536d7a4d2c28998a8d9a59caba0368f4605b5dbfe5cad",
+  "source_sha256": "634891eebe3deba5e4b0c300c0ca87539315c1724193e509061c7a27ef6508df",
   "notes": {
-    "version": "10.4.3",
-    "welcome": "Più modi per ringraziare e festeggiare insieme!",
+    "version": "10.4.4",
+    "welcome": "Comunicazioni in background più discrete e ricerca dei giocatori più fluida.",
     "sections": [
       {
-        "title": "Emote amichevoli per ogni occasione",
+        "title": "Chat e ricerca dei giocatori",
         "items": [
-          "I ringraziamenti automatici e i festeggiamenti per missioni completate e passaggi di livello condividono ora 21 emote, tra cui /drink e /chicken (disponibile anche come /strut).",
-          "Festeggia anche in movimento: se QT sceglie /bow, /curtsey o /dance mentre ti muovi, estrae a caso un’altra emote tra le 18 compatibili con il movimento. Le tue impostazioni e gli intervalli tra le emote restano invariati."
+          "QT filtra meglio i messaggi ripetuti di giocatore non trovato generati dalle comunicazioni in background, anche quando un altro addon modifica i colori della chat o rimuove un filtro.",
+          "La ricerca in background tralascia per breve tempo i giocatori a cui hai sussurrato di recente, continuando a cercarne altri. Gli errori relativi ai tuoi sussurri restano visibili."
         ]
       }
     ]

@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.4.3",
+        "welcome": "More ways to say thanks and celebrate together!",
+        "sections": [
+          {
+            "title": "A shared pool of friendly emotes",
+            "items": [
+              "Auto-thanks, quest completion and level-up celebrations now share 21 emotes, including /drink and /chicken (also available as /strut).",
+              "Keep celebrating on the move: if QT picks /bow, /curtsey or /dance while you are moving, it randomly chooses again from 18 movement-friendly emotes. Your existing emote settings and cooldowns stay the same."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.4.3",
+        "welcome": "Mehr Abwechslung beim Bedanken und gemeinsamen Feiern!",
+        "sections": [
+          {
+            "title": "Freundliche Emotes für jeden Anlass",
+            "items": [
+              "Automatisches Bedanken, Questabschlüsse und Stufenaufstiege nutzen jetzt dieselbe Auswahl aus 21 Emotes. Dazu gehören auch /drink und /chicken (mit dem Alias /strut).",
+              "Auch unterwegs geht die Feier weiter: Fällt die Wahl während der Bewegung auf /bow, /curtsey oder /dance, wählt QT erneut zufällig aus 18 bewegungstauglichen Emotes. Deine Emote-Einstellungen und Abklingzeiten bleiben unverändert."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.4.3",
+        "welcome": "Encore plus de façons de remercier et de fêter vos réussites !",
+        "sections": [
+          {
+            "title": "Des emotes pour remercier et célébrer",
+            "items": [
+              "Les remerciements automatiques, les quêtes terminées et les passages de niveau partagent désormais une sélection de 21 emotes, dont /drink et /chicken (également accessible avec /strut).",
+              "Continuez à célébrer en mouvement : si QT choisit /bow, /curtsey ou /dance pendant que vous bougez, il tire au sort une autre emote parmi les 18 compatibles avec le déplacement. Vos réglages et les délais entre les emotes restent inchangés."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.4.3",
+        "welcome": "¡Más formas de dar las gracias y celebrar en compañía!",
+        "sections": [
+          {
+            "title": "Una selección común de gestos amistosos",
+            "items": [
+              "Los agradecimientos automáticos y las celebraciones por completar misiones o subir de nivel comparten ahora 21 gestos, incluidos /drink y /chicken (también disponible como /strut).",
+              "¡Sigue celebrando mientras te mueves! Si QT elige /bow, /curtsey o /dance en movimiento, vuelve a elegir al azar entre 18 gestos compatibles con el desplazamiento. Tus ajustes y los tiempos de espera entre gestos no cambian."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.4.3",
+        "welcome": "¡Más maneras de agradecer y celebrar juntos!",
+        "sections": [
+          {
+            "title": "Gestos amistosos para cada ocasión",
+            "items": [
+              "Los agradecimientos automáticos y las celebraciones por completar misiones o subir de nivel ahora comparten 21 gestos, entre ellos /drink y /chicken (también disponible con /strut).",
+              "Puedes seguir celebrando mientras te mueves: si QT elige /bow, /curtsey o /dance en movimiento, selecciona al azar otro de los 18 gestos que permiten desplazarte. Se conservan tus ajustes y los tiempos de espera entre gestos."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.4.3",
+        "welcome": "Mais maneiras de agradecer e comemorar juntos!",
+        "sections": [
+          {
+            "title": "Uma seleção compartilhada de emotes",
+            "items": [
+              "Os agradecimentos automáticos e as comemorações de missões concluídas e avanços de nível agora compartilham 21 emotes, incluindo /drink e /chicken (também disponível como /strut).",
+              "Continue comemorando em movimento: se QT escolher /bow, /curtsey ou /dance enquanto você se move, ele sorteia outro entre os 18 emotes compatíveis com movimento. Suas configurações e os intervalos entre emotes continuam iguais."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.4.3",
+        "welcome": "Ещё больше способов поблагодарить и отпраздновать успех вместе!",
+        "sections": [
+          {
+            "title": "Общий набор дружелюбных эмоций",
+            "items": [
+              "Автоматическая благодарность, завершение заданий и повышение уровня теперь используют общий набор из 21 эмоции, включая /drink и /chicken (также доступную через /strut).",
+              "Празднуйте даже на ходу: если во время движения QT выбирает /bow, /curtsey или /dance, он случайным образом выбирает замену из 18 эмоций, доступных в движении. Ваши настройки и интервалы между эмоциями не меняются."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.4.3",
+        "welcome": "Più modi per ringraziare e festeggiare insieme!",
+        "sections": [
+          {
+            "title": "Emote amichevoli per ogni occasione",
+            "items": [
+              "I ringraziamenti automatici e i festeggiamenti per missioni completate e passaggi di livello condividono ora 21 emote, tra cui /drink e /chicken (disponibile anche come /strut).",
+              "Festeggia anche in movimento: se QT sceglie /bow, /curtsey o /dance mentre ti muovi, estrae a caso un’altra emote tra le 18 compatibili con il movimento. Le tue impostazioni e gli intervalli tra le emote restano invariati."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.4.3",
+        "welcome": "감사와 축하를 더 다양한 감정 표현으로 전하세요!",
+        "sections": [
+          {
+            "title": "감사와 축하에 쓰는 공통 감정 표현",
+            "items": [
+              "자동 감사, 퀘스트 완료, 레벨 상승 축하가 이제 21가지 감정 표현을 함께 사용합니다. /drink와 /chicken도 포함되며, /chicken은 /strut으로도 사용할 수 있습니다.",
+              "이동 중에도 축하를 이어 가세요. 이동 중 /bow, /curtsey 또는 /dance가 선택되면 QT가 이동 가능한 18가지 감정 표현 중에서 무작위로 다시 고릅니다. 기존 감정 표현 설정과 사용 간격은 그대로 유지됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.4.3",
+        "welcome": "用更多表情表达感谢，一起庆祝冒险中的收获！",
+        "sections": [
+          {
+            "title": "感谢与庆祝共用表情池",
+            "items": [
+              "自动感谢、完成任务和升级庆祝现在共用 21 种表情，包括 /drink 和 /chicken（也可使用 /strut）。",
+              "边走边庆祝：移动时若选中 /bow、/curtsey 或 /dance，QT 会从 18 种可在移动中使用的表情里重新随机选择。现有的表情设置与冷却间隔保持不变。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.4.3",
+        "welcome": "用更多表情傳達謝意，一起慶祝冒險中的收穫！",
+        "sections": [
+          {
+            "title": "感謝與慶祝共用表情池",
+            "items": [
+              "自動感謝、完成任務與升級慶祝現在共用 21 種表情，包括 /drink 與 /chicken（也可使用 /strut）。",
+              "邊走邊慶祝：移動時若選中 /bow、/curtsey 或 /dance，QT 會從 18 種可在移動中使用的表情裡重新隨機選擇。既有的表情設定與冷卻間隔維持不變。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.4.2",
         "welcome": "A little more variety when thanking a helpful passerby—and no more trying to bow while running!",
         "sections": [

@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.4
+
+Weniger Chat-Störungen und eine zuverlässigere Spielersuche im Hintergrund.
+
+### Chat und Spielersuche
+
+- QT fängt Meldungen über nicht gefundene Spieler bei der Hintergrundkommunikation zuverlässiger ab – auch wenn ein anderes Addon die Chatfarben ändert oder einen Chatfilter entfernt.
+- Die Spielersuche im Hintergrund pausiert kurz für Spieler, denen ihr gerade geflüstert habt, und sucht währenddessen nach anderen Spielern weiter. Fehlermeldungen zu euren eigenen Flüsternachrichten bleiben sichtbar.
+
 ## 10.4.3
 
 Mehr Abwechslung beim Bedanken und gemeinsamen Feiern!

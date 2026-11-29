@@ -1,12 +1,12 @@
 {
-  "version": "10.4.3",
-  "welcome": "More ways to say thanks and celebrate together!",
+  "version": "10.4.4",
+  "welcome": "Quieter background communication and smoother player discovery.",
   "sections": [
     {
-      "title": "A shared pool of friendly emotes",
+      "title": "Chat and player discovery",
       "items": [
-        "Auto-thanks, quest completion and level-up celebrations now share 21 emotes, including /drink and /chicken (also available as /strut).",
-        "Keep celebrating on the move: if QT picks /bow, /curtsey or /dance while you are moving, it randomly chooses again from 18 movement-friendly emotes. Your existing emote settings and cooldowns stay the same."
+        "Improved protection against repeated player-not-found messages from QT’s background communication, including when another addon changes chat colors or removes a chat filter.",
+        "Background discovery briefly leaves recently whispered players alone while continuing to look for other players. Errors from your own whispers remain visible."
       ]
     }
   ]
