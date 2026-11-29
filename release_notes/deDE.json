@@ -1,14 +1,14 @@
 {
-  "source_sha256": "a646dcd4035885ad51ffaadd1d4ee31f91bdd791175050857891155ba696edfa",
+  "source_sha256": "9f37d11deb0874aad75536d7a4d2c28998a8d9a59caba0368f4605b5dbfe5cad",
   "notes": {
-    "version": "10.4.2",
-    "welcome": "Ein freundliches Dankeschön mit mehr Abwechslung – auch unterwegs!",
+    "version": "10.4.3",
+    "welcome": "Mehr Abwechslung beim Bedanken und gemeinsamen Feiern!",
     "sections": [
       {
-        "title": "Automatisch bedanken, auch beim Laufen",
+        "title": "Freundliche Emotes für jeden Anlass",
         "items": [
-          "Beim automatischen Bedanken stehen jetzt Danken, Verbeugen, Applaudieren, Jubeln, Salutieren, Lächeln und Knicksen zur Auswahl.",
-          "Bewegst du dich im Moment einer geplanten Verbeugung oder eines Knickses, wählt QT stattdessen zufällig Danken, Applaudieren, Jubeln, Salutieren oder Lächeln. Die natürliche Pause und die bisherigen Abklingzeiten bleiben erhalten."
+          "Automatisches Bedanken, Questabschlüsse und Stufenaufstiege nutzen jetzt dieselbe Auswahl aus 21 Emotes. Dazu gehören auch /drink und /chicken (mit dem Alias /strut).",
+          "Auch unterwegs geht die Feier weiter: Fällt die Wahl während der Bewegung auf /bow, /curtsey oder /dance, wählt QT erneut zufällig aus 18 bewegungstauglichen Emotes. Deine Emote-Einstellungen und Abklingzeiten bleiben unverändert."
         ]
       }
     ]

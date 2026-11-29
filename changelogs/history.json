@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.4.2",
+        "welcome": "A little more variety when thanking a helpful passerby—and no more trying to bow while running!",
+        "sections": [
+          {
+            "title": "Auto-thanks on the move",
+            "items": [
+              "Auto-thanks now chooses from thank, bow, applaud, cheer, salute, smile and curtsey.",
+              "If you are moving when a bow or curtsey is about to play, QT randomly picks thank, applaud, cheer, salute or smile instead. The natural pause and existing cooldowns stay the same."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.4.2",
+        "welcome": "Ein freundliches Dankeschön mit mehr Abwechslung – auch unterwegs!",
+        "sections": [
+          {
+            "title": "Automatisch bedanken, auch beim Laufen",
+            "items": [
+              "Beim automatischen Bedanken stehen jetzt Danken, Verbeugen, Applaudieren, Jubeln, Salutieren, Lächeln und Knicksen zur Auswahl.",
+              "Bewegst du dich im Moment einer geplanten Verbeugung oder eines Knickses, wählt QT stattdessen zufällig Danken, Applaudieren, Jubeln, Salutieren oder Lächeln. Die natürliche Pause und die bisherigen Abklingzeiten bleiben erhalten."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.4.2",
+        "welcome": "Plus de façons de remercier les joueurs de passage, même en courant !",
+        "sections": [
+          {
+            "title": "Remerciements automatiques en mouvement",
+            "items": [
+              "Les remerciements automatiques peuvent désormais prendre sept formes : remercier, s’incliner, applaudir, acclamer, saluer militairement, sourire ou faire une révérence.",
+              "Si vous bougez au moment de vous incliner ou de faire une révérence, QT choisit au hasard un remerciement, des applaudissements, une acclamation, un salut militaire ou un sourire. La petite pause naturelle et les délais entre les remerciements restent inchangés."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.4.2",
+        "welcome": "¡Más formas de agradecer un beneficio, incluso mientras corres!",
+        "sections": [
+          {
+            "title": "Agradecimientos automáticos en movimiento",
+            "items": [
+              "Ahora puedes dar las gracias, inclinarte, aplaudir, vitorear, saludar militarmente, sonreír o hacer una reverencia con los agradecimientos automáticos.",
+              "Si te estás moviendo cuando toca inclinarte o hacer una reverencia, QT elige al azar entre dar las gracias, aplaudir, vitorear, saludar militarmente o sonreír. Se mantienen la pausa natural y los tiempos de espera habituales."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.4.2",
+        "welcome": "¡Agradece de más formas a quienes te ayudan, incluso mientras corres!",
+        "sections": [
+          {
+            "title": "Agradecimientos automáticos al moverte",
+            "items": [
+              "Los agradecimientos automáticos ahora incluyen dar las gracias, inclinarse, aplaudir, vitorear, hacer un saludo militar, sonreír y hacer una reverencia.",
+              "Si te mueves justo cuando iba a salir una inclinación o una reverencia, QT elige al azar entre dar las gracias, aplaudir, vitorear, hacer un saludo militar o sonreír. La pausa natural y los tiempos de espera siguen igual."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.4.2",
+        "welcome": "Mais jeitos de agradecer a quem ajuda você pelo caminho, mesmo correndo!",
+        "sections": [
+          {
+            "title": "Agradecimentos automáticos em movimento",
+            "items": [
+              "Os agradecimentos automáticos agora podem agradecer, curvar-se, aplaudir, vibrar, bater continência, sorrir ou fazer uma reverência.",
+              "Se você estiver se movendo na hora de se curvar ou fazer uma reverência, o QT sorteia outra opção: agradecer, aplaudir, vibrar, bater continência ou sorrir. A pausa natural e os intervalos entre agradecimentos continuam iguais."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.4.2",
+        "welcome": "Больше способов поблагодарить за помощь — даже на бегу!",
+        "sections": [
+          {
+            "title": "Автоматическая благодарность в движении",
+            "items": [
+              "Теперь для автоматической благодарности доступны семь эмоций: благодарность, поклон, аплодисменты, ликование, воинское приветствие, улыбка и реверанс.",
+              "Если в момент поклона или реверанса персонаж движется, QT случайным образом выбирает благодарность, аплодисменты, ликование, воинское приветствие или улыбку. Небольшая естественная пауза и прежние интервалы между благодарностями сохраняются."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.4.2",
+        "welcome": "Più modi per ringraziare chi ti aiuta, anche mentre corri!",
+        "sections": [
+          {
+            "title": "Ringraziamenti automatici in movimento",
+            "items": [
+              "I ringraziamenti automatici ora possono usare sette gesti: ringraziare, inchinarsi, applaudire, esultare, fare il saluto militare, sorridere o fare una riverenza.",
+              "Se ti muovi quando sta per partire un inchino o una riverenza, QT sceglie casualmente tra ringraziare, applaudire, esultare, fare il saluto militare e sorridere. La breve pausa naturale e gli intervalli tra i ringraziamenti restano invariati."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.4.2",
+        "welcome": "지나가던 플레이어의 도움에 더 다양한 감정 표현으로 감사하세요. 달리는 중에도 가능합니다!",
+        "sections": [
+          {
+            "title": "이동 중 자동 감사 개선",
+            "items": [
+              "자동 감사에서 감사, 절, 박수, 환호, 경례, 미소, 공손한 인사 등 일곱 가지 감정 표현을 선택합니다.",
+              "절이나 공손한 인사를 하려는 순간 이동 중이면 감사, 박수, 환호, 경례, 미소 중 하나를 무작위로 다시 선택합니다. 자연스러운 짧은 대기 시간과 기존 재사용 간격은 그대로 유지됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.4.2",
+        "welcome": "感谢路过玩家的帮助，现在有更多表达方式，奔跑中也不例外！",
+        "sections": [
+          {
+            "title": "移动中的自动感谢",
+            "items": [
+              "自动感谢现在会从感谢、鞠躬、鼓掌、欢呼、敬礼、微笑和屈膝礼这七种表情中选择。",
+              "如果即将做出鞠躬或屈膝礼时角色正在移动，QT 会从感谢、鼓掌、欢呼、敬礼和微笑中重新随机选择。自然的短暂停顿和原有冷却间隔保持不变。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.4.2",
+        "welcome": "感謝路過玩家的幫忙，現在有更多表達方式，奔跑時也不例外！",
+        "sections": [
+          {
+            "title": "移動中的自動感謝",
+            "items": [
+              "自動感謝現在會從感謝、鞠躬、鼓掌、歡呼、敬禮、微笑與屈膝禮這七種表情中選擇。",
+              "如果即將做出鞠躬或屈膝禮時角色正在移動，QT 會從感謝、鼓掌、歡呼、敬禮與微笑中重新隨機選擇。自然的短暫停頓與原有冷卻間隔維持不變。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.4.1",
         "welcome": "Clearer quest status and a more readable Party Objective Tracker.",
         "sections": [

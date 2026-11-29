@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.4.3
+
+More ways to say thanks and celebrate together!
+
+### A shared pool of friendly emotes
+
+- Auto-thanks, quest completion and level-up celebrations now share 21 emotes, including /drink and /chicken (also available as /strut).
+- Keep celebrating on the move: if QT picks /bow, /curtsey or /dance while you are moving, it randomly chooses again from 18 movement-friendly emotes. Your existing emote settings and cooldowns stay the same.
+
 ## 10.4.2
 
 A little more variety when thanking a helpful passerby—and no more trying to bow while running!

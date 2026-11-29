@@ -1,14 +1,14 @@
 {
-  "source_sha256": "a646dcd4035885ad51ffaadd1d4ee31f91bdd791175050857891155ba696edfa",
+  "source_sha256": "9f37d11deb0874aad75536d7a4d2c28998a8d9a59caba0368f4605b5dbfe5cad",
   "notes": {
-    "version": "10.4.2",
-    "welcome": "Plus de façons de remercier les joueurs de passage, même en courant !",
+    "version": "10.4.3",
+    "welcome": "Encore plus de façons de remercier et de fêter vos réussites !",
     "sections": [
       {
-        "title": "Remerciements automatiques en mouvement",
+        "title": "Des emotes pour remercier et célébrer",
         "items": [
-          "Les remerciements automatiques peuvent désormais prendre sept formes : remercier, s’incliner, applaudir, acclamer, saluer militairement, sourire ou faire une révérence.",
-          "Si vous bougez au moment de vous incliner ou de faire une révérence, QT choisit au hasard un remerciement, des applaudissements, une acclamation, un salut militaire ou un sourire. La petite pause naturelle et les délais entre les remerciements restent inchangés."
+          "Les remerciements automatiques, les quêtes terminées et les passages de niveau partagent désormais une sélection de 21 emotes, dont /drink et /chicken (également accessible avec /strut).",
+          "Continuez à célébrer en mouvement : si QT choisit /bow, /curtsey ou /dance pendant que vous bougez, il tire au sort une autre emote parmi les 18 compatibles avec le déplacement. Vos réglages et les délais entre les emotes restent inchangés."
         ]
       }
     ]

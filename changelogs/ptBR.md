@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.3
+
+Mais maneiras de agradecer e comemorar juntos!
+
+### Uma seleção compartilhada de emotes
+
+- Os agradecimentos automáticos e as comemorações de missões concluídas e avanços de nível agora compartilham 21 emotes, incluindo /drink e /chicken (também disponível como /strut).
+- Continue comemorando em movimento: se QT escolher /bow, /curtsey ou /dance enquanto você se move, ele sorteia outro entre os 18 emotes compatíveis com movimento. Suas configurações e os intervalos entre emotes continuam iguais.
+
 ## 10.4.2
 
 Mais jeitos de agradecer a quem ajuda você pelo caminho, mesmo correndo!

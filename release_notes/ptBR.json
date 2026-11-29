@@ -1,14 +1,14 @@
 {
-  "source_sha256": "a646dcd4035885ad51ffaadd1d4ee31f91bdd791175050857891155ba696edfa",
+  "source_sha256": "9f37d11deb0874aad75536d7a4d2c28998a8d9a59caba0368f4605b5dbfe5cad",
   "notes": {
-    "version": "10.4.2",
-    "welcome": "Mais jeitos de agradecer a quem ajuda você pelo caminho, mesmo correndo!",
+    "version": "10.4.3",
+    "welcome": "Mais maneiras de agradecer e comemorar juntos!",
     "sections": [
       {
-        "title": "Agradecimentos automáticos em movimento",
+        "title": "Uma seleção compartilhada de emotes",
         "items": [
-          "Os agradecimentos automáticos agora podem agradecer, curvar-se, aplaudir, vibrar, bater continência, sorrir ou fazer uma reverência.",
-          "Se você estiver se movendo na hora de se curvar ou fazer uma reverência, o QT sorteia outra opção: agradecer, aplaudir, vibrar, bater continência ou sorrir. A pausa natural e os intervalos entre agradecimentos continuam iguais."
+          "Os agradecimentos automáticos e as comemorações de missões concluídas e avanços de nível agora compartilham 21 emotes, incluindo /drink e /chicken (também disponível como /strut).",
+          "Continue comemorando em movimento: se QT escolher /bow, /curtsey ou /dance enquanto você se move, ele sorteia outro entre os 18 emotes compatíveis com movimento. Suas configurações e os intervalos entre emotes continuam iguais."
         ]
       }
     ]

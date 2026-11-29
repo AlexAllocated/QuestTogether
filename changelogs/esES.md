@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.3
+
+¡Más formas de dar las gracias y celebrar en compañía!
+
+### Una selección común de gestos amistosos
+
+- Los agradecimientos automáticos y las celebraciones por completar misiones o subir de nivel comparten ahora 21 gestos, incluidos /drink y /chicken (también disponible como /strut).
+- ¡Sigue celebrando mientras te mueves! Si QT elige /bow, /curtsey o /dance en movimiento, vuelve a elegir al azar entre 18 gestos compatibles con el desplazamiento. Tus ajustes y los tiempos de espera entre gestos no cambian.
+
 ## 10.4.2
 
 ¡Más formas de agradecer un beneficio, incluso mientras corres!

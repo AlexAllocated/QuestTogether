@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.3
+
+Mehr Abwechslung beim Bedanken und gemeinsamen Feiern!
+
+### Freundliche Emotes für jeden Anlass
+
+- Automatisches Bedanken, Questabschlüsse und Stufenaufstiege nutzen jetzt dieselbe Auswahl aus 21 Emotes. Dazu gehören auch /drink und /chicken (mit dem Alias /strut).
+- Auch unterwegs geht die Feier weiter: Fällt die Wahl während der Bewegung auf /bow, /curtsey oder /dance, wählt QT erneut zufällig aus 18 bewegungstauglichen Emotes. Deine Emote-Einstellungen und Abklingzeiten bleiben unverändert.
+
 ## 10.4.2
 
 Ein freundliches Dankeschön mit mehr Abwechslung – auch unterwegs!

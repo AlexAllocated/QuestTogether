@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.3
+
+Encore plus de façons de remercier et de fêter vos réussites !
+
+### Des emotes pour remercier et célébrer
+
+- Les remerciements automatiques, les quêtes terminées et les passages de niveau partagent désormais une sélection de 21 emotes, dont /drink et /chicken (également accessible avec /strut).
+- Continuez à célébrer en mouvement : si QT choisit /bow, /curtsey ou /dance pendant que vous bougez, il tire au sort une autre emote parmi les 18 compatibles avec le déplacement. Vos réglages et les délais entre les emotes restent inchangés.
+
 ## 10.4.2
 
 Plus de façons de remercier les joueurs de passage, même en courant !

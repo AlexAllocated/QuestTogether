@@ -1,12 +1,12 @@
 {
-  "version": "10.4.2",
-  "welcome": "A little more variety when thanking a helpful passerby—and no more trying to bow while running!",
+  "version": "10.4.3",
+  "welcome": "More ways to say thanks and celebrate together!",
   "sections": [
     {
-      "title": "Auto-thanks on the move",
+      "title": "A shared pool of friendly emotes",
       "items": [
-        "Auto-thanks now chooses from thank, bow, applaud, cheer, salute, smile and curtsey.",
-        "If you are moving when a bow or curtsey is about to play, QT randomly picks thank, applaud, cheer, salute or smile instead. The natural pause and existing cooldowns stay the same."
+        "Auto-thanks, quest completion and level-up celebrations now share 21 emotes, including /drink and /chicken (also available as /strut).",
+        "Keep celebrating on the move: if QT picks /bow, /curtsey or /dance while you are moving, it randomly chooses again from 18 movement-friendly emotes. Your existing emote settings and cooldowns stay the same."
       ]
     }
   ]

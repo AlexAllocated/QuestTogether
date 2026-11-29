@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.3
+
+Più modi per ringraziare e festeggiare insieme!
+
+### Emote amichevoli per ogni occasione
+
+- I ringraziamenti automatici e i festeggiamenti per missioni completate e passaggi di livello condividono ora 21 emote, tra cui /drink e /chicken (disponibile anche come /strut).
+- Festeggia anche in movimento: se QT sceglie /bow, /curtsey o /dance mentre ti muovi, estrae a caso un’altra emote tra le 18 compatibili con il movimento. Le tue impostazioni e gli intervalli tra le emote restano invariati.
+
 ## 10.4.2
 
 Più modi per ringraziare chi ti aiuta, anche mentre corri!
