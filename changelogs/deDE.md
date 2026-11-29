@@ -2,6 +2,23 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.3.0
+
+Mit dem neuen DialogueUI-Design passen eure Questfenster noch besser zusammen. Dazu gibt es mehr Platz für Titel und Schaltflächen.
+
+### Das Design von DialogueUI übernehmen
+
+- Die bisherigen Designs heißen jetzt QT Dunkel und QT Hell. Eure Auswahl bleibt erhalten.
+- Installiert und aktiviert DialogueUI und ladet die Oberfläche neu. Öffnet anschließend /qt → Darstellung & Barrierefreiheit → Design und wählt DialogueUI.
+- Das Gruppenquestlog samt Vorschau, Versionshinweise, Dialoge und der Gruppentracker verwenden dann die installierten Grafiken und Textfarben von DialogueUI. Hell oder dunkel sowie die Größe der Pergamentdetails richten sich nach dessen Einstellungen. Bedienung und Fensteraufbau bleiben bei QT.
+- DialogueUI bleibt optional. Ist es nicht verfügbar, öffnet die ausgegraute Auswahl einen Installationshinweis mit kopierbarer CurseForge-Adresse; das bisherige Design bleibt unverändert. Wird DialogueUI später deaktiviert, verwendet QT wieder euer letztes QT-Design.
+
+### Mehr Platz im Fenster
+
+- Titel und Symbol des Gruppenquestlogs haben jetzt mehr Abstand zum oberen Rand.
+- Die Schaltflächen der Versionshinweise und zum Anwenden einer Voreinstellung liegen bei allen Designs im Inhaltsbereich, oberhalb des verzierten unteren Randes.
+- Beim Öffnen des Gruppenquestlogs, eines Spielervergleichs oder einer Vorschau wird das gewählte Design vor dem Anzeigen angewendet. Das kurze Aufblitzen des Standarddesigns entfällt.
+
 ## 10.2.3
 
 Ein schneller Fix, damit im Chat wieder eure Quests im Mittelpunkt stehen.

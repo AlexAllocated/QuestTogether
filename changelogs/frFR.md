@@ -2,6 +2,23 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.3.0
+
+Accordez vos fenêtres de quêtes à DialogueUI et profitez d’une présentation plus aérée.
+
+### Retrouvez le style de DialogueUI
+
+- Les thèmes habituels portent désormais les noms QT sombre et QT clair. Votre choix actuel est conservé.
+- Installez et activez DialogueUI, puis rechargez l’interface. Dans /qt → Apparence et accessibilité → Thème, choisissez DialogueUI.
+- Le journal de quêtes du groupe et son aperçu, les notes de version, les boîtes de dialogue et le suivi du groupe reprennent ses graphismes installés et ses couleurs de texte. Les réglages de DialogueUI déterminent le mode clair ou sombre et la taille des détails du parchemin ; QT conserve ses commandes et sa disposition.
+- DialogueUI reste facultatif. Si l’addon est indisponible, l’option grisée affiche une aide à l’installation avec une adresse CurseForge à copier, sans modifier votre thème. Si vous le désactivez ensuite, QT reprend votre dernier thème QT.
+
+### Des fenêtres plus agréables
+
+- Le titre et l’icône du journal de quêtes du groupe sont davantage espacés du bord supérieur.
+- Les boutons des notes de version et le bouton d’application des préréglages se trouvent désormais dans la zone de contenu, au-dessus du bord décoratif inférieur, quel que soit le thème.
+- Le journal de groupe, la comparaison avec un joueur et les aperçus appliquent le thème avant d’apparaître : le bref passage par l’apparence par défaut est corrigé.
+
 ## 10.2.3
 
 Un correctif rapide pour retrouver un canal de discussion tranquille.

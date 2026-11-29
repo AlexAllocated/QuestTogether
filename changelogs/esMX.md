@@ -2,6 +2,23 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.3.0
+
+Tus ventanas de misiones ahora pueden combinar con DialogueUI. También les dimos más espacio a los títulos y botones.
+
+### Prueba el estilo de DialogueUI
+
+- Los temas originales ahora se llaman QT oscuro y QT claro. Tu selección actual no cambia.
+- Primero instala y activa DialogueUI y recarga la interfaz. Después entra a /qt → Apariencia y accesibilidad → Tema y selecciona DialogueUI.
+- El registro de misiones del grupo, su vista previa, las notas de versión, los diálogos y el seguimiento del grupo toman las imágenes instaladas y los colores de texto de DialogueUI. Desde ese addon eliges el modo claro u oscuro y el tamaño de los detalles del pergamino. Los controles y la distribución siguen siendo los de QT.
+- No necesitas DialogueUI para usar QT. Cuando no está disponible, su opción atenuada abre un aviso con instrucciones y una dirección de CurseForge para copiar; tu tema permanece igual. Si después desactivas DialogueUI, se usa tu último tema QT.
+
+### Una presentación más cómoda
+
+- Agregamos más margen arriba del título y del icono del registro de misiones del grupo.
+- En todos los temas, los botones de las notas de versión y el botón para aplicar una configuración predefinida quedan en el área de contenido, arriba del borde decorativo inferior.
+- Al abrir el registro del grupo, una comparación con otro jugador o una vista previa, el tema elegido ya está aplicado. Corregimos el destello del aspecto predeterminado.
+
 ## 10.2.3
 
 Un arreglo rápido para que vuelvas a disfrutar tus misiones sin llenar el chat de avisos.

@@ -1,15 +1,24 @@
 {
-  "source_sha256": "21207d496166014eeca1b5ceea1bff8d833c03d9d72f891eeb4a4bf1f87eb0ac",
+  "source_sha256": "360c11ef63225931b0c1e7bab6e5fab69affbc4a88d772e177b937fbef685bdb",
   "notes": {
-    "version": "10.2.3",
-    "welcome": "Un correctif rapide pour retrouver un canal de discussion tranquille.",
+    "version": "10.3.0",
+    "welcome": "Accordez vos fenêtres de quêtes à DialogueUI et profitez d’une présentation plus aérée.",
     "sections": [
       {
-        "title": "Fin des avertissements en boucle",
+        "title": "Retrouvez le style de DialogueUI",
         "items": [
-          "Les changements temporaires de disponibilité des fonctions, notamment en entrant ou en sortant de combat, ne déclenchent plus une série de messages dans le chat.",
-          "Les avertissements et erreurs de QT restent désormais dans le journal de débogage : ils ne sont plus envoyés dans le chat ni transmis aux fenêtres d’erreur. Les annonces de quêtes et les confirmations d’action habituelles restent actives.",
-          "Aucun réglage à modifier. Saisissez /qt debug pour consulter le journal quand vous le souhaitez."
+          "Les thèmes habituels portent désormais les noms QT sombre et QT clair. Votre choix actuel est conservé.",
+          "Installez et activez DialogueUI, puis rechargez l’interface. Dans /qt → Apparence et accessibilité → Thème, choisissez DialogueUI.",
+          "Le journal de quêtes du groupe et son aperçu, les notes de version, les boîtes de dialogue et le suivi du groupe reprennent ses graphismes installés et ses couleurs de texte. Les réglages de DialogueUI déterminent le mode clair ou sombre et la taille des détails du parchemin ; QT conserve ses commandes et sa disposition.",
+          "DialogueUI reste facultatif. Si l’addon est indisponible, l’option grisée affiche une aide à l’installation avec une adresse CurseForge à copier, sans modifier votre thème. Si vous le désactivez ensuite, QT reprend votre dernier thème QT."
+        ]
+      },
+      {
+        "title": "Des fenêtres plus agréables",
+        "items": [
+          "Le titre et l’icône du journal de quêtes du groupe sont davantage espacés du bord supérieur.",
+          "Les boutons des notes de version et le bouton d’application des préréglages se trouvent désormais dans la zone de contenu, au-dessus du bord décoratif inférieur, quel que soit le thème.",
+          "Le journal de groupe, la comparaison avec un joueur et les aperçus appliquent le thème avant d’apparaître : le bref passage par l’apparence par défaut est corrigé."
         ]
       }
     ]

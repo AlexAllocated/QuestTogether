@@ -1,15 +1,24 @@
 {
-  "source_sha256": "21207d496166014eeca1b5ceea1bff8d833c03d9d72f891eeb4a4bf1f87eb0ac",
+  "source_sha256": "360c11ef63225931b0c1e7bab6e5fab69affbc4a88d772e177b937fbef685bdb",
   "notes": {
-    "version": "10.2.3",
-    "welcome": "Una correzione rapida per tornare a seguire le missioni senza riempire la chat di avvisi.",
+    "version": "10.3.0",
+    "welcome": "Abbina le finestre delle missioni a DialogueUI e scopri una disposizione più ariosa.",
     "sections": [
       {
-        "title": "Basta avvisi ripetuti",
+        "title": "Il tuo stile DialogueUI anche in QT",
         "items": [
-          "Eliminati i messaggi sulla disponibilità e sul ripristino delle funzioni che potevano invadere la chat entrando o uscendo dal combattimento.",
-          "Avvisi ed errori di QT restano ora nel registro di debug: non vengono più mostrati in chat né inoltrati alle finestre di errore. Gli annunci delle missioni e le conferme delle azioni continuano a funzionare normalmente.",
-          "Non occorre cambiare le impostazioni. Puoi consultare il registro in qualsiasi momento con /qt debug."
+          "I temi originali ora si chiamano QT scuro e QT chiaro. La selezione attuale resta invariata.",
+          "Installa e attiva DialogueUI, poi ricarica l’interfaccia. Apri /qt → Aspetto e accessibilità → Tema e scegli DialogueUI.",
+          "Il registro delle missioni del gruppo e la sua anteprima, le note di versione, le finestre di dialogo e il tracciatore del gruppo usano le immagini installate e i colori del testo di DialogueUI. Le sue impostazioni regolano il tema chiaro o scuro e le dimensioni dei dettagli della pergamena; comandi e disposizione restano quelli di QT.",
+          "DialogueUI è facoltativo. Se non è disponibile, la voce attenuata apre un avviso con indicazioni per installarlo e un indirizzo CurseForge da copiare, senza cambiare tema. Se lo disattivi in seguito, QT torna all’ultimo tema QT selezionato."
+        ]
+      },
+      {
+        "title": "Finestre più comode",
+        "items": [
+          "Il titolo e l’icona del registro delle missioni del gruppo hanno più spazio sopra di sé.",
+          "I pulsanti delle note di versione e quello per applicare una configurazione predefinita si trovano nell’area del contenuto, sopra il bordo decorativo inferiore, con tutti i temi.",
+          "Il registro del gruppo, i confronti con altri giocatori e le anteprime applicano il tema prima di apparire. È stato eliminato il breve lampeggio dell’aspetto predefinito."
         ]
       }
     ]

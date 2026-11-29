@@ -3,6 +3,162 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.2.3",
+        "welcome": "A quick fix to keep your chat focused on questing.",
+        "sections": [
+          {
+            "title": "No more warning spam",
+            "items": [
+              "Fixed the repeated availability warnings and recovery messages that could flood chat when entering or leaving combat.",
+              "QT warnings and errors now stay in the debug log instead of appearing in chat or being forwarded to error popups. Normal quest announcements and action confirmations continue as usual.",
+              "No settings changes are needed. Use /qt debug whenever you want to inspect the log."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.2.3",
+        "welcome": "Ein schneller Fix, damit im Chat wieder eure Quests im Mittelpunkt stehen.",
+        "sections": [
+          {
+            "title": "Schluss mit dem Warnungs-Spam",
+            "items": [
+              "Die wiederholten Meldungen über eingeschränkte und wieder verfügbare Funktionen beim Betreten oder Verlassen eines Kampfes erscheinen nicht mehr im Chat.",
+              "QT protokolliert Warnungen und Fehler jetzt im Debug-Protokoll, statt sie im Chat auszugeben oder an Fehlerfenster weiterzureichen. Normale Questmeldungen und Aktionsbestätigungen bleiben erhalten.",
+              "Ihr müsst keine Einstellungen ändern. Mit /qt debug könnt ihr das Protokoll bei Bedarf einsehen."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.2.3",
+        "welcome": "Un correctif rapide pour retrouver un canal de discussion tranquille.",
+        "sections": [
+          {
+            "title": "Fin des avertissements en boucle",
+            "items": [
+              "Les changements temporaires de disponibilité des fonctions, notamment en entrant ou en sortant de combat, ne déclenchent plus une série de messages dans le chat.",
+              "Les avertissements et erreurs de QT restent désormais dans le journal de débogage : ils ne sont plus envoyés dans le chat ni transmis aux fenêtres d’erreur. Les annonces de quêtes et les confirmations d’action habituelles restent actives.",
+              "Aucun réglage à modifier. Saisissez /qt debug pour consulter le journal quand vous le souhaitez."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.2.3",
+        "welcome": "Un arreglo rápido para que el chat vuelva a centrarse en tus misiones.",
+        "sections": [
+          {
+            "title": "Adiós a los avisos repetidos",
+            "items": [
+              "Se han eliminado los avisos de disponibilidad y recuperación de funciones que podían inundar el chat al entrar o salir de combate.",
+              "Los avisos y errores de QT se guardan ahora en el registro de depuración, sin mostrarse en el chat ni enviarse a ventanas de error. Los anuncios de misiones y las confirmaciones de acciones siguen funcionando con normalidad.",
+              "No tienes que cambiar ningún ajuste. Puedes consultar el registro cuando quieras con /qt debug."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.2.3",
+        "welcome": "Un arreglo rápido para que vuelvas a disfrutar tus misiones sin llenar el chat de avisos.",
+        "sections": [
+          {
+            "title": "Sin advertencias repetidas",
+            "items": [
+              "Entrar o salir de combate ya no provoca una cadena de mensajes sobre funciones temporalmente no disponibles y su recuperación.",
+              "Las advertencias y los errores de QT se guardan en el registro de depuración en lugar de aparecer en el chat o enviarse a ventanas de error. Los anuncios de misiones y las confirmaciones de acciones habituales se mantienen.",
+              "No necesitas modificar tus opciones. Escribe /qt debug cuando quieras revisar el registro."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.2.3",
+        "welcome": "Uma correção rápida para deixar o bate-papo livre para suas aventuras.",
+        "sections": [
+          {
+            "title": "Chega de avisos repetidos",
+            "items": [
+              "Removidos os avisos de indisponibilidade e recuperação de funções que podiam lotar o bate-papo ao entrar ou sair de combate.",
+              "Avisos e erros do QT ficam agora no registro de depuração, sem aparecer no bate-papo nem ser encaminhados a janelas de erro. Os anúncios de missões e as confirmações de ações continuam normalmente.",
+              "Não é preciso alterar nenhuma opção. Use /qt debug quando quiser consultar o registro."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.2.3",
+        "welcome": "Небольшое исправление, чтобы чат снова был посвящён вашим приключениям.",
+        "sections": [
+          {
+            "title": "Больше никаких повторяющихся предупреждений",
+            "items": [
+              "Убраны сообщения о временной недоступности и восстановлении функций, которые могли заполнять чат при входе в бой и выходе из него.",
+              "Предупреждения и ошибки QT теперь сохраняются в журнале отладки, а не выводятся в чат и не передаются в окна ошибок. Обычные объявления о заданиях и подтверждения действий остаются.",
+              "Менять настройки не нужно. Открыть журнал можно командой /qt debug."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.2.3",
+        "welcome": "Una correzione rapida per tornare a seguire le missioni senza riempire la chat di avvisi.",
+        "sections": [
+          {
+            "title": "Basta avvisi ripetuti",
+            "items": [
+              "Eliminati i messaggi sulla disponibilità e sul ripristino delle funzioni che potevano invadere la chat entrando o uscendo dal combattimento.",
+              "Avvisi ed errori di QT restano ora nel registro di debug: non vengono più mostrati in chat né inoltrati alle finestre di errore. Gli annunci delle missioni e le conferme delle azioni continuano a funzionare normalmente.",
+              "Non occorre cambiare le impostazioni. Puoi consultare il registro in qualsiasi momento con /qt debug."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.2.3",
+        "welcome": "반복 알림 없이 퀘스트에 집중할 수 있도록 빠르게 수정했습니다.",
+        "sections": [
+          {
+            "title": "반복 경고 메시지 제거",
+            "items": [
+              "전투를 시작하거나 끝낼 때 기능을 사용할 수 없다는 경고와 복구 알림이 대화창에 반복해서 표시되던 문제를 수정했습니다.",
+              "QT의 경고와 오류는 이제 대화창이나 오류 팝업으로 전달하지 않고 디버그 로그에만 기록합니다. 일반 퀘스트 알림과 동작 확인 메시지는 그대로 유지됩니다.",
+              "설정을 바꿀 필요는 없습니다. 로그를 확인하려면 /qt debug를 입력하세요."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.2.3",
+        "welcome": "快速修复重复刷屏，让聊天窗口回归任务交流。",
+        "sections": [
+          {
+            "title": "不再反复提示功能状态",
+            "items": [
+              "移除了进入或脱离战斗时可能反复出现的功能受限与恢复提示，避免聊天窗口被刷屏。",
+              "QT 的警告和错误现在只保存在调试日志中，不再输出到聊天窗口或转交错误弹窗。正常的任务通知和操作确认照常保留。",
+              "无需更改设置。需要查看日志时，输入 /qt debug 即可。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.2.3",
+        "welcome": "快速修正重複洗頻，讓聊天視窗回歸任務交流。",
+        "sections": [
+          {
+            "title": "不再反覆提示功能狀態",
+            "items": [
+              "移除進入或脫離戰鬥時可能反覆出現的功能受限與恢復訊息，避免聊天視窗被洗頻。",
+              "QT 的警告和錯誤現在只保留在除錯記錄中，不再輸出至聊天視窗或轉交錯誤彈窗。一般任務通知和操作確認仍會照常顯示。",
+              "不需要調整設定。想查看記錄時，輸入 /qt debug 即可。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.2.2",
         "welcome": "Keep quest and party updates flowing, even with the map open or combat underway.",
         "sections": [

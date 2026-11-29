@@ -1,15 +1,24 @@
 {
-  "source_sha256": "21207d496166014eeca1b5ceea1bff8d833c03d9d72f891eeb4a4bf1f87eb0ac",
+  "source_sha256": "360c11ef63225931b0c1e7bab6e5fab69affbc4a88d772e177b937fbef685bdb",
   "notes": {
-    "version": "10.2.3",
-    "welcome": "Ein schneller Fix, damit im Chat wieder eure Quests im Mittelpunkt stehen.",
+    "version": "10.3.0",
+    "welcome": "Mit dem neuen DialogueUI-Design passen eure Questfenster noch besser zusammen. Dazu gibt es mehr Platz für Titel und Schaltflächen.",
     "sections": [
       {
-        "title": "Schluss mit dem Warnungs-Spam",
+        "title": "Das Design von DialogueUI übernehmen",
         "items": [
-          "Die wiederholten Meldungen über eingeschränkte und wieder verfügbare Funktionen beim Betreten oder Verlassen eines Kampfes erscheinen nicht mehr im Chat.",
-          "QT protokolliert Warnungen und Fehler jetzt im Debug-Protokoll, statt sie im Chat auszugeben oder an Fehlerfenster weiterzureichen. Normale Questmeldungen und Aktionsbestätigungen bleiben erhalten.",
-          "Ihr müsst keine Einstellungen ändern. Mit /qt debug könnt ihr das Protokoll bei Bedarf einsehen."
+          "Die bisherigen Designs heißen jetzt QT Dunkel und QT Hell. Eure Auswahl bleibt erhalten.",
+          "Installiert und aktiviert DialogueUI und ladet die Oberfläche neu. Öffnet anschließend /qt → Darstellung & Barrierefreiheit → Design und wählt DialogueUI.",
+          "Das Gruppenquestlog samt Vorschau, Versionshinweise, Dialoge und der Gruppentracker verwenden dann die installierten Grafiken und Textfarben von DialogueUI. Hell oder dunkel sowie die Größe der Pergamentdetails richten sich nach dessen Einstellungen. Bedienung und Fensteraufbau bleiben bei QT.",
+          "DialogueUI bleibt optional. Ist es nicht verfügbar, öffnet die ausgegraute Auswahl einen Installationshinweis mit kopierbarer CurseForge-Adresse; das bisherige Design bleibt unverändert. Wird DialogueUI später deaktiviert, verwendet QT wieder euer letztes QT-Design."
+        ]
+      },
+      {
+        "title": "Mehr Platz im Fenster",
+        "items": [
+          "Titel und Symbol des Gruppenquestlogs haben jetzt mehr Abstand zum oberen Rand.",
+          "Die Schaltflächen der Versionshinweise und zum Anwenden einer Voreinstellung liegen bei allen Designs im Inhaltsbereich, oberhalb des verzierten unteren Randes.",
+          "Beim Öffnen des Gruppenquestlogs, eines Spielervergleichs oder einer Vorschau wird das gewählte Design vor dem Anzeigen angewendet. Das kurze Aufblitzen des Standarddesigns entfällt."
         ]
       }
     ]
