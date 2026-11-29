@@ -2,6 +2,25 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.0
+
+Flüssigere Übergänge in der Gruppen-Zielverfolgung und besser lesbare Themen sorgen für mehr Übersicht beim Questen.
+
+### Gruppen-Zielverfolgung mit flüssigen Übergängen
+
+- Öffne /qt und wähle für die Gruppen-Zielverfolgung „Fokussierte Quest“, „Quest unter dem Mauszeiger“ oder „Fokus und Mauszeiger“. Beim Überfahren ersetzt QT den Blizzard-Questtooltip automatisch. Im ausgeblendeten Modus und bei reinem Fokus bleibt der native Tooltip verfügbar. Die separaten Optionen für Tooltip-Position und -Ersetzung entfallen.
+- Der gesamte Questblock im Blizzard-Tracker reagiert auf den Mauszeiger, einschließlich der Ziele. QT erscheint daneben; Fokus- und Questgegenstand-Schaltflächen behalten ihre eigene Funktion. Das Andocken am Tracker betrifft nur noch die Ruheposition der fokussierten Anzeige.
+- Die Anzeige gleitet zwischen Questblöcken und ihrer Fokusposition hin und her. Ohne Fokus blendet sie sich nach dem Verlassen mit kurzer Verzögerung aus. Auch das Setzen, Aufheben und Wechseln des Fokus wird sanft überblendet. „Bewegung reduzieren“ schaltet diese Übergänge ab.
+
+### Besser lesbare Themen
+
+- Texte, Statusanzeigen sowie Klassen- und Questschwierigkeitsfarben haben in den hellen und dunklen Themen von QT und DialogueUI mehr Kontrast. Dezentere Auswahl- und Klassenhintergründe sowie klarerer Text auf hellem Grund verbessern die Übersicht.
+- Im hellen DialogueUI-Thema sorgt zusätzlicher Abstand unten dafür, dass die Ziele nicht in die Pergamentrolle hineinragen.
+
+### Gezieltere Tracker-Diagnose
+
+- /qt diagnostics enthält jetzt rein lesende Diagnoseinformationen zu Blizzards Zielverfolgung. Sie helfen bei der Fehlersuche; die Ursache des gemeldeten Aura-Taint-Fehlers ist noch ungeklärt und wird mit dieser Version nicht als behoben gemeldet.
+
 ## 10.3.0
 
 Mit dem neuen DialogueUI-Design passen eure Questfenster noch besser zusammen. Dazu gibt es mehr Platz für Titel und Schaltflächen.

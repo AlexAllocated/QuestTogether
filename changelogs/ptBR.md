@@ -2,6 +2,25 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.0
+
+O rastreador do grupo está mais fluido, com temas mais legíveis para acompanhar seus próximos objetivos.
+
+### Um rastreador do grupo mais suave
+
+- Abra /qt e escolha o modo do Rastreador de objetivos do grupo: “Missão em foco”, “Missão sob o cursor” ou “Foco e cursor”. Os modos com cursor substituem automaticamente a dica de missão da Blizzard. Oculto e somente foco mantêm a dica nativa disponível. As opções separadas de posicionamento e substituição foram removidas.
+- Passe o cursor pelo título ou pelos objetivos no bloco de missão da Blizzard para ver o painel ao lado dele. Os botões de foco e de item de missão continuam com seu próprio comportamento. Encaixar no rastreador agora só define a posição de repouso do painel em foco.
+- O painel desliza entre as missões apontadas e volta à posição de foco ao terminar. No modo somente cursor, ele desaparece suavemente após uma breve pausa. Definir, limpar ou trocar o foco também usa transições suaves. Ative “Reduzir movimento” para desativá-las.
+
+### Temas mais legíveis
+
+- Textos, estados e cores de classe e dificuldade ficaram mais fáceis de ler nos temas claros e escuros do QT e DialogueUI. Os fundos de seleção e classe estão mais discretos, e o texto dos temas claros está mais limpo.
+- O tema claro do DialogueUI deixa mais espaço abaixo dos objetivos do grupo para que não se sobreponham à dobra do pergaminho.
+
+### Diagnóstico do rastreador aprimorado
+
+- /qt diagnostics agora inclui informações somente de leitura para investigar erros do rastreador de objetivos da Blizzard. O erro de taint relacionado a auras ainda está sendo investigado; esta versão não afirma corrigi-lo.
+
 ## 10.3.0
 
 Deixe suas janelas de missões combinando com o DialogueUI, com mais espaço para títulos e botões.

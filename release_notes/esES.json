@@ -1,24 +1,28 @@
 {
-  "source_sha256": "360c11ef63225931b0c1e7bab6e5fab69affbc4a88d772e177b937fbef685bdb",
+  "source_sha256": "ece450d0ebf95ac7ae5de004767e260774a12f58c89235f3e0542fedcc7aca74",
   "notes": {
-    "version": "10.3.0",
-    "welcome": "Dale a tus ventanas de misiones el estilo de DialogueUI y disfruta de una distribución más despejada.",
+    "version": "10.4.0",
+    "welcome": "El seguimiento del grupo se mueve con más suavidad y los temas ofrecen una lectura más clara de tus objetivos.",
     "sections": [
       {
-        "title": "Un aspecto a juego con DialogueUI",
+        "title": "Un seguimiento del grupo más fluido",
         "items": [
-          "Los temas de siempre pasan a llamarse QT oscuro y QT claro. Se conserva tu elección actual.",
-          "Instala y activa DialogueUI, recarga la interfaz y abre /qt → Apariencia y accesibilidad → Tema. Allí puedes elegir DialogueUI.",
-          "El registro de misiones del grupo y su vista previa, las notas de versión, los diálogos y el seguimiento del grupo usarán sus imágenes instaladas y colores de texto. Los ajustes de DialogueUI determinan el aspecto claro u oscuro y el tamaño de los detalles del pergamino; QT conserva sus controles y distribución.",
-          "DialogueUI es opcional. Si no está disponible, la opción atenuada muestra un aviso de instalación con una dirección de CurseForge que puedes copiar, sin cambiar tu tema. Si lo desactivas más adelante, QT recupera tu último tema QT."
+          "Abre /qt y elige el modo del Seguimiento de objetivos del grupo: «Misión enfocada», «Misión bajo el cursor» o «Enfoque y cursor». Los modos con cursor sustituyen automáticamente la descripción de misión de Blizzard. Oculto y solo enfoque mantienen la descripción nativa. Se han retirado las opciones independientes de posición y sustitución.",
+          "Pasa el cursor por el título o los objetivos de una misión en el seguimiento de Blizzard para ver el panel junto a ese bloque. Los botones de enfoque y de objeto de misión conservan su comportamiento. Acoplar al seguimiento solo afecta ahora a la posición de reposo del panel enfocado.",
+          "El panel se desplaza suavemente entre misiones y vuelve a su posición de enfoque al retirar el cursor. En modo solo cursor desaparece con un fundido tras una breve espera. Añadir, quitar o cambiar el enfoque también usa fundidos. Activa «Reducir movimiento» para omitir estas transiciones."
         ]
       },
       {
-        "title": "Más espacio para el contenido",
+        "title": "Temas más legibles",
         "items": [
-          "El título y el icono del registro de misiones del grupo tienen más margen superior.",
-          "Los botones de las notas de versión y el botón para aplicar un ajuste predefinido quedan dentro del contenido, por encima del borde decorativo inferior, en todos los temas.",
-          "El registro del grupo, las comparaciones con jugadores y las vistas previas aplican el tema antes de mostrarse. Ya no aparece brevemente el aspecto predeterminado al abrirlos."
+          "Los textos, estados y colores de clase y dificultad se leen mejor en los temas claros y oscuros de QT y DialogueUI. Los fondos de selección y clase son más suaves y el texto sobre fondos claros resulta más limpio.",
+          "El tema claro de DialogueUI deja más margen inferior en el panel del grupo para que los objetivos no invadan el borde enrollado del pergamino."
+        ]
+      },
+      {
+        "title": "Más información de diagnóstico",
+        "items": [
+          "/qt diagnostics incluye información de solo lectura para investigar errores del seguimiento de objetivos de Blizzard. El error de taint relacionado con las auras sigue en investigación; esta versión no se presenta como una solución a ese error."
         ]
       }
     ]

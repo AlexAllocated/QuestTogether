@@ -1,24 +1,28 @@
 {
-  "source_sha256": "360c11ef63225931b0c1e7bab6e5fab69affbc4a88d772e177b937fbef685bdb",
+  "source_sha256": "ece450d0ebf95ac7ae5de004767e260774a12f58c89235f3e0542fedcc7aca74",
   "notes": {
-    "version": "10.3.0",
-    "welcome": "Abbina le finestre delle missioni a DialogueUI e scopri una disposizione più ariosa.",
+    "version": "10.4.0",
+    "welcome": "Il tracciamento del gruppo diventa più fluido e i temi più leggibili, per tenere meglio d’occhio il prossimo obiettivo.",
     "sections": [
       {
-        "title": "Il tuo stile DialogueUI anche in QT",
+        "title": "Tracciamento del gruppo più fluido",
         "items": [
-          "I temi originali ora si chiamano QT scuro e QT chiaro. La selezione attuale resta invariata.",
-          "Installa e attiva DialogueUI, poi ricarica l’interfaccia. Apri /qt → Aspetto e accessibilità → Tema e scegli DialogueUI.",
-          "Il registro delle missioni del gruppo e la sua anteprima, le note di versione, le finestre di dialogo e il tracciatore del gruppo usano le immagini installate e i colori del testo di DialogueUI. Le sue impostazioni regolano il tema chiaro o scuro e le dimensioni dei dettagli della pergamena; comandi e disposizione restano quelli di QT.",
-          "DialogueUI è facoltativo. Se non è disponibile, la voce attenuata apre un avviso con indicazioni per installarlo e un indirizzo CurseForge da copiare, senza cambiare tema. Se lo disattivi in seguito, QT torna all’ultimo tema QT selezionato."
+          "Apri /qt e scegli il modo del Tracciamento obiettivi del gruppo: “Missione selezionata”, “Missione sotto il cursore” o “Selezione e cursore”. Passando il cursore, QT sostituisce automaticamente il tooltip di missione Blizzard. Se il pannello è nascosto o mostra solo la selezione, il tooltip nativo resta disponibile. Le opzioni separate di posizione e sostituzione sono state rimosse.",
+          "Il passaggio del cursore funziona su titolo e obiettivi dell’intero blocco di missione Blizzard. Il pannello compare accanto al blocco; i pulsanti di selezione e dell’oggetto di missione mantengono le proprie funzioni. L’aggancio al tracciamento riguarda solo la posizione di riposo del pannello della missione selezionata.",
+          "Il pannello scorre dolcemente tra le missioni indicate e torna alla posizione della selezione quando allontani il cursore. In modalità solo cursore svanisce dopo una breve pausa. Anche impostare, rimuovere o cambiare la selezione usa una dissolvenza. “Riduci movimento” disattiva queste transizioni."
         ]
       },
       {
-        "title": "Finestre più comode",
+        "title": "Temi più leggibili",
         "items": [
-          "Il titolo e l’icona del registro delle missioni del gruppo hanno più spazio sopra di sé.",
-          "I pulsanti delle note di versione e quello per applicare una configurazione predefinita si trovano nell’area del contenuto, sopra il bordo decorativo inferiore, con tutti i temi.",
-          "Il registro del gruppo, i confronti con altri giocatori e le anteprime applicano il tema prima di apparire. È stato eliminato il breve lampeggio dell’aspetto predefinito."
+          "Testi, stati e colori di classe e difficoltà sono più leggibili nei temi chiari e scuri di QT e DialogueUI. Gli sfondi di selezione e classe sono più discreti e il testo sui temi chiari è più nitido.",
+          "Il tema chiaro di DialogueUI aggiunge spazio sotto gli obiettivi del gruppo, evitando che tocchino il bordo arrotolato della pergamena."
+        ]
+      },
+      {
+        "title": "Diagnostica del tracciamento",
+        "items": [
+          "/qt diagnostics include nuovi dati in sola lettura per indagare sugli errori del tracciamento obiettivi Blizzard. L’errore di taint legato alle aure è ancora in esame: questa versione non ne dichiara la risoluzione."
         ]
       }
     ]

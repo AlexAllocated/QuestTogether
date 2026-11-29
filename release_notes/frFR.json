@@ -1,24 +1,28 @@
 {
-  "source_sha256": "360c11ef63225931b0c1e7bab6e5fab69affbc4a88d772e177b937fbef685bdb",
+  "source_sha256": "ece450d0ebf95ac7ae5de004767e260774a12f58c89235f3e0542fedcc7aca74",
   "notes": {
-    "version": "10.3.0",
-    "welcome": "Accordez vos fenêtres de quêtes à DialogueUI et profitez d’une présentation plus aérée.",
+    "version": "10.4.0",
+    "welcome": "Le suivi du groupe gagne en fluidité, et les thèmes deviennent plus lisibles pour mieux repérer votre prochain objectif.",
     "sections": [
       {
-        "title": "Retrouvez le style de DialogueUI",
+        "title": "Un suivi des objectifs plus fluide",
         "items": [
-          "Les thèmes habituels portent désormais les noms QT sombre et QT clair. Votre choix actuel est conservé.",
-          "Installez et activez DialogueUI, puis rechargez l’interface. Dans /qt → Apparence et accessibilité → Thème, choisissez DialogueUI.",
-          "Le journal de quêtes du groupe et son aperçu, les notes de version, les boîtes de dialogue et le suivi du groupe reprennent ses graphismes installés et ses couleurs de texte. Les réglages de DialogueUI déterminent le mode clair ou sombre et la taille des détails du parchemin ; QT conserve ses commandes et sa disposition.",
-          "DialogueUI reste facultatif. Si l’addon est indisponible, l’option grisée affiche une aide à l’installation avec une adresse CurseForge à copier, sans modifier votre thème. Si vous le désactivez ensuite, QT reprend votre dernier thème QT."
+          "Dans /qt, réglez le Suivi des objectifs du groupe sur « Quête ciblée », « Quête survolée » ou « Ciblage et survol ». Le survol remplace désormais automatiquement l’infobulle de quête de Blizzard. Le mode masqué et le ciblage seul conservent l’infobulle native. Les réglages séparés de placement et de remplacement ont été retirés.",
+          "Survolez le titre ou les objectifs d’une quête dans le suivi de Blizzard : le panneau du groupe apparaît à côté de ce bloc. Les boutons de ciblage et d’objet de quête gardent leur fonctionnement propre. L’ancrage au suivi ne concerne plus que la position de repos du panneau ciblé.",
+          "Le panneau se déplace en douceur d’une quête à l’autre et revient à sa position ciblée à la fin du survol. En survol seul, il disparaît en fondu après un bref délai. L’activation, la suppression et le changement de ciblage utilisent aussi des fondus. « Réduire les animations » désactive ces transitions."
         ]
       },
       {
-        "title": "Des fenêtres plus agréables",
+        "title": "Des thèmes plus lisibles",
         "items": [
-          "Le titre et l’icône du journal de quêtes du groupe sont davantage espacés du bord supérieur.",
-          "Les boutons des notes de version et le bouton d’application des préréglages se trouvent désormais dans la zone de contenu, au-dessus du bord décoratif inférieur, quel que soit le thème.",
-          "Le journal de groupe, la comparaison avec un joueur et les aperçus appliquent le thème avant d’apparaître : le bref passage par l’apparence par défaut est corrigé."
+          "Les textes, états, couleurs de classe et niveaux de difficulté ressortent mieux dans les thèmes clairs et sombres de QT et DialogueUI. Les fonds de sélection et de classe sont plus discrets, et le texte des thèmes clairs est plus net.",
+          "Le thème clair de DialogueUI ajoute de l’espace sous les objectifs du groupe pour les éloigner du bord enroulé du parchemin."
+        ]
+      },
+      {
+        "title": "Diagnostic du suivi enrichi",
+        "items": [
+          "/qt diagnostics fournit de nouvelles informations en lecture seule pour examiner les erreurs du suivi des objectifs de Blizzard. L’erreur de taint liée aux auras reste en cours d’investigation ; cette version ne prétend pas la corriger."
         ]
       }
     ]

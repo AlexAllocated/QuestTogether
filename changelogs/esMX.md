@@ -2,6 +2,25 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.0
+
+Consulta los objetivos de tu grupo con transiciones más suaves y temas que facilitan la lectura.
+
+### Más fluidez en el seguimiento del grupo
+
+- En /qt, selecciona «Misión enfocada», «Misión bajo el cursor» o «Enfoque y cursor» para el Seguimiento de objetivos del grupo. Al usar el cursor, QT reemplaza automáticamente la información emergente de la misión de Blizzard. Si está oculto o solo muestra el enfoque, la información nativa sigue disponible. Ya no hay opciones separadas para colocarla o reemplazarla.
+- Ahora puedes pasar el cursor tanto por el título como por los objetivos del bloque de misión de Blizzard. El panel aparece a un lado; los botones de enfoque y de objeto de misión mantienen sus propias funciones. El acoplamiento al seguimiento solo determina dónde descansa el panel enfocado.
+- El panel se desliza entre los bloques que señalas y regresa a su lugar de enfoque al terminar. Si solo usas el cursor, se desvanece tras una pausa corta. Al establecer, quitar o cambiar el enfoque también hay transiciones suaves. «Reducir movimiento» permite desactivarlas.
+
+### Mejor lectura en todos los temas
+
+- Mejoramos el contraste de textos, estados, clases y dificultad de misiones en los temas claros y oscuros de QT y DialogueUI. Los fondos de selección y clase son más discretos y las letras se ven más limpias sobre los temas claros.
+- El panel del grupo tiene más espacio abajo con DialogueUI claro, de modo que los objetivos no se enciman con el rizo del pergamino.
+
+### Diagnóstico del seguimiento
+
+- /qt diagnostics agrega información de solo lectura para investigar errores del seguimiento de objetivos de Blizzard. Aún se investiga el error de taint asociado a las auras; esta versión no afirma haberlo resuelto.
+
 ## 10.3.0
 
 Tus ventanas de misiones ahora pueden combinar con DialogueUI. También les dimos más espacio a los títulos y botones.

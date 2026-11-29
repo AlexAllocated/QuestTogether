@@ -3,6 +3,261 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.3.0",
+        "welcome": "Give your questing windows a fresh look with a theme that matches DialogueUI, plus a little more breathing room throughout.",
+        "sections": [
+          {
+            "title": "Match your DialogueUI theme",
+            "items": [
+              "QT’s familiar themes are now named QT Dark and QT Light. Your existing choice stays selected.",
+              "To try the new look, install and enable DialogueUI, reload, then open /qt → Appearance & Accessibility → Theme and choose DialogueUI.",
+              "Your Party Quest Log and preview, release notes, dialogs and party tracker use DialogueUI’s installed artwork and text colors. Its settings control light or dark appearance and the size of the parchment details; QT keeps its own controls and layouts.",
+              "DialogueUI is optional. If it is unavailable, the dimmed choice offers an installation notice and a copyable CurseForge address without changing your theme. If you disable it later, QT falls back to your last QT theme."
+            ]
+          },
+          {
+            "title": "More comfortable windows",
+            "items": [
+              "The Party Quest Log title and icon have more space above them.",
+              "Patch-note buttons and the preset Apply button now sit inside the content area, above the decorative bottom edge, across all themes.",
+              "Opening PQL, a player comparison or a preview now applies the selected theme before showing the window, removing the brief flash of the default appearance."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.3.0",
+        "welcome": "Mit dem neuen DialogueUI-Design passen eure Questfenster noch besser zusammen. Dazu gibt es mehr Platz für Titel und Schaltflächen.",
+        "sections": [
+          {
+            "title": "Das Design von DialogueUI übernehmen",
+            "items": [
+              "Die bisherigen Designs heißen jetzt QT Dunkel und QT Hell. Eure Auswahl bleibt erhalten.",
+              "Installiert und aktiviert DialogueUI und ladet die Oberfläche neu. Öffnet anschließend /qt → Darstellung & Barrierefreiheit → Design und wählt DialogueUI.",
+              "Das Gruppenquestlog samt Vorschau, Versionshinweise, Dialoge und der Gruppentracker verwenden dann die installierten Grafiken und Textfarben von DialogueUI. Hell oder dunkel sowie die Größe der Pergamentdetails richten sich nach dessen Einstellungen. Bedienung und Fensteraufbau bleiben bei QT.",
+              "DialogueUI bleibt optional. Ist es nicht verfügbar, öffnet die ausgegraute Auswahl einen Installationshinweis mit kopierbarer CurseForge-Adresse; das bisherige Design bleibt unverändert. Wird DialogueUI später deaktiviert, verwendet QT wieder euer letztes QT-Design."
+            ]
+          },
+          {
+            "title": "Mehr Platz im Fenster",
+            "items": [
+              "Titel und Symbol des Gruppenquestlogs haben jetzt mehr Abstand zum oberen Rand.",
+              "Die Schaltflächen der Versionshinweise und zum Anwenden einer Voreinstellung liegen bei allen Designs im Inhaltsbereich, oberhalb des verzierten unteren Randes.",
+              "Beim Öffnen des Gruppenquestlogs, eines Spielervergleichs oder einer Vorschau wird das gewählte Design vor dem Anzeigen angewendet. Das kurze Aufblitzen des Standarddesigns entfällt."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.3.0",
+        "welcome": "Accordez vos fenêtres de quêtes à DialogueUI et profitez d’une présentation plus aérée.",
+        "sections": [
+          {
+            "title": "Retrouvez le style de DialogueUI",
+            "items": [
+              "Les thèmes habituels portent désormais les noms QT sombre et QT clair. Votre choix actuel est conservé.",
+              "Installez et activez DialogueUI, puis rechargez l’interface. Dans /qt → Apparence et accessibilité → Thème, choisissez DialogueUI.",
+              "Le journal de quêtes du groupe et son aperçu, les notes de version, les boîtes de dialogue et le suivi du groupe reprennent ses graphismes installés et ses couleurs de texte. Les réglages de DialogueUI déterminent le mode clair ou sombre et la taille des détails du parchemin ; QT conserve ses commandes et sa disposition.",
+              "DialogueUI reste facultatif. Si l’addon est indisponible, l’option grisée affiche une aide à l’installation avec une adresse CurseForge à copier, sans modifier votre thème. Si vous le désactivez ensuite, QT reprend votre dernier thème QT."
+            ]
+          },
+          {
+            "title": "Des fenêtres plus agréables",
+            "items": [
+              "Le titre et l’icône du journal de quêtes du groupe sont davantage espacés du bord supérieur.",
+              "Les boutons des notes de version et le bouton d’application des préréglages se trouvent désormais dans la zone de contenu, au-dessus du bord décoratif inférieur, quel que soit le thème.",
+              "Le journal de groupe, la comparaison avec un joueur et les aperçus appliquent le thème avant d’apparaître : le bref passage par l’apparence par défaut est corrigé."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.3.0",
+        "welcome": "Dale a tus ventanas de misiones el estilo de DialogueUI y disfruta de una distribución más despejada.",
+        "sections": [
+          {
+            "title": "Un aspecto a juego con DialogueUI",
+            "items": [
+              "Los temas de siempre pasan a llamarse QT oscuro y QT claro. Se conserva tu elección actual.",
+              "Instala y activa DialogueUI, recarga la interfaz y abre /qt → Apariencia y accesibilidad → Tema. Allí puedes elegir DialogueUI.",
+              "El registro de misiones del grupo y su vista previa, las notas de versión, los diálogos y el seguimiento del grupo usarán sus imágenes instaladas y colores de texto. Los ajustes de DialogueUI determinan el aspecto claro u oscuro y el tamaño de los detalles del pergamino; QT conserva sus controles y distribución.",
+              "DialogueUI es opcional. Si no está disponible, la opción atenuada muestra un aviso de instalación con una dirección de CurseForge que puedes copiar, sin cambiar tu tema. Si lo desactivas más adelante, QT recupera tu último tema QT."
+            ]
+          },
+          {
+            "title": "Más espacio para el contenido",
+            "items": [
+              "El título y el icono del registro de misiones del grupo tienen más margen superior.",
+              "Los botones de las notas de versión y el botón para aplicar un ajuste predefinido quedan dentro del contenido, por encima del borde decorativo inferior, en todos los temas.",
+              "El registro del grupo, las comparaciones con jugadores y las vistas previas aplican el tema antes de mostrarse. Ya no aparece brevemente el aspecto predeterminado al abrirlos."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.3.0",
+        "welcome": "Tus ventanas de misiones ahora pueden combinar con DialogueUI. También les dimos más espacio a los títulos y botones.",
+        "sections": [
+          {
+            "title": "Prueba el estilo de DialogueUI",
+            "items": [
+              "Los temas originales ahora se llaman QT oscuro y QT claro. Tu selección actual no cambia.",
+              "Primero instala y activa DialogueUI y recarga la interfaz. Después entra a /qt → Apariencia y accesibilidad → Tema y selecciona DialogueUI.",
+              "El registro de misiones del grupo, su vista previa, las notas de versión, los diálogos y el seguimiento del grupo toman las imágenes instaladas y los colores de texto de DialogueUI. Desde ese addon eliges el modo claro u oscuro y el tamaño de los detalles del pergamino. Los controles y la distribución siguen siendo los de QT.",
+              "No necesitas DialogueUI para usar QT. Cuando no está disponible, su opción atenuada abre un aviso con instrucciones y una dirección de CurseForge para copiar; tu tema permanece igual. Si después desactivas DialogueUI, se usa tu último tema QT."
+            ]
+          },
+          {
+            "title": "Una presentación más cómoda",
+            "items": [
+              "Agregamos más margen arriba del título y del icono del registro de misiones del grupo.",
+              "En todos los temas, los botones de las notas de versión y el botón para aplicar una configuración predefinida quedan en el área de contenido, arriba del borde decorativo inferior.",
+              "Al abrir el registro del grupo, una comparación con otro jugador o una vista previa, el tema elegido ya está aplicado. Corregimos el destello del aspecto predeterminado."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.3.0",
+        "welcome": "Deixe suas janelas de missões combinando com o DialogueUI, com mais espaço para títulos e botões.",
+        "sections": [
+          {
+            "title": "Use o visual do DialogueUI",
+            "items": [
+              "Os temas tradicionais agora se chamam QT escuro e QT claro. Sua escolha atual é mantida.",
+              "Instale e ative o DialogueUI e recarregue a interface. Depois, abra /qt → Aparência e acessibilidade → Tema e escolha DialogueUI.",
+              "O registro de missões do grupo e sua prévia, as notas de versão, os diálogos e o rastreador do grupo usam as artes instaladas e as cores de texto do DialogueUI. As configurações dele controlam o modo claro ou escuro e o tamanho dos detalhes do pergaminho. Os controles e a disposição continuam sendo os do QT.",
+              "O DialogueUI é opcional. Quando não está disponível, a opção esmaecida abre um aviso de instalação com um endereço do CurseForge para copiar, sem alterar seu tema. Se você desativá-lo depois, o QT volta ao último tema QT usado."
+            ]
+          },
+          {
+            "title": "Janelas mais confortáveis",
+            "items": [
+              "O título e o ícone do registro de missões do grupo ganharam mais espaço acima.",
+              "Os botões das notas de versão e o botão de aplicar predefinições ficam na área de conteúdo, acima da borda decorativa inferior, em todos os temas.",
+              "O registro do grupo, a comparação com outro jogador e as prévias agora recebem o tema escolhido antes de aparecer. Isso elimina o breve lampejo do visual padrão."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.3.0",
+        "welcome": "Оформление окон заданий теперь можно согласовать с DialogueUI. А заголовкам и кнопкам стало просторнее.",
+        "sections": [
+          {
+            "title": "Оформление в стиле DialogueUI",
+            "items": [
+              "Привычные темы теперь называются «QT: тёмная» и «QT: светлая». Ваш текущий выбор сохраняется.",
+              "Установите и включите DialogueUI, затем перезагрузите интерфейс. Откройте /qt → Оформление и доступность → Тема и выберите DialogueUI.",
+              "Журнал заданий группы и его предпросмотр, заметки об обновлениях, диалоги и трекер группы используют установленные изображения и цвета текста DialogueUI. Светлый или тёмный вариант и размер деталей пергамента задаются в настройках DialogueUI; расположение элементов и управление остаются от QT.",
+              "DialogueUI необязателен. Если он недоступен, приглушённый пункт открывает подсказку по установке с адресом CurseForge для копирования, не меняя тему. Если позже отключить DialogueUI, QT вернётся к последней выбранной теме QT."
+            ]
+          },
+          {
+            "title": "Более удобные окна",
+            "items": [
+              "Над заголовком и значком журнала заданий группы добавлен отступ.",
+              "Кнопки заметок об обновлениях и кнопка применения набора настроек перенесены в область содержимого, выше декоративного нижнего края. Это действует для всех тем.",
+              "Журнал группы, сравнение с другим игроком и предпросмотр получают выбранную тему до появления окна. Краткая вспышка стандартного оформления при открытии устранена."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.3.0",
+        "welcome": "Abbina le finestre delle missioni a DialogueUI e scopri una disposizione più ariosa.",
+        "sections": [
+          {
+            "title": "Il tuo stile DialogueUI anche in QT",
+            "items": [
+              "I temi originali ora si chiamano QT scuro e QT chiaro. La selezione attuale resta invariata.",
+              "Installa e attiva DialogueUI, poi ricarica l’interfaccia. Apri /qt → Aspetto e accessibilità → Tema e scegli DialogueUI.",
+              "Il registro delle missioni del gruppo e la sua anteprima, le note di versione, le finestre di dialogo e il tracciatore del gruppo usano le immagini installate e i colori del testo di DialogueUI. Le sue impostazioni regolano il tema chiaro o scuro e le dimensioni dei dettagli della pergamena; comandi e disposizione restano quelli di QT.",
+              "DialogueUI è facoltativo. Se non è disponibile, la voce attenuata apre un avviso con indicazioni per installarlo e un indirizzo CurseForge da copiare, senza cambiare tema. Se lo disattivi in seguito, QT torna all’ultimo tema QT selezionato."
+            ]
+          },
+          {
+            "title": "Finestre più comode",
+            "items": [
+              "Il titolo e l’icona del registro delle missioni del gruppo hanno più spazio sopra di sé.",
+              "I pulsanti delle note di versione e quello per applicare una configurazione predefinita si trovano nell’area del contenuto, sopra il bordo decorativo inferiore, con tutti i temi.",
+              "Il registro del gruppo, i confronti con altri giocatori e le anteprime applicano il tema prima di apparire. È stato eliminato il breve lampeggio dell’aspetto predefinito."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.3.0",
+        "welcome": "이제 퀘스트 창에도 DialogueUI와 어울리는 테마를 사용할 수 있습니다. 제목과 버튼 주변의 여백도 다듬었습니다.",
+        "sections": [
+          {
+            "title": "DialogueUI 테마로 맞추기",
+            "items": [
+              "기존 테마의 이름이 QT 어둡게, QT 밝게로 바뀌었습니다. 현재 선택한 테마는 그대로 유지됩니다.",
+              "DialogueUI를 설치하고 활성화한 뒤 인터페이스를 다시 불러오세요. /qt → 화면 및 접근성 → 테마에서 DialogueUI를 선택하면 됩니다.",
+              "파티 퀘스트 목록과 미리 보기, 업데이트 안내, 대화 상자, 파티 추적기에 DialogueUI의 설치된 이미지와 글자 색상이 적용됩니다. 밝고 어두운 모드와 양피지 장식의 크기는 DialogueUI 설정을 따르며, QT의 조작 방식과 배치는 유지됩니다.",
+              "DialogueUI는 필수가 아닙니다. 사용할 수 없을 때 흐리게 표시된 항목을 선택하면 테마를 바꾸지 않고 설치 안내와 복사할 수 있는 CurseForge 주소를 보여 줍니다. 나중에 DialogueUI를 비활성화하면 마지막으로 사용한 QT 테마로 돌아갑니다."
+            ]
+          },
+          {
+            "title": "더 편안해진 창 배치",
+            "items": [
+              "파티 퀘스트 목록의 제목과 아이콘 위쪽에 여백을 더했습니다.",
+              "모든 테마에서 업데이트 안내 버튼과 사전 설정 적용 버튼이 아래쪽 장식 테두리보다 위에 있는 콘텐츠 영역에 배치됩니다.",
+              "파티 퀘스트 목록, 다른 플레이어와의 비교, 미리 보기를 열 때 창이 나타나기 전에 선택한 테마를 적용합니다. 기본 테마가 잠깐 보이던 현상을 수정했습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.3.0",
+        "welcome": "让任务窗口与 DialogueUI 的外观协调一致！这次也为标题和按钮留出了更舒适的空间。",
+        "sections": [
+          {
+            "title": "跟随 DialogueUI 的主题",
+            "items": [
+              "原有主题现已命名为“QT 深色”和“QT 浅色”，您之前的选择会保留。",
+              "安装并启用 DialogueUI，重新加载界面后，打开 /qt → 外观与无障碍 → 主题，选择 DialogueUI。",
+              "队伍任务日志及其预览、更新说明、对话框和队伍追踪器将使用 DialogueUI 已安装的图像与文字颜色。浅色或深色外观以及羊皮纸装饰的大小由 DialogueUI 设置控制；QT 的操作方式和布局保持不变。",
+              "DialogueUI 并非必需。若它不可用，点击灰显的选项会显示安装提示和可复制的 CurseForge 地址，不会更改当前主题。日后禁用 DialogueUI 时，QT 会回退到您上次使用的 QT 主题。"
+            ]
+          },
+          {
+            "title": "更舒适的窗口布局",
+            "items": [
+              "增加了队伍任务日志标题和图标上方的间距。",
+              "所有主题下，更新说明中的按钮和预设应用按钮都已移至内容区域，避开底部装饰边缘。",
+              "打开队伍任务日志、与其他玩家比较任务或查看预览时，会先应用所选主题再显示窗口，修复了默认外观短暂闪现的问题。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.3.0",
+        "welcome": "讓任務視窗也能搭配 DialogueUI 的風格！標題與按鈕周圍也有了更舒適的留白。",
+        "sections": [
+          {
+            "title": "沿用 DialogueUI 的主題",
+            "items": [
+              "原有主題現在稱為「QT 深色」與「QT 淺色」，您目前的選擇會保留。",
+              "安裝並啟用 DialogueUI，重新載入介面後，開啟 /qt → 外觀與無障礙 → 主題，選擇 DialogueUI。",
+              "隊伍任務日誌及其預覽、更新說明、對話視窗與隊伍追蹤器會使用 DialogueUI 已安裝的圖像與文字顏色。淺色或深色外觀及羊皮紙裝飾大小由 DialogueUI 的設定決定；QT 的操作方式與配置維持不變。",
+              "DialogueUI 不是必要插件。無法使用時，點選灰色選項會顯示安裝提示與可複製的 CurseForge 網址，不會更動目前主題。日後若停用 DialogueUI，QT 會改用您上次選擇的 QT 主題。"
+            ]
+          },
+          {
+            "title": "更順眼的視窗配置",
+            "items": [
+              "隊伍任務日誌的標題與圖示上方增加了留白。",
+              "所有主題的更新說明按鈕與套用預設按鈕都已移到內容區域，與底部裝飾邊緣保持距離。",
+              "開啟隊伍任務日誌、與其他玩家比較任務或檢視預覽時，會先套用所選主題再顯示視窗，修正了預設外觀短暫閃現的情況。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.2.3",
         "welcome": "A quick fix to keep your chat focused on questing.",
         "sections": [

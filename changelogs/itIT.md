@@ -2,6 +2,25 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.0
+
+Il tracciamento del gruppo diventa più fluido e i temi più leggibili, per tenere meglio d’occhio il prossimo obiettivo.
+
+### Tracciamento del gruppo più fluido
+
+- Apri /qt e scegli il modo del Tracciamento obiettivi del gruppo: “Missione selezionata”, “Missione sotto il cursore” o “Selezione e cursore”. Passando il cursore, QT sostituisce automaticamente il tooltip di missione Blizzard. Se il pannello è nascosto o mostra solo la selezione, il tooltip nativo resta disponibile. Le opzioni separate di posizione e sostituzione sono state rimosse.
+- Il passaggio del cursore funziona su titolo e obiettivi dell’intero blocco di missione Blizzard. Il pannello compare accanto al blocco; i pulsanti di selezione e dell’oggetto di missione mantengono le proprie funzioni. L’aggancio al tracciamento riguarda solo la posizione di riposo del pannello della missione selezionata.
+- Il pannello scorre dolcemente tra le missioni indicate e torna alla posizione della selezione quando allontani il cursore. In modalità solo cursore svanisce dopo una breve pausa. Anche impostare, rimuovere o cambiare la selezione usa una dissolvenza. “Riduci movimento” disattiva queste transizioni.
+
+### Temi più leggibili
+
+- Testi, stati e colori di classe e difficoltà sono più leggibili nei temi chiari e scuri di QT e DialogueUI. Gli sfondi di selezione e classe sono più discreti e il testo sui temi chiari è più nitido.
+- Il tema chiaro di DialogueUI aggiunge spazio sotto gli obiettivi del gruppo, evitando che tocchino il bordo arrotolato della pergamena.
+
+### Diagnostica del tracciamento
+
+- /qt diagnostics include nuovi dati in sola lettura per indagare sugli errori del tracciamento obiettivi Blizzard. L’errore di taint legato alle aure è ancora in esame: questa versione non ne dichiara la risoluzione.
+
 ## 10.3.0
 
 Abbina le finestre delle missioni a DialogueUI e scopri una disposizione più ariosa.

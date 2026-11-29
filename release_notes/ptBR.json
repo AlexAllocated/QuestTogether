@@ -1,24 +1,28 @@
 {
-  "source_sha256": "360c11ef63225931b0c1e7bab6e5fab69affbc4a88d772e177b937fbef685bdb",
+  "source_sha256": "ece450d0ebf95ac7ae5de004767e260774a12f58c89235f3e0542fedcc7aca74",
   "notes": {
-    "version": "10.3.0",
-    "welcome": "Deixe suas janelas de missões combinando com o DialogueUI, com mais espaço para títulos e botões.",
+    "version": "10.4.0",
+    "welcome": "O rastreador do grupo está mais fluido, com temas mais legíveis para acompanhar seus próximos objetivos.",
     "sections": [
       {
-        "title": "Use o visual do DialogueUI",
+        "title": "Um rastreador do grupo mais suave",
         "items": [
-          "Os temas tradicionais agora se chamam QT escuro e QT claro. Sua escolha atual é mantida.",
-          "Instale e ative o DialogueUI e recarregue a interface. Depois, abra /qt → Aparência e acessibilidade → Tema e escolha DialogueUI.",
-          "O registro de missões do grupo e sua prévia, as notas de versão, os diálogos e o rastreador do grupo usam as artes instaladas e as cores de texto do DialogueUI. As configurações dele controlam o modo claro ou escuro e o tamanho dos detalhes do pergaminho. Os controles e a disposição continuam sendo os do QT.",
-          "O DialogueUI é opcional. Quando não está disponível, a opção esmaecida abre um aviso de instalação com um endereço do CurseForge para copiar, sem alterar seu tema. Se você desativá-lo depois, o QT volta ao último tema QT usado."
+          "Abra /qt e escolha o modo do Rastreador de objetivos do grupo: “Missão em foco”, “Missão sob o cursor” ou “Foco e cursor”. Os modos com cursor substituem automaticamente a dica de missão da Blizzard. Oculto e somente foco mantêm a dica nativa disponível. As opções separadas de posicionamento e substituição foram removidas.",
+          "Passe o cursor pelo título ou pelos objetivos no bloco de missão da Blizzard para ver o painel ao lado dele. Os botões de foco e de item de missão continuam com seu próprio comportamento. Encaixar no rastreador agora só define a posição de repouso do painel em foco.",
+          "O painel desliza entre as missões apontadas e volta à posição de foco ao terminar. No modo somente cursor, ele desaparece suavemente após uma breve pausa. Definir, limpar ou trocar o foco também usa transições suaves. Ative “Reduzir movimento” para desativá-las."
         ]
       },
       {
-        "title": "Janelas mais confortáveis",
+        "title": "Temas mais legíveis",
         "items": [
-          "O título e o ícone do registro de missões do grupo ganharam mais espaço acima.",
-          "Os botões das notas de versão e o botão de aplicar predefinições ficam na área de conteúdo, acima da borda decorativa inferior, em todos os temas.",
-          "O registro do grupo, a comparação com outro jogador e as prévias agora recebem o tema escolhido antes de aparecer. Isso elimina o breve lampejo do visual padrão."
+          "Textos, estados e cores de classe e dificuldade ficaram mais fáceis de ler nos temas claros e escuros do QT e DialogueUI. Os fundos de seleção e classe estão mais discretos, e o texto dos temas claros está mais limpo.",
+          "O tema claro do DialogueUI deixa mais espaço abaixo dos objetivos do grupo para que não se sobreponham à dobra do pergaminho."
+        ]
+      },
+      {
+        "title": "Diagnóstico do rastreador aprimorado",
+        "items": [
+          "/qt diagnostics agora inclui informações somente de leitura para investigar erros do rastreador de objetivos da Blizzard. O erro de taint relacionado a auras ainda está sendo investigado; esta versão não afirma corrigi-lo."
         ]
       }
     ]

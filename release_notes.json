@@ -1,22 +1,26 @@
 {
-  "version": "10.3.0",
-  "welcome": "Give your questing windows a fresh look with a theme that matches DialogueUI, plus a little more breathing room throughout.",
+  "version": "10.4.0",
+  "welcome": "A smoother party tracker and clearer themes make it easier to follow your next objective.",
   "sections": [
     {
-      "title": "Match your DialogueUI theme",
+      "title": "A smoother Party Objective Tracker",
       "items": [
-        "QT’s familiar themes are now named QT Dark and QT Light. Your existing choice stays selected.",
-        "To try the new look, install and enable DialogueUI, reload, then open /qt → Appearance & Accessibility → Theme and choose DialogueUI.",
-        "Your Party Quest Log and preview, release notes, dialogs and party tracker use DialogueUI’s installed artwork and text colors. Its settings control light or dark appearance and the size of the parchment details; QT keeps its own controls and layouts.",
-        "DialogueUI is optional. If it is unavailable, the dimmed choice offers an installation notice and a copyable CurseForge address without changing your theme. If you disable it later, QT falls back to your last QT theme."
+        "Open /qt and choose the Party Objective Tracker display mode: Focused Quest, Hovered Quest, or Focus and Hover. Hover modes now replace Blizzard’s quest tooltip automatically; Hidden and focus-only modes leave the native tooltip available. The separate tooltip-placement and replacement options have been removed.",
+        "Hover anywhere over a quest’s title or objectives in Blizzard’s tracker to see the party tracker beside that quest block. Focus and quest-item buttons keep their own behavior. Snapping beside the objective tracker now applies only to the focused panel’s resting position.",
+        "The panel moves smoothly between hovered quests and its focused position, returning when you finish hovering. Hover-only panels fade away after a short delay; setting, clearing and changing focus also use gentle fades. Enable Reduce motion to skip these transitions."
       ]
     },
     {
-      "title": "More comfortable windows",
+      "title": "Clearer themes",
       "items": [
-        "The Party Quest Log title and icon have more space above them.",
-        "Patch-note buttons and the preset Apply button now sit inside the content area, above the decorative bottom edge, across all themes.",
-        "Opening PQL, a player comparison or a preview now applies the selected theme before showing the window, removing the brief flash of the default appearance."
+        "Text, status labels, class colors and quest difficulty colors are easier to read across QT and DialogueUI’s light and dark themes. Softer selection and class backgrounds and cleaner light-theme text help important details stand out.",
+        "DialogueUI Light gives the party tracker more bottom padding so objectives stay above the parchment curl."
+      ]
+    },
+    {
+      "title": "Better tracker diagnostics",
+      "items": [
+        "/qt diagnostics now includes read-only information to help investigate Blizzard objective-tracker errors. The reported aura-related taint error is still under investigation; this release does not claim to fix it."
       ]
     }
   ]
