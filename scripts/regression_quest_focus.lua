@@ -712,6 +712,57 @@ QT:RegisterTest(
 	end
 )
 
+QT:RegisterTest("ready quest snapshots suppress contradictory objective bars in POT and PQL", function()
+	local a = Fixture()
+	local objective = { text = "Cleanse the well", kind = "event", current = 0, required = 1, finished = false }
+	function a:BuildQuestCompareResponseEntries(id)
+		return { { questId = id, questTitle = "Cleansing", isComplete = true, objectives = { objective } } }
+	end
+	a:UpdateQuestFocusWindow(); a:Drain()
+	local state = a.questFocusState
+	local remote = a.sent[1].receiver
+	remote.onEntry({ questId = 42, isComplete = true, objectives = { objective } })
+	remote.onDone(); a:Drain()
+	a.partyQuestCompareSession = { members = state.members, expandedQuestIds = { [42] = true } }
+	local function CheckReady()
+		local rows = a:BuildQuestFocusRows(state)
+		Equal(#rows, 2)
+		Equal(rows[1].title, "You are ready to turn in this quest.")
+		Equal(rows[2].title, "Friend is ready to turn in this quest.")
+		local pql = a:BuildPartyQuestCompareDisplayRows({ { questId = 42, cells = { "Ready", "Ready" } } })
+		Equal(#pql, 3)
+		Equal(pql[2].hint, "Ready")
+		Equal(pql[3].hint, "Ready")
+	end
+	CheckReady()
+	for _, member in ipairs(state.members) do
+		local detail = member.objectiveDetails[42]
+		detail.notice = "Ready" -- A refreshed peer detail must not undo the status.
+		detail.objectives = { objective }
+	end
+	CheckReady()
+	objective.finished = nil -- Missing evidence must not be manufactured either.
+	CheckReady()
+	objective.finished = true -- Contradictory numeric counters remain hidden.
+	CheckReady()
+	Equal(objective.current, 0)
+	Equal(objective.required, 1)
+	objective.current = 1
+	local rows = a:BuildQuestFocusRows(state)
+	Equal(#rows, 4) -- Consistent completed detail remains available.
+	Equal(rows[2].hint, "1/1")
+	Equal(rows[2].fraction, 1)
+	for _, member in ipairs(state.members) do
+		member.entries[42].isComplete = false
+		member.objectiveDetails[42].notice = nil
+	end
+	objective.finished, objective.current = false, 0
+	rows = a:BuildQuestFocusRows(state)
+	Equal(#rows, 4) -- Reverted readiness restores actual unfinished progress.
+	Equal(rows[2].hint, "0/1")
+	Equal(rows[2].fraction, 0)
+end)
+
 QT:RegisterTest("POT status icons retain known readiness while details load and clear reused objective rows", function()
 	local a = Fixture()
 	a.localObjectives = {}

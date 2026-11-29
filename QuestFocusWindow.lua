@@ -3,6 +3,7 @@
 local QT = _G.QuestTogether
 local L = QT.Translate
 local Style = QT.QuestProgressStyle
+local STATUS_ICON_SIZE, STATUS_ICON_GAP = 28, 6
 
 function QT:QueueQuestFocusRefresh(localChanged)
 	local state = rawget(self, "questFocusState")
@@ -426,7 +427,7 @@ function QT:CreateQuestFocusWindow()
 	frame.panel:EnableMouse(false)
 	frame.background = self:CreateRoundedWindowBackground(frame.panel)
 	self:CreateWindowThemeBackground(frame.panel)
-	frame.heading = frame.panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+	frame.heading = frame.panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
 	frame.heading:SetPoint("TOPLEFT", 12, -12)
 	frame.heading:SetJustifyH("LEFT")
 	frame.heading:SetJustifyV("TOP")
@@ -521,13 +522,13 @@ end
 local function CreateDetailRow(addon, parent)
 	local row = addon:CreateOwnedWindowFrame("Frame", nil, parent)
 	row:EnableMouse(false)
-	row.title = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	row.title = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	row.title:SetJustifyH("LEFT")
 	row.title:SetWordWrap(true)
 	row.statusIcon = row:CreateTexture(nil, "OVERLAY")
-	row.statusIcon:SetSize(18, 18)
-	row.statusSymbol = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	row.statusSymbol:SetSize(18, 18)
+	row.statusIcon:SetSize(STATUS_ICON_SIZE, STATUS_ICON_SIZE)
+	row.statusSymbol = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
+	row.statusSymbol:SetSize(STATUS_ICON_SIZE, STATUS_ICON_SIZE)
 	row.statusSymbol:SetJustifyH("CENTER")
 	row.statusSymbol:SetJustifyV("MIDDLE")
 	row.paper = row:CreateTexture(nil, "BACKGROUND", nil, -1)
@@ -672,16 +673,18 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			row.statusSymbol:SetTextColor(unpack(brightText and { 0.93, 0.92, 0.88 } or theme.body))
 			row.statusSymbol:SetShadowColor(0, 0, 0, brightText and 1 or 0)
 			row.statusSymbol:SetShadowOffset(1, -1)
-			local textInset = inset + (questStatus and 22 or 0)
+			local textInset = inset + (questStatus and STATUS_ICON_SIZE + STATUS_ICON_GAP or 0)
 			row.title:ClearAllPoints()
-			row.title:SetPoint("TOPLEFT", row, "TOPLEFT", textInset, -padding)
 			row.title:SetWidth(width - textInset - 10)
 			local text = data.title or ""
 			if data.hint and (member or not text:gsub("%s+", ""):find(data.hint:gsub("%s+", ""), 1, true)) then
 				text = text .. "  " .. data.hint
 			end
 			row.title:SetText(text)
-			local textHeight = math.max(questStatus and 18 or 14, row.title:GetStringHeight())
+			local measuredTextHeight = row.title:GetStringHeight()
+			local textHeight = math.max(questStatus and STATUS_ICON_SIZE or 14, measuredTextHeight)
+			local textOffset = questStatus and math.max(0, (STATUS_ICON_SIZE - measuredTextHeight) / 2) or 0
+			row.title:SetPoint("TOPLEFT", row, "TOPLEFT", textInset, -padding - textOffset)
 			local height = padding + textHeight + (data.fraction and 8 or 4) + (last and 8 or 0)
 			row:SetHeight(height)
 			style.LayoutDetailsPanel(row, width, true, member, last, false, theme.dark, true, opacity, true)
