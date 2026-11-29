@@ -254,6 +254,37 @@ QuestTogether:RegisterTest(
 )
 
 QuestTogether:RegisterTest(
+	"colored offline whisper notices still suppress and stop retries without hiding human errors",
+	function()
+		for _, regional in ipairs({ true, false }) do
+			for _, human in ipairs({ true, false }) do
+				for _, style in ipairs({ "message", "name", "format" }) do
+					local a = WhisperFailureFixture(regional)
+					local name = regional and "Yuncia Thethird" or "Yuncia-Realm"
+					a:Attempt(name)
+					if human then a.ordinaryObserver("WHISPER", name) end
+					local message = a:Notice(name)
+					if style == "message" then
+						message = "|cffffff00" .. message .. "|r"
+					elseif style == "name" then
+						message = a:Notice("|cff40ff40" .. name .. "|r")
+					else
+						a.failureFormat = "|cffffff00No player named '%s' is currently playing.|r"
+					end
+					Equal(a:ReceiveNotice(message), not human)
+					assert(a:IsAddonWhisperTargetUnavailable(name))
+					local sent, reason = a:SendTransportNow("retry", "MHEL", { distribution = "WHISPER", target = name })
+					assert(not sent and reason == "unavailable")
+					Equal(a:Filter(message), not human, "all chat frames keep the same decision")
+					Equal(a:Filter("|cffffff00" .. a:Notice("Different Person") .. "|r"), false)
+					Equal(a:Filter(a:Notice("|czzzzzzzz" .. name .. "|r")), false, "invalid markup is not a known target")
+				end
+			end
+		end
+	end
+)
+
+QuestTogether:RegisterTest(
 	"native whisper filtering is independent of failing cleanup in either event order",
 	function()
 		for _, eventFirst in ipairs({ false, true }) do
@@ -390,6 +421,93 @@ QuestTogether:RegisterTest(
 		a.now = a.now + 5
 		assert(a:CanRecordAddonWhisperAttempt("Candidate-Realm", true))
 		Equal(a:GetAddonWhisperMetrics().noticeFormatSupported, true)
+	end
+)
+
+QuestTogether:RegisterTest(
+	"mesh whispers avoid destinations with ordinary whisper intent at admission and drain",
+	function()
+		local a, name = WhisperFailureFixture(true), "Yuncia Thethird"
+		local route = { distribution = "WHISPER", target = name, meshTraffic = true }
+		a.ordinaryObserver("WHISPER", name)
+		local allowed, reason = a:CanRecordAddonWhisperAttempt(name, true)
+		assert(not allowed and reason == "filter-unavailable", "do not generate errors QT cannot distinguish from a human whisper")
+		assert(a:CanRecordAddonWhisperAttempt("Different Person", true))
+		assert(a:CanRecordAddonWhisperAttempt(name, false), "explicit private requests remain available")
+		local queued, _, ticket = a:QueueTransportWire("probe", "MHEL", route, { expires = a.now + 200 })
+		assert(queued)
+		a.now = a.now + 2
+		a:DrainTransport()
+		Equal(#a.wire, 0)
+		Equal(ticket.status, "queued")
+		a.now = a.now + 120
+		a:DrainTransport()
+		Equal(#a.wire, 1)
+		Equal(ticket.status, "accepted")
+		assert(a:ReceiveNotice(a:Notice(name)))
+	end
+)
+
+QuestTogether:RegisterTest(
+	"whisper filter registration recovers removed callbacks without duplicates or per-frame installs",
+	function()
+		local a = WhisperFailureFixture()
+		local callback, registrations = a.filters.CHAT_MSG_SYSTEM, 0
+		a.API.AddMessageEventFilter = function(event, fn)
+			registrations = registrations + 1
+			Equal(fn, callback, "reinstallation must preserve callback identity")
+			a.filters[event] = fn
+			return true
+		end
+		a.filters.CHAT_MSG_SYSTEM = nil -- Another owner replaces its chat filter registry.
+		a.now = a.now + 5
+		assert(a:CanRecordAddonWhisperAttempt("Candidate-Realm", true))
+		Equal(a.filters.CHAT_MSG_SYSTEM, callback)
+		Equal(registrations, 1)
+		for _ = 1, 20 do
+			a.now = a.now + 0.1
+			assert(a:CanRecordAddonWhisperAttempt("Candidate-Realm", true))
+		end
+		Equal(registrations, 1)
+		a:Attempt("Candidate-Realm")
+		assert(a:ReceiveNotice(a:Notice("Candidate-Realm")))
+		a.now = a.now + 5
+		a.API.AddMessageEventFilter = function() return false end
+		local allowed, reason = a:CanRecordAddonWhisperAttempt("Other-Realm", true)
+		assert(not allowed and reason == "filter-unavailable", "a failed renewal cannot retain a stale success flag")
+	end
+)
+
+QuestTogether:RegisterTest(
+	"native whisper sends restore a removed filter before its periodic refresh",
+	function()
+		for _, mesh in ipairs({ true, false }) do
+			local a = WhisperFailureFixture()
+			local callback = a.filters.CHAT_MSG_SYSTEM
+			a.filters.CHAT_MSG_SYSTEM = nil
+			a.now = a.now + 1
+			assert(a:SendTransportNow("probe", "MHEL", {
+				distribution = "WHISPER", target = "Candidate-Realm", meshTraffic = mesh,
+			}))
+			Equal(a.filters.CHAT_MSG_SYSTEM, callback, "the next native send must restore its filter immediately")
+			assert(a:ReceiveNotice(a:Notice("Candidate-Realm")))
+		end
+		local a, registrations = WhisperFailureFixture(), 0
+		a.now = a.now + 1
+		a.API.AddMessageEventFilter = function()
+			registrations = registrations + 1
+			return false
+		end
+		local sent, reason = a:SendTransportNow("probe", "MHEL", {
+			distribution = "WHISPER", target = "Candidate-Realm", meshTraffic = true,
+		})
+		assert(not sent and reason == "filter-unavailable")
+		Equal(#a.wire, 0, "failed restoration must not send an unfilterable background whisper")
+		for _ = 1, 20 do
+			a.now = a.now + 0.1
+			assert(not a:CanRecordAddonWhisperAttempt("Candidate-Realm", true))
+		end
+		Equal(registrations, 1, "failed restoration retains paced retries")
 	end
 )
 

@@ -706,8 +706,11 @@ end
 local function StartHandshake(a, s, candidate)
 	local name, now = candidate.name, Now(a)
 	if a.CanRecordAddonWhisperAttempt then
-		local ready, reason = a:CanRecordAddonWhisperAttempt(name, true)
+		local ready, reason, retryAt = a:CanRecordAddonWhisperAttempt(name, true)
 		if not ready and reason == "filter-unavailable" then
+			-- A destination-specific local deferral must not monopolize discovery.
+			-- Keep it transient: no remote attempt or failure has occurred.
+			if retryAt then candidate.retryAt = math.max(candidate.retryAt, retryAt) end
 			s.nextHandshake = now + 1
 			Metric(s, "handshakeLocalDeferrals")
 			return

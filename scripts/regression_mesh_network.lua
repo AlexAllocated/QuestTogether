@@ -2680,6 +2680,27 @@ QT:RegisterTest("mesh unsent local failures never persist remote reachability ev
 	end
 end, { offline = true })
 
+QT:RegisterTest("mesh ordinary whisper deferral leaves other candidates reachable", function()
+	local net = QT:CreateTestNetwork({ fps = 5, now = 10000 })
+	local peer = QuietDiscoveryPeer(net, "Owner-Realm")
+	local state = peer.meshNetworkState
+	peer:RegisterAddonWhisperChatFilter()
+	peer:RecordOrdinaryWhisperAttempt("WHISPER", "Blocked-Realm")
+	assert(peer:RememberMeshCandidate("Blocked-Realm", "directory"))
+	assert(peer:RememberMeshCandidate("Other-Realm", "directory"))
+	state.candidates["Blocked-Realm"].rank = -10
+	state.candidates["Other-Realm"].rank = 10
+	net:Advance(5)
+	assert(MeshProbeCount(peer) > 0, "one deferred destination must not starve all discovery")
+	for _, packet in ipairs(peer.attempts) do
+		assert(packet.target ~= "Blocked-Realm", "ordinary whisper destination remains protected")
+	end
+	assert(not state.candidates["Blocked-Realm"].triedAt, "local deferral is not a remote attempt")
+	assert(Count(peer.db.global.meshPeerFailures["test:US:realm:Owner-Realm"]) == 0)
+	net:Advance(120)
+	assert(state.candidates["Blocked-Realm"].triedAt, "deferred destination resumes after ordinary intent expires")
+end, { offline = true })
+
 QT:RegisterTest("mesh prospective replacements keep healthy edges until fresh native reachability", function()
 	for _, boundary in ipairs({ "offline", "stale_waiter", "expiry", "reset", "ignore", "reachable" }) do
 		local net = QT:CreateTestNetwork({ fps = 5, now = 10000 })

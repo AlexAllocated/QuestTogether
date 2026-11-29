@@ -523,12 +523,18 @@ end
 local function PruneWhisperObserver(a, s)
 	WhisperTargetCount(s, WhisperNow(a))
 end
+local function WhisperNoticeText(text)
+	-- Chat filters can add colors without changing the native message. Compare
+	-- visible text, but retain links, prefixes and malformed escapes so they
+	-- cannot manufacture a match for a different player or system notice.
+	return (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+end
 local function ReadWhisperNoticePattern(a)
 	local getter = a.API.GetPlayerNotFoundMessageFormat
 	if type(getter) ~= "function" then return nil end
 	local ok, format = pcall(getter)
 	if not ok or not a:CanAccessValue(format) or type(format) ~= "string" or #format > 512 then return nil end
-	return a:CompileSingleStringMessagePattern(format)
+	return a:CompileSingleStringMessagePattern(WhisperNoticeText(format))
 end
 local function WhisperNoticeFormatSupported(a, s, now)
 	if s.noticeFormatCheckedAt and now >= s.noticeFormatCheckedAt
@@ -567,21 +573,25 @@ function QuestTogether:RecordOrdinaryWhisperAttempt(distribution, target)
 end
 
 local ClassifyWhisperNotice
-function QuestTogether:RegisterAddonWhisperChatFilter()
-	if rawget(self, "addonWhisperChatFilterRegistered") then return end
+function QuestTogether:RegisterAddonWhisperChatFilter(beforeSend)
 	local s = WhisperState(self, true)
 	local now = WhisperNow(self)
-	if s.filterRetryAt and now < s.filterRetryAt then return end
-	-- A missing adapter must not turn a queued mesh probe into a native hook
-	-- installation attempt on every frame. Recovery remains lazy and bounded.
+	local refresh = beforeSend and rawget(self, "addonWhisperChatFilterRegistered")
+	if not refresh and s.filterRetryAt and now < s.filterRetryAt then return end
+	-- Another chat owner can replace a registry after login. Restore the same
+	-- callback before native sends and periodically during admission; native
+	-- registration deduplicates it. Failed installation retries remain paced,
+	-- never repeated for every queued packet.
 	s.filterRetryAt = now + WHISPER_FILTER_RETRY_SECONDS
+	self.addonWhisperChatFilterRegistered = nil
 	if not self.API.SetOrdinaryWhisperObserver or not self.API.AddMessageEventFilter then
 		CountWhisperObserver(s, "filterRegistrationFailures")
 		return
 	end
-	local ok, observing = pcall(self.API.SetOrdinaryWhisperObserver, function(distribution, target)
+	s.ordinaryCallback = s.ordinaryCallback or function(distribution, target)
 		if WhisperState(self) == s then self:RecordOrdinaryWhisperAttempt(distribution, target) end
-	end)
+	end
+	local ok, observing = pcall(self.API.SetOrdinaryWhisperObserver, s.ordinaryCallback)
 	if not ok or observing ~= true then
 		CountWhisperObserver(s, "filterRegistrationFailures")
 		return
@@ -619,10 +629,14 @@ function QuestTogether:CanRecordAddonWhisperAttempt(target, meshTraffic)
 	local now = WhisperNow(self)
 	if meshTraffic then
 		self:RegisterAddonWhisperChatFilter()
+		local ordinary = s.ordinary[name:lower()]
 		if not rawget(self, "addonWhisperChatFilterRegistered")
 			or (s.ordinaryUnknownUntil and now < s.ordinaryUnknownUntil)
 			or not WhisperNoticeFormatSupported(self, s, now) then
 			return false, "filter-unavailable"
+		end
+		if ordinary and now >= ordinary.at and now < ordinary.expires then
+			return false, "filter-unavailable", ordinary.expires
 		end
 	end
 	local count = WhisperTargetCount(s, now)
@@ -632,12 +646,12 @@ function QuestTogether:CanRecordAddonWhisperAttempt(target, meshTraffic)
 end
 
 function QuestTogether:RecordAddonWhisperAttempt(target, meshTraffic)
+	self:RegisterAddonWhisperChatFilter(true)
 	local allowed, reason = self:CanRecordAddonWhisperAttempt(target, meshTraffic)
 	if not allowed then return false, reason end
 	local s, name = WhisperState(self), WhisperName(self, target)
 	local transport = rawget(self, "transportState")
 	if not s or not name or not transport then return false, "invalid" end
-	self:RegisterAddonWhisperChatFilter()
 	local now, key = WhisperNow(self), name:lower()
 	local count = WhisperTargetCount(s, now)
 	local limit = meshTraffic and WHISPER_TARGET_LIMIT - WHISPER_PRIVATE_RESERVE or WHISPER_TARGET_LIMIT
@@ -745,7 +759,7 @@ ClassifyWhisperNotice = function(self, message)
 	if type(message) ~= "string" or #message > 1024 then return false end
 	local pattern = ReadWhisperNoticePattern(self)
 	if not pattern then return false, "unsupportedFormat" end
-	local name = WhisperName(self, message:match(pattern))
+	local name = WhisperName(self, WhisperNoticeText(message):match(pattern))
 	local key = name and name:lower()
 	if not key then return false end
 	local row = s and s.targets[key]
