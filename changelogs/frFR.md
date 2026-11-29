@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.2
+
+Plus de façons de remercier les joueurs de passage, même en courant !
+
+### Remerciements automatiques en mouvement
+
+- Les remerciements automatiques peuvent désormais prendre sept formes : remercier, s’incliner, applaudir, acclamer, saluer militairement, sourire ou faire une révérence.
+- Si vous bougez au moment de vous incliner ou de faire une révérence, QT choisit au hasard un remerciement, des applaudissements, une acclamation, un salut militaire ou un sourire. La petite pause naturelle et les délais entre les remerciements restent inchangés.
+
 ## 10.4.1
 
 Un état de quête plus clair et un suivi des objectifs du groupe plus lisible.

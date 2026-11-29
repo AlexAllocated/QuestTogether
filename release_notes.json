@@ -1,17 +1,12 @@
 {
-  "version": "10.4.1",
-  "welcome": "Clearer quest status and a more readable Party Objective Tracker.",
+  "version": "10.4.2",
+  "welcome": "A little more variety when thanking a helpful passerby—and no more trying to bow while running!",
   "sections": [
     {
-      "title": "Consistent ready status",
+      "title": "Auto-thanks on the move",
       "items": [
-        "When a quest is confirmed ready to turn in but its objective details still say unfinished, POT and PQL now show the ready status instead of contradictory counters. This applies to you and other players. Consistent completed details remain visible; QT does not invent completion counts."
-      ]
-    },
-    {
-      "title": "A more readable POT",
-      "items": [
-        "Enlarged status icons, normal-sized WoW UI body text and a larger heading make the Party Objective Tracker easier to read. Spacing adjusts to keep icons and text aligned."
+        "Auto-thanks now chooses from thank, bow, applaud, cheer, salute, smile and curtsey.",
+        "If you are moving when a bow or curtsey is about to play, QT randomly picks thank, applaud, cheer, salute or smile instead. The natural pause and existing cooldowns stay the same."
       ]
     }
   ]

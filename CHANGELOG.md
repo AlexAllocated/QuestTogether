@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.4.2
+
+A little more variety when thanking a helpful passerby—and no more trying to bow while running!
+
+### Auto-thanks on the move
+
+- Auto-thanks now chooses from thank, bow, applaud, cheer, salute, smile and curtsey.
+- If you are moving when a bow or curtsey is about to play, QT randomly picks thank, applaud, cheer, salute or smile instead. The natural pause and existing cooldowns stay the same.
+
 ## 10.4.1
 
 Clearer quest status and a more readable Party Objective Tracker.

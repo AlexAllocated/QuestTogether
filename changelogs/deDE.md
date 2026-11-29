@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.2
+
+Ein freundliches Dankeschön mit mehr Abwechslung – auch unterwegs!
+
+### Automatisch bedanken, auch beim Laufen
+
+- Beim automatischen Bedanken stehen jetzt Danken, Verbeugen, Applaudieren, Jubeln, Salutieren, Lächeln und Knicksen zur Auswahl.
+- Bewegst du dich im Moment einer geplanten Verbeugung oder eines Knickses, wählt QT stattdessen zufällig Danken, Applaudieren, Jubeln, Salutieren oder Lächeln. Die natürliche Pause und die bisherigen Abklingzeiten bleiben erhalten.
+
 ## 10.4.1
 
 Klarer Queststatus und eine besser lesbare Gruppen-Zielverfolgung.

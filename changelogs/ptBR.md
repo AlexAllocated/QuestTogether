@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.2
+
+Mais jeitos de agradecer a quem ajuda você pelo caminho, mesmo correndo!
+
+### Agradecimentos automáticos em movimento
+
+- Os agradecimentos automáticos agora podem agradecer, curvar-se, aplaudir, vibrar, bater continência, sorrir ou fazer uma reverência.
+- Se você estiver se movendo na hora de se curvar ou fazer uma reverência, o QT sorteia outra opção: agradecer, aplaudir, vibrar, bater continência ou sorrir. A pausa natural e os intervalos entre agradecimentos continuam iguais.
+
 ## 10.4.1
 
 Status de missão mais claro e objetivos do grupo mais fáceis de ler.

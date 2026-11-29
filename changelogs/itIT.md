@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.2
+
+Più modi per ringraziare chi ti aiuta, anche mentre corri!
+
+### Ringraziamenti automatici in movimento
+
+- I ringraziamenti automatici ora possono usare sette gesti: ringraziare, inchinarsi, applaudire, esultare, fare il saluto militare, sorridere o fare una riverenza.
+- Se ti muovi quando sta per partire un inchino o una riverenza, QT sceglie casualmente tra ringraziare, applaudire, esultare, fare il saluto militare e sorridere. La breve pausa naturale e gli intervalli tra i ringraziamenti restano invariati.
+
 ## 10.4.1
 
 Stato delle missioni più chiaro e obiettivi del gruppo più facili da leggere.

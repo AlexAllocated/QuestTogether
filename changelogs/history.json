@@ -3,6 +3,206 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.4.1",
+        "welcome": "Clearer quest status and a more readable Party Objective Tracker.",
+        "sections": [
+          {
+            "title": "Consistent ready status",
+            "items": [
+              "When a quest is confirmed ready to turn in but its objective details still say unfinished, POT and PQL now show the ready status instead of contradictory counters. This applies to you and other players. Consistent completed details remain visible; QT does not invent completion counts."
+            ]
+          },
+          {
+            "title": "A more readable POT",
+            "items": [
+              "Enlarged status icons, normal-sized WoW UI body text and a larger heading make the Party Objective Tracker easier to read. Spacing adjusts to keep icons and text aligned."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.4.1",
+        "welcome": "Klarer Queststatus und eine besser lesbare Gruppen-Zielverfolgung.",
+        "sections": [
+          {
+            "title": "Eindeutiger Abgabestatus",
+            "items": [
+              "Ist eine Quest nachweislich abgabebereit, obwohl ihre Zieldetails noch unerledigte Aufgaben melden, zeigen POT und PQL jetzt den Abgabestatus statt widersprüchlicher Zähler. Das gilt für dich und andere Spieler. Stimmige abgeschlossene Zieldetails bleiben sichtbar; QT erfindet keine Fortschrittswerte."
+            ]
+          },
+          {
+            "title": "Besser lesbare Gruppen-Zielverfolgung",
+            "items": [
+              "Größere Statussymbole, Fließtext in der normalen WoW-Oberflächengröße und eine größere Überschrift verbessern die Lesbarkeit des POT. Die Abstände halten Symbole und Text sauber ausgerichtet."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.4.1",
+        "welcome": "Un état de quête plus clair et un suivi des objectifs du groupe plus lisible.",
+        "sections": [
+          {
+            "title": "Un état de quête cohérent",
+            "items": [
+              "Si une quête est bien prête à être rendue mais que ses objectifs indiquent encore du travail inachevé, POT et PQL affichent désormais cet état plutôt que des compteurs contradictoires. Cela vaut pour vous comme pour les autres joueurs. Les détails terminés et cohérents restent visibles ; QT n’invente aucun compteur de progression."
+            ]
+          },
+          {
+            "title": "Un POT plus lisible",
+            "items": [
+              "Les icônes d’état et le titre sont plus grands, et le texte utilise la taille normale de l’interface de WoW. Les espacements du suivi des objectifs du groupe ont été adaptés pour bien aligner les icônes et le texte."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.4.1",
+        "welcome": "Un estado de misión más claro y un seguimiento de objetivos del grupo más legible.",
+        "sections": [
+          {
+            "title": "Estado listo para entregar coherente",
+            "items": [
+              "Cuando una misión está confirmada como lista para entregar pero sus objetivos aún figuran sin terminar, POT y PQL muestran ese estado en lugar de contadores contradictorios. Se aplica tanto a ti como a otros jugadores. Los detalles completados que sí son coherentes siguen visibles; QT no inventa valores de progreso."
+            ]
+          },
+          {
+            "title": "Un POT más fácil de leer",
+            "items": [
+              "Ampliamos los iconos de estado y el encabezado del seguimiento de objetivos del grupo. El texto usa ahora el tamaño normal de la interfaz de WoW, con espacios ajustados para mantener la alineación entre iconos y texto."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.4.1",
+        "welcome": "Más claridad en el estado de las misiones y mejor lectura de los objetivos del grupo.",
+        "sections": [
+          {
+            "title": "Misiones listas para entregar",
+            "items": [
+              "Si una misión ya está confirmada como lista para entregar, pero el detalle de sus objetivos sigue marcando tareas pendientes, POT y PQL muestran el estado listo en vez de contadores contradictorios. Funciona para ti y para los demás jugadores. Los detalles completados que coinciden con ese estado se conservan; QT no inventa cantidades completadas."
+            ]
+          },
+          {
+            "title": "Un POT más legible",
+            "items": [
+              "El seguimiento de objetivos del grupo tiene iconos de estado y un encabezado más grandes. El cuerpo del texto usa el tamaño normal de la interfaz de WoW, y los espacios se ajustan para alinear bien el texto con los iconos."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.4.1",
+        "welcome": "Status de missão mais claro e objetivos do grupo mais fáceis de ler.",
+        "sections": [
+          {
+            "title": "Status pronto para entregar consistente",
+            "items": [
+              "Quando uma missão está confirmada como pronta para entregar, mas seus objetivos ainda aparecem incompletos, POT e PQL mostram o status pronto em vez de contadores contraditórios. Isso vale para você e para outros jogadores. Detalhes concluídos que são consistentes continuam visíveis; QT não inventa valores de progresso."
+            ]
+          },
+          {
+            "title": "Um POT mais legível",
+            "items": [
+              "O rastreador de objetivos do grupo ganhou ícones de status e título maiores. O texto usa o tamanho normal da interface do WoW, com espaçamento ajustado para manter ícones e texto alinhados."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.4.1",
+        "welcome": "Более понятный статус заданий и удобный для чтения трекер целей группы.",
+        "sections": [
+          {
+            "title": "Согласованный статус готовности",
+            "items": [
+              "Если готовность задания к сдаче подтверждена, но сведения о целях всё ещё показывают незавершённую работу, POT и PQL теперь выводят статус готовности вместо противоречивых счётчиков. Это касается вас и других игроков. Согласованные данные о выполненных целях остаются видны; QT не подставляет выдуманные значения прогресса."
+            ]
+          },
+          {
+            "title": "Более читаемая панель POT",
+            "items": [
+              "Значки статуса и заголовок панели целей группы увеличены. Основной текст теперь использует обычный размер шрифта интерфейса WoW, а отступы сохраняют аккуратное выравнивание текста и значков."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.4.1",
+        "welcome": "Stato delle missioni più chiaro e obiettivi del gruppo più facili da leggere.",
+        "sections": [
+          {
+            "title": "Stato di consegna coerente",
+            "items": [
+              "Se una missione risulta pronta per la consegna ma i suoi obiettivi indicano ancora attività incomplete, POT e PQL mostrano lo stato pronto invece di contatori contraddittori. Vale sia per te sia per gli altri giocatori. I dettagli completati e coerenti restano visibili; QT non inventa valori di avanzamento."
+            ]
+          },
+          {
+            "title": "Un POT più leggibile",
+            "items": [
+              "Il tracciamento obiettivi del gruppo ora ha icone di stato e titolo più grandi. Il testo usa la dimensione normale dell’interfaccia di WoW, con spaziatura adeguata per allineare icone e testo."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.4.1",
+        "welcome": "퀘스트 상태는 더 명확하게, 파티 목표 추적기는 더 읽기 쉽게 개선했습니다.",
+        "sections": [
+          {
+            "title": "완료 상태와 목표 표시의 일치",
+            "items": [
+              "반납 준비가 확인된 퀘스트의 목표 정보가 여전히 미완료로 표시되면, POT와 PQL은 모순되는 수치 대신 반납 준비 상태를 보여 줍니다. 자신과 다른 플레이어 모두에게 적용됩니다. 상태와 일치하는 완료 목표 정보는 계속 표시하며, 완료 수치를 임의로 만들어 내지 않습니다."
+            ]
+          },
+          {
+            "title": "더 읽기 쉬운 POT",
+            "items": [
+              "파티 목표 추적기의 상태 아이콘과 제목을 키웠습니다. 본문은 WoW 인터페이스의 일반 글자 크기를 사용하며, 아이콘과 글자가 잘 맞도록 간격도 조정했습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.4.1",
+        "welcome": "任务状态更明确，小队目标追踪器也更易阅读。",
+        "sections": [
+          {
+            "title": "一致的可交付状态",
+            "items": [
+              "任务已确认可以交付，但目标详情仍显示未完成时，POT 和 PQL 现在会显示可交付状态，而不是相互矛盾的进度数值。这对你和其他玩家都适用。与状态一致的已完成目标详情仍会保留，QT 不会凭空补全进度数值。"
+            ]
+          },
+          {
+            "title": "更易阅读的 POT",
+            "items": [
+              "放大了小队目标追踪器的状态图标和标题，正文改用 WoW 界面的常规字号。间距也已调整，让图标与文字保持对齐。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.4.1",
+        "welcome": "任務狀態更清楚，隊伍目標追蹤器也更容易閱讀。",
+        "sections": [
+          {
+            "title": "一致的可交付狀態",
+            "items": [
+              "任務已確認可以交付，但目標詳情仍顯示未完成時，POT 與 PQL 現在會顯示可交付狀態，不再呈現互相矛盾的進度數值。這同時適用於你和其他玩家。與狀態一致的已完成目標詳情仍會保留，QT 不會憑空補上完成數值。"
+            ]
+          },
+          {
+            "title": "更好閱讀的 POT",
+            "items": [
+              "隊伍目標追蹤器的狀態圖示和標題都已放大，內文改用 WoW 介面的標準字級，並調整間距，讓圖示與文字整齊對齊。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.4.0",
         "welcome": "A smoother party tracker and clearer themes make it easier to follow your next objective.",
         "sections": [

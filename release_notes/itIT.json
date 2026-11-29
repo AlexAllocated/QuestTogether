@@ -1,19 +1,14 @@
 {
-  "source_sha256": "9f5ffe26b9077c777e0c1ced8adc0bc47458fa42df815fa044dd654a0b0bc40f",
+  "source_sha256": "a646dcd4035885ad51ffaadd1d4ee31f91bdd791175050857891155ba696edfa",
   "notes": {
-    "version": "10.4.1",
-    "welcome": "Stato delle missioni più chiaro e obiettivi del gruppo più facili da leggere.",
+    "version": "10.4.2",
+    "welcome": "Più modi per ringraziare chi ti aiuta, anche mentre corri!",
     "sections": [
       {
-        "title": "Stato di consegna coerente",
+        "title": "Ringraziamenti automatici in movimento",
         "items": [
-          "Se una missione risulta pronta per la consegna ma i suoi obiettivi indicano ancora attività incomplete, POT e PQL mostrano lo stato pronto invece di contatori contraddittori. Vale sia per te sia per gli altri giocatori. I dettagli completati e coerenti restano visibili; QT non inventa valori di avanzamento."
-        ]
-      },
-      {
-        "title": "Un POT più leggibile",
-        "items": [
-          "Il tracciamento obiettivi del gruppo ora ha icone di stato e titolo più grandi. Il testo usa la dimensione normale dell’interfaccia di WoW, con spaziatura adeguata per allineare icone e testo."
+          "I ringraziamenti automatici ora possono usare sette gesti: ringraziare, inchinarsi, applaudire, esultare, fare il saluto militare, sorridere o fare una riverenza.",
+          "Se ti muovi quando sta per partire un inchino o una riverenza, QT sceglie casualmente tra ringraziare, applaudire, esultare, fare il saluto militare e sorridere. La breve pausa naturale e gli intervalli tra i ringraziamenti restano invariati."
         ]
       }
     ]

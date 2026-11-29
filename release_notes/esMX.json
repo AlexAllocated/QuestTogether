@@ -1,19 +1,14 @@
 {
-  "source_sha256": "9f5ffe26b9077c777e0c1ced8adc0bc47458fa42df815fa044dd654a0b0bc40f",
+  "source_sha256": "a646dcd4035885ad51ffaadd1d4ee31f91bdd791175050857891155ba696edfa",
   "notes": {
-    "version": "10.4.1",
-    "welcome": "Más claridad en el estado de las misiones y mejor lectura de los objetivos del grupo.",
+    "version": "10.4.2",
+    "welcome": "¡Agradece de más formas a quienes te ayudan, incluso mientras corres!",
     "sections": [
       {
-        "title": "Misiones listas para entregar",
+        "title": "Agradecimientos automáticos al moverte",
         "items": [
-          "Si una misión ya está confirmada como lista para entregar, pero el detalle de sus objetivos sigue marcando tareas pendientes, POT y PQL muestran el estado listo en vez de contadores contradictorios. Funciona para ti y para los demás jugadores. Los detalles completados que coinciden con ese estado se conservan; QT no inventa cantidades completadas."
-        ]
-      },
-      {
-        "title": "Un POT más legible",
-        "items": [
-          "El seguimiento de objetivos del grupo tiene iconos de estado y un encabezado más grandes. El cuerpo del texto usa el tamaño normal de la interfaz de WoW, y los espacios se ajustan para alinear bien el texto con los iconos."
+          "Los agradecimientos automáticos ahora incluyen dar las gracias, inclinarse, aplaudir, vitorear, hacer un saludo militar, sonreír y hacer una reverencia.",
+          "Si te mueves justo cuando iba a salir una inclinación o una reverencia, QT elige al azar entre dar las gracias, aplaudir, vitorear, hacer un saludo militar o sonreír. La pausa natural y los tiempos de espera siguen igual."
         ]
       }
     ]

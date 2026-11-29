@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.2
+
+¡Agradece de más formas a quienes te ayudan, incluso mientras corres!
+
+### Agradecimientos automáticos al moverte
+
+- Los agradecimientos automáticos ahora incluyen dar las gracias, inclinarse, aplaudir, vitorear, hacer un saludo militar, sonreír y hacer una reverencia.
+- Si te mueves justo cuando iba a salir una inclinación o una reverencia, QT elige al azar entre dar las gracias, aplaudir, vitorear, hacer un saludo militar o sonreír. La pausa natural y los tiempos de espera siguen igual.
+
 ## 10.4.1
 
 Más claridad en el estado de las misiones y mejor lectura de los objetivos del grupo.

@@ -1,19 +1,14 @@
 {
-  "source_sha256": "9f5ffe26b9077c777e0c1ced8adc0bc47458fa42df815fa044dd654a0b0bc40f",
+  "source_sha256": "a646dcd4035885ad51ffaadd1d4ee31f91bdd791175050857891155ba696edfa",
   "notes": {
-    "version": "10.4.1",
-    "welcome": "Klarer Queststatus und eine besser lesbare Gruppen-Zielverfolgung.",
+    "version": "10.4.2",
+    "welcome": "Ein freundliches Dankeschön mit mehr Abwechslung – auch unterwegs!",
     "sections": [
       {
-        "title": "Eindeutiger Abgabestatus",
+        "title": "Automatisch bedanken, auch beim Laufen",
         "items": [
-          "Ist eine Quest nachweislich abgabebereit, obwohl ihre Zieldetails noch unerledigte Aufgaben melden, zeigen POT und PQL jetzt den Abgabestatus statt widersprüchlicher Zähler. Das gilt für dich und andere Spieler. Stimmige abgeschlossene Zieldetails bleiben sichtbar; QT erfindet keine Fortschrittswerte."
-        ]
-      },
-      {
-        "title": "Besser lesbare Gruppen-Zielverfolgung",
-        "items": [
-          "Größere Statussymbole, Fließtext in der normalen WoW-Oberflächengröße und eine größere Überschrift verbessern die Lesbarkeit des POT. Die Abstände halten Symbole und Text sauber ausgerichtet."
+          "Beim automatischen Bedanken stehen jetzt Danken, Verbeugen, Applaudieren, Jubeln, Salutieren, Lächeln und Knicksen zur Auswahl.",
+          "Bewegst du dich im Moment einer geplanten Verbeugung oder eines Knickses, wählt QT stattdessen zufällig Danken, Applaudieren, Jubeln, Salutieren oder Lächeln. Die natürliche Pause und die bisherigen Abklingzeiten bleiben erhalten."
         ]
       }
     ]
