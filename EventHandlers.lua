@@ -273,11 +273,7 @@ function QuestTogether:UpdateTrackedObjectiveProgress(questData, objectiveIndex,
 end
 
 function QuestTogether:PickRandomCompletionEmote()
-	if #self.completionEmotes == 0 then
-		return "cheer"
-	end
-	local randomIndex = self.API.Random(1, #self.completionEmotes)
-	return self.completionEmotes[randomIndex]
+	return self.FriendlyEmotes.Pick(self.API.Random, function(value) return self:CanAccessValue(value) end) or "cheer"
 end
 
 function QuestTogether:PlayLocalCelebrationEmote(emoteToken, optionKey)

@@ -314,7 +314,7 @@ local function WithIsolatedState(testFn)
 		chatLogDestinationLabels = true,
 		chatLogDestinationOrder = true,
 		questTitleLinkEventTypes = true,
-		completionEmotes = true,
+		FriendlyEmotes = true,
 		runtimeEvents = true,
 		runtimeRestrictionTypes = true,
 		runtimeWorkDelayByClass = true,

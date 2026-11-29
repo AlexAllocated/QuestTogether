@@ -37,6 +37,7 @@ NativeAccess.lua
 ClientDiagnostics.lua
 NativeQuestValues.lua
 NativeChat.lua
+FriendlyEmotes.lua
 NativeUnits.lua
 NativeQuests.lua
 NativeMap.lua

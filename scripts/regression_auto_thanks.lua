@@ -38,7 +38,7 @@ local function Fixture()
 				return addon.delay * 1000
 			end
 			Equal(low, 1)
-			Equal(high, 7)
+			Equal(high, #QT.FriendlyEmotes.GetTokens())
 			return addon.emoteChoice
 		end,
 		GetAutoThanksAuras = function()
@@ -70,8 +70,7 @@ local function Fixture()
 		PerformAutoThanks = function(emote, target)
 			assert(type(target) == "string" and target ~= "", "auto-thanks must always be directed")
 			local token = string.upper(emote)
-			assert(token == "THANK" or token == "BOW" or token == "APPLAUD" or token == "CHEER"
-				or token == "SALUTE" or token == "SMILE" or token == "CURTSEY", "unexpected thanks emote")
+			assert(QT.FriendlyEmotes.Contains(emote), "unexpected thanks emote")
 			addon.emotes[#addon.emotes + 1] = { emote = token, target = target, time = addon.time }
 			return addon.rejectEmote ~= true
 		end,
@@ -329,7 +328,7 @@ QT:RegisterTest("auto thanks retains bounded last attempt diagnostics without re
 end)
 
 QT:RegisterTest("auto thanks can randomly choose each gratitude emote", function()
-	for choice, emote in ipairs({ "thank", "bow", "applaud", "cheer", "salute", "smile", "curtsey" }) do
+	for choice, emote in ipairs(QT.FriendlyEmotes.GetTokens()) do
 		local addon = Ready()
 		addon.emoteChoice = choice
 		addon:Scan(addon:Buff(1)); addon:Tick(2)
@@ -571,7 +570,7 @@ QT:RegisterTest("auto thanks abandons a send when random emote selection resets 
 	addon:Scan(addon:Buff(1))
 	addon.API.Random = function(low, high)
 		Equal(low, 1)
-		Equal(high, 7)
+		Equal(high, #QT.FriendlyEmotes.GetTokens())
 		addon:ResetAutoThanks()
 		return 1
 	end

@@ -22,13 +22,7 @@ local GROUP_ANNOUNCEMENT_DISTRIBUTIONS = {
 	RAID = true,
 	INSTANCE_CHAT = true,
 }
--- Receiving an addon message grants no authority to choose an arbitrary local
--- emote. Snapshot our shipped selection list so local and remote celebrations
--- share one source without allowing later table mutations to expand acceptance.
-local REMOTE_CELEBRATION_EMOTES = {}
-for _, token in ipairs(QuestTogether.completionEmotes) do
-	REMOTE_CELEBRATION_EMOTES[token] = true
-end
+local Emotes = QuestTogether.FriendlyEmotes
 local raw_issecretvalue = type(issecretvalue) == "function" and issecretvalue or nil
 
 local function IsSecretValue(value)
@@ -1313,7 +1307,7 @@ function QuestTogether:GetSafeRemoteCompletionEmote(emoteToken)
 		return nil
 	end
 	local token = string.lower(self:SafeTrimString(emoteToken, ""))
-	if REMOTE_CELEBRATION_EMOTES[token] then
+	if Emotes.Contains(token) then
 		return token
 	end
 	return nil

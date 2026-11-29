@@ -1,8 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 -- Native aura provenance and directed emotes. No Blizzard state is modified.
 local QT = _G.QuestTogether
-local GRATITUDE = { thank = true, bow = true, applaud = true, cheer = true, salute = true, smile = true, curtsey = true }
-local MOVING_EMOTES = { "thank", "applaud", "cheer", "salute", "smile" }
+local Emotes = QT.FriendlyEmotes
 local MAX_AURAS = 256
 
 -- The factory accepts private functions so native contracts can be exercised
@@ -163,7 +162,7 @@ function QT:CreateAutoThanksNativeAdapter(native)
 	end
 	local function Perform(token, target)
 		if not Ready() then return false, "not_ready" end
-		if not Text(token, 16) or not GRATITUDE[token] or not Text(target, 128) then return false, "invalid_arguments" end
+		if not Text(token, 16) or not Emotes.Contains(token) or not Text(target, 128) then return false, "invalid_arguments" end
 		-- A failed friend-list read is not evidence that the recipient is
 		-- allowed. Preserve the shared wrapper's semantics elsewhere.
 		local ok, ignored = Call(native.IsOnIgnoredList, target)
@@ -172,20 +171,9 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		local perform = native.PerformEmote
 		if not Function(perform) then perform = native.DoEmote end
 		if not Function(perform) then return false, "emote_api_unavailable" end
-		-- Bow and curtsey are rejected while running. Reroll from the moving
-		-- pool at dispatch time, including when movement cannot be read.
-		-- This selects one emote before sending, never retries a sent emote.
-		if token == "bow" or token == "curtsey" then
-			local readOK, speed = Call(native.GetUnitSpeed, "player")
-			if not readOK or not Accessible(speed) or type(speed) ~= "number" or speed ~= 0 then
-				local randomOK, choice = Call(native.Random, 1, #MOVING_EMOTES)
-				if not randomOK or not Accessible(choice) or type(choice) ~= "number"
-					or choice < 1 or choice > #MOVING_EMOTES or choice % 1 ~= 0 then
-					return false, "random_unavailable"
-				end
-				token = MOVING_EMOTES[choice]
-			end
-		end
+		local reason
+		token, reason = Emotes.Resolve(token, native.GetUnitSpeed, native.Random, Accessible)
+		if not token then return false, reason end
 		if not Ready() then return false, "not_ready" end
 		-- Native docs and the native chat parser disagree about the returned
 		-- boolean. Report only a nonthrowing attempt, never confirmed delivery.

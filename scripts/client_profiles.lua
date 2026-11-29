@@ -2713,6 +2713,31 @@ return rawRow end
 		DoEmote = nil
 		assert(addon.API.DoEmote("CHEER", "MyPlayer") == false)
 
+		-- Local and received celebrations share this native dispatch boundary.
+		local oldSpeed = GetUnitSpeed
+		local sentToken, sentTarget, sentCount = nil, nil, 0
+		C_ChatInfo = { PerformEmote = function(token, target)
+			sentToken, sentTarget, sentCount = token, target, sentCount + 1
+		end }
+		GetUnitSpeed = function(unit) assert(unit == "player"); return 7 end
+		local moving = {
+			THANK = true, APPLAUD = true, CHEER = true, SALUTE = true, SMILE = true, DRINK = true,
+			CLAP = true, COMMEND = true, CONGRATULATE = true, HAPPY = true, HIGHFIVE = true, PRAISE = true,
+			PROUD = true, ROAR = true, SEXY = true, SMIRK = true, VICTORY = true, CHICKEN = true,
+		}
+		for _, token in ipairs({ "bow", "CURTSEY", "dance" }) do
+			local before = sentCount
+			assert(addon.API.DoEmote(token, "party1"))
+			assert(moving[sentToken] and sentTarget == "party1" and sentCount == before + 1)
+		end
+		assert(addon.API.DoEmote("victory", "MyPlayer") and sentToken == "VICTORY")
+		GetUnitSpeed = function() return 0 end
+		assert(addon.API.DoEmote("bow", "MyPlayer") and sentToken == "BOW")
+		assert(addon.API.DoEmote("dance", "MyPlayer") and sentToken == "DANCE")
+		assert(addon.API.DoEmote("strut", "MyPlayer") == false)
+		assert(addon.API.DoEmote(secret, "MyPlayer") == false)
+		GetUnitSpeed, C_ChatInfo = oldSpeed, nil
+
 		do
 			local oldRace, oldInfo, oldClasses = UnitRace, C_CreatureInfo, LOCALIZED_CLASS_NAMES_MALE
 			UnitRace = function() return "Zwerg", "Dwarf", 3 end

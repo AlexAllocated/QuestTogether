@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 -- Native aura observations only; no network event can request an emote.
 local QT = _G.QuestTogether
-local EMOTES = { "thank", "bow", "applaud", "cheer", "salute", "smile", "curtsey" }
+local Emotes = QT.FriendlyEmotes
 local MAX_AURAS, MAX_PENDING, MAX_COOLDOWNS = 256, 4, 64
 local CASTER_COOLDOWN, GLOBAL_COOLDOWN, EXPIRY = 300, 15, 10
 
@@ -249,7 +249,7 @@ function QT:UpdateAutoThanks()
 	if not checked or not self:CanAccessValue(ignored) or ignored ~= false then
 		return
 	end
-	local emote = EMOTES[Random(self, 1, #EMOTES)]
+	local emote = Emotes.Pick(self.API.Random, function(value) return self:CanAccessValue(value) end) or "thank"
 	if
 		rawget(self, "autoThanksState") ~= s
 		or s.profile ~= (self.db and self.db.profile)
@@ -268,8 +268,7 @@ function QT:UpdateAutoThanks()
 	s.lastAttempt, s.lastEmote = now, emote
 	local ok, attempted, outcome, performedEmote = pcall(self.API.PerformAutoThanks, emote, target)
 	performedEmote = ok and Text(self, performedEmote, 16) or nil
-	if performedEmote == "thank" or performedEmote == "bow" or performedEmote == "applaud" or performedEmote == "cheer"
-		or performedEmote == "salute" or performedEmote == "smile" or performedEmote == "curtsey" then
+	if Emotes.Contains(performedEmote) then
 		s.lastEmote = performedEmote
 	end
 	s.lastResult = ok and (Text(self, outcome, 64) or (attempted == true and "attempted" or "not_attempted")) or "adapter_error"

@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 local QuestTogether = _G.QuestTogether
+local Emotes = QuestTogether.FriendlyEmotes
 local Access = QuestTogether.NativeAccess
 local CanAccessForeignValue, CanAccessForeignTable = Access.Value, Access.Table
 local Values = QuestTogether.NativeQuestValues
@@ -537,6 +538,9 @@ QuestTogether:RegisterNativeAPI("units", {
 		return IsMounted()
 	end,
 	DoEmote = function(emoteToken, target)
+		if not CanAccessForeignValue(emoteToken) or type(emoteToken) ~= "string" then return false end
+		emoteToken = Emotes.Resolve(string.lower(emoteToken), GetUnitSpeed, math.random, CanAccessForeignValue)
+		if not emoteToken then return false end
 		local performEmote = C_ChatInfo and C_ChatInfo.PerformEmote
 		if type(performEmote) ~= "function" then
 			performEmote = DoEmote
@@ -544,7 +548,7 @@ QuestTogether:RegisterNativeAPI("units", {
 		if type(performEmote) ~= "function" then
 			return false
 		end
-		local ok = pcall(performEmote, emoteToken, target)
+		local ok = pcall(performEmote, string.upper(emoteToken), target)
 		return ok
 	end,
 })

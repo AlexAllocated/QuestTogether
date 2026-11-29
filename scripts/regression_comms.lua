@@ -2431,7 +2431,7 @@ end)
 
 QuestTogether:RegisterTest("received celebrations canonicalize every approved local emote", function()
 	for _, eventType in ipairs({ "QUEST_COMPLETED", "PLAYER_LEVEL_UP" }) do
-		for _, token in ipairs(QuestTogether.completionEmotes) do
+		for _, token in ipairs(QuestTogether.FriendlyEmotes.GetTokens()) do
 			local addon = NewRemoteCelebrationFixture()
 			ReceiveCelebration(addon, eventType, " \t" .. string.upper(token) .. " \n")
 			Equal(#addon.emotes, 1)
@@ -2518,12 +2518,14 @@ QuestTogether:RegisterTest(
 QuestTogether:RegisterTest("remote celebrations cannot expand their shipped list through runtime mutation", function()
 	local unexpectedCalls = 0
 	local addon = NewRemoteCelebrationFixture()
-	addon.completionEmotes = { "rude", "mountspecial", "forthealliance", "forthehorde" }
+	local copy = addon.FriendlyEmotes.GetTokens()
+	local rejected = { "rude", "mountspecial", "forthealliance", "forthehorde", "strut", "magnificent", "golfclap", "huzzah", "impressed" }
+	for i, token in ipairs(rejected) do copy[i] = token end
 	addon.API.Random = function()
 		unexpectedCalls = unexpectedCalls + 1
 		error("unsupported incoming emotes must not pick a substitute")
 	end
-	for _, token in ipairs(addon.completionEmotes) do
+	for _, token in ipairs(rejected) do
 		Equal(addon:GetSafeRemoteCompletionEmote(token), nil)
 	end
 	Equal(#addon.emotes, 0)

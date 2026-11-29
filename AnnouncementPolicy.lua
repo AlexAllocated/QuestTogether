@@ -1,30 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 local QuestTogether = _G.QuestTogether
 
--- Emotes used when celebrating completed quests and level-ups.
-QuestTogether.completionEmotes = {
-	"applaud",
-	"bow",
-	"cheer",
-	"clap",
-	"commend",
-	"congratulate",
-	"curtsey",
-	"dance",
-	"golfclap",
-	"happy",
-	"highfive",
-	"huzzah",
-	"impressed",
-	"praise",
-	"proud",
-	"roar",
-	"sexy",
-	"smirk",
-	"strut",
-	"victory",
-}
-
 function QuestTogether:GetAnnouncementOptionKey(eventType)
 	local keysByType = {
 		QUEST_ACCEPTED = "announceAccepted",

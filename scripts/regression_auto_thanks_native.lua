@@ -22,7 +22,7 @@ local function Fixture()
 		return name:find("-", 1, true) and name or name .. "-Realm"
 	end
 	local n = {
-		Random = function(low, high) Equal(low, 1); Equal(high, 5); return h.choice or 1 end,
+		Random = function(low, high) Equal(low, 1); Equal(high, 18); return h.choice or 1 end,
 		GetUnitSpeed = function(unit) Equal(unit, "player"); return 0 end,
 		GetAuraDataByIndex = function(unit, index, filter)
 			Equal(unit, "player"); Equal(filter, "HELPFUL")
@@ -223,15 +223,15 @@ end, { offline = true })
 
 QT:RegisterTest("auto thanks native emits only allowed explicit gratitude attempts", function()
 	local h = Fixture()
-	for _, token in ipairs({ "thank", "bow", "applaud", "cheer", "salute", "smile", "curtsey" }) do assert(h.api.PerformAutoThanks(token, "Friend-Realm")) end
-	Equal(#h.emotes, 7); Equal(h.emotes[1].token, "THANK"); Equal(h.emotes[1].target, "Friend-Realm")
+	for _, token in ipairs(QT.FriendlyEmotes.GetTokens()) do assert(h.api.PerformAutoThanks(token, "Friend-Realm")) end
+	Equal(#h.emotes, #QT.FriendlyEmotes.GetTokens()); Equal(h.emotes[1].token, "THANK"); Equal(h.emotes[1].target, "Friend-Realm")
 	for _, token in ipairs({ "THANK", "mountspecial", "", "thank\n" }) do
 		Equal(h.api.PerformAutoThanks(token, "Friend-Realm"), false)
 	end
 	for _, target in ipairs({ "", " ", "Friend\nRealm", "|Hplayer:Friend|h", h.secret }) do
 		Equal(h.api.PerformAutoThanks("thank", target), false)
 	end
-	Equal(h.api.PerformAutoThanks("thank", nil), false); Equal(#h.emotes, 7)
+	Equal(h.api.PerformAutoThanks("thank", nil), false); Equal(#h.emotes, #QT.FriendlyEmotes.GetTokens())
 	h.native.PerformEmote = function() error("native rejection") end
 	Equal(h.api.PerformAutoThanks("thank", "Friend-Realm"), false)
 	h.native.PerformEmote, h.native.DoEmote = nil, nil
@@ -242,13 +242,16 @@ end, { offline = true })
 
 QT:RegisterTest("auto thanks native rerolls restricted emotes from the moving pool", function()
 	local h = Fixture()
-	for choice, replacement in ipairs({ "thank", "applaud", "cheer", "salute", "smile" }) do
+	for choice, replacement in ipairs({
+		"thank", "applaud", "cheer", "salute", "smile", "drink", "clap", "commend", "congratulate",
+		"happy", "highfive", "praise", "proud", "roar", "sexy", "smirk", "victory", "chicken",
+	}) do
 		h.choice = choice
 		for _, speed in ipairs({ 0, 7, 14, -1, h.secret }) do
 			h.native.GetUnitSpeed = function(unit) Equal(unit, "player"); return speed end
-			for _, token in ipairs({ "thank", "bow", "applaud", "cheer", "salute", "smile", "curtsey" }) do
+			for _, token in ipairs(QT.FriendlyEmotes.GetTokens()) do
 				local attempted, outcome, performed = h.api.PerformAutoThanks(token, "Friend-Realm")
-				local expected = (token == "bow" or token == "curtsey") and speed ~= 0 and replacement or token
+				local expected = (token == "bow" or token == "curtsey" or token == "dance") and speed ~= 0 and replacement or token
 				Equal(attempted, true); Equal(outcome, "native_return_false")
 				Equal(performed, expected)
 				Equal(h.emotes[#h.emotes].token, expected:upper())
@@ -257,7 +260,7 @@ QT:RegisterTest("auto thanks native rerolls restricted emotes from the moving po
 		end
 		for _, getter in ipairs({ false, function() end, function() error("unavailable") end }) do
 			h.native.GetUnitSpeed = getter or nil
-			for _, token in ipairs({ "bow", "curtsey" }) do
+			for _, token in ipairs({ "bow", "curtsey", "dance" }) do
 				local _, _, performed = h.api.PerformAutoThanks(token, "Friend-Realm")
 				Equal(performed, replacement)
 			end
@@ -324,6 +327,37 @@ QT:RegisterTest("auto thanks native ignores UI restrictions but honors chat and 
 	Equal(h.api.GetAutoThanksAuras(), nil)
 	Equal(h.api.PerformAutoThanks("thank", "Friend-Realm"), false)
 	Equal(#h.emotes, 1)
+end, { offline = true })
+
+QT:RegisterTest("friendly emote selection shares the complete pool with celebrations", function()
+	local pool = QT.FriendlyEmotes.GetTokens()
+	Equal(#pool, 21)
+	local seen = {}
+	for index, token in ipairs(pool) do
+		Equal(seen[token], nil)
+		seen[token] = true
+		local random = function(low, high) Equal(low, 1); Equal(high, #pool); return index end
+		local addon = setmetatable({ API = { Random = random } }, { __index = QT })
+		Equal(addon:PickRandomCompletionEmote(), token)
+		Equal(QT.FriendlyEmotes.Pick(random, function() return true end), token)
+	end
+	Equal(seen.dance, true); Equal(seen.victory, true); Equal(seen.drink, true)
+	Equal(seen.chicken, true); Equal(seen.strut, nil); Equal(seen.magnificent, nil)
+	Equal(seen.golfclap, nil); Equal(seen.huzzah, nil); Equal(seen.impressed, nil)
+	pool[1] = "rude"
+	Equal(QT.FriendlyEmotes.GetTokens()[1], "thank")
+	Equal(QT.FriendlyEmotes.Contains("rude"), false)
+end)
+
+QT:RegisterTest("friendly emote movement policy rejects unreadable selection without sending a fallback", function()
+	local h = Fixture()
+	h.native.GetUnitSpeed = function() return 7 end
+	for _, value in ipairs({ 0, 19, 1.5, h.secret, "2" }) do
+		h.native.Random = function() return value end
+		local attempted, reason = h.api.PerformAutoThanks("bow", "Friend-Realm")
+		Equal(attempted, false); Equal(reason, "random_unavailable")
+	end
+	Equal(#h.emotes, 0)
 end, { offline = true })
 
 _G.QuestTogether:RecordTestModule("scripts/regression_auto_thanks_native.lua")

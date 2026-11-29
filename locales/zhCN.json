@@ -1238,7 +1238,7 @@
   "Quest title": "任务名称",
   "Combine area, level, ownership and progress filters to find quests your party needs. Area uses known quest-zone data or Blizzard's next destination, not every objective location. Unknown areas and levels have their own filters. Level sorting keeps unknown levels last and does not reorder chain steps.": "组合区域、等级、持有情况和进度筛选，查找队伍需要的任务。区域依据已知任务区域数据或暴雪提供的下一个目的地，并不代表全部目标位置。未知区域和等级各有专用筛选。按等级排序时，未知等级排在最后，任务链步骤顺序保持不变。",
   "After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited.": "附近玩家为你施加持续时间较长的增益后，随机等待片刻再向其道谢。战斗中也可使用，前提是能读取增益和施法者信息，且聊天功能可用。重复增益会合并处理，道谢频率也有限制。",
-  "Automatic buff thanks waits briefly, then uses /thank, /bow or /applaud for an identifiable nearby helper, including during combat. Repeated thanks are limited; disable it in Emotes.": "增益自动道谢会稍等片刻，再对附近可识别的施法者使用 /thank、/bow 或 /applaud，战斗中也可生效。重复道谢有频率限制；可在表情设置中关闭。",
+  "Automatic buff thanks waits briefly, then picks a friendly emote for an identifiable nearby helper, including during combat. It shares its emote pool with quest and level-up celebrations. Repeated thanks are limited; disable it in Emotes.": "增益自动道谢会稍等片刻，再为附近可识别的帮助者随机选择一个友好表情，战斗中也可生效。它与任务完成和升级庆祝共用表情列表。重复道谢有频率限制；可在表情设置中关闭。",
   "Some QuestTogether presentation is temporarily unavailable in the current UI state.": "当前界面状态下，QuestTogether 的部分显示功能暂时不可用。",
   "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "选择 QT 深色、QT 浅色或跟随 DialogueUI。联动主题使用已安装的 DialogueUI 美术资源，并跟随其深色/浅色设置。",
   "Copy CurseForge URL": "复制 CurseForge 网址",
