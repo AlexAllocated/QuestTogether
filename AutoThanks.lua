@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 -- Native aura observations only; no network event can request an emote.
 local QT = _G.QuestTogether
-local EMOTES = { "thank", "bow", "applaud" }
+local EMOTES = { "thank", "bow", "applaud", "cheer", "salute", "smile", "curtsey" }
 local MAX_AURAS, MAX_PENDING, MAX_COOLDOWNS = 256, 4, 64
 local CASTER_COOLDOWN, GLOBAL_COOLDOWN, EXPIRY = 300, 15, 10
 
@@ -266,6 +266,11 @@ function QT:UpdateAutoThanks()
 	-- error text. A nonthrowing call is not proof of visible emote delivery.
 	s.attempts = math.min((s.attempts or 0) + 1, 1000000)
 	s.lastAttempt, s.lastEmote = now, emote
-	local ok, attempted, outcome = pcall(self.API.PerformAutoThanks, emote, target)
+	local ok, attempted, outcome, performedEmote = pcall(self.API.PerformAutoThanks, emote, target)
+	performedEmote = ok and Text(self, performedEmote, 16) or nil
+	if performedEmote == "thank" or performedEmote == "bow" or performedEmote == "applaud" or performedEmote == "cheer"
+		or performedEmote == "salute" or performedEmote == "smile" or performedEmote == "curtsey" then
+		s.lastEmote = performedEmote
+	end
 	s.lastResult = ok and (Text(self, outcome, 64) or (attempted == true and "attempted" or "not_attempted")) or "adapter_error"
 end

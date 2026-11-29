@@ -22,6 +22,8 @@ local function Fixture()
 		return name:find("-", 1, true) and name or name .. "-Realm"
 	end
 	local n = {
+		Random = function(low, high) Equal(low, 1); Equal(high, 5); return h.choice or 1 end,
+		GetUnitSpeed = function(unit) Equal(unit, "player"); return 0 end,
 		GetAuraDataByIndex = function(unit, index, filter)
 			Equal(unit, "player"); Equal(filter, "HELPFUL")
 			h.reads = h.reads + 1
@@ -221,21 +223,46 @@ end, { offline = true })
 
 QT:RegisterTest("auto thanks native emits only allowed explicit gratitude attempts", function()
 	local h = Fixture()
-	for _, token in ipairs({ "thank", "bow", "applaud" }) do assert(h.api.PerformAutoThanks(token, "Friend-Realm")) end
-	Equal(#h.emotes, 3); Equal(h.emotes[1].token, "THANK"); Equal(h.emotes[1].target, "Friend-Realm")
+	for _, token in ipairs({ "thank", "bow", "applaud", "cheer", "salute", "smile", "curtsey" }) do assert(h.api.PerformAutoThanks(token, "Friend-Realm")) end
+	Equal(#h.emotes, 7); Equal(h.emotes[1].token, "THANK"); Equal(h.emotes[1].target, "Friend-Realm")
 	for _, token in ipairs({ "THANK", "mountspecial", "", "thank\n" }) do
 		Equal(h.api.PerformAutoThanks(token, "Friend-Realm"), false)
 	end
 	for _, target in ipairs({ "", " ", "Friend\nRealm", "|Hplayer:Friend|h", h.secret }) do
 		Equal(h.api.PerformAutoThanks("thank", target), false)
 	end
-	Equal(h.api.PerformAutoThanks("thank", nil), false); Equal(#h.emotes, 3)
+	Equal(h.api.PerformAutoThanks("thank", nil), false); Equal(#h.emotes, 7)
 	h.native.PerformEmote = function() error("native rejection") end
 	Equal(h.api.PerformAutoThanks("thank", "Friend-Realm"), false)
 	h.native.PerformEmote, h.native.DoEmote = nil, nil
 	Equal(h.api.PerformAutoThanks("thank", "Friend-Realm"), false)
 	h.native.DoEmote = function(token, target) Equal(token, "THANK"); Equal(target, "Friend-Realm") end
 	assert(h.api.PerformAutoThanks("thank", "Friend-Realm"))
+end, { offline = true })
+
+QT:RegisterTest("auto thanks native rerolls restricted emotes from the moving pool", function()
+	local h = Fixture()
+	for choice, replacement in ipairs({ "thank", "applaud", "cheer", "salute", "smile" }) do
+		h.choice = choice
+		for _, speed in ipairs({ 0, 7, 14, -1, h.secret }) do
+			h.native.GetUnitSpeed = function(unit) Equal(unit, "player"); return speed end
+			for _, token in ipairs({ "thank", "bow", "applaud", "cheer", "salute", "smile", "curtsey" }) do
+				local attempted, outcome, performed = h.api.PerformAutoThanks(token, "Friend-Realm")
+				local expected = (token == "bow" or token == "curtsey") and speed ~= 0 and replacement or token
+				Equal(attempted, true); Equal(outcome, "native_return_false")
+				Equal(performed, expected)
+				Equal(h.emotes[#h.emotes].token, expected:upper())
+				Equal(h.emotes[#h.emotes].target, "Friend-Realm")
+			end
+		end
+		for _, getter in ipairs({ false, function() end, function() error("unavailable") end }) do
+			h.native.GetUnitSpeed = getter or nil
+			for _, token in ipairs({ "bow", "curtsey" }) do
+				local _, _, performed = h.api.PerformAutoThanks(token, "Friend-Realm")
+				Equal(performed, replacement)
+			end
+		end
+	end
 end, { offline = true })
 
 QT:RegisterTest("auto thanks native requires a complete not ignored result before emitting", function()

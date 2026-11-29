@@ -1,7 +1,8 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 -- Native aura provenance and directed emotes. No Blizzard state is modified.
 local QT = _G.QuestTogether
-local GRATITUDE = { thank = true, bow = true, applaud = true }
+local GRATITUDE = { thank = true, bow = true, applaud = true, cheer = true, salute = true, smile = true, curtsey = true }
+local MOVING_EMOTES = { "thank", "applaud", "cheer", "salute", "smile" }
 local MAX_AURAS = 256
 
 -- The factory accepts private functions so native contracts can be exercised
@@ -171,14 +172,29 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		local perform = native.PerformEmote
 		if not Function(perform) then perform = native.DoEmote end
 		if not Function(perform) then return false, "emote_api_unavailable" end
+		-- Bow and curtsey are rejected while running. Reroll from the moving
+		-- pool at dispatch time, including when movement cannot be read.
+		-- This selects one emote before sending, never retries a sent emote.
+		if token == "bow" or token == "curtsey" then
+			local readOK, speed = Call(native.GetUnitSpeed, "player")
+			if not readOK or not Accessible(speed) or type(speed) ~= "number" or speed ~= 0 then
+				local randomOK, choice = Call(native.Random, 1, #MOVING_EMOTES)
+				if not randomOK or not Accessible(choice) or type(choice) ~= "number"
+					or choice < 1 or choice > #MOVING_EMOTES or choice % 1 ~= 0 then
+					return false, "random_unavailable"
+				end
+				token = MOVING_EMOTES[choice]
+			end
+		end
+		if not Ready() then return false, "not_ready" end
 		-- Native docs and the native chat parser disagree about the returned
 		-- boolean. Report only a nonthrowing attempt, never confirmed delivery.
 		local result
 		ok, result = Call(perform, token:upper(), target)
-		if not ok then return false, "native_error" end
-		if not Accessible(result) then return true, "native_return_unreadable" end
-		if type(result) == "boolean" then return true, result and "native_return_true" or "native_return_false" end
-		return true, result == nil and "native_return_nil" or "native_return_other"
+		if not ok then return false, "native_error", token end
+		if not Accessible(result) then return true, "native_return_unreadable", token end
+		if type(result) == "boolean" then return true, result and "native_return_true" or "native_return_false", token end
+		return true, result == nil and "native_return_nil" or "native_return_other", token
 	end
 	return {
 		GetAutoThanksAuras = function()
@@ -190,9 +206,9 @@ function QT:CreateAutoThanksNativeAdapter(native)
 			return ok and target or nil
 		end,
 		PerformAutoThanks = function(token, target)
-			local ok, attempted, outcome = pcall(Perform, token, target)
+			local ok, attempted, outcome, performedToken = pcall(Perform, token, target)
 			if not ok then return false, "adapter_error" end
-			return attempted == true, outcome
+			return attempted == true, outcome, performedToken
 		end,
 	}
 end
@@ -207,6 +223,8 @@ local adapter = QT:CreateAutoThanksNativeAdapter({
 	GetAuraDataByIndex = Capability(C_UnitAuras, "GetAuraDataByIndex"),
 	GetAuraCasterGUID = Capability(C_UnitAuras, "GetAuraCasterGUID"),
 	UnitGUID = UnitGUID,
+	GetUnitSpeed = GetUnitSpeed,
+	Random = math.random,
 	UnitIsPlayer = UnitIsPlayer,
 	UnitTokenFromGUID = UnitTokenFromGUID,
 	GetPlayerInfoByGUID = GetPlayerInfoByGUID,
