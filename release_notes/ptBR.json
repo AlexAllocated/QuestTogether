@@ -1,28 +1,19 @@
 {
-  "source_sha256": "ece450d0ebf95ac7ae5de004767e260774a12f58c89235f3e0542fedcc7aca74",
+  "source_sha256": "9f5ffe26b9077c777e0c1ced8adc0bc47458fa42df815fa044dd654a0b0bc40f",
   "notes": {
-    "version": "10.4.0",
-    "welcome": "O rastreador do grupo está mais fluido, com temas mais legíveis para acompanhar seus próximos objetivos.",
+    "version": "10.4.1",
+    "welcome": "Status de missão mais claro e objetivos do grupo mais fáceis de ler.",
     "sections": [
       {
-        "title": "Um rastreador do grupo mais suave",
+        "title": "Status pronto para entregar consistente",
         "items": [
-          "Abra /qt e escolha o modo do Rastreador de objetivos do grupo: “Missão em foco”, “Missão sob o cursor” ou “Foco e cursor”. Os modos com cursor substituem automaticamente a dica de missão da Blizzard. Oculto e somente foco mantêm a dica nativa disponível. As opções separadas de posicionamento e substituição foram removidas.",
-          "Passe o cursor pelo título ou pelos objetivos no bloco de missão da Blizzard para ver o painel ao lado dele. Os botões de foco e de item de missão continuam com seu próprio comportamento. Encaixar no rastreador agora só define a posição de repouso do painel em foco.",
-          "O painel desliza entre as missões apontadas e volta à posição de foco ao terminar. No modo somente cursor, ele desaparece suavemente após uma breve pausa. Definir, limpar ou trocar o foco também usa transições suaves. Ative “Reduzir movimento” para desativá-las."
+          "Quando uma missão está confirmada como pronta para entregar, mas seus objetivos ainda aparecem incompletos, POT e PQL mostram o status pronto em vez de contadores contraditórios. Isso vale para você e para outros jogadores. Detalhes concluídos que são consistentes continuam visíveis; QT não inventa valores de progresso."
         ]
       },
       {
-        "title": "Temas mais legíveis",
+        "title": "Um POT mais legível",
         "items": [
-          "Textos, estados e cores de classe e dificuldade ficaram mais fáceis de ler nos temas claros e escuros do QT e DialogueUI. Os fundos de seleção e classe estão mais discretos, e o texto dos temas claros está mais limpo.",
-          "O tema claro do DialogueUI deixa mais espaço abaixo dos objetivos do grupo para que não se sobreponham à dobra do pergaminho."
-        ]
-      },
-      {
-        "title": "Diagnóstico do rastreador aprimorado",
-        "items": [
-          "/qt diagnostics agora inclui informações somente de leitura para investigar erros do rastreador de objetivos da Blizzard. O erro de taint relacionado a auras ainda está sendo investigado; esta versão não afirma corrigi-lo."
+          "O rastreador de objetivos do grupo ganhou ícones de status e título maiores. O texto usa o tamanho normal da interface do WoW, com espaçamento ajustado para manter ícones e texto alinhados."
         ]
       }
     ]

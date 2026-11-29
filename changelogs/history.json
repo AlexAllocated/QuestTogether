@@ -3,6 +3,305 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.4.0",
+        "welcome": "A smoother party tracker and clearer themes make it easier to follow your next objective.",
+        "sections": [
+          {
+            "title": "A smoother Party Objective Tracker",
+            "items": [
+              "Open /qt and choose the Party Objective Tracker display mode: Focused Quest, Hovered Quest, or Focus and Hover. Hover modes now replace Blizzard’s quest tooltip automatically; Hidden and focus-only modes leave the native tooltip available. The separate tooltip-placement and replacement options have been removed.",
+              "Hover anywhere over a quest’s title or objectives in Blizzard’s tracker to see the party tracker beside that quest block. Focus and quest-item buttons keep their own behavior. Snapping beside the objective tracker now applies only to the focused panel’s resting position.",
+              "The panel moves smoothly between hovered quests and its focused position, returning when you finish hovering. Hover-only panels fade away after a short delay; setting, clearing and changing focus also use gentle fades. Enable Reduce motion to skip these transitions."
+            ]
+          },
+          {
+            "title": "Clearer themes",
+            "items": [
+              "Text, status labels, class colors and quest difficulty colors are easier to read across QT and DialogueUI’s light and dark themes. Softer selection and class backgrounds and cleaner light-theme text help important details stand out.",
+              "DialogueUI Light gives the party tracker more bottom padding so objectives stay above the parchment curl."
+            ]
+          },
+          {
+            "title": "Better tracker diagnostics",
+            "items": [
+              "/qt diagnostics now includes read-only information to help investigate Blizzard objective-tracker errors. The reported aura-related taint error is still under investigation; this release does not claim to fix it."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.4.0",
+        "welcome": "Flüssigere Übergänge in der Gruppen-Zielverfolgung und besser lesbare Themen sorgen für mehr Übersicht beim Questen.",
+        "sections": [
+          {
+            "title": "Gruppen-Zielverfolgung mit flüssigen Übergängen",
+            "items": [
+              "Öffne /qt und wähle für die Gruppen-Zielverfolgung „Fokussierte Quest“, „Quest unter dem Mauszeiger“ oder „Fokus und Mauszeiger“. Beim Überfahren ersetzt QT den Blizzard-Questtooltip automatisch. Im ausgeblendeten Modus und bei reinem Fokus bleibt der native Tooltip verfügbar. Die separaten Optionen für Tooltip-Position und -Ersetzung entfallen.",
+              "Der gesamte Questblock im Blizzard-Tracker reagiert auf den Mauszeiger, einschließlich der Ziele. QT erscheint daneben; Fokus- und Questgegenstand-Schaltflächen behalten ihre eigene Funktion. Das Andocken am Tracker betrifft nur noch die Ruheposition der fokussierten Anzeige.",
+              "Die Anzeige gleitet zwischen Questblöcken und ihrer Fokusposition hin und her. Ohne Fokus blendet sie sich nach dem Verlassen mit kurzer Verzögerung aus. Auch das Setzen, Aufheben und Wechseln des Fokus wird sanft überblendet. „Bewegung reduzieren“ schaltet diese Übergänge ab."
+            ]
+          },
+          {
+            "title": "Besser lesbare Themen",
+            "items": [
+              "Texte, Statusanzeigen sowie Klassen- und Questschwierigkeitsfarben haben in den hellen und dunklen Themen von QT und DialogueUI mehr Kontrast. Dezentere Auswahl- und Klassenhintergründe sowie klarerer Text auf hellem Grund verbessern die Übersicht.",
+              "Im hellen DialogueUI-Thema sorgt zusätzlicher Abstand unten dafür, dass die Ziele nicht in die Pergamentrolle hineinragen."
+            ]
+          },
+          {
+            "title": "Gezieltere Tracker-Diagnose",
+            "items": [
+              "/qt diagnostics enthält jetzt rein lesende Diagnoseinformationen zu Blizzards Zielverfolgung. Sie helfen bei der Fehlersuche; die Ursache des gemeldeten Aura-Taint-Fehlers ist noch ungeklärt und wird mit dieser Version nicht als behoben gemeldet."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.4.0",
+        "welcome": "Le suivi du groupe gagne en fluidité, et les thèmes deviennent plus lisibles pour mieux repérer votre prochain objectif.",
+        "sections": [
+          {
+            "title": "Un suivi des objectifs plus fluide",
+            "items": [
+              "Dans /qt, réglez le Suivi des objectifs du groupe sur « Quête ciblée », « Quête survolée » ou « Ciblage et survol ». Le survol remplace désormais automatiquement l’infobulle de quête de Blizzard. Le mode masqué et le ciblage seul conservent l’infobulle native. Les réglages séparés de placement et de remplacement ont été retirés.",
+              "Survolez le titre ou les objectifs d’une quête dans le suivi de Blizzard : le panneau du groupe apparaît à côté de ce bloc. Les boutons de ciblage et d’objet de quête gardent leur fonctionnement propre. L’ancrage au suivi ne concerne plus que la position de repos du panneau ciblé.",
+              "Le panneau se déplace en douceur d’une quête à l’autre et revient à sa position ciblée à la fin du survol. En survol seul, il disparaît en fondu après un bref délai. L’activation, la suppression et le changement de ciblage utilisent aussi des fondus. « Réduire les animations » désactive ces transitions."
+            ]
+          },
+          {
+            "title": "Des thèmes plus lisibles",
+            "items": [
+              "Les textes, états, couleurs de classe et niveaux de difficulté ressortent mieux dans les thèmes clairs et sombres de QT et DialogueUI. Les fonds de sélection et de classe sont plus discrets, et le texte des thèmes clairs est plus net.",
+              "Le thème clair de DialogueUI ajoute de l’espace sous les objectifs du groupe pour les éloigner du bord enroulé du parchemin."
+            ]
+          },
+          {
+            "title": "Diagnostic du suivi enrichi",
+            "items": [
+              "/qt diagnostics fournit de nouvelles informations en lecture seule pour examiner les erreurs du suivi des objectifs de Blizzard. L’erreur de taint liée aux auras reste en cours d’investigation ; cette version ne prétend pas la corriger."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.4.0",
+        "welcome": "El seguimiento del grupo se mueve con más suavidad y los temas ofrecen una lectura más clara de tus objetivos.",
+        "sections": [
+          {
+            "title": "Un seguimiento del grupo más fluido",
+            "items": [
+              "Abre /qt y elige el modo del Seguimiento de objetivos del grupo: «Misión enfocada», «Misión bajo el cursor» o «Enfoque y cursor». Los modos con cursor sustituyen automáticamente la descripción de misión de Blizzard. Oculto y solo enfoque mantienen la descripción nativa. Se han retirado las opciones independientes de posición y sustitución.",
+              "Pasa el cursor por el título o los objetivos de una misión en el seguimiento de Blizzard para ver el panel junto a ese bloque. Los botones de enfoque y de objeto de misión conservan su comportamiento. Acoplar al seguimiento solo afecta ahora a la posición de reposo del panel enfocado.",
+              "El panel se desplaza suavemente entre misiones y vuelve a su posición de enfoque al retirar el cursor. En modo solo cursor desaparece con un fundido tras una breve espera. Añadir, quitar o cambiar el enfoque también usa fundidos. Activa «Reducir movimiento» para omitir estas transiciones."
+            ]
+          },
+          {
+            "title": "Temas más legibles",
+            "items": [
+              "Los textos, estados y colores de clase y dificultad se leen mejor en los temas claros y oscuros de QT y DialogueUI. Los fondos de selección y clase son más suaves y el texto sobre fondos claros resulta más limpio.",
+              "El tema claro de DialogueUI deja más margen inferior en el panel del grupo para que los objetivos no invadan el borde enrollado del pergamino."
+            ]
+          },
+          {
+            "title": "Más información de diagnóstico",
+            "items": [
+              "/qt diagnostics incluye información de solo lectura para investigar errores del seguimiento de objetivos de Blizzard. El error de taint relacionado con las auras sigue en investigación; esta versión no se presenta como una solución a ese error."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.4.0",
+        "welcome": "Consulta los objetivos de tu grupo con transiciones más suaves y temas que facilitan la lectura.",
+        "sections": [
+          {
+            "title": "Más fluidez en el seguimiento del grupo",
+            "items": [
+              "En /qt, selecciona «Misión enfocada», «Misión bajo el cursor» o «Enfoque y cursor» para el Seguimiento de objetivos del grupo. Al usar el cursor, QT reemplaza automáticamente la información emergente de la misión de Blizzard. Si está oculto o solo muestra el enfoque, la información nativa sigue disponible. Ya no hay opciones separadas para colocarla o reemplazarla.",
+              "Ahora puedes pasar el cursor tanto por el título como por los objetivos del bloque de misión de Blizzard. El panel aparece a un lado; los botones de enfoque y de objeto de misión mantienen sus propias funciones. El acoplamiento al seguimiento solo determina dónde descansa el panel enfocado.",
+              "El panel se desliza entre los bloques que señalas y regresa a su lugar de enfoque al terminar. Si solo usas el cursor, se desvanece tras una pausa corta. Al establecer, quitar o cambiar el enfoque también hay transiciones suaves. «Reducir movimiento» permite desactivarlas."
+            ]
+          },
+          {
+            "title": "Mejor lectura en todos los temas",
+            "items": [
+              "Mejoramos el contraste de textos, estados, clases y dificultad de misiones en los temas claros y oscuros de QT y DialogueUI. Los fondos de selección y clase son más discretos y las letras se ven más limpias sobre los temas claros.",
+              "El panel del grupo tiene más espacio abajo con DialogueUI claro, de modo que los objetivos no se enciman con el rizo del pergamino."
+            ]
+          },
+          {
+            "title": "Diagnóstico del seguimiento",
+            "items": [
+              "/qt diagnostics agrega información de solo lectura para investigar errores del seguimiento de objetivos de Blizzard. Aún se investiga el error de taint asociado a las auras; esta versión no afirma haberlo resuelto."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.4.0",
+        "welcome": "O rastreador do grupo está mais fluido, com temas mais legíveis para acompanhar seus próximos objetivos.",
+        "sections": [
+          {
+            "title": "Um rastreador do grupo mais suave",
+            "items": [
+              "Abra /qt e escolha o modo do Rastreador de objetivos do grupo: “Missão em foco”, “Missão sob o cursor” ou “Foco e cursor”. Os modos com cursor substituem automaticamente a dica de missão da Blizzard. Oculto e somente foco mantêm a dica nativa disponível. As opções separadas de posicionamento e substituição foram removidas.",
+              "Passe o cursor pelo título ou pelos objetivos no bloco de missão da Blizzard para ver o painel ao lado dele. Os botões de foco e de item de missão continuam com seu próprio comportamento. Encaixar no rastreador agora só define a posição de repouso do painel em foco.",
+              "O painel desliza entre as missões apontadas e volta à posição de foco ao terminar. No modo somente cursor, ele desaparece suavemente após uma breve pausa. Definir, limpar ou trocar o foco também usa transições suaves. Ative “Reduzir movimento” para desativá-las."
+            ]
+          },
+          {
+            "title": "Temas mais legíveis",
+            "items": [
+              "Textos, estados e cores de classe e dificuldade ficaram mais fáceis de ler nos temas claros e escuros do QT e DialogueUI. Os fundos de seleção e classe estão mais discretos, e o texto dos temas claros está mais limpo.",
+              "O tema claro do DialogueUI deixa mais espaço abaixo dos objetivos do grupo para que não se sobreponham à dobra do pergaminho."
+            ]
+          },
+          {
+            "title": "Diagnóstico do rastreador aprimorado",
+            "items": [
+              "/qt diagnostics agora inclui informações somente de leitura para investigar erros do rastreador de objetivos da Blizzard. O erro de taint relacionado a auras ainda está sendo investigado; esta versão não afirma corrigi-lo."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.4.0",
+        "welcome": "Плавные переходы в панели группы и более чёткие темы помогут не упустить следующую цель.",
+        "sections": [
+          {
+            "title": "Плавная работа панели целей группы",
+            "items": [
+              "Откройте /qt и выберите режим «Отслеживание целей группы»: «Выбранное задание», «Задание под курсором» или «Выбор и наведение». При наведении панель автоматически заменяет подсказку задания Blizzard. В скрытом режиме и режиме только выбранного задания обычная подсказка остаётся доступной. Отдельные настройки положения и замены подсказки удалены.",
+              "Наведение работает на всём блоке задания Blizzard: на заголовке и целях. Панель появляется рядом с блоком. Кнопки выбора задания и предмета задания сохраняют собственное поведение. Привязка к трекеру теперь задаёт только исходное положение панели выбранного задания.",
+              "Панель плавно перемещается между заданиями под курсором и возвращается к исходной позиции, когда наведение заканчивается. В режиме только наведения она плавно исчезает после небольшой задержки. Выбор, снятие и смена задания также сопровождаются затуханием. «Уменьшить анимацию» отключает эти переходы."
+            ]
+          },
+          {
+            "title": "Более чёткие темы",
+            "items": [
+              "Текст, статусы, цвета классов и сложности заданий стали лучше читаться в светлых и тёмных темах QT и DialogueUI. Фон выделения и классов стал спокойнее, а текст на светлом фоне — чётче.",
+              "В светлой теме DialogueUI увеличен нижний отступ панели группы: цели больше не заходят на завиток пергамента."
+            ]
+          },
+          {
+            "title": "Диагностика трекера",
+            "items": [
+              "/qt diagnostics теперь содержит дополнительные данные только для чтения, помогающие исследовать ошибки трекера целей Blizzard. Причина сообщённой ошибки taint при чтении аур ещё выясняется; эта версия не заявляет о её исправлении."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.4.0",
+        "welcome": "Il tracciamento del gruppo diventa più fluido e i temi più leggibili, per tenere meglio d’occhio il prossimo obiettivo.",
+        "sections": [
+          {
+            "title": "Tracciamento del gruppo più fluido",
+            "items": [
+              "Apri /qt e scegli il modo del Tracciamento obiettivi del gruppo: “Missione selezionata”, “Missione sotto il cursore” o “Selezione e cursore”. Passando il cursore, QT sostituisce automaticamente il tooltip di missione Blizzard. Se il pannello è nascosto o mostra solo la selezione, il tooltip nativo resta disponibile. Le opzioni separate di posizione e sostituzione sono state rimosse.",
+              "Il passaggio del cursore funziona su titolo e obiettivi dell’intero blocco di missione Blizzard. Il pannello compare accanto al blocco; i pulsanti di selezione e dell’oggetto di missione mantengono le proprie funzioni. L’aggancio al tracciamento riguarda solo la posizione di riposo del pannello della missione selezionata.",
+              "Il pannello scorre dolcemente tra le missioni indicate e torna alla posizione della selezione quando allontani il cursore. In modalità solo cursore svanisce dopo una breve pausa. Anche impostare, rimuovere o cambiare la selezione usa una dissolvenza. “Riduci movimento” disattiva queste transizioni."
+            ]
+          },
+          {
+            "title": "Temi più leggibili",
+            "items": [
+              "Testi, stati e colori di classe e difficoltà sono più leggibili nei temi chiari e scuri di QT e DialogueUI. Gli sfondi di selezione e classe sono più discreti e il testo sui temi chiari è più nitido.",
+              "Il tema chiaro di DialogueUI aggiunge spazio sotto gli obiettivi del gruppo, evitando che tocchino il bordo arrotolato della pergamena."
+            ]
+          },
+          {
+            "title": "Diagnostica del tracciamento",
+            "items": [
+              "/qt diagnostics include nuovi dati in sola lettura per indagare sugli errori del tracciamento obiettivi Blizzard. L’errore di taint legato alle aure è ancora in esame: questa versione non ne dichiara la risoluzione."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.4.0",
+        "welcome": "파티 목표를 더 부드럽게 확인하고, 읽기 쉬워진 테마로 다음 목표에 집중하세요.",
+        "sections": [
+          {
+            "title": "더 자연스러워진 파티 목표 추적기",
+            "items": [
+              "/qt 설정에서 파티 목표 추적기를 “집중 퀘스트”, “마우스를 올린 퀘스트”, “집중 및 마우스 오버” 중 원하는 방식으로 표시하세요. 마우스 오버 모드에서는 블리자드 퀘스트 툴팁을 자동으로 대체합니다. 숨김 또는 집중 전용 모드에서는 기본 툴팁을 그대로 사용할 수 있습니다. 별도의 툴팁 위치 및 대체 옵션은 제거되었습니다.",
+              "블리자드 추적기의 퀘스트 제목뿐 아니라 목표 영역에 마우스를 올려도 해당 퀘스트 블록 옆에 파티 패널이 나타납니다. 집중 버튼과 퀘스트 아이템 버튼은 기존 동작을 유지합니다. 목표 추적기에 붙이는 설정은 이제 집중 패널의 기본 위치에만 적용됩니다.",
+              "패널이 마우스를 올린 퀘스트 사이를 부드럽게 이동하며, 마우스를 떼면 집중 위치로 돌아갑니다. 마우스 오버 전용 모드에서는 잠시 후 서서히 사라집니다. 집중 설정, 해제, 변경에도 페이드 효과가 적용됩니다. “동작 줄이기”를 켜면 이러한 전환 효과를 끌 수 있습니다."
+            ]
+          },
+          {
+            "title": "더 읽기 쉬운 테마",
+            "items": [
+              "QT와 DialogueUI의 밝은 테마 및 어두운 테마에서 텍스트, 상태, 직업 색상과 퀘스트 난이도 색상의 가독성을 개선했습니다. 선택 및 직업 배경은 더 은은해지고 밝은 테마의 글자는 더 선명해졌습니다.",
+              "DialogueUI 밝은 테마의 파티 패널 하단 여백을 늘려 목표가 양피지 말림 부분과 겹치지 않도록 했습니다."
+            ]
+          },
+          {
+            "title": "추적기 진단 정보 보강",
+            "items": [
+              "/qt diagnostics에 블리자드 목표 추적기 오류를 조사하기 위한 읽기 전용 정보가 추가되었습니다. 보고된 오라 관련 taint 오류의 원인은 아직 조사 중이며, 이번 버전에서 해결되었다는 의미는 아닙니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.4.0",
+        "welcome": "小队目标面板的切换更流畅，主题文字也更清晰，让你更轻松地查看下一步目标。",
+        "sections": [
+          {
+            "title": "更流畅的小队目标追踪器",
+            "items": [
+              "打开 /qt，在小队目标追踪器中选择“聚焦任务”“悬停任务”或“聚焦和悬停”。悬停模式现在会自动替换暴雪的任务提示框；隐藏或仅聚焦模式仍保留原生提示框。原先单独设置提示框位置和替换行为的选项已移除。",
+              "将鼠标移至暴雪追踪器中的任务标题或目标区域，面板就会显示在该任务区块旁。聚焦按钮和任务物品按钮保持各自的原有行为。吸附到目标追踪器的设置现在只影响聚焦面板的固定位置。",
+              "面板会在悬停的任务区块之间平滑移动，结束悬停后回到聚焦位置。仅悬停模式下，面板会稍作停留再淡出。设置、取消或切换聚焦任务时也会使用淡入淡出效果。开启“减少动态效果”即可跳过这些过渡。"
+            ]
+          },
+          {
+            "title": "主题更易阅读",
+            "items": [
+              "改善了 QT 和 DialogueUI 明暗主题中的文字、状态、职业颜色及任务难度颜色对比度。选中背景和职业背景更加柔和，浅色主题的文字更清晰。",
+              "DialogueUI 浅色主题的小队面板增加了底部留白，避免任务目标碰到羊皮纸卷边。"
+            ]
+          },
+          {
+            "title": "补充追踪器诊断信息",
+            "items": [
+              "/qt diagnostics 新增只读信息，帮助调查暴雪目标追踪器错误。已报告的光环相关 taint 错误仍在调查中，本次更新不宣称已修复该问题。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.4.0",
+        "welcome": "隊伍目標面板的切換更流暢，主題文字也更清楚，讓你輕鬆掌握下一個目標。",
+        "sections": [
+          {
+            "title": "更流暢的隊伍目標追蹤器",
+            "items": [
+              "開啟 /qt，在隊伍目標追蹤器選擇「聚焦任務」、「懸停任務」或「聚焦與懸停」。懸停模式現在會自動取代暴雪的任務提示框；隱藏或僅聚焦模式則保留原生提示框。原本獨立的提示框位置與取代選項已移除。",
+              "將滑鼠移到暴雪追蹤器的任務標題或目標區域，隊伍面板就會出現在該任務區塊旁。聚焦按鈕和任務物品按鈕維持各自的原有功能。貼齊目標追蹤器的設定，現在只決定聚焦面板的固定位置。",
+              "面板會在滑鼠停留的任務區塊之間平滑移動，結束懸停後回到聚焦位置。僅懸停模式會稍等片刻再淡出；設定、取消與切換聚焦任務時也有淡入淡出效果。啟用「減少動態效果」可略過這些轉場。"
+            ]
+          },
+          {
+            "title": "更清晰的主題",
+            "items": [
+              "改善了 QT 與 DialogueUI 明暗主題的文字、狀態、職業顏色與任務難度顏色對比。選取背景和職業背景更柔和，淺色主題的文字也更清楚。",
+              "DialogueUI 淺色主題的隊伍面板增加了底部留白，讓任務目標不再碰到羊皮紙捲邊。"
+            ]
+          },
+          {
+            "title": "更完整的追蹤器診斷",
+            "items": [
+              "/qt diagnostics 新增唯讀資訊，協助調查暴雪目標追蹤器錯誤。已回報的光環相關 taint 錯誤仍在調查中，這次更新並不表示已修正該問題。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.3.0",
         "welcome": "Give your questing windows a fresh look with a theme that matches DialogueUI, plus a little more breathing room throughout.",
         "sections": [

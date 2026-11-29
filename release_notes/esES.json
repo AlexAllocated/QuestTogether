@@ -1,28 +1,19 @@
 {
-  "source_sha256": "ece450d0ebf95ac7ae5de004767e260774a12f58c89235f3e0542fedcc7aca74",
+  "source_sha256": "9f5ffe26b9077c777e0c1ced8adc0bc47458fa42df815fa044dd654a0b0bc40f",
   "notes": {
-    "version": "10.4.0",
-    "welcome": "El seguimiento del grupo se mueve con más suavidad y los temas ofrecen una lectura más clara de tus objetivos.",
+    "version": "10.4.1",
+    "welcome": "Un estado de misión más claro y un seguimiento de objetivos del grupo más legible.",
     "sections": [
       {
-        "title": "Un seguimiento del grupo más fluido",
+        "title": "Estado listo para entregar coherente",
         "items": [
-          "Abre /qt y elige el modo del Seguimiento de objetivos del grupo: «Misión enfocada», «Misión bajo el cursor» o «Enfoque y cursor». Los modos con cursor sustituyen automáticamente la descripción de misión de Blizzard. Oculto y solo enfoque mantienen la descripción nativa. Se han retirado las opciones independientes de posición y sustitución.",
-          "Pasa el cursor por el título o los objetivos de una misión en el seguimiento de Blizzard para ver el panel junto a ese bloque. Los botones de enfoque y de objeto de misión conservan su comportamiento. Acoplar al seguimiento solo afecta ahora a la posición de reposo del panel enfocado.",
-          "El panel se desplaza suavemente entre misiones y vuelve a su posición de enfoque al retirar el cursor. En modo solo cursor desaparece con un fundido tras una breve espera. Añadir, quitar o cambiar el enfoque también usa fundidos. Activa «Reducir movimiento» para omitir estas transiciones."
+          "Cuando una misión está confirmada como lista para entregar pero sus objetivos aún figuran sin terminar, POT y PQL muestran ese estado en lugar de contadores contradictorios. Se aplica tanto a ti como a otros jugadores. Los detalles completados que sí son coherentes siguen visibles; QT no inventa valores de progreso."
         ]
       },
       {
-        "title": "Temas más legibles",
+        "title": "Un POT más fácil de leer",
         "items": [
-          "Los textos, estados y colores de clase y dificultad se leen mejor en los temas claros y oscuros de QT y DialogueUI. Los fondos de selección y clase son más suaves y el texto sobre fondos claros resulta más limpio.",
-          "El tema claro de DialogueUI deja más margen inferior en el panel del grupo para que los objetivos no invadan el borde enrollado del pergamino."
-        ]
-      },
-      {
-        "title": "Más información de diagnóstico",
-        "items": [
-          "/qt diagnostics incluye información de solo lectura para investigar errores del seguimiento de objetivos de Blizzard. El error de taint relacionado con las auras sigue en investigación; esta versión no se presenta como una solución a ese error."
+          "Ampliamos los iconos de estado y el encabezado del seguimiento de objetivos del grupo. El texto usa ahora el tamaño normal de la interfaz de WoW, con espacios ajustados para mantener la alineación entre iconos y texto."
         ]
       }
     ]

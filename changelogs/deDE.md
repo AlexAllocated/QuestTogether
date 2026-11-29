@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.1
+
+Klarer Queststatus und eine besser lesbare Gruppen-Zielverfolgung.
+
+### Eindeutiger Abgabestatus
+
+- Ist eine Quest nachweislich abgabebereit, obwohl ihre Zieldetails noch unerledigte Aufgaben melden, zeigen POT und PQL jetzt den Abgabestatus statt widersprüchlicher Zähler. Das gilt für dich und andere Spieler. Stimmige abgeschlossene Zieldetails bleiben sichtbar; QT erfindet keine Fortschrittswerte.
+
+### Besser lesbare Gruppen-Zielverfolgung
+
+- Größere Statussymbole, Fließtext in der normalen WoW-Oberflächengröße und eine größere Überschrift verbessern die Lesbarkeit des POT. Die Abstände halten Symbole und Text sauber ausgerichtet.
+
 ## 10.4.0
 
 Flüssigere Übergänge in der Gruppen-Zielverfolgung und besser lesbare Themen sorgen für mehr Übersicht beim Questen.

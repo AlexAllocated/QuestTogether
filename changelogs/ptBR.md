@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.1
+
+Status de missão mais claro e objetivos do grupo mais fáceis de ler.
+
+### Status pronto para entregar consistente
+
+- Quando uma missão está confirmada como pronta para entregar, mas seus objetivos ainda aparecem incompletos, POT e PQL mostram o status pronto em vez de contadores contraditórios. Isso vale para você e para outros jogadores. Detalhes concluídos que são consistentes continuam visíveis; QT não inventa valores de progresso.
+
+### Um POT mais legível
+
+- O rastreador de objetivos do grupo ganhou ícones de status e título maiores. O texto usa o tamanho normal da interface do WoW, com espaçamento ajustado para manter ícones e texto alinhados.
+
 ## 10.4.0
 
 O rastreador do grupo está mais fluido, com temas mais legíveis para acompanhar seus próximos objetivos.

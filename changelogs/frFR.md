@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.4.1
+
+Un état de quête plus clair et un suivi des objectifs du groupe plus lisible.
+
+### Un état de quête cohérent
+
+- Si une quête est bien prête à être rendue mais que ses objectifs indiquent encore du travail inachevé, POT et PQL affichent désormais cet état plutôt que des compteurs contradictoires. Cela vaut pour vous comme pour les autres joueurs. Les détails terminés et cohérents restent visibles ; QT n’invente aucun compteur de progression.
+
+### Un POT plus lisible
+
+- Les icônes d’état et le titre sont plus grands, et le texte utilise la taille normale de l’interface de WoW. Les espacements du suivi des objectifs du groupe ont été adaptés pour bien aligner les icônes et le texte.
+
 ## 10.4.0
 
 Le suivi du groupe gagne en fluidité, et les thèmes deviennent plus lisibles pour mieux repérer votre prochain objectif.

@@ -1,28 +1,19 @@
 {
-  "source_sha256": "ece450d0ebf95ac7ae5de004767e260774a12f58c89235f3e0542fedcc7aca74",
+  "source_sha256": "9f5ffe26b9077c777e0c1ced8adc0bc47458fa42df815fa044dd654a0b0bc40f",
   "notes": {
-    "version": "10.4.0",
-    "welcome": "Il tracciamento del gruppo diventa più fluido e i temi più leggibili, per tenere meglio d’occhio il prossimo obiettivo.",
+    "version": "10.4.1",
+    "welcome": "Stato delle missioni più chiaro e obiettivi del gruppo più facili da leggere.",
     "sections": [
       {
-        "title": "Tracciamento del gruppo più fluido",
+        "title": "Stato di consegna coerente",
         "items": [
-          "Apri /qt e scegli il modo del Tracciamento obiettivi del gruppo: “Missione selezionata”, “Missione sotto il cursore” o “Selezione e cursore”. Passando il cursore, QT sostituisce automaticamente il tooltip di missione Blizzard. Se il pannello è nascosto o mostra solo la selezione, il tooltip nativo resta disponibile. Le opzioni separate di posizione e sostituzione sono state rimosse.",
-          "Il passaggio del cursore funziona su titolo e obiettivi dell’intero blocco di missione Blizzard. Il pannello compare accanto al blocco; i pulsanti di selezione e dell’oggetto di missione mantengono le proprie funzioni. L’aggancio al tracciamento riguarda solo la posizione di riposo del pannello della missione selezionata.",
-          "Il pannello scorre dolcemente tra le missioni indicate e torna alla posizione della selezione quando allontani il cursore. In modalità solo cursore svanisce dopo una breve pausa. Anche impostare, rimuovere o cambiare la selezione usa una dissolvenza. “Riduci movimento” disattiva queste transizioni."
+          "Se una missione risulta pronta per la consegna ma i suoi obiettivi indicano ancora attività incomplete, POT e PQL mostrano lo stato pronto invece di contatori contraddittori. Vale sia per te sia per gli altri giocatori. I dettagli completati e coerenti restano visibili; QT non inventa valori di avanzamento."
         ]
       },
       {
-        "title": "Temi più leggibili",
+        "title": "Un POT più leggibile",
         "items": [
-          "Testi, stati e colori di classe e difficoltà sono più leggibili nei temi chiari e scuri di QT e DialogueUI. Gli sfondi di selezione e classe sono più discreti e il testo sui temi chiari è più nitido.",
-          "Il tema chiaro di DialogueUI aggiunge spazio sotto gli obiettivi del gruppo, evitando che tocchino il bordo arrotolato della pergamena."
-        ]
-      },
-      {
-        "title": "Diagnostica del tracciamento",
-        "items": [
-          "/qt diagnostics include nuovi dati in sola lettura per indagare sugli errori del tracciamento obiettivi Blizzard. L’errore di taint legato alle aure è ancora in esame: questa versione non ne dichiara la risoluzione."
+          "Il tracciamento obiettivi del gruppo ora ha icone di stato e titolo più grandi. Il testo usa la dimensione normale dell’interfaccia di WoW, con spaziatura adeguata per allineare icone e testo."
         ]
       }
     ]

@@ -1,28 +1,19 @@
 {
-  "source_sha256": "ece450d0ebf95ac7ae5de004767e260774a12f58c89235f3e0542fedcc7aca74",
+  "source_sha256": "9f5ffe26b9077c777e0c1ced8adc0bc47458fa42df815fa044dd654a0b0bc40f",
   "notes": {
-    "version": "10.4.0",
-    "welcome": "Flüssigere Übergänge in der Gruppen-Zielverfolgung und besser lesbare Themen sorgen für mehr Übersicht beim Questen.",
+    "version": "10.4.1",
+    "welcome": "Klarer Queststatus und eine besser lesbare Gruppen-Zielverfolgung.",
     "sections": [
       {
-        "title": "Gruppen-Zielverfolgung mit flüssigen Übergängen",
+        "title": "Eindeutiger Abgabestatus",
         "items": [
-          "Öffne /qt und wähle für die Gruppen-Zielverfolgung „Fokussierte Quest“, „Quest unter dem Mauszeiger“ oder „Fokus und Mauszeiger“. Beim Überfahren ersetzt QT den Blizzard-Questtooltip automatisch. Im ausgeblendeten Modus und bei reinem Fokus bleibt der native Tooltip verfügbar. Die separaten Optionen für Tooltip-Position und -Ersetzung entfallen.",
-          "Der gesamte Questblock im Blizzard-Tracker reagiert auf den Mauszeiger, einschließlich der Ziele. QT erscheint daneben; Fokus- und Questgegenstand-Schaltflächen behalten ihre eigene Funktion. Das Andocken am Tracker betrifft nur noch die Ruheposition der fokussierten Anzeige.",
-          "Die Anzeige gleitet zwischen Questblöcken und ihrer Fokusposition hin und her. Ohne Fokus blendet sie sich nach dem Verlassen mit kurzer Verzögerung aus. Auch das Setzen, Aufheben und Wechseln des Fokus wird sanft überblendet. „Bewegung reduzieren“ schaltet diese Übergänge ab."
+          "Ist eine Quest nachweislich abgabebereit, obwohl ihre Zieldetails noch unerledigte Aufgaben melden, zeigen POT und PQL jetzt den Abgabestatus statt widersprüchlicher Zähler. Das gilt für dich und andere Spieler. Stimmige abgeschlossene Zieldetails bleiben sichtbar; QT erfindet keine Fortschrittswerte."
         ]
       },
       {
-        "title": "Besser lesbare Themen",
+        "title": "Besser lesbare Gruppen-Zielverfolgung",
         "items": [
-          "Texte, Statusanzeigen sowie Klassen- und Questschwierigkeitsfarben haben in den hellen und dunklen Themen von QT und DialogueUI mehr Kontrast. Dezentere Auswahl- und Klassenhintergründe sowie klarerer Text auf hellem Grund verbessern die Übersicht.",
-          "Im hellen DialogueUI-Thema sorgt zusätzlicher Abstand unten dafür, dass die Ziele nicht in die Pergamentrolle hineinragen."
-        ]
-      },
-      {
-        "title": "Gezieltere Tracker-Diagnose",
-        "items": [
-          "/qt diagnostics enthält jetzt rein lesende Diagnoseinformationen zu Blizzards Zielverfolgung. Sie helfen bei der Fehlersuche; die Ursache des gemeldeten Aura-Taint-Fehlers ist noch ungeklärt und wird mit dieser Version nicht als behoben gemeldet."
+          "Größere Statussymbole, Fließtext in der normalen WoW-Oberflächengröße und eine größere Überschrift verbessern die Lesbarkeit des POT. Die Abstände halten Symbole und Text sauber ausgerichtet."
         ]
       }
     ]
