@@ -1350,4 +1350,23 @@ QT:RegisterTest("transport large private packets earn byte credit under continuo
 	end
 end)
 
+
+QT:RegisterTest("transport exhausted credit skips selection but still cancels expired packets", function()
+	local a, checks, completed = Fixture(), 0, 0
+	a:Advance(1)
+	assert(a:Queue("expired", {expires = a.now + 0.005, onComplete = function(_, reason)
+		Equal(reason, "expired"); completed = completed + 1
+	end}))
+	assert(a:Queue("waiting"))
+	local check = a.CanRecordAddonWhisperAttempt
+	function a:CanRecordAddonWhisperAttempt(...)
+		checks = checks + 1; return check(self, ...)
+	end
+	local s = a:GetTransportState(); s.tokens, s.tokenAt = 0, a.now
+	a:Advance(0.01)
+	Equal(completed, 1); Equal(checks, 0); Equal(#a.sent, 0)
+	a:Advance(0.5)
+	assert(checks > 0); Equal(#a.sent, 1); Equal(a.sent[1].wire, "waiting")
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_transport_v2.lua")

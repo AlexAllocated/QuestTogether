@@ -628,6 +628,10 @@ function QT:DrainTransport()
 		end
 		now = Now(self)
 		Refill(s, now)
+		-- Expiry/currentness cleanup above still runs without send credit.
+		-- Do not rescan every flow and whisper filter when no packet can send.
+		if #s.queue == 0 or s.tokens < 1 or s.byteTokens < Cost(self, "x")
+			or (s.blockedUntil and now < s.blockedUntil) then break end
 		local row, slot, meshSlot = Select(self, s, now)
 		if not row then
 			break

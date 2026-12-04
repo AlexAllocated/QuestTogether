@@ -1039,4 +1039,140 @@ QT:RegisterTest("mesh two hundred simultaneous clients retain bounded progressiv
 
 end, { offline = true })
 
+
+QT:RegisterTest("communication budget resumes owners and preserves deadlines across frames", function()
+	local net = QT:CreateTestNetwork()
+	local a = net:AddPeer("Budget-Realm")
+	a:InitializeCommunications()
+	local ms, calls, cancelled = 0, {}, 0
+	a.API.ProfileMilliseconds = function() return ms end
+	local owners = { "UpdateMeshNetwork", "UpdateMeshPublications", "UpdateDeveloperAnnouncements",
+		"UpdateVIPIdentity", "FlushPendingQuestScanAnnouncement", "UpdateCommTransfers",
+		"UpdateCommunicationRequests", "DrainTransport" }
+	for _, name in ipairs(owners) do
+		a[name] = function() calls[#calls + 1] = name; ms = ms + 2 end
+	end
+	local s = a.communicationState
+	s.requests.expired = { expires = 99, startedAt = 90, isCurrent = function() return false end }
+	function a:CancelCommRequest(id) s.requests[id] = nil; cancelled = cancelled + 1 end
+	for index = 1, #owners do
+		a:UpdateCommunicationRuntime()
+		Equal(#calls, index, "one expensive owner per frame")
+		Equal(calls[index], owners[index])
+	end
+	Equal(cancelled, 1); Equal(s.runtimeStep, 1)
+	assert(a:GetCommunicationMetrics().runtimeBudgetYields == #owners)
+	-- A new world/session cannot inherit a partly completed pass.
+	a:UpdateCommunicationRuntime(); Equal(s.runtimeStep, 2)
+	a.communicationState = nil; a:InitializeCommunications()
+	a:UpdateCommunicationRuntime(); Equal(calls[#calls], "UpdateMeshNetwork")
+end)
+
+QT:RegisterTest("communication budget retires interrupted owners and handles profile clock reset", function()
+	local net = QT:CreateTestNetwork()
+	local a = net:AddPeer("Budget-Realm")
+	a:InitializeCommunications()
+	local ms, calls = 10, 0
+	a.API.ProfileMilliseconds = function() return ms end
+	function a:UpdateMeshNetwork() ms = 0 end
+	function a:UpdateMeshPublications() calls = calls + 1; self.communicationState = nil end
+	function a:UpdateDeveloperAnnouncements() error("retired session continued") end
+	a:UpdateCommunicationRuntime(); Equal(calls, 0)
+	a:UpdateCommunicationRuntime(); Equal(calls, 1)
+	a:UpdateCommunicationRuntime(); Equal(calls, 1)
+end)
+
+QT:RegisterTest("runtime budget fairly resumes visual and paced owners without catch-up bursts", function()
+	local net = QT:CreateTestNetwork()
+	local a = net:AddPeer("RuntimeBudget-Realm")
+	net:StartPeer(a)
+	local ms, calls, order = 0, {}, {}
+	a.API.ProfileMilliseconds = function() return ms end
+	local names = { "UpdateCommunicationRuntime", "RefreshWorldMapOverlayGeometry",
+		"RetireUnavailablePartyMapPins", "RefreshMinimapLocationGeometry", "UpdatePlayerLocationHover",
+		"RefreshPartyQuestFocusIndicatorGeometry", "UpdateAnnouncementChannelOrder", "UpdateQTAudio",
+		"UpdateAutoThanks", "UpdateQuestStarterItems", "UpdatePartyNavigation", "UpdatePartyQuestFocusIndicators",
+		"RefreshQuestTogetherMapControl", "RefreshPartyWaypointPins", "UpdatePlayerCommunications",
+		"PrunePlayerLocations", "RefreshPlayerLocationPins", "RefreshPartyMapPins", "UpdatePartyMapHover",
+		"UpdatePlayerTooltipBadge", "UpdateChatLogPlayerTooltip" }
+	for _, name in ipairs(names) do
+		a[name] = function() ms = ms + 3; calls[name] = (calls[name] or 0) + 1; order[#order + 1] = name end
+	end
+	local frame = a.runtimeCoordinatorFrame
+	local tick = frame.scripts.OnUpdate
+	for i = 1, #names * 2 do
+		tick(frame, 5) -- A long hitch must not trigger multiple catch-up passes.
+		Equal(#order, i)
+		Equal(order[i], names[(i - 1) % #names + 1])
+	end
+	for _, name in ipairs(names) do Equal(calls[name], 2) end
+	assert(a:GetRuntimeCoordinatorMetrics().budgetYields > 0)
+	Equal(a:GetRuntimeCoordinatorMetrics().maxStepMilliseconds, 3)
+	a:ResetRuntimeCoordinator(); tick(frame, 1); Equal(#order, #names * 2)
+end)
+
+QT:RegisterTest("runtime budget fences replacement during a yielded callback", function()
+	local net = QT:CreateTestNetwork()
+	local a = net:AddPeer("RuntimeBudget-Realm")
+	net:StartPeer(a)
+	local frame, old = a.runtimeCoordinatorFrame, a.runtimeCoordinatorState
+	local tick = frame.scripts.OnUpdate
+	function a:UpdateCommunicationRuntime() self.runtimeCoordinatorState = {} end
+	function a:RefreshWorldMapOverlayGeometry() error("obsolete runtime continued") end
+	tick(frame, 0.2); tick(frame, 0.2)
+	assert(a.runtimeCoordinatorState ~= old)
+end)
+
+
+QT:RegisterTest("communication budget discards the cursor across world session retirement", function()
+	local net = QT:CreateTestNetwork()
+	local a = net:AddPeer("Budget-Realm")
+	net:StartPeer(a)
+	local s = a.communicationState
+	s.runtimeStep = 8
+	a:EndCommunicationSession()
+	assert(not s.runtimeStep and s.departing)
+	a:ResumeCommunicationSession()
+	assert(not s.runtimeStep and not s.departing)
+	local calls = 0
+	function a:UpdateMeshNetwork()
+		calls = calls + 1
+		self:EndCommunicationSession(); self:ResumeCommunicationSession()
+	end
+	function a:UpdateMeshPublications() error("old generation continued after world change") end
+	a:UpdateCommunicationRuntime(); Equal(calls, 1)
+	a:UpdateCommunicationRuntime(); Equal(calls, 2)
+end)
+
+
+QT:RegisterTest("runtime budget records interrupted owners and resumes after the final step", function()
+	local net = QT:CreateTestNetwork()
+	local a = net:AddPeer("RuntimeBudget-Realm")
+	net:StartPeer(a)
+	local state, frame = a.runtimeCoordinatorState, a.runtimeCoordinatorFrame
+	state.nextStep, state.elapsed = 6, 0
+	function a:RefreshPartyQuestFocusIndicatorGeometry() error("simulated interruption") end
+	assert(not pcall(frame.scripts.OnUpdate, frame, 0))
+	Equal(state.nextStep, 1)
+	function a:UpdateCommunicationRuntime() self.runtimeCoordinatorState = nil end
+	frame.scripts.OnUpdate(frame, 0)
+	Equal(state.metrics.interruptions, 1)
+	Equal(state.metrics.interruptedStep, "RefreshPartyQuestFocusIndicatorGeometry")
+end)
+
+QT:RegisterTest("communication budget identifies an interrupted owner without retrying it forever", function()
+	local net = QT:CreateTestNetwork()
+	local a = net:AddPeer("Budget-Realm")
+	a:InitializeCommunications()
+	local s = a.communicationState
+	function a:UpdateMeshNetwork() error("simulated interruption") end
+	assert(not pcall(a.UpdateCommunicationRuntime, a))
+	local calls = 0
+	function a:UpdateMeshPublications() calls = calls + 1; s.departing = true end
+	a:UpdateCommunicationRuntime()
+	Equal(calls, 1)
+	Equal(a:GetCommunicationMetrics().runtimeInterruptions, 1)
+	Equal(a:GetCommunicationMetrics().runtimeInterruptedStep, "UpdateMeshNetwork")
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_network_v2.lua")

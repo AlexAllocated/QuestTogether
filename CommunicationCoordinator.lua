@@ -1179,22 +1179,7 @@ function QT:ReceiveCommunication(...)
 	end
 	return result
 end
-function QT:UpdateCommunicationRuntime()
-	local s = rawget(self, "communicationState")
-	if not s or not Current(self, s) then
-		return
-	end
-	s.ingressPackets, s.ingressBytes, s.ingressPublicPackets, s.ingressPublicBytes = 0, 0, 0, 0
-	local now = Now(self)
-	if now < s.startedAt then
-		self:EndCommunicationSession()
-		return
-	end
-	self:UpdateMeshNetwork(now)
-	self:UpdateMeshPublications(now)
-	self:UpdateDeveloperAnnouncements(now)
-	self:UpdateVIPIdentity()
-	self:FlushPendingQuestScanAnnouncement()
+local function MaintainRequests(self, s, now)
 	local requests = {}
 	for id, request in pairs(s.requests) do
 		requests[#requests + 1] = { id, request }
@@ -1234,9 +1219,8 @@ function QT:UpdateCommunicationRuntime()
 			end
 		end
 	end
-	if not Current(self, s) then
-		return
-	end
+end
+local function MaintainReplies(self, s, now)
 	for key, row in pairs(s.replies or {}) do
 		if now >= row.expires or not Predicate(self, row.isCurrent) then
 			self:ReleaseCommResponseBytes(row.reservation)
@@ -1244,18 +1228,50 @@ function QT:UpdateCommunicationRuntime()
 			s.replyBytes = s.replyBytes - #row.wire
 		end
 	end
-	if not Current(self, s) then
-		return
+end
+-- Resume between independent owners instead of charging every maintenance pass
+-- to the same frame. The cursor belongs to this communication session; world
+-- transitions and disabled/profile lifetimes cannot resume an obsolete pass.
+local RUNTIME_STEPS = {
+	"UpdateMeshNetwork", "UpdateMeshPublications", "UpdateDeveloperAnnouncements",
+	"UpdateVIPIdentity", "FlushPendingQuestScanAnnouncement", MaintainRequests,
+	MaintainReplies, "UpdateCommTransfers", "UpdateCommunicationRequests", "DrainTransport",
+}
+function QT:UpdateCommunicationRuntime()
+	local s = rawget(self, "communicationState")
+	if not s or not Current(self, s) then return end
+	s.ingressPackets, s.ingressBytes, s.ingressPublicPackets, s.ingressPublicBytes = 0, 0, 0, 0
+	if s.runtimeActiveStep then
+		local metrics = self:GetCommunicationMetrics()
+		metrics.runtimeInterruptedStep = s.runtimeActiveStep
+		metrics.runtimeInterruptions = (metrics.runtimeInterruptions or 0) + 1
+		s.runtimeActiveStep = nil
 	end
-	self:UpdateCommTransfers()
-	if not Current(self, s) then
-		return
-	end
-	if self.UpdateCommunicationRequests then
-		self:UpdateCommunicationRequests(now)
-	end
-	if Current(self, s) then
-		self:DrainTransport()
+	local generation = s.generation
+	local now = Now(self)
+	if now < s.startedAt then self:EndCommunicationSession(); return end
+	local profile = self.API.ProfileMilliseconds
+	local started = profile and profile()
+	for _ = 1, #RUNTIME_STEPS do
+		if not Current(self, s) or s.generation ~= generation then return end
+		local index = s.runtimeStep or 1
+		local step = RUNTIME_STEPS[index]
+		-- Advance before calling out so an interrupted owner cannot pin the
+		-- scheduler to itself on every subsequent frame.
+		s.runtimeStep = index % #RUNTIME_STEPS + 1
+		s.runtimeActiveStep = type(step) == "string" and step or (index == 6 and "requests" or "replies")
+		if type(step) == "function" then step(self, s, now)
+		elseif step ~= "UpdateCommunicationRequests" or self[step] then self[step](self, now) end
+		s.runtimeActiveStep = nil
+		if not Current(self, s) or s.generation ~= generation then return end
+		local finished = started and profile()
+		if finished and (finished < started or finished - started >= 1) then
+			local metrics = self:GetCommunicationMetrics()
+			metrics.runtimeBudgetYields = (metrics.runtimeBudgetYields or 0) + 1
+			metrics.runtimeMaxMilliseconds = math.max(metrics.runtimeMaxMilliseconds or 0, finished - started)
+			return
+		end
+		if s.runtimeStep == 1 then return end
 	end
 end
 function QT:EndCommunicationSession(preserveVerifiedPeers)
@@ -1269,6 +1285,7 @@ function QT:EndCommunicationSession(preserveVerifiedPeers)
 	if s then
 		s.departing = true
 		s.generation = s.generation + 1
+		s.runtimeStep, s.runtimeActiveStep = nil, nil
 		s.requests, s.inboundTargets = {}, {}
 		for _, row in pairs(s.replies or {}) do
 			self:ReleaseCommResponseBytes(row.reservation)
@@ -1291,7 +1308,7 @@ function QT:EndCommunicationSession(preserveVerifiedPeers)
 end
 function QT:ResumeCommunicationSession()
 	local s = self:InitializeCommunications()
-	s.departing = nil
+	s.departing, s.runtimeStep = nil, nil
 	s.startedAt = Now(self)
 	self:ResumeTransportSession()
 	self:InitializeMeshNetwork()

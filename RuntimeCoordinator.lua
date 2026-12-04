@@ -23,6 +23,28 @@ function QT:UpdatePlayerCommunications()
 	self:UpdateNearbyStreams(sample)
 end
 
+-- Keep camera transforms responsive and paced observations ordered, but resume
+-- the remaining owners next frame once the shared callback has used its slice.
+local FRAME_UPDATES = {
+	"UpdateCommunicationRuntime", "RefreshWorldMapOverlayGeometry",
+	"RetireUnavailablePartyMapPins", "RefreshMinimapLocationGeometry",
+	"UpdatePlayerLocationHover", "RefreshPartyQuestFocusIndicatorGeometry",
+}
+local PACED_UPDATES = {
+	"UpdateAnnouncementChannelOrder", "UpdateQTAudio", "UpdateAutoThanks",
+	"UpdateQuestStarterItems", "UpdatePartyNavigation", "UpdatePartyQuestFocusIndicators",
+	"RefreshQuestTogetherMapControl", "RefreshPartyWaypointPins", "UpdatePlayerCommunications",
+	"PrunePlayerLocations", "RefreshPlayerLocationPins", "RefreshPartyMapPins",
+	"UpdatePartyMapHover", "UpdatePlayerTooltipBadge", "UpdateChatLogPlayerTooltip",
+}
+local OPTIONAL_UPDATES = { RetireUnavailablePartyMapPins = true, RefreshPartyMapPins = true, UpdatePartyMapHover = true }
+local FRAME_BUDGET_MS = 2
+
+function QT:GetRuntimeCoordinatorMetrics()
+	local state = rawget(self, "runtimeCoordinatorState")
+	return state and state.metrics or {}
+end
+
 function QT:CreateRuntimeCoordinatorFrame()
 	return CreateFrame("Frame")
 end
@@ -32,7 +54,7 @@ function QT:InitializeRuntimeCoordinator()
 		return false
 	end
 	self:InitializeDeveloperAnnouncements()
-	local state = {}
+	local state = { elapsed = 0, nextStep = 1, metrics = {} }
 	self.runtimeCoordinatorState = state
 	local frame = rawget(self, "runtimeCoordinatorFrame")
 	if not frame then
@@ -42,49 +64,52 @@ function QT:InitializeRuntimeCoordinator()
 	if not self.LibChev.CanMutateOwnedRegion(frame) then
 		return false
 	end
-	local elapsed = 0
 	frame:SetScript("OnUpdate", function(_, delta)
-		if rawget(self, "runtimeCoordinatorState") ~= state or not self.isEnabled then
-			return
+		if rawget(self, "runtimeCoordinatorState") ~= state or not self.isEnabled then return end
+		if state.activeStep then
+			state.metrics.interruptedStep = state.activeStep
+			state.metrics.interruptions = (state.metrics.interruptions or 0) + 1
+			state.activeStep = nil
 		end
-		self:UpdateCommunicationRuntime()
-		if rawget(self, "runtimeCoordinatorState") ~= state or not self.isEnabled then
-			return
+		local elapsed = self:SafeToNumber(delta) or 0
+		if elapsed >= 0 and elapsed <= 1000 then state.elapsed = math.min(UPDATE_INTERVAL, state.elapsed + elapsed) end
+		local profile = self.API.ProfileMilliseconds
+		local started = profile and profile()
+		for _ = 1, #FRAME_UPDATES + #PACED_UPDATES do
+			if rawget(self, "runtimeCoordinatorState") ~= state or not self.isEnabled then return end
+			local updates = state.paced and PACED_UPDATES or FRAME_UPDATES
+			local name = updates[state.nextStep]
+			local before = started and profile()
+			state.nextStep = state.nextStep + 1
+			local complete = false
+			if state.nextStep > #updates then
+				state.nextStep = 1
+				if not state.paced and state.elapsed >= UPDATE_INTERVAL then
+					state.paced, state.elapsed = true, 0
+				else
+					state.paced, complete = nil, true
+				end
+			end
+			state.activeStep = name
+			if not OPTIONAL_UPDATES[name] or self[name] then self[name](self) end
+			state.activeStep = nil
+			if rawget(self, "runtimeCoordinatorState") ~= state or not self.isEnabled then return end
+			local finished = started and profile()
+			if before and finished then
+				local duration = math.max(0, finished - before)
+				if duration > (state.metrics.maxStepMilliseconds or 0) then
+					state.metrics.maxStepMilliseconds, state.metrics.slowestStep = duration, name
+				end
+			end
+			if finished then
+				state.metrics.maxFrameMilliseconds = math.max(state.metrics.maxFrameMilliseconds or 0, finished - started)
+			end
+			if complete then return end
+			if finished and (finished < started or finished - started >= FRAME_BUDGET_MS) then
+				state.metrics.budgetYields = (state.metrics.budgetYields or 0) + 1
+				return
+			end
 		end
-		-- Map zoom/pan and map-level changes are visual transforms, not peer
-		-- updates. Follow the current canvas each frame without accelerating
-		-- data sampling, clustering, or communication producers below.
-		self:RefreshWorldMapOverlayGeometry()
-		-- Native group positioning runs in the engine. Only retirement needs
-		-- frame-level attention; identity and tooltip work retain the paced tick.
-		if self.RetireUnavailablePartyMapPins then self:RetireUnavailablePartyMapPins() end
-		-- The minimap camera moves every frame even when every peer stands still.
-		self:RefreshMinimapLocationGeometry()
-		self:UpdatePlayerLocationHover()
-		self:RefreshPartyQuestFocusIndicatorGeometry()
-		local step = self:SafeToNumber(delta) or 0
-		if step < 0 or step > 1000 then
-			step = 0
-		end
-		elapsed = elapsed + step
-		if elapsed < UPDATE_INTERVAL then
-			return
-		end
-		elapsed = 0
-		self:UpdateAnnouncementChannelOrder()
-		self:UpdateQTAudio()
-		self:UpdateAutoThanks()
-		self:UpdateQuestStarterItems()
-		self:UpdatePartyNavigation()
-		self:UpdatePartyQuestFocusIndicators()
-		self:RefreshQuestTogetherMapControl()
-		self:RefreshPartyWaypointPins()
-		self:UpdatePlayerCommunications()
-		self:PrunePlayerLocations()
-		self:RefreshPlayerLocationPins()
-		if self.RefreshPartyMapPins then self:RefreshPartyMapPins(); self:UpdatePartyMapHover() end
-		self:UpdatePlayerTooltipBadge()
-		self:UpdateChatLogPlayerTooltip()
 	end)
 	-- First update uses the same paced path as recovery and movement.
 	return true

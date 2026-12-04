@@ -854,9 +854,12 @@ function QuestTogether:UpdatePlayerLocationHover()
 end
 
 local function HideSurface(addon, state, surface)
-	if not surface then
+	if not surface or surface.retired then
 		return
 	end
+	-- Teardown is a transition, not per-frame geometry work. Failed native
+	-- hides remain owned by the cleanup queue and its paced retry driver.
+	if surface.name == "minimap" then surface.retired = true end
 	surface.expandedClusterKey = nil
 	addon:SetMapOverlayFocus(surface, nil, nil)
 	for _, pin in ipairs(surface.pins) do
@@ -1562,6 +1565,7 @@ local function RefreshSurface(addon, state, name, rows)
 	surface = addon:AcquireMapOverlaySurface(state, name, geometry, 50, function(old) HideSurface(addon, state, old) end)
 	if surface then surface.gamepadGeneration = (surface.gamepadGeneration or 0) + 1 end
 	if not surface then return false end
+	surface.retired = nil
 	if name == "map" and not surface.refreshMapGeometry then
 		surface.canShowMapGeometry = function() return addon:GetOption("showPlayerLocations") == true end
 		surface.refreshMapGeometry = function() addon:RefreshPlayerLocationPins("map") end
@@ -1754,7 +1758,7 @@ end
 function QuestTogether:RefreshMinimapLocationGeometry()
 	local state = rawget(self, "locationPinState")
 	local surface = state and state.surfaces.minimap
-	if not surface then return end
+	if not surface or surface.retired then return end
 	if not self.isEnabled or self.isLoggingOut or self:IsRuntimeRestricted() or self:GetOption("showPlayerLocations") ~= true then
 		HideSurface(self, state, surface)
 		return

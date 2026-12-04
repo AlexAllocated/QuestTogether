@@ -1880,6 +1880,9 @@ Register("minimap geometry animates nearby streams on owned pins and respects fo
 	a.miniParent.forbidden = false
 	a.blocked = true
 	a:RefreshMinimapLocationGeometry()
+	-- Recovery belongs to the shared cleanup driver, not another full
+	-- minimap teardown on every combat frame.
+	a:FlushOwnedUICleanup()
 	Equal(a.invalidCalls or 0, 0)
 	Equal(a.locationPinState.surfaces.minimap.frame.shown, false)
 end)
@@ -5090,6 +5093,26 @@ Register("controller cluster actions tolerate invalidation between validation an
 			Equal(model.count, 0)
 		else assert(not a:ActivateGamepadMapContext(context, action)) end
 	end
+end)
+
+
+Register("minimap combat teardown retires the pool once and recovers without repeated hides", function()
+	local a = ClusterFixture(32)
+	a.rows.minimap, a.rows.map = a.rows.map, {}
+	a:RefreshPlayerLocationPins()
+	local surface = a.locationPinState.surfaces.minimap
+	a.blocked = true
+	a:RefreshMinimapLocationGeometry()
+	local hides, generation = surface.frame.hides, surface.pins[1].presentationGeneration
+	for _ = 1, 120 do a:RefreshMinimapLocationGeometry(); a:RefreshPlayerLocationPins() end
+	Equal(surface.frame.hides, hides)
+	Equal(surface.pins[1].presentationGeneration, generation)
+	assert(not surface.frame:IsShown())
+	a.blocked = false
+	a:RefreshPlayerLocationPins()
+	assert(surface.frame:IsShown() and surface.pins[1].name)
+	a.blocked = true; a:RefreshMinimapLocationGeometry()
+	Equal(surface.frame.hides, hides + 1)
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_location_pins.lua")
