@@ -9,6 +9,8 @@ local LibChev = QuestTogether.LibChev
 -- The runtime event list that should only be registered while the addon is enabled.
 QuestTogether.runtimeEvents = {
 	"UNIT_AURA",
+	"COMBAT_LOG_EVENT_UNFILTERED",
+	"RESURRECT_REQUEST",
 	"CHAT_MSG_LOOT",
 	"CHAT_MSG_ADDON",
 	"CHAT_MSG_CHANNEL_NOTICE",

@@ -160,6 +160,45 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		local currentName = GUIDName(guid)
 		if currentName and (name == nil or name == currentName) then return currentName end
 	end
+	local function HelpSource(name, guid)
+		if not Ready() or not Text(name, 120) then return nil end
+		name = addon:NormalizeMemberName(name)
+		if not Text(name, 120) then return nil end
+		local ownName, grouped = addon:GetPlayerFullName(), addon:IsGroupedSender(name)
+		if not Accessible(ownName) or not Accessible(grouped) or grouped ~= false or name == ownName then return nil end
+		if guid ~= nil and (not PlayerGUID(guid) or guid == OwnGUID()) then return nil end
+		return { name = name, guid = guid }
+	end
+	local function CombatHelp()
+		if not Ready() or not Function(native.CombatLogGetCurrentEventInfo) then return nil end
+		local _, event, _, sourceGUID, sourceName, _, _, destGUID, _, _, _, _, _, _, amount, overhealing =
+			native.CombatLogGetCurrentEventInfo()
+		if not Accessible(event) or (event ~= "SPELL_HEAL" and event ~= "SPELL_PERIODIC_HEAL")
+			or not Accessible(destGUID) or not PlayerGUID(sourceGUID) then return nil end
+		local own = OwnGUID()
+		if not own or destGUID ~= own or sourceGUID == own then return nil end
+		if not Accessible(amount) or not Accessible(overhealing) or type(amount) ~= "number"
+			or type(overhealing) ~= "number" or amount ~= amount or overhealing ~= overhealing
+			or amount == math.huge or overhealing < 0 or amount <= overhealing then return nil end
+		return HelpSource(sourceName, sourceGUID)
+	end
+	local acceptHookInstalled, declineHookInstalled = false, false
+	local function InstallResurrectionHooks()
+		if acceptHookInstalled and declineHookInstalled then return true end
+		if not Function(native.HookSecureFunc) or not Function(native.AcceptResurrect)
+			or not Function(native.DeclineResurrect) then return false end
+		-- Observe the player's decision after Blizzard handles it. Never replace
+		-- native handlers, accept a resurrection, or write to the native dialog.
+		if not acceptHookInstalled then
+			native.HookSecureFunc("AcceptResurrect", function() addon:AcceptAutoThanksResurrection() end)
+			acceptHookInstalled = true
+		end
+		if not declineHookInstalled then
+			native.HookSecureFunc("DeclineResurrect", function() addon:CancelAutoThanksResurrection() end)
+			declineHookInstalled = true
+		end
+		return true
+	end
 	local function Perform(token, target)
 		if not Ready() then return false, "not_ready" end
 		if not Text(token, 16) or not Emotes.Contains(token) or not Text(target, 128) then return false, "invalid_arguments" end
@@ -185,6 +224,27 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		return true, result == nil and "native_return_nil" or "native_return_other", token
 	end
 	return {
+		GetAutoThanksCombatHelp = function()
+			local ok, source = pcall(CombatHelp)
+			return ok and source or nil
+		end,
+		GetAutoThanksResurrectionSource = function(name)
+			local ok, source = pcall(HelpSource, name)
+			return ok and source or nil
+		end,
+		GetAutoThanksHelpTarget = function(source)
+			-- Source is a private copy of an observed native event, never a packet.
+			local ok, current = pcall(function() return HelpSource(source.name, source.guid) end)
+			return ok and current and current.name or nil
+		end,
+		IsAutoThanksPlayerDead = function()
+			local ok, dead = Call(native.UnitIsDeadOrGhost, "player")
+			if ok and Accessible(dead) and type(dead) == "boolean" then return dead end
+		end,
+		InstallAutoThanksResurrectionHooks = function()
+			local ok, installed = pcall(InstallResurrectionHooks)
+			return ok and installed == true
+		end,
 		GetAutoThanksAuras = function()
 			local ok, rows = pcall(ReadAuras)
 			return ok and rows or nil
@@ -211,6 +271,11 @@ local adapter = QT:CreateAutoThanksNativeAdapter({
 	GetAuraDataByIndex = Capability(C_UnitAuras, "GetAuraDataByIndex"),
 	GetAuraCasterGUID = Capability(C_UnitAuras, "GetAuraCasterGUID"),
 	UnitGUID = UnitGUID,
+	CombatLogGetCurrentEventInfo = CombatLogGetCurrentEventInfo,
+	UnitIsDeadOrGhost = UnitIsDeadOrGhost,
+	HookSecureFunc = hooksecurefunc,
+	AcceptResurrect = AcceptResurrect,
+	DeclineResurrect = DeclineResurrect,
 	GetUnitSpeed = GetUnitSpeed,
 	Random = math.random,
 	UnitIsPlayer = UnitIsPlayer,

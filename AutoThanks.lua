@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-3.0-only
--- Native aura observations only; no network event can request an emote.
+-- Native aura, heal and resurrection observations only; no network event can request an emote.
 local QT = _G.QuestTogether
 local Emotes = QT.FriendlyEmotes
 local MAX_AURAS, MAX_PENDING, MAX_COOLDOWNS = 256, 4, 64
@@ -74,7 +74,7 @@ local function Snapshot(a)
 	return byID, ordered
 end
 local function ClearObservation(s)
-	s.baseline, s.pending, s.dirty = nil, {}, true
+	s.baseline, s.pending, s.dirty, s.resurrection = nil, {}, true, nil
 end
 local function Random(a, low, high)
 	local value = Number(a, Call(a, "Random", low, high))
@@ -95,7 +95,7 @@ local function PendingAura(s, pending)
 			pending.ids[id] = nil
 		end
 	end
-	return found
+	return pending.help or found
 end
 
 function QT:ResetAutoThanks()
@@ -116,6 +116,7 @@ function QT:InitializeAutoThanks()
 		return false
 	end
 	self.autoThanksState = { profile = self.db and self.db.profile, pending = {}, cooldowns = {}, dirty = true }
+	Call(self, "InstallAutoThanksResurrectionHooks")
 	return true
 end
 function QT:UNIT_AURA(_, unit)
@@ -130,6 +131,59 @@ function QT:UNIT_AURA(_, unit)
 			s.dirty = true
 		end
 	end
+end
+-- All gratitude shares the existing bounded queue and cooldowns. Native help
+-- events do not depend on an aura still being present when the pause ends.
+function QT:QueueAutoThanksHelp(source)
+	local s = rawget(self, "autoThanksState")
+	if not s or not Active(self) or Restricted(self) or s.profile ~= (self.db and self.db.profile)
+		or not self:CanAccessTable(source) then return end
+	local name, guid = Text(self, source.name, 120), Text(self, source.guid, 64)
+	local now = Number(self, Call(self, "GetTime"))
+	if not name or not now or (s.nextAllowed and now < s.nextAllowed) then return end
+	local key = guid or ("name:" .. name)
+	if (s.cooldowns[key] and now < s.cooldowns[key])
+		or (s.cooldowns["name:" .. name] and now < s.cooldowns["name:" .. name]) then return end
+	local count, cooldownCount = 0, 0
+	for _ in pairs(s.pending) do count = count + 1 end
+	for _, expires in pairs(s.cooldowns) do if expires > now then cooldownCount = cooldownCount + 1 end end
+	if cooldownCount >= MAX_COOLDOWNS then return end
+	local pending = s.pending[key]
+	if not pending then
+		if count >= MAX_PENDING then return end
+		pending = { id = 0, ids = {}, guid = key,
+			due = now + Random(self, 2000, 4000) / 1000, expires = now + EXPIRY }
+		s.pending[key] = pending
+	end
+	pending.help = { name = name, guid = guid }
+end
+function QT:COMBAT_LOG_EVENT_UNFILTERED()
+	if not rawget(self, "autoThanksState") or not Active(self) then return end
+	local source = Call(self, "GetAutoThanksCombatHelp")
+	if source then self:QueueAutoThanksHelp(source) end
+end
+function QT:RESURRECT_REQUEST(_, name)
+	local s = rawget(self, "autoThanksState")
+	if not s then return end
+	s.resurrection = nil
+	if not Active(self) or Restricted(self) or Call(self, "IsAutoThanksPlayerDead") ~= true then return end
+	local source = Call(self, "GetAutoThanksResurrectionSource", name)
+	local now = Number(self, Call(self, "GetTime"))
+	if source and now then s.resurrection = { source = source, expires = now + 120 } end
+end
+function QT:AcceptAutoThanksResurrection()
+	local s = rawget(self, "autoThanksState")
+	if s and s.resurrection and Active(self) and not Restricted(self) then
+		local now = Number(self, Call(self, "GetTime"))
+		if now then
+			s.resurrection.accepted = true
+			s.resurrection.expires = math.min(s.resurrection.expires, now + 15)
+		end
+	end
+end
+function QT:CancelAutoThanksResurrection()
+	local s = rawget(self, "autoThanksState")
+	if s then s.resurrection = nil end
 end
 function QT:UpdateAutoThanks()
 	local s = rawget(self, "autoThanksState")
@@ -151,6 +205,14 @@ function QT:UpdateAutoThanks()
 		ClearObservation(s)
 		return
 	end
+	local resurrection = s.resurrection
+	if resurrection then
+		if now > resurrection.expires then s.resurrection = nil
+		elseif resurrection.accepted and Call(self, "IsAutoThanksPlayerDead") == false then
+			s.resurrection = nil
+			self:QueueAutoThanksHelp(resurrection.source)
+		end
+	end
 	local cooldownCount = 0
 	for guid, untilTime in pairs(s.cooldowns) do
 		if now >= untilTime then
@@ -164,12 +226,15 @@ function QT:UpdateAutoThanks()
 		local current, ordered = Snapshot(self)
 		if not current then
 			-- A later complete sample is a silent baseline, never a set of new buffs.
-			s.baseline, s.pending = nil, {}
-			return
+			s.baseline = nil
+			for guid, pending in pairs(s.pending) do
+				pending.ids = {}
+				if not pending.help then s.pending[guid] = nil end
+			end
 		end
 		local previous = s.baseline
 		s.baseline = current
-		if previous and (not s.nextAllowed or now >= s.nextAllowed) and cooldownCount < MAX_COOLDOWNS then
+		if current and previous and (not s.nextAllowed or now >= s.nextAllowed) and cooldownCount < MAX_COOLDOWNS then
 			local pendingCount = 0
 			for _ in pairs(s.pending) do
 				pendingCount = pendingCount + 1
@@ -181,6 +246,7 @@ function QT:UpdateAutoThanks()
 					and row.duration
 					and row.duration >= 60
 					and not s.cooldowns[row.guid]
+					and (not row.name or not s.cooldowns["name:" .. row.name])
 				then
 					local pending = s.pending[row.guid]
 					if pending then
@@ -223,19 +289,22 @@ function QT:UpdateAutoThanks()
 	end
 	-- One fresh scan at action time handles a lost/coalesced removal event or
 	-- newly inaccessible aura data. It never creates more gratitude candidates.
-	local current = Snapshot(self)
-	if not current then
-		ClearObservation(s)
-		return
+	local evidence = candidate.help
+	if not evidence then
+		local current = Snapshot(self)
+		if not current then ClearObservation(s); return end
+		s.baseline = current
+		evidence = PendingAura(s, candidate)
 	end
-	s.baseline = current
-	local aura = PendingAura(s, candidate)
-	if not aura then
-		return
+	if not evidence then return end
+	local target
+	if candidate.help then
+		if Call(self, "IsAutoThanksPlayerDead") ~= false then return end
+		target = Text(self, Call(self, "GetAutoThanksHelpTarget", evidence), 120)
+	else
+		-- Tokens can be recycled during the pause; check native identity again.
+		target = Text(self, Call(self, "GetAutoThanksTarget", candidate.guid, evidence.unit, evidence.name), 120)
 	end
-	-- Tokens can be recycled during the pause. Native identity is checked again
-	-- without changing the player's selected target or retaining foreign tables.
-	local target = Text(self, Call(self, "GetAutoThanksTarget", candidate.guid, aura.unit, aura.name), 120)
 	if
 		not target
 		or rawget(self, "autoThanksState") ~= s
@@ -261,6 +330,7 @@ function QT:UpdateAutoThanks()
 	-- Reserve the cooldown before crossing the native boundary. Failed attempts
 	-- are never retried as a burst of social actions.
 	s.nextAllowed, s.cooldowns[candidate.guid] = now + GLOBAL_COOLDOWN, now + CASTER_COOLDOWN
+	s.cooldowns["name:" .. target] = now + CASTER_COOLDOWN
 	s.pending = {}
 	-- Retain only bounded outcome fields, never recipient identities or native
 	-- error text. A nonthrowing call is not proof of visible emote delivery.

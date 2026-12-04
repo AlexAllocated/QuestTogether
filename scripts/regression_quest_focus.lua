@@ -1412,4 +1412,76 @@ QT:RegisterTest("controller tracker hover preserves mode eligibility and never a
 	Equal(a:GetHoveredTrackerQuestID(), nil)
 end)
 
+
+
+QT:RegisterTest("native party tooltip reader copies player blocks and rejects inaccessible data", function()
+	local a = Fixture(); local secret = {}; local data
+	function a:CanAccessValue(v) return v ~= secret end
+	function a:CanAccessTable(v) return type(v) == "table" and v ~= secret end
+	function a:RecordDiagnosticError() self.errors = (self.errors or 0) + 1 end
+	local read = a:CreatePartyQuestNativeAdapter({
+		LineTypes = { QuestPlayer = 18, QuestTitle = 17, QuestObjective = 8 },
+		GetQuestPartyProgress = function(id, omit, ignoreSelf)
+			Equal(id, 42); Equal(omit, true); Equal(ignoreSelf, true); return data
+		end,
+	})
+	data = { lines = {
+		{ type = 17, leftText = "Quest" },
+		{ type = 18, leftText = "|cff00ff00Friend|r" },
+		{ type = 8, leftText = "Wolves 2/8" },
+		{ args = { { field = "type", intVal = 18 }, { field = "leftText", stringVal = "Other" } } },
+		{ type = 0, leftText = "Ready for turn-in" },
+	} }
+	local blocks = assert(read(42)); Equal(#blocks, 2)
+	Equal(blocks[1].name, "Friend"); Equal(blocks[1].lines[1], "Wolves 2/8")
+	Equal(blocks[2].lines[1], "Ready for turn-in")
+	data.lines[3].leftText = "Changed"; Equal(blocks[1].lines[1], "Wolves 2/8")
+	data.lines[4] = { type = 18, leftText = secret }
+	blocks = read(42); Equal(#blocks, 1); Equal(#blocks[1].lines, 1)
+	data = { lines = secret }; Equal(read(42), nil)
+	data = { lines = setmetatable({}, { __index = function() error("unreadable") end }) }
+	data.lines[1] = secret; Equal(#read(42), 0)
+	a.restricted = true; Equal(read(42), nil)
+end, { offline = true })
+
+QT:RegisterTest("quest focus native party data replaces loading and respects roster and QT detail", function()
+	local a = Fixture()
+	local member = { name = "Friend", state = "loading", supportsObjectives = true, entries = {}, objectiveDetails = {} }
+	local state = { id = 42, members = { member }, nativeBlocks = {
+		{ name = "Friend", lines = { "Wolves 2/8" } },
+		{ name = "Departed", lines = { "Should not be shown" } },
+	} }
+	local rows = a:BuildQuestFocusRows(state)
+	Equal(#rows, 2); Equal(rows[1].title, "Friend"); Equal(rows[2].title, "Wolves 2/8"); Equal(rows[2].fraction, 0.25)
+	member.objectiveDetails[42] = { questId = 42, state = "ready", objectives = { { text = "QT wolves", current = 3, required = 8 } } }
+	rows = a:BuildQuestFocusRows(state); Equal(rows[2].title, "QT wolves")
+	member.objectiveDetails[42] = { state = "unknown" }
+	state.nativeBlocks[1].lines = { "Ready for turn-in" }
+	rows = a:BuildQuestFocusRows(state); Equal(rows[2].title, "Ready for turn-in"); Equal(rows[2].fraction, nil)
+	state.nativeBlocks = nil; rows = a:BuildQuestFocusRows(state); Equal(#rows, 1)
+end)
+QT:RegisterTest("quest focus native party ambiguous short names never attach to the wrong realm", function()
+	local a = Fixture()
+	local state = { id = 42, members = {
+		{ name = "Friend-One", state = "loading", entries = {}, objectiveDetails = {} },
+		{ name = "Friend-Two", state = "loading", entries = {}, objectiveDetails = {} },
+	}, nativeBlocks = { { name = "Friend", lines = { "Wolves 2/8" } } } }
+	local rows = a:BuildQuestFocusRows(state); Equal(#rows, 2)
+	state.nativeBlocks[1].name = "Friend-Two"
+	rows = a:BuildQuestFocusRows(state); Equal(#rows, 3); Equal(rows[2].title, "Friend-Two")
+end)
+QT:RegisterTest("quest focus native party changes refresh without incoming QT packets", function()
+	local a = Fixture(); local count = 2
+	a.API.GetNativePartyQuestProgress = function(id)
+		Equal(id, 42); return { { name = "Friend", lines = { "Wolves " .. count .. "/8" } } }
+	end
+	a:UpdateQuestFocusWindow()
+	local rows = a:BuildQuestFocusRows(a.questFocusState)
+	Equal(rows[#rows].title, "Wolves 2/8")
+	count = 3; a:UpdateQuestFocusWindow(); rows = a:BuildQuestFocusRows(a.questFocusState)
+	Equal(rows[#rows].title, "Wolves 3/8")
+	a.ignored = "Friend"; a:UpdateQuestFocusWindow(); rows = a:BuildQuestFocusRows(a.questFocusState)
+	for _, row in ipairs(rows) do assert(row.title ~= "Wolves 3/8") end
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_quest_focus.lua")

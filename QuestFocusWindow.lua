@@ -295,6 +295,16 @@ function QT:UpdateQuestFocusWindow()
 		end
 		state.localDirty, state.dirty = false, true
 	end
+	-- Poll on the existing presentation tick: native party updates need no QT
+	-- message and no visible GameTooltip. Never put these partial facts in sync.
+	local native = id and self.API.GetNativePartyQuestProgress and self.API.GetNativePartyQuestProgress(id)
+	local signature = {}
+	for _, block in ipairs(native or {}) do
+		signature[#signature + 1] = block.name .. "\n" .. table.concat(block.lines, "\n")
+	end
+	signature = table.concat(signature, "\001")
+	if signature ~= state.nativeSignature then state.dirty = true end
+	state.nativeBlocks, state.nativeSignature = native, signature
 	if state.editing ~= editing then
 		state.editing, state.dirty = editing, true
 	end
@@ -374,19 +384,58 @@ function QT:GetQuestFocusStatusSentence(status, member)
 	end
 end
 
+local function AppendNativeRows(rows, block, member, questId)
+	rows[#rows + 1] = { kind = "member", title = member and member.name or block.name,
+		classFile = member and member.classFile, questId = questId }
+	for _, text in ipairs(block.lines) do
+		local current, required = text:match("(%d+)%s*/%s*(%d+)")
+		current, required = tonumber(current), tonumber(required)
+		rows[#rows + 1] = { kind = "objective", title = text, questId = questId,
+			classFile = member and member.classFile,
+			fraction = current and required and required > 0 and math.min(1, current / required) or nil }
+	end
+end
+
 function QT:BuildQuestFocusRows(state)
 	local rows = {}
 	if not state.id then
 		rows[1] = { kind = "member", title = L("Focus a quest to show your party's objective progress here.") }
 		return rows
 	end
+	local nativeByName = {}
+	for _, block in ipairs(state.nativeBlocks or {}) do
+		local name = block.name
+		local match
+		for _, member in ipairs(state.members) do
+			if not member.isLocal and name == member.name then match = member; break end
+		end
+		-- Blizzard can omit a realm. Resolve a short label only when unique;
+		-- otherwise do not assign its facts to a QT peer.
+		if not match then
+			for _, member in ipairs(state.members) do
+				if not member.isLocal and member.name:match("^[^-]+") == block.name then
+					if match then match = nil; break end
+					match = member
+				end
+			end
+		end
+		if match then nativeByName[match.name] = block end
+	end
 	for _, member in ipairs(state.members) do
 		local index = #rows + 1
 		self:AppendPartyQuestObjectiveRows(rows, member, state.id)
 		local row = rows[index]
-		local sentence = self:GetQuestFocusStatusSentence(row.status, member)
-		if sentence then
-			row.title, row.hint = sentence, nil
+		local block = nativeByName[member.name]
+		-- Reuse the shared presenter's readiness/conflict rules. Native data
+		-- fills missing details, never overrides confirmed QT completion.
+		local missing = #rows == index and row.status ~= "Ready" and row.status ~= "Completed"
+			and row.questStatus ~= "Ready" and row.questStatus ~= "Completed"
+		if missing and block and #block.lines > 0 then
+			rows[index] = nil
+			AppendNativeRows(rows, block, member, state.id)
+		else
+			local sentence = self:GetQuestFocusStatusSentence(row.status, member)
+			if sentence then row.title, row.hint = sentence, nil end
 		end
 	end
 	return rows

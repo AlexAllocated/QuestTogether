@@ -626,4 +626,70 @@ QT:RegisterTest("auto thanks rejects delayed work after a clock rollback or unav
 	end
 end)
 
+
+
+local function HelpFixture()
+	local a = Ready()
+	a.API.GetAutoThanksCombatHelp = function() return a.help end
+	a.API.GetAutoThanksHelpTarget = function(source)
+		if not a.grouped and not a.ignored[source.name] then return source.name end
+	end
+	a.API.GetAutoThanksResurrectionSource = function(name) return { name = name } end
+	a.API.IsAutoThanksPlayerDead = function() return a.dead == true end
+	return a
+end
+QT:RegisterTest("auto thanks heals work without aura data and share buff cooldowns", function()
+	local a = HelpFixture()
+	local buff = a:Buff(1)
+	a.help = { guid = buff.guid, name = buff.name }
+	a.aurasUnavailable = true
+	a:UNIT_AURA(nil, "player")
+	for _ = 1, 20 do a:COMBAT_LOG_EVENT_UNFILTERED() end
+	a:Tick(1); Equal(#a.emotes, 0)
+	a:Tick(1); Equal(#a.emotes, 1)
+	a.aurasUnavailable = false
+	a:Scan(); a:Tick(20); a:Scan(buff); a:Tick(4)
+	Equal(#a.emotes, 1)
+	a:COMBAT_LOG_EVENT_UNFILTERED(); a:Tick(4); Equal(#a.emotes, 1)
+end)
+QT:RegisterTest("auto thanks help revalidates group ignore death and profile at delivery", function()
+	for _, condition in ipairs({ "grouped", "ignored", "dead", "profile", "option" }) do
+		local a = HelpFixture(); a.help = { name = "Helper-Realm", guid = "Player-1-AB" }
+		a:COMBAT_LOG_EVENT_UNFILTERED()
+		if condition == "ignored" then a.ignored[a.help.name] = true
+		elseif condition == "profile" then a.db.profile = {}
+		elseif condition == "option" then a.options.autoThankBuffs = false
+		else a[condition] = true end
+		a:Tick(3); Equal(#a.emotes, 0)
+	end
+end)
+QT:RegisterTest("auto thanks resurrection requires acceptance and life then a fresh pause", function()
+	local a = HelpFixture(); a.dead = true
+	a:RESURRECT_REQUEST(nil, "Helper-Realm")
+	a:Tick(4); Equal(#a.emotes, 0)
+	a:AcceptAutoThanksResurrection(); a:Tick(2); Equal(#a.emotes, 0)
+	a.dead = false; a:Tick(1); Equal(#a.emotes, 0)
+	a:Tick(2); Equal(#a.emotes, 1); Equal(a.emotes[1].target, "Helper-Realm")
+end)
+QT:RegisterTest("auto thanks declined expired and replaced resurrections never thank stale casters", function()
+	for _, kind in ipairs({ "decline", "expired", "unaccepted", "suspended" }) do
+		local a = HelpFixture(); a.dead = true; a:RESURRECT_REQUEST(nil, "Old-Realm")
+		if kind == "decline" then a:CancelAutoThanksResurrection()
+		elseif kind == "expired" then a:AcceptAutoThanksResurrection(); a:Tick(16)
+		elseif kind == "suspended" then a:SuspendAutoThanks() end
+		a.dead = false; a:Tick(1); a:Tick(4); Equal(#a.emotes, 0)
+	end
+	local a = HelpFixture(); a.dead = true
+	a:RESURRECT_REQUEST(nil, "Old-Realm"); a:AcceptAutoThanksResurrection()
+	a:RESURRECT_REQUEST(nil, "New-Realm"); a:AcceptAutoThanksResurrection()
+	a.dead = false; a:Tick(1); a:Tick(2)
+	Equal(a.emotes[1].target, "New-Realm")
+end)
+QT:RegisterTest("auto thanks a recent buff also suppresses name-only resurrection gratitude", function()
+	local a = HelpFixture(); local buff = a:Buff(1)
+	a:Scan(buff); a:Tick(2); Equal(#a.emotes, 1)
+	a:Tick(20); a.dead = true; a:RESURRECT_REQUEST(nil, buff.name); a:AcceptAutoThanksResurrection()
+	a.dead = false; a:Tick(1); a:Tick(3); Equal(#a.emotes, 1)
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_auto_thanks.lua")

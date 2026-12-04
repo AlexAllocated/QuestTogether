@@ -360,4 +360,50 @@ QT:RegisterTest("friendly emote movement policy rejects unreadable selection wit
 	Equal(#h.emotes, 0)
 end, { offline = true })
 
+
+
+local function HealingFixture()
+	local h = Fixture()
+	function h.addon:GetPlayerFullName() return "Self-Realm" end
+	function h.addon:IsGroupedSender(name) return name == "Friend-Realm" end
+	h.event = { [2] = "SPELL_HEAL", [4] = OTHER, [5] = "Stranger-Realm", [8] = OWN, [15] = 100, [16] = 0 }
+	h.native.CombatLogGetCurrentEventInfo = function() return unpack(h.event, 1, 16) end
+	return h
+end
+QT:RegisterTest("auto thanks native heals accept effective stranger healing only", function()
+	local h = HealingFixture()
+	local source = assert(h.api.GetAutoThanksCombatHelp())
+	Equal(source.name, "Stranger-Realm"); Equal(source.guid, OTHER)
+	for _, mutation in ipairs({ { 2, "SPELL_DAMAGE" }, { 4, OWN }, { 4, "Pet-1-AB" },
+		{ 5, "Friend-Realm" }, { 8, FRIEND }, { 16, 100 }, { 15, 0 }, { 16, -1 } }) do
+		local h = HealingFixture(); h.event[mutation[1]] = mutation[2]
+		Equal(h.api.GetAutoThanksCombatHelp(), nil)
+	end
+	h.event[2] = "SPELL_PERIODIC_HEAL"; assert(h.api.GetAutoThanksCombatHelp())
+	for _, index in ipairs({ 2, 4, 5, 8, 15, 16 }) do
+		local h = HealingFixture(); h.event[index] = h.secret
+		Equal(h.api.GetAutoThanksCombatHelp(), nil)
+	end
+	h.native.CombatLogGetCurrentEventInfo = function() error("not accessible") end
+	Equal(h.api.GetAutoThanksCombatHelp(), nil)
+	h.native.CombatLogGetCurrentEventInfo = nil; Equal(h.api.GetAutoThanksCombatHelp(), nil)
+end, { offline = true })
+QT:RegisterTest("auto thanks native resurrection hooks observe decisions without replacing APIs", function()
+	local h = HealingFixture(); local hooks, accepted, declined = {}, 0, 0
+	h.native.AcceptResurrect, h.native.DeclineResurrect = function() end, function() end
+	h.native.HookSecureFunc = function(name, fn) assert(not hooks[name]); hooks[name] = fn end
+	function h.addon:AcceptAutoThanksResurrection() accepted = accepted + 1 end
+	function h.addon:CancelAutoThanksResurrection() declined = declined + 1 end
+	Equal(h.api.InstallAutoThanksResurrectionHooks(), true)
+	Equal(h.api.InstallAutoThanksResurrectionHooks(), true)
+	hooks.AcceptResurrect(); hooks.DeclineResurrect(); Equal(accepted, 1); Equal(declined, 1)
+	Equal(h.api.GetAutoThanksResurrectionSource("Friend-Realm"), nil)
+	Equal(h.api.GetAutoThanksResurrectionSource("Self-Realm"), nil)
+	Equal(h.api.GetAutoThanksResurrectionSource(h.secret), nil)
+	local source = assert(h.api.GetAutoThanksResurrectionSource("Stranger-Realm"))
+	Equal(h.api.GetAutoThanksHelpTarget(source), "Stranger-Realm")
+	h.addon.IsGroupedSender = function() return true end
+	Equal(h.api.GetAutoThanksHelpTarget(source), nil)
+end, { offline = true })
+
 _G.QuestTogether:RecordTestModule("scripts/regression_auto_thanks_native.lua")

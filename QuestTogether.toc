@@ -40,6 +40,7 @@ NativeChat.lua
 FriendlyEmotes.lua
 NativeUnits.lua
 NativeQuests.lua
+PartyQuestNative.lua
 NativeMap.lua
 NativeUI.lua
 SettingsCatalog.lua

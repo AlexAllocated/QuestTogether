@@ -489,7 +489,7 @@ print("Native settings dropdowns, profile changes, and disabled controls passed"
 QuestTogether:InitializeEmotesWindow({})
 local autoThankBuffs = assert(QuestTogether.emotesControls.autoThankBuffs)
 assert(autoThankBuffs.template == "MinimalCheckboxTemplate")
-assert(autoThankBuffs.Label.text == "Automatically thank players for buffs")
+assert(autoThankBuffs.Label.text == "Automatically thank helpful players")
 assert(autoThankBuffs:GetChecked() == true, "buff thanks starts enabled")
 autoThankBuffs:SetChecked(false)
 autoThankBuffs.scripts.OnClick(autoThankBuffs)

@@ -468,9 +468,9 @@ presentation = {
 		category = "InitializeEmotesWindow",
 	},
 	autoThankBuffs = {
-		label = L("Automatically thank players for buffs"),
+		label = L("Automatically thank helpful players"),
 		tooltip = L(
-			"After a short, random pause, thank a nearby player who gives you a lasting buff. Works during combat when the buff and caster can be read and chat is available. Repeated buffs are grouped and thanks are rate-limited."
+			"Thank players for lasting buffs, and players outside your group for effective heals or accepted resurrections. After a short random pause, QT picks a friendly emote suited to your movement. All thanks share cooldowns. Requires readable native data and available chat; resurrection thanks wait until you are alive."
 		),
 		category = "InitializeEmotesWindow",
 	},
