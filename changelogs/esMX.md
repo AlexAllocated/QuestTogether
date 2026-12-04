@@ -14,7 +14,7 @@
 ### Da las gracias por sanaciones y resurrecciones
 
 - Ahora puedes agradecer autom?ticamente las sanaciones efectivas de jugadores fuera de tu grupo y sus resurrecciones aceptadas, despu?s de volver a la vida. Varias sanaciones se agrupan; una oferta rechazada o vencida no genera un agradecimiento.
-- Ve a Configuraci?n de QT ? Gestos ? ? Agradecer autom?ticamente a quienes te ayudan ? para controlar los beneficios, las sanaciones y las resurrecciones con la misma opci?n. Se conserva tu preferencia anterior.
+- Ve a Configuraci?n de QT ? Emociones ? ? Agradecer autom?ticamente a quienes te ayudan ? para controlar los beneficios, las sanaciones y las resurrecciones con la misma opci?n. Se conserva tu preferencia anterior.
 - QT usa su colecci?n de gestos amistosos con una breve pausa aleatoria, toma en cuenta si est?s en movimiento y comparte los tiempos de espera entre todos los agradecimientos. Necesita datos legibles del juego y chat disponible.
 
 ## 10.4.4
