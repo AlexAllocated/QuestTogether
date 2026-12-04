@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.2
+
+Weniger Hintergrundlast im Kampf und in Dungeons.
+
+### Leistungsverbesserungen
+
+- QT verteilt aufwendigere Hintergrundarbeit jetzt auf mehrere Frames, um Skript-Zeit?berschreitungen vorzubeugen. Gruppensynchronisierung und Ank?ndigungen bleiben im Kampf aktiv.
+- Bereits ausgeblendete Minikartenmarkierungen werden nicht mehr in jedem Frame erneut aufger?umt. Auch unn?tige Durchl?ufe der Sendewarteschlange entfallen, solange kein Sendebudget verf?gbar ist.
+- Die Wiederaufnahme nach Ladebildschirmen wurde verbessert. Neue Zeitmessungen in der Diagnose helfen, langsame oder unterbrochene Aktualisierungen zu finden.
+
 ## 10.5.1
 
 Dieses Update behebt den beim Start mit 10.5.0 eingef?hrten Fehler.

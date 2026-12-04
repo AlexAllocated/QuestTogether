@@ -1,14 +1,15 @@
 {
-  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
+  "source_sha256": "a716742da4869936d901fb29e9539347ea2d910556266c44af9f9f71d6550a34",
   "notes": {
-    "version": "10.5.1",
-    "welcome": "Un correctif rapide pour l?erreur apparue au d?marrage avec la version 10.5.0.",
+    "version": "10.5.2",
+    "welcome": "Des mises ? jour en arri?re-plan plus fluides en combat et en donjon.",
     "sections": [
       {
-        "title": "Connexion sans erreur",
+        "title": "Am?liorations des performances",
         "items": [
-          "Correction d?une erreur d?action prot?g?e ? la connexion sur Forever. QT v?rifie d?sormais l?acc?s au journal de combat avant d?enregistrer la d?tection des soins.",
-          "Pr?cision concernant la version 10.5.0 : les remerciements automatiques pour les soins ne sont pas disponibles sur Forever, car l?acc?s n?cessaire au journal de combat est bloqu?. Les remerciements pour les am?liorations et les r?surrections restent disponibles."
+          "QT r?partit d?sormais les t?ches de fond les plus lourdes sur plusieurs images pour limiter les d?passements du temps d?ex?cution des scripts. La synchronisation du groupe et les annonces restent actives en combat.",
+          "Les marqueurs de minicarte d?j? masqu?s ne sont plus nettoy?s ? chaque image. La file d?envoi n?est plus parcourue inutilement lorsque le quota d?envoi est ?puis?.",
+          "La reprise apr?s les ?crans de chargement est am?lior?e. Les diagnostics mesurent d?sormais les dur?es pour aider ? rep?rer les mises ? jour lentes ou interrompues."
         ]
       }
     ]

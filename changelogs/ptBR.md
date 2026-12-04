@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.2
+
+Atualiza??es em segundo plano mais leves durante combates e masmorras.
+
+### Melhorias de desempenho
+
+- O QT agora distribui tarefas de fundo mais pesadas entre v?rios quadros para ajudar a evitar erros de tempo de execu??o excedido. A sincroniza??o do grupo e os an?ncios continuam ativos em combate.
+- Marcadores ocultos do minimapa n?o passam mais por limpeza repetida a cada quadro. A fila de envio tamb?m deixa de ser examinada sem necessidade quando n?o h? capacidade dispon?vel para enviar mensagens.
+- Melhorada a retomada ap?s telas de carregamento. Novas medi??es nos diagn?sticos ajudam a identificar atualiza??es lentas ou interrompidas.
+
 ## 10.5.1
 
 Uma corre??o r?pida para o erro ao entrar no jogo introduzido na vers?o 10.5.0.

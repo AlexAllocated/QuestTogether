@@ -1,12 +1,13 @@
 {
-  "version": "10.5.1",
-  "welcome": "A quick fix for the startup error introduced in 10.5.0.",
+  "version": "10.5.2",
+  "welcome": "Smoother background updates during combat and dungeon runs.",
   "sections": [
     {
-      "title": "Startup fix",
+      "title": "Performance fixes",
       "items": [
-        "Fixed a protected-action error during login on Forever. QT now checks combat-log access before registering its healing detector.",
-        "Correction to 10.5.0: automatic thanks for healing is unavailable on Forever because the required combat-log access is blocked. Thanks for buffs and resurrection remain available."
+        "QT now spreads heavier background work across frames to help prevent script timeouts. Party synchronization and announcements remain enabled during combat.",
+        "Removed repeated cleanup of hidden minimap markers and unnecessary send-queue scans when no send credit is available.",
+        "Improved recovery across loading screens and added timing diagnostics to help identify slow or interrupted updates."
       ]
     }
   ]

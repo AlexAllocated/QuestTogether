@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.2
+
+Aggiornamenti in background pi? fluidi durante i combattimenti e nelle spedizioni.
+
+### Miglioramenti alle prestazioni
+
+- QT distribuisce ora le attivit? in background pi? impegnative su pi? fotogrammi, per ridurre il rischio di superare il tempo di esecuzione degli script. La sincronizzazione del gruppo e gli annunci restano attivi in combattimento.
+- Eliminata la pulizia ripetuta a ogni fotogramma dei segnalini gi? nascosti sulla minimappa. Vengono inoltre evitate scansioni inutili della coda quando non ? disponibile capacit? per inviare messaggi.
+- Migliorata la ripresa dopo le schermate di caricamento. La diagnostica include misurazioni dei tempi per individuare aggiornamenti lenti o interrotti.
+
 ## 10.5.1
 
 Una correzione rapida per l?errore all?avvio introdotto nella versione 10.5.0.

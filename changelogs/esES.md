@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.2
+
+Actualizaciones en segundo plano m?s fluidas durante los combates y las mazmorras.
+
+### Mejoras de rendimiento
+
+- QT reparte las tareas de fondo m?s pesadas entre varios fotogramas para reducir los errores por tiempo de ejecuci?n excesivo. La sincronizaci?n del grupo y los anuncios siguen activos en combate.
+- Los marcadores ocultos del minimapa ya no se limpian una y otra vez en cada fotograma. Tambi?n se evitan recorridos innecesarios de la cola cuando no hay capacidad disponible para enviar mensajes.
+- Se ha mejorado la reanudaci?n tras las pantallas de carga. Los diagn?sticos incluyen mediciones de tiempo para localizar actualizaciones lentas o interrumpidas.
+
 ## 10.5.1
 
 Una correcci?n r?pida para el error de inicio introducido en la versi?n 10.5.0.

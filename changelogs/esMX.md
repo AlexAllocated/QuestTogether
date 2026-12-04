@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.2
+
+Menos trabajo innecesario en segundo plano durante combates y calabozos.
+
+### Mejoras de rendimiento
+
+- Las tareas de fondo m?s pesadas ahora se reparten entre varios cuadros para ayudar a evitar que los scripts excedan su tiempo de ejecuci?n. La sincronizaci?n del grupo y los anuncios contin?an funcionando en combate.
+- QT dej? de limpiar los marcadores ocultos del minimapa en cada cuadro y de revisar la cola de env?o cuando no tiene capacidad disponible para mandar mensajes.
+- Mejoramos la recuperaci?n despu?s de las pantallas de carga. Los diagn?sticos ahora registran tiempos para ayudar a encontrar actualizaciones lentas o interrumpidas.
+
 ## 10.5.1
 
 Este parche corrige el error al iniciar sesi?n que apareci? en la versi?n 10.5.0.

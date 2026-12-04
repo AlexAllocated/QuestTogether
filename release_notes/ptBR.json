@@ -1,14 +1,15 @@
 {
-  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
+  "source_sha256": "a716742da4869936d901fb29e9539347ea2d910556266c44af9f9f71d6550a34",
   "notes": {
-    "version": "10.5.1",
-    "welcome": "Uma corre??o r?pida para o erro ao entrar no jogo introduzido na vers?o 10.5.0.",
+    "version": "10.5.2",
+    "welcome": "Atualiza??es em segundo plano mais leves durante combates e masmorras.",
     "sections": [
       {
-        "title": "Corre??o na inicializa??o",
+        "title": "Melhorias de desempenho",
         "items": [
-          "Corrigido um erro de a??o protegida ao entrar no Forever. O QT agora verifica o acesso ao registro de combate antes de registrar o detector de curas.",
-          "Corre??o sobre a vers?o 10.5.0: os agradecimentos autom?ticos por curas n?o est?o dispon?veis no Forever, pois o acesso necess?rio ao registro de combate est? bloqueado. Os agradecimentos por benef?cios e ressurrei??es continuam dispon?veis."
+          "O QT agora distribui tarefas de fundo mais pesadas entre v?rios quadros para ajudar a evitar erros de tempo de execu??o excedido. A sincroniza??o do grupo e os an?ncios continuam ativos em combate.",
+          "Marcadores ocultos do minimapa n?o passam mais por limpeza repetida a cada quadro. A fila de envio tamb?m deixa de ser examinada sem necessidade quando n?o h? capacidade dispon?vel para enviar mensagens.",
+          "Melhorada a retomada ap?s telas de carregamento. Novas medi??es nos diagn?sticos ajudam a identificar atualiza??es lentas ou interrompidas."
         ]
       }
     ]

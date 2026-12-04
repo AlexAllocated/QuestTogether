@@ -1,14 +1,15 @@
 {
-  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
+  "source_sha256": "a716742da4869936d901fb29e9539347ea2d910556266c44af9f9f71d6550a34",
   "notes": {
-    "version": "10.5.1",
-    "welcome": "Una correzione rapida per l?errore all?avvio introdotto nella versione 10.5.0.",
+    "version": "10.5.2",
+    "welcome": "Aggiornamenti in background pi? fluidi durante i combattimenti e nelle spedizioni.",
     "sections": [
       {
-        "title": "Accesso al gioco",
+        "title": "Miglioramenti alle prestazioni",
         "items": [
-          "Corretto un errore di azione protetta durante l?accesso a Forever. QT verifica ora l?accesso al registro di combattimento prima di registrare il rilevamento delle cure.",
-          "Precisazione sulla versione 10.5.0: i ringraziamenti automatici per le cure non sono disponibili su Forever, poich? l?accesso necessario al registro di combattimento ? bloccato. Restano disponibili i ringraziamenti per i benefici e le resurrezioni."
+          "QT distribuisce ora le attivit? in background pi? impegnative su pi? fotogrammi, per ridurre il rischio di superare il tempo di esecuzione degli script. La sincronizzazione del gruppo e gli annunci restano attivi in combattimento.",
+          "Eliminata la pulizia ripetuta a ogni fotogramma dei segnalini gi? nascosti sulla minimappa. Vengono inoltre evitate scansioni inutili della coda quando non ? disponibile capacit? per inviare messaggi.",
+          "Migliorata la ripresa dopo le schermate di caricamento. La diagnostica include misurazioni dei tempi per individuare aggiornamenti lenti o interrotti."
         ]
       }
     ]

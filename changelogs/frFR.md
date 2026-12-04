@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.2
+
+Des mises ? jour en arri?re-plan plus fluides en combat et en donjon.
+
+### Am?liorations des performances
+
+- QT r?partit d?sormais les t?ches de fond les plus lourdes sur plusieurs images pour limiter les d?passements du temps d?ex?cution des scripts. La synchronisation du groupe et les annonces restent actives en combat.
+- Les marqueurs de minicarte d?j? masqu?s ne sont plus nettoy?s ? chaque image. La file d?envoi n?est plus parcourue inutilement lorsque le quota d?envoi est ?puis?.
+- La reprise apr?s les ?crans de chargement est am?lior?e. Les diagnostics mesurent d?sormais les dur?es pour aider ? rep?rer les mises ? jour lentes ou interrompues.
+
 ## 10.5.1
 
 Un correctif rapide pour l?erreur apparue au d?marrage avec la version 10.5.0.

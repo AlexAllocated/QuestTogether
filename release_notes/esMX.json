@@ -1,14 +1,15 @@
 {
-  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
+  "source_sha256": "a716742da4869936d901fb29e9539347ea2d910556266c44af9f9f71d6550a34",
   "notes": {
-    "version": "10.5.1",
-    "welcome": "Este parche corrige el error al iniciar sesi?n que apareci? en la versi?n 10.5.0.",
+    "version": "10.5.2",
+    "welcome": "Menos trabajo innecesario en segundo plano durante combates y calabozos.",
     "sections": [
       {
-        "title": "Inicio de sesi?n",
+        "title": "Mejoras de rendimiento",
         "items": [
-          "QT ahora verifica el acceso al registro de combate antes de registrar el detector de sanaci?n. Esto evita el error de acci?n protegida al entrar a Forever.",
-          "Correcci?n sobre la versi?n 10.5.0: Forever bloquea el acceso al registro de combate que necesitan los agradecimientos por sanaciones, as? que esa funci?n no est? disponible all?. Los agradecimientos por beneficios y resurrecciones siguen disponibles."
+          "Las tareas de fondo m?s pesadas ahora se reparten entre varios cuadros para ayudar a evitar que los scripts excedan su tiempo de ejecuci?n. La sincronizaci?n del grupo y los anuncios contin?an funcionando en combate.",
+          "QT dej? de limpiar los marcadores ocultos del minimapa en cada cuadro y de revisar la cola de env?o cuando no tiene capacidad disponible para mandar mensajes.",
+          "Mejoramos la recuperaci?n despu?s de las pantallas de carga. Los diagn?sticos ahora registran tiempos para ayudar a encontrar actualizaciones lentas o interrumpidas."
         ]
       }
     ]

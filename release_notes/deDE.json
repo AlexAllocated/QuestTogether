@@ -1,14 +1,15 @@
 {
-  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
+  "source_sha256": "a716742da4869936d901fb29e9539347ea2d910556266c44af9f9f71d6550a34",
   "notes": {
-    "version": "10.5.1",
-    "welcome": "Dieses Update behebt den beim Start mit 10.5.0 eingef?hrten Fehler.",
+    "version": "10.5.2",
+    "welcome": "Weniger Hintergrundlast im Kampf und in Dungeons.",
     "sections": [
       {
-        "title": "Fehler beim Anmelden behoben",
+        "title": "Leistungsverbesserungen",
         "items": [
-          "Beim Anmelden auf Forever wird keine gesch?tzte Aktion mehr durch die Registrierung der Heilungserkennung ausgel?st. QT pr?ft zuvor den Zugriff auf das Kampflog.",
-          "Korrektur zu 10.5.0: Automatischer Dank f?r Heilung ist auf Forever nicht verf?gbar, da der ben?tigte Kampflog-Zugriff gesperrt ist. Dank f?r St?rkungszauber und Wiederbelebungen bleibt verf?gbar."
+          "QT verteilt aufwendigere Hintergrundarbeit jetzt auf mehrere Frames, um Skript-Zeit?berschreitungen vorzubeugen. Gruppensynchronisierung und Ank?ndigungen bleiben im Kampf aktiv.",
+          "Bereits ausgeblendete Minikartenmarkierungen werden nicht mehr in jedem Frame erneut aufger?umt. Auch unn?tige Durchl?ufe der Sendewarteschlange entfallen, solange kein Sendebudget verf?gbar ist.",
+          "Die Wiederaufnahme nach Ladebildschirmen wurde verbessert. Neue Zeitmessungen in der Diagnose helfen, langsame oder unterbrochene Aktualisierungen zu finden."
         ]
       }
     ]
