@@ -1,22 +1,14 @@
 {
-  "source_sha256": "716216f01b92f922d66e40d767815067eeda7417ec63276057622370b6a0f36a",
+  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
   "notes": {
-    "version": "10.5.0",
-    "welcome": "Pi? informazioni sul gruppo e nuovi modi per dire grazie!",
+    "version": "10.5.1",
+    "welcome": "Una correzione rapida per l?errore all?avvio introdotto nella versione 10.5.0.",
     "sections": [
       {
-        "title": "Progressi del gruppo anche senza QT",
+        "title": "Accesso al gioco",
         "items": [
-          "Quando mancano i dettagli QT di un compagno, il tracker degli obiettivi del gruppo pu? ora mostrare i progressi forniti da Blizzard, anche se quel giocatore non usa QuestTogether. Se il gioco dispone di informazioni utili, queste sostituiscono lo stato di caricamento.",
-          "Continua a usare la vista della missione in primo piano o al passaggio del mouse. I dati nativi si aggiornano automaticamente; gli obiettivi dettagliati e i completamenti confermati da QT restano prioritari. Le informazioni disponibili dipendono dal gioco."
-        ]
-      },
-      {
-        "title": "Un grazie per cure e resurrezioni",
-        "items": [
-          "I ringraziamenti automatici includono ora le cure effettive ricevute da giocatori esterni al gruppo e le loro resurrezioni, dopo che le hai accettate e sei tornato in vita. Le cure ripetute vengono raggruppate; le offerte rifiutate o scadute non provocano ringraziamenti.",
-          "In Impostazioni QT ? Emote, ? Ringrazia automaticamente chi ti aiuta ? gestisce insieme benefici, cure e resurrezioni. La tua preferenza precedente viene mantenuta.",
-          "QT usa la stessa raccolta di emote amichevoli, con una breve pausa casuale e una scelta adatta al movimento. I tempi di attesa sono condivisi. Servono dati del gioco leggibili e chat disponibile."
+          "Corretto un errore di azione protetta durante l?accesso a Forever. QT verifica ora l?accesso al registro di combattimento prima di registrare il rilevamento delle cure.",
+          "Precisazione sulla versione 10.5.0: i ringraziamenti automatici per le cure non sono disponibili su Forever, poich? l?accesso necessario al registro di combattimento ? bloccato. Restano disponibili i ringraziamenti per i benefici e le resurrezioni."
         ]
       }
     ]

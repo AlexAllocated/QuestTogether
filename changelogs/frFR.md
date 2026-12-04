@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.1
+
+Un correctif rapide pour l?erreur apparue au d?marrage avec la version 10.5.0.
+
+### Connexion sans erreur
+
+- Correction d?une erreur d?action prot?g?e ? la connexion sur Forever. QT v?rifie d?sormais l?acc?s au journal de combat avant d?enregistrer la d?tection des soins.
+- Pr?cision concernant la version 10.5.0 : les remerciements automatiques pour les soins ne sont pas disponibles sur Forever, car l?acc?s n?cessaire au journal de combat est bloqu?. Les remerciements pour les am?liorations et les r?surrections restent disponibles.
+
 ## 10.5.0
 
 Un suivi de groupe plus utile et de nouvelles occasions de remercier !

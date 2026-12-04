@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.5.1
+
+A quick fix for the startup error introduced in 10.5.0.
+
+### Startup fix
+
+- Fixed a protected-action error during login on Forever. QT now checks combat-log access before registering its healing detector.
+- Correction to 10.5.0: automatic thanks for healing is unavailable on Forever because the required combat-log access is blocked. Thanks for buffs and resurrection remain available.
+
 ## 10.5.0
 
 More useful party progress, and more ways to say thanks!

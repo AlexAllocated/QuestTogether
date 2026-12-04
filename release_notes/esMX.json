@@ -1,22 +1,14 @@
 {
-  "source_sha256": "716216f01b92f922d66e40d767815067eeda7417ec63276057622370b6a0f36a",
+  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
   "notes": {
-    "version": "10.5.0",
-    "welcome": "?M?s progreso a la vista y agradecimientos por m?s tipos de ayuda!",
+    "version": "10.5.1",
+    "welcome": "Este parche corrige el error al iniciar sesi?n que apareci? en la versi?n 10.5.0.",
     "sections": [
       {
-        "title": "Informaci?n del grupo aunque no todos usen QT",
+        "title": "Inicio de sesi?n",
         "items": [
-          "Cuando faltan los detalles QT de un compa?ero, el rastreador de objetivos del grupo puede mostrar el progreso que proporciona Blizzard. No hace falta que ese jugador use QuestTogether: si el juego tiene informaci?n ?til, ya no ver?s solo el estado de carga.",
-          "No necesitas cambiar tu vista de misi?n enfocada o al pasar el cursor. Los datos nativos se actualizan solos, y los objetivos detallados y las misiones completadas que QT haya confirmado siguen teniendo prioridad. El juego determina qu? informaci?n est? disponible."
-        ]
-      },
-      {
-        "title": "Da las gracias por sanaciones y resurrecciones",
-        "items": [
-          "Ahora puedes agradecer autom?ticamente las sanaciones efectivas de jugadores fuera de tu grupo y sus resurrecciones aceptadas, despu?s de volver a la vida. Varias sanaciones se agrupan; una oferta rechazada o vencida no genera un agradecimiento.",
-          "Ve a Configuraci?n de QT ? Emociones ? ? Agradecer autom?ticamente a quienes te ayudan ? para controlar los beneficios, las sanaciones y las resurrecciones con la misma opci?n. Se conserva tu preferencia anterior.",
-          "QT usa su colecci?n de gestos amistosos con una breve pausa aleatoria, toma en cuenta si est?s en movimiento y comparte los tiempos de espera entre todos los agradecimientos. Necesita datos legibles del juego y chat disponible."
+          "QT ahora verifica el acceso al registro de combate antes de registrar el detector de sanaci?n. Esto evita el error de acci?n protegida al entrar a Forever.",
+          "Correcci?n sobre la versi?n 10.5.0: Forever bloquea el acceso al registro de combate que necesitan los agradecimientos por sanaciones, as? que esa funci?n no est? disponible all?. Los agradecimientos por beneficios y resurrecciones siguen disponibles."
         ]
       }
     ]

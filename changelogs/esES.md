@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.1
+
+Una correcci?n r?pida para el error de inicio introducido en la versi?n 10.5.0.
+
+### Correcci?n al iniciar sesi?n
+
+- Se ha corregido un error de acci?n protegida al iniciar sesi?n en Forever. QT comprueba el acceso al registro de combate antes de registrar la detecci?n de sanaciones.
+- Aclaraci?n sobre la versi?n 10.5.0: los agradecimientos autom?ticos por sanaciones no est?n disponibles en Forever porque el acceso necesario al registro de combate est? bloqueado. Los agradecimientos por beneficios y resurrecciones siguen disponibles.
+
 ## 10.5.0
 
 ?M?s informaci?n del grupo y m?s motivos para dar las gracias!

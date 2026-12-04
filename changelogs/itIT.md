@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.1
+
+Una correzione rapida per l?errore all?avvio introdotto nella versione 10.5.0.
+
+### Accesso al gioco
+
+- Corretto un errore di azione protetta durante l?accesso a Forever. QT verifica ora l?accesso al registro di combattimento prima di registrare il rilevamento delle cure.
+- Precisazione sulla versione 10.5.0: i ringraziamenti automatici per le cure non sono disponibili su Forever, poich? l?accesso necessario al registro di combattimento ? bloccato. Restano disponibili i ringraziamenti per i benefici e le resurrezioni.
+
 ## 10.5.0
 
 Pi? informazioni sul gruppo e nuovi modi per dire grazie!

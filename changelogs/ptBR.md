@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.1
+
+Uma corre??o r?pida para o erro ao entrar no jogo introduzido na vers?o 10.5.0.
+
+### Corre??o na inicializa??o
+
+- Corrigido um erro de a??o protegida ao entrar no Forever. O QT agora verifica o acesso ao registro de combate antes de registrar o detector de curas.
+- Corre??o sobre a vers?o 10.5.0: os agradecimentos autom?ticos por curas n?o est?o dispon?veis no Forever, pois o acesso necess?rio ao registro de combate est? bloqueado. Os agradecimentos por benef?cios e ressurrei??es continuam dispon?veis.
+
 ## 10.5.0
 
 Mais informa??es do grupo e mais motivos para agradecer!

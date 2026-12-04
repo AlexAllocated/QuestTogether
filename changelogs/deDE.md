@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.1
+
+Dieses Update behebt den beim Start mit 10.5.0 eingef?hrten Fehler.
+
+### Fehler beim Anmelden behoben
+
+- Beim Anmelden auf Forever wird keine gesch?tzte Aktion mehr durch die Registrierung der Heilungserkennung ausgel?st. QT pr?ft zuvor den Zugriff auf das Kampflog.
+- Korrektur zu 10.5.0: Automatischer Dank f?r Heilung ist auf Forever nicht verf?gbar, da der ben?tigte Kampflog-Zugriff gesperrt ist. Dank f?r St?rkungszauber und Wiederbelebungen bleibt verf?gbar.
+
 ## 10.5.0
 
 Mehr Gruppenfortschritt im Blick und ein Dankesch?n f?r helfende H?nde!

@@ -1,22 +1,14 @@
 {
-  "source_sha256": "716216f01b92f922d66e40d767815067eeda7417ec63276057622370b6a0f36a",
+  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
   "notes": {
-    "version": "10.5.0",
-    "welcome": "Un suivi de groupe plus utile et de nouvelles occasions de remercier !",
+    "version": "10.5.1",
+    "welcome": "Un correctif rapide pour l?erreur apparue au d?marrage avec la version 10.5.0.",
     "sections": [
       {
-        "title": "Le suivi fonctionne aussi sans QT chez vos compagnons",
+        "title": "Connexion sans erreur",
         "items": [
-          "Lorsque les d?tails QT d?un membre du groupe manquent, le suivi des objectifs peut d?sormais afficher les informations fournies par Blizzard, m?me si ce joueur n?utilise pas QuestTogether. D?s que le jeu fournit une progression exploitable, elle remplace le chargement.",
-          "Gardez votre affichage habituel, au survol ou pour la qu?te suivie. Les donn?es du jeu s?actualisent automatiquement ; les objectifs d?taill?s et les accomplissements confirm?s par QT restent prioritaires. Le contenu disponible d?pend du jeu."
-        ]
-      },
-      {
-        "title": "Remercier pour les soins et les r?surrections",
-        "items": [
-          "Les remerciements automatiques couvrent maintenant les soins effectifs re?us de joueurs hors de votre groupe et leurs r?surrections, une fois celles-ci accept?es et votre personnage revenu ? la vie. Les soins r?p?t?s sont regroup?s ; une offre refus?e ou expir?e ne d?clenche rien.",
-          "Dans les param?tres QT ? Emotes, utilisez ? Remercier automatiquement les joueurs qui vous aident ? pour g?rer ensemble am?liorations, soins et r?surrections. Votre pr?f?rence actuelle est conserv?e.",
-          "QT reprend les m?mes emotes amicales, avec une courte pause al?atoire et un choix adapt? aux d?placements. Les d?lais sont communs ? tous les remerciements. Il faut des donn?es du jeu lisibles et un chat disponible."
+          "Correction d?une erreur d?action prot?g?e ? la connexion sur Forever. QT v?rifie d?sormais l?acc?s au journal de combat avant d?enregistrer la d?tection des soins.",
+          "Pr?cision concernant la version 10.5.0 : les remerciements automatiques pour les soins ne sont pas disponibles sur Forever, car l?acc?s n?cessaire au journal de combat est bloqu?. Les remerciements pour les am?liorations et les r?surrections restent disponibles."
         ]
       }
     ]

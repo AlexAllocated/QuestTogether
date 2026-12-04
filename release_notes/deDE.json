@@ -1,22 +1,14 @@
 {
-  "source_sha256": "716216f01b92f922d66e40d767815067eeda7417ec63276057622370b6a0f36a",
+  "source_sha256": "74ad0a30b0ba6f595e1a2eaca21b45af54de4e245cfb5901529a9fb2183110c3",
   "notes": {
-    "version": "10.5.0",
-    "welcome": "Mehr Gruppenfortschritt im Blick und ein Dankesch?n f?r helfende H?nde!",
+    "version": "10.5.1",
+    "welcome": "Dieses Update behebt den beim Start mit 10.5.0 eingef?hrten Fehler.",
     "sections": [
       {
-        "title": "Gruppenfortschritt auch ohne QT",
+        "title": "Fehler beim Anmelden behoben",
         "items": [
-          "Fehlen die QT-Details eines Gruppenmitglieds, kann der Gruppen-Zieltracker jetzt die Fortschrittsdaten von Blizzard anzeigen. Das funktioniert auch bei Spielern ohne QuestTogether und ersetzt ?Wird geladen?, sobald das Spiel passende Informationen liefert.",
-          "Deine Anzeige f?r fokussierte Quests oder beim Dar?berfahren bleibt unver?ndert. Die Spieldaten werden automatisch aktualisiert; ausf?hrliche QT-Ziele und best?tigte Abschl?sse haben weiterhin Vorrang. Der Umfang h?ngt von den verf?gbaren Spieldaten ab."
-        ]
-      },
-      {
-        "title": "F?r Heilung und Wiederbelebung bedanken",
-        "items": [
-          "Auto-Dank ber?cksichtigt jetzt wirksame Heilung durch Spieler au?erhalb deiner Gruppe. F?r ihre Wiederbelebung bedankt sich QT erst, nachdem du sie angenommen hast und wieder lebst. Wiederholte Heilungen werden zusammengefasst; abgelehnte oder abgelaufene Angebote l?sen keinen Dank aus.",
-          "Unter QT-Einstellungen ? Emotes ? ?Hilfsbereiten Spielern automatisch danken? steuerst du den Dank f?r St?rkungszauber, Heilung und Wiederbelebung gemeinsam. Deine bisherige Einstellung bleibt erhalten.",
-          "QT nutzt denselben Pool freundlicher Emotes, eine kurze zuf?llige Pause und zur Bewegung passende Gesten. Alle Danksagungen teilen sich Abklingzeiten. Lesbare Spieldaten und verf?gbarer Chat sind erforderlich."
+          "Beim Anmelden auf Forever wird keine gesch?tzte Aktion mehr durch die Registrierung der Heilungserkennung ausgel?st. QT pr?ft zuvor den Zugriff auf das Kampflog.",
+          "Korrektur zu 10.5.0: Automatischer Dank f?r Heilung ist auf Forever nicht verf?gbar, da der ben?tigte Kampflog-Zugriff gesperrt ist. Dank f?r St?rkungszauber und Wiederbelebungen bleibt verf?gbar."
         ]
       }
     ]

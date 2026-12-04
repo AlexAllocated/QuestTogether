@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.1
+
+Este parche corrige el error al iniciar sesi?n que apareci? en la versi?n 10.5.0.
+
+### Inicio de sesi?n
+
+- QT ahora verifica el acceso al registro de combate antes de registrar el detector de sanaci?n. Esto evita el error de acci?n protegida al entrar a Forever.
+- Correcci?n sobre la versi?n 10.5.0: Forever bloquea el acceso al registro de combate que necesitan los agradecimientos por sanaciones, as? que esa funci?n no est? disponible all?. Los agradecimientos por beneficios y resurrecciones siguen disponibles.
+
 ## 10.5.0
 
 ?M?s progreso a la vista y agradecimientos por m?s tipos de ayuda!
