@@ -406,4 +406,46 @@ QT:RegisterTest("auto thanks native resurrection hooks observe decisions without
 	Equal(h.api.GetAutoThanksHelpTarget(source), nil)
 end, { offline = true })
 
+
+
+QT:RegisterTest("auto thanks combat event capability is checked before native registration", function()
+	for _, condition in ipairs({ "missing", "secret", "restricted", "unknown", "error", "classic", "allowed" }) do
+		local h = HealingFixture()
+		if condition == "missing" then h.native.CombatLogGetCurrentEventInfo = nil
+		elseif condition == "secret" then h.native.CombatLogGetCurrentEventInfo = h.secret
+		elseif condition == "restricted" then h.native.IsCombatLogRestricted = function() return true end
+		elseif condition == "unknown" then h.native.IsCombatLogRestricted = function() return h.secret end
+		elseif condition == "error" then h.native.IsCombatLogRestricted = function() error("unavailable") end
+		elseif condition == "allowed" then h.native.IsCombatLogRestricted = function() return false end end
+		local allowed = condition == "classic" or condition == "allowed"
+		Equal(h.api.CanObserveAutoThanksHealing(), allowed)
+		local registered, removed = {}, {}
+		local a = setmetatable({ API = h.api, runtimeEvents = {
+			"UNIT_AURA", "COMBAT_LOG_EVENT_UNFILTERED", "RESURRECT_REQUEST", "QUEST_LOG_UPDATE",
+		}, eventFrame = {
+			RegisterUnitEvent = function(_, event, unit) Equal(unit, "player"); registered[event] = true end,
+			RegisterEvent = function(_, event) registered[event] = true end,
+			UnregisterEvent = function(_, event) removed[event] = true end,
+		}, Debugf = function() end }, { __index = QT })
+		a:RegisterRuntimeEvents()
+		Equal(registered.COMBAT_LOG_EVENT_UNFILTERED == true, allowed)
+		Equal(a.registeredRuntimeEvents.COMBAT_LOG_EVENT_UNFILTERED == true, allowed)
+		Equal(registered.UNIT_AURA, true); Equal(registered.RESURRECT_REQUEST, true)
+		Equal(registered.QUEST_LOG_UPDATE, true)
+		a:UnregisterRuntimeEvents()
+		Equal(removed.COMBAT_LOG_EVENT_UNFILTERED == true, allowed)
+	end
+end, { offline = true })
+QT:RegisterTest("auto thanks healing rechecks combat-log access without reading restricted events", function()
+	local h = HealingFixture(); local reads = 0
+	local getter = h.native.CombatLogGetCurrentEventInfo
+	h.native.CombatLogGetCurrentEventInfo = function() reads = reads + 1; return getter() end
+	h.native.IsCombatLogRestricted = function() return true end
+	Equal(h.api.GetAutoThanksCombatHelp(), nil); Equal(reads, 0)
+	h.native.IsCombatLogRestricted = function() return false end
+	assert(h.api.GetAutoThanksCombatHelp()); Equal(reads, 1)
+	h.native.IsCombatLogRestricted = function() return h.secret end
+	Equal(h.api.GetAutoThanksCombatHelp(), nil); Equal(reads, 1)
+end, { offline = true })
+
 _G.QuestTogether:RecordTestModule("scripts/regression_auto_thanks_native.lua")

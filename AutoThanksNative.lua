@@ -169,8 +169,19 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		if guid ~= nil and (not PlayerGUID(guid) or guid == OwnGUID()) then return nil end
 		return { name = name, guid = guid }
 	end
+	local function CanObserveHealing()
+		-- Do not probe availability by registering the event: the client raises
+		-- ADDON_ACTION_FORBIDDEN even when RegisterEvent is wrapped in pcall.
+		-- Modern restricted clients do not expose the addon combat-log reader.
+		if not Function(native.CombatLogGetCurrentEventInfo) then return false end
+		local restricted = native.IsCombatLogRestricted
+		if not Accessible(restricted) then return false end
+		if restricted == nil then return true end
+		local ok, value = Call(restricted)
+		return ok and Accessible(value) and value == false
+	end
 	local function CombatHelp()
-		if not Ready() or not Function(native.CombatLogGetCurrentEventInfo) then return nil end
+		if not Ready() or not CanObserveHealing() then return nil end
 		local _, event, _, sourceGUID, sourceName, _, _, destGUID, _, _, _, _, _, _, amount, overhealing =
 			native.CombatLogGetCurrentEventInfo()
 		if not Accessible(event) or (event ~= "SPELL_HEAL" and event ~= "SPELL_PERIODIC_HEAL")
@@ -224,6 +235,7 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		return true, result == nil and "native_return_nil" or "native_return_other", token
 	end
 	return {
+		CanObserveAutoThanksHealing = CanObserveHealing,
 		GetAutoThanksCombatHelp = function()
 			local ok, source = pcall(CombatHelp)
 			return ok and source or nil
@@ -272,6 +284,7 @@ local adapter = QT:CreateAutoThanksNativeAdapter({
 	GetAuraCasterGUID = Capability(C_UnitAuras, "GetAuraCasterGUID"),
 	UnitGUID = UnitGUID,
 	CombatLogGetCurrentEventInfo = CombatLogGetCurrentEventInfo,
+	IsCombatLogRestricted = Capability(C_CombatLog, "IsCombatLogRestricted"),
 	UnitIsDeadOrGhost = UnitIsDeadOrGhost,
 	HookSecureFunc = hooksecurefunc,
 	AcceptResurrect = AcceptResurrect,

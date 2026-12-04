@@ -157,6 +157,9 @@ function QT:QueueAutoThanksHelp(source)
 	end
 	pending.help = { name = name, guid = guid }
 end
+function QT:CanObserveAutoThanksHealing()
+	return Call(self, "CanObserveAutoThanksHealing") == true
+end
 function QT:COMBAT_LOG_EVENT_UNFILTERED()
 	if not rawget(self, "autoThanksState") or not Active(self) then return end
 	local source = Call(self, "GetAutoThanksCombatHelp")

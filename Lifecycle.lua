@@ -70,9 +70,12 @@ function QuestTogether:RegisterRuntimeEvents()
 	wipe(self.registeredRuntimeEvents)
 
 	for _, eventName in ipairs(self.runtimeEvents) do
-		-- Event lists vary slightly by client flavor/build; register best-effort.
+		-- Capability checks must precede registration for restricted events.
+		-- pcall catches Lua errors, not Blizzard's protected-action notification.
 		local ok
-		if eventName == "UNIT_AURA" and type(self.eventFrame.RegisterUnitEvent) == "function" then
+		if eventName == "COMBAT_LOG_EVENT_UNFILTERED" and not self:CanObserveAutoThanksHealing() then
+			ok = false
+		elseif eventName == "UNIT_AURA" and type(self.eventFrame.RegisterUnitEvent) == "function" then
 			ok = pcall(self.eventFrame.RegisterUnitEvent, self.eventFrame, eventName, "player")
 		else
 			ok = pcall(self.eventFrame.RegisterEvent, self.eventFrame, eventName)
