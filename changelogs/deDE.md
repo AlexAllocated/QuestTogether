@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.0
+
+Mehr Gruppenfortschritt im Blick und ein Dankesch?n f?r helfende H?nde!
+
+### Gruppenfortschritt auch ohne QT
+
+- Fehlen die QT-Details eines Gruppenmitglieds, kann der Gruppen-Zieltracker jetzt die Fortschrittsdaten von Blizzard anzeigen. Das funktioniert auch bei Spielern ohne QuestTogether und ersetzt ?Wird geladen?, sobald das Spiel passende Informationen liefert.
+- Deine Anzeige f?r fokussierte Quests oder beim Dar?berfahren bleibt unver?ndert. Die Spieldaten werden automatisch aktualisiert; ausf?hrliche QT-Ziele und best?tigte Abschl?sse haben weiterhin Vorrang. Der Umfang h?ngt von den verf?gbaren Spieldaten ab.
+
+### F?r Heilung und Wiederbelebung bedanken
+
+- Auto-Dank ber?cksichtigt jetzt wirksame Heilung durch Spieler au?erhalb deiner Gruppe. F?r ihre Wiederbelebung bedankt sich QT erst, nachdem du sie angenommen hast und wieder lebst. Wiederholte Heilungen werden zusammengefasst; abgelehnte oder abgelaufene Angebote l?sen keinen Dank aus.
+- Unter QT-Einstellungen ? Emotes ? ?Hilfsbereiten Spielern automatisch danken? steuerst du den Dank f?r St?rkungszauber, Heilung und Wiederbelebung gemeinsam. Deine bisherige Einstellung bleibt erhalten.
+- QT nutzt denselben Pool freundlicher Emotes, eine kurze zuf?llige Pause und zur Bewegung passende Gesten. Alle Danksagungen teilen sich Abklingzeiten. Lesbare Spieldaten und verf?gbarer Chat sind erforderlich.
+
 ## 10.4.4
 
 Weniger Chat-Störungen und eine zuverlässigere Spielersuche im Hintergrund.

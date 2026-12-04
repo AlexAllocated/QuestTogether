@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.4.4",
+        "welcome": "Quieter background communication and smoother player discovery.",
+        "sections": [
+          {
+            "title": "Chat and player discovery",
+            "items": [
+              "Improved protection against repeated player-not-found messages from QT’s background communication, including when another addon changes chat colors or removes a chat filter.",
+              "Background discovery briefly leaves recently whispered players alone while continuing to look for other players. Errors from your own whispers remain visible."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.4.4",
+        "welcome": "Weniger Chat-Störungen und eine zuverlässigere Spielersuche im Hintergrund.",
+        "sections": [
+          {
+            "title": "Chat und Spielersuche",
+            "items": [
+              "QT fängt Meldungen über nicht gefundene Spieler bei der Hintergrundkommunikation zuverlässiger ab – auch wenn ein anderes Addon die Chatfarben ändert oder einen Chatfilter entfernt.",
+              "Die Spielersuche im Hintergrund pausiert kurz für Spieler, denen ihr gerade geflüstert habt, und sucht währenddessen nach anderen Spielern weiter. Fehlermeldungen zu euren eigenen Flüsternachrichten bleiben sichtbar."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.4.4",
+        "welcome": "Des échanges en arrière-plan plus discrets et une recherche de joueurs plus fluide.",
+        "sections": [
+          {
+            "title": "Discussion et recherche de joueurs",
+            "items": [
+              "QT filtre mieux les messages répétés signalant un joueur introuvable lors de ses échanges en arrière-plan, y compris lorsqu’un autre addon modifie les couleurs de discussion ou retire un filtre.",
+              "La recherche en arrière-plan laisse temporairement de côté les joueurs auxquels vous venez de chuchoter, tout en continuant à en chercher d’autres. Les erreurs liées à vos propres chuchotements restent visibles."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.4.4",
+        "welcome": "Comunicación en segundo plano más discreta y búsqueda de jugadores más fluida.",
+        "sections": [
+          {
+            "title": "Chat y búsqueda de jugadores",
+            "items": [
+              "Se ha mejorado el filtrado de los mensajes repetidos de jugador no encontrado que genera la comunicación de QT en segundo plano, incluso si otro addon cambia los colores del chat o elimina un filtro.",
+              "La búsqueda en segundo plano hace una breve pausa con los jugadores a los que has susurrado recientemente y sigue buscando a otros. Los errores de tus propios susurros siguen siendo visibles."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.4.4",
+        "welcome": "Comunicación en segundo plano más discreta y una búsqueda de jugadores más fluida.",
+        "sections": [
+          {
+            "title": "Chat y búsqueda de jugadores",
+            "items": [
+              "QT filtra mejor los mensajes repetidos de jugador no encontrado que puede generar su comunicación en segundo plano, incluso cuando otro addon cambia los colores del chat o elimina un filtro.",
+              "La búsqueda en segundo plano deja por un momento de contactar a los jugadores a quienes les susurraste recientemente, pero sigue buscando a otros. Los errores de tus propios susurros continúan visibles."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.4.4",
+        "welcome": "Comunicação em segundo plano mais discreta e uma busca por jogadores mais fluida.",
+        "sections": [
+          {
+            "title": "Bate-papo e busca por jogadores",
+            "items": [
+              "QT agora filtra melhor as mensagens repetidas de jogador não encontrado geradas pela comunicação em segundo plano, inclusive quando outro addon muda as cores do bate-papo ou remove um filtro.",
+              "A busca em segundo plano faz uma breve pausa para os jogadores aos quais você enviou sussurros recentemente, sem deixar de procurar outros jogadores. Os erros dos seus próprios sussurros continuam visíveis."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.4.4",
+        "welcome": "Меньше лишних сообщений в чате и более плавный поиск игроков.",
+        "sections": [
+          {
+            "title": "Чат и поиск игроков",
+            "items": [
+              "Улучшена фильтрация повторяющихся сообщений о ненайденном игроке при фоновом обмене данными QT, в том числе когда другой аддон меняет цвета чата или удаляет фильтр.",
+              "Фоновый поиск ненадолго пропускает игроков, которым вы недавно писали шёпотом, и продолжает искать других. Сообщения об ошибках ваших собственных личных сообщений по-прежнему отображаются."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.4.4",
+        "welcome": "Comunicazioni in background più discrete e ricerca dei giocatori più fluida.",
+        "sections": [
+          {
+            "title": "Chat e ricerca dei giocatori",
+            "items": [
+              "QT filtra meglio i messaggi ripetuti di giocatore non trovato generati dalle comunicazioni in background, anche quando un altro addon modifica i colori della chat o rimuove un filtro.",
+              "La ricerca in background tralascia per breve tempo i giocatori a cui hai sussurrato di recente, continuando a cercarne altri. Gli errori relativi ai tuoi sussurri restano visibili."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.4.4",
+        "welcome": "백그라운드 통신은 더 조용하게, 플레이어 검색은 더 원활하게 이루어집니다.",
+        "sections": [
+          {
+            "title": "채팅 및 플레이어 검색",
+            "items": [
+              "QT의 백그라운드 통신으로 플레이어를 찾을 수 없다는 메시지가 반복되는 상황의 필터링을 개선했습니다. 다른 애드온이 채팅 색상을 바꾸거나 채팅 필터를 제거한 경우에도 대응합니다.",
+              "백그라운드 검색은 최근에 귓속말을 보낸 플레이어에게 잠시 연락하지 않고 다른 플레이어를 계속 찾습니다. 직접 보낸 귓속말의 오류 메시지는 그대로 표시됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.4.4",
+        "welcome": "后台通信更安静，玩家查找更顺畅。",
+        "sections": [
+          {
+            "title": "聊天与玩家查找",
+            "items": [
+              "改进了对 QT 后台通信中重复出现的“找不到玩家”消息的过滤，即使其他插件更改聊天颜色或移除聊天过滤器，也能更好地处理。",
+              "后台查找会暂时跳过你最近密语过的玩家，同时继续查找其他玩家。你自己发送密语时产生的错误消息仍会正常显示。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.4.4",
+        "welcome": "背景通訊更安靜，玩家搜尋更順暢。",
+        "sections": [
+          {
+            "title": "聊天與玩家搜尋",
+            "items": [
+              "改善了 QT 背景通訊中重複出現的「找不到玩家」訊息的過濾處理，也能更妥善處理其他插件變更聊天顏色或移除聊天過濾器的情況。",
+              "背景搜尋會暫時略過你最近密語過的玩家，並繼續尋找其他玩家。你自行傳送密語時產生的錯誤訊息仍會正常顯示。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.4.3",
         "welcome": "More ways to say thanks and celebrate together!",
         "sections": [

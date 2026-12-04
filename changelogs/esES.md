@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.0
+
+?M?s informaci?n del grupo y m?s motivos para dar las gracias!
+
+### Progreso del grupo sin depender de QT
+
+- El rastreador de objetivos del grupo ahora puede usar la informaci?n de Blizzard cuando no dispone de los detalles QT de un compa?ero, aunque ese jugador no tenga QuestTogether. Si el juego ofrece progreso ?til, lo ver?s en lugar del estado de carga.
+- Sigue usando la vista de misi?n enfocada o al pasar el cursor. Los datos del juego se actualizan autom?ticamente; los objetivos detallados y las finalizaciones confirmadas por QT mantienen la prioridad. La informaci?n disponible depende del juego.
+
+### Agradecimientos por curas y resurrecciones
+
+- Los agradecimientos autom?ticos incluyen ahora las curas efectivas de jugadores ajenos a tu grupo y sus resurrecciones, una vez aceptadas y cuando vuelvas a estar vivo. Las curas repetidas se agrupan; las ofertas rechazadas o caducadas no provocan agradecimientos.
+- En Ajustes de QT ? Gestos, ? Agradecer autom?ticamente la ayuda de otros jugadores ? controla las mejoras, curas y resurrecciones. Tu preferencia anterior se conserva.
+- Se usa la misma colecci?n de gestos amistosos, con una breve pausa aleatoria y opciones compatibles con tu movimiento. Todos comparten tiempos de espera. Se necesitan datos del juego legibles y chat disponible.
+
 ## 10.4.4
 
 Comunicación en segundo plano más discreta y búsqueda de jugadores más fluida.

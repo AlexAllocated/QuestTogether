@@ -1,14 +1,22 @@
 {
-  "source_sha256": "634891eebe3deba5e4b0c300c0ca87539315c1724193e509061c7a27ef6508df",
+  "source_sha256": "716216f01b92f922d66e40d767815067eeda7417ec63276057622370b6a0f36a",
   "notes": {
-    "version": "10.4.4",
-    "welcome": "Comunicación en segundo plano más discreta y una búsqueda de jugadores más fluida.",
+    "version": "10.5.0",
+    "welcome": "?M?s progreso a la vista y agradecimientos por m?s tipos de ayuda!",
     "sections": [
       {
-        "title": "Chat y búsqueda de jugadores",
+        "title": "Informaci?n del grupo aunque no todos usen QT",
         "items": [
-          "QT filtra mejor los mensajes repetidos de jugador no encontrado que puede generar su comunicación en segundo plano, incluso cuando otro addon cambia los colores del chat o elimina un filtro.",
-          "La búsqueda en segundo plano deja por un momento de contactar a los jugadores a quienes les susurraste recientemente, pero sigue buscando a otros. Los errores de tus propios susurros continúan visibles."
+          "Cuando faltan los detalles QT de un compa?ero, el rastreador de objetivos del grupo puede mostrar el progreso que proporciona Blizzard. No hace falta que ese jugador use QuestTogether: si el juego tiene informaci?n ?til, ya no ver?s solo el estado de carga.",
+          "No necesitas cambiar tu vista de misi?n enfocada o al pasar el cursor. Los datos nativos se actualizan solos, y los objetivos detallados y las misiones completadas que QT haya confirmado siguen teniendo prioridad. El juego determina qu? informaci?n est? disponible."
+        ]
+      },
+      {
+        "title": "Da las gracias por sanaciones y resurrecciones",
+        "items": [
+          "Ahora puedes agradecer autom?ticamente las sanaciones efectivas de jugadores fuera de tu grupo y sus resurrecciones aceptadas, despu?s de volver a la vida. Varias sanaciones se agrupan; una oferta rechazada o vencida no genera un agradecimiento.",
+          "Ve a Configuraci?n de QT ? Gestos ? ? Agradecer autom?ticamente a quienes te ayudan ? para controlar los beneficios, las sanaciones y las resurrecciones con la misma opci?n. Se conserva tu preferencia anterior.",
+          "QT usa su colecci?n de gestos amistosos con una breve pausa aleatoria, toma en cuenta si est?s en movimiento y comparte los tiempos de espera entre todos los agradecimientos. Necesita datos legibles del juego y chat disponible."
         ]
       }
     ]

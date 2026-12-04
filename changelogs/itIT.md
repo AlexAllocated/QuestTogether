@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.0
+
+Pi? informazioni sul gruppo e nuovi modi per dire grazie!
+
+### Progressi del gruppo anche senza QT
+
+- Quando mancano i dettagli QT di un compagno, il tracker degli obiettivi del gruppo pu? ora mostrare i progressi forniti da Blizzard, anche se quel giocatore non usa QuestTogether. Se il gioco dispone di informazioni utili, queste sostituiscono lo stato di caricamento.
+- Continua a usare la vista della missione in primo piano o al passaggio del mouse. I dati nativi si aggiornano automaticamente; gli obiettivi dettagliati e i completamenti confermati da QT restano prioritari. Le informazioni disponibili dipendono dal gioco.
+
+### Un grazie per cure e resurrezioni
+
+- I ringraziamenti automatici includono ora le cure effettive ricevute da giocatori esterni al gruppo e le loro resurrezioni, dopo che le hai accettate e sei tornato in vita. Le cure ripetute vengono raggruppate; le offerte rifiutate o scadute non provocano ringraziamenti.
+- In Impostazioni QT ? Emote, ? Ringrazia automaticamente chi ti aiuta ? gestisce insieme benefici, cure e resurrezioni. La tua preferenza precedente viene mantenuta.
+- QT usa la stessa raccolta di emote amichevoli, con una breve pausa casuale e una scelta adatta al movimento. I tempi di attesa sono condivisi. Servono dati del gioco leggibili e chat disponibile.
+
 ## 10.4.4
 
 Comunicazioni in background più discrete e ricerca dei giocatori più fluida.

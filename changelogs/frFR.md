@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.0
+
+Un suivi de groupe plus utile et de nouvelles occasions de remercier !
+
+### Le suivi fonctionne aussi sans QT chez vos compagnons
+
+- Lorsque les d?tails QT d?un membre du groupe manquent, le suivi des objectifs peut d?sormais afficher les informations fournies par Blizzard, m?me si ce joueur n?utilise pas QuestTogether. D?s que le jeu fournit une progression exploitable, elle remplace le chargement.
+- Gardez votre affichage habituel, au survol ou pour la qu?te suivie. Les donn?es du jeu s?actualisent automatiquement ; les objectifs d?taill?s et les accomplissements confirm?s par QT restent prioritaires. Le contenu disponible d?pend du jeu.
+
+### Remercier pour les soins et les r?surrections
+
+- Les remerciements automatiques couvrent maintenant les soins effectifs re?us de joueurs hors de votre groupe et leurs r?surrections, une fois celles-ci accept?es et votre personnage revenu ? la vie. Les soins r?p?t?s sont regroup?s ; une offre refus?e ou expir?e ne d?clenche rien.
+- Dans les param?tres QT ? Emotes, utilisez ? Remercier automatiquement les joueurs qui vous aident ? pour g?rer ensemble am?liorations, soins et r?surrections. Votre pr?f?rence actuelle est conserv?e.
+- QT reprend les m?mes emotes amicales, avec une courte pause al?atoire et un choix adapt? aux d?placements. Les d?lais sont communs ? tous les remerciements. Il faut des donn?es du jeu lisibles et un chat disponible.
+
 ## 10.4.4
 
 Des échanges en arrière-plan plus discrets et une recherche de joueurs plus fluide.

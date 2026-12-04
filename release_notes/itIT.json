@@ -1,14 +1,22 @@
 {
-  "source_sha256": "634891eebe3deba5e4b0c300c0ca87539315c1724193e509061c7a27ef6508df",
+  "source_sha256": "716216f01b92f922d66e40d767815067eeda7417ec63276057622370b6a0f36a",
   "notes": {
-    "version": "10.4.4",
-    "welcome": "Comunicazioni in background più discrete e ricerca dei giocatori più fluida.",
+    "version": "10.5.0",
+    "welcome": "Pi? informazioni sul gruppo e nuovi modi per dire grazie!",
     "sections": [
       {
-        "title": "Chat e ricerca dei giocatori",
+        "title": "Progressi del gruppo anche senza QT",
         "items": [
-          "QT filtra meglio i messaggi ripetuti di giocatore non trovato generati dalle comunicazioni in background, anche quando un altro addon modifica i colori della chat o rimuove un filtro.",
-          "La ricerca in background tralascia per breve tempo i giocatori a cui hai sussurrato di recente, continuando a cercarne altri. Gli errori relativi ai tuoi sussurri restano visibili."
+          "Quando mancano i dettagli QT di un compagno, il tracker degli obiettivi del gruppo pu? ora mostrare i progressi forniti da Blizzard, anche se quel giocatore non usa QuestTogether. Se il gioco dispone di informazioni utili, queste sostituiscono lo stato di caricamento.",
+          "Continua a usare la vista della missione in primo piano o al passaggio del mouse. I dati nativi si aggiornano automaticamente; gli obiettivi dettagliati e i completamenti confermati da QT restano prioritari. Le informazioni disponibili dipendono dal gioco."
+        ]
+      },
+      {
+        "title": "Un grazie per cure e resurrezioni",
+        "items": [
+          "I ringraziamenti automatici includono ora le cure effettive ricevute da giocatori esterni al gruppo e le loro resurrezioni, dopo che le hai accettate e sei tornato in vita. Le cure ripetute vengono raggruppate; le offerte rifiutate o scadute non provocano ringraziamenti.",
+          "In Impostazioni QT ? Emote, ? Ringrazia automaticamente chi ti aiuta ? gestisce insieme benefici, cure e resurrezioni. La tua preferenza precedente viene mantenuta.",
+          "QT usa la stessa raccolta di emote amichevoli, con una breve pausa casuale e una scelta adatta al movimento. I tempi di attesa sono condivisi. Servono dati del gioco leggibili e chat disponibile."
         ]
       }
     ]
