@@ -3127,6 +3127,11 @@ QuestTogether:RegisterTest(
 			local p = a.partyQuestComparePreview
 			local frame = p.partyQuestCompareWindow
 			p:SetPartyQuestCompareFilter("search", "Supplies for the Watch")
+			-- Exercise the full in-progress layout; ready quests now use a
+			-- single status row instead of repeating completed objectives.
+			for _, member in ipairs(p.partyQuestCompareSession.members) do
+				member.entries[3].isComplete = false
+			end
 			p:TogglePartyQuestObjectives(3)
 			local members, objectives, height = 0, 0, 0
 			for _, row in ipairs(frame.rows) do

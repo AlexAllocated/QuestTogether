@@ -228,23 +228,13 @@ end
 
 function Presenter:AppendPartyQuestObjectiveRows(rows, member, questId)
 	local detail, entry = member.objectiveDetails and member.objectiveDetails[questId], member.entries[questId]
-	-- Native and peer detail can still describe unfinished work after the
-	-- quest is ready. Show the confirmed quest status, not contradictory bars
-	-- or invented completion counts for individual objectives.
-	local conflictingObjectives = false
-	if entry and entry.isComplete == true and detail and detail.state == "ready" then
-		for _, objective in ipairs(detail.objectives or {}) do
-			if objective.finished ~= true
-				or (objective.current and objective.required and objective.current < objective.required) then
-				conflictingObjectives = true
-				break
-			end
-		end
-	end
+	-- Quest readiness takes priority over objective detail, whether those
+	-- counters are complete, contradictory, absent, or still loading.
+	-- Do not infer whole-quest readiness from a possibly partial stage list.
 	local notice
 	if detail and detail.notice and detail.notice ~= "Not in log" then
 		notice = detail.notice
-	elseif conflictingObjectives then
+	elseif entry and entry.isComplete == true then
 		notice = "Ready"
 	elseif member.state ~= "ready" and not (detail and detail.state == "ready") then
 		notice = member.state == "loading" and "Loading" or "Unknown"
@@ -282,8 +272,7 @@ function Presenter:AppendPartyQuestObjectiveRows(rows, member, questId)
 			or (entry and (entry.isComplete and "Ready" or "Have"))
 			or self:GetPartyQuestAbsenceState(member, questId),
 	}
-	if not conflictingObjectives
-		and (not notice or (detail and detail.notice == "Ready" and not detail.pendingMilestone and detail.objectives)) then
+	if not notice then
 		for _, objective in ipairs(detail.objectives) do
 			-- Each player's wording stays attached to their own data. Index
 			-- equality does not prove identical objectives across clients.

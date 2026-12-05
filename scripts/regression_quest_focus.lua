@@ -712,7 +712,7 @@ QT:RegisterTest(
 	end
 )
 
-QT:RegisterTest("ready quest snapshots suppress contradictory objective bars in POT and PQL", function()
+QT:RegisterTest("ready quest snapshots take priority over objective bars in POT and PQL", function()
 	local a = Fixture()
 	local objective = { text = "Cleanse the well", kind = "event", current = 0, required = 1, finished = false }
 	function a:BuildQuestCompareResponseEntries(id)
@@ -748,16 +748,17 @@ QT:RegisterTest("ready quest snapshots suppress contradictory objective bars in 
 	Equal(objective.current, 0)
 	Equal(objective.required, 1)
 	objective.current = 1
-	local rows = a:BuildQuestFocusRows(state)
-	Equal(#rows, 4) -- Consistent completed detail remains available.
-	Equal(rows[2].hint, "1/1")
-	Equal(rows[2].fraction, 1)
+	CheckReady() -- Consistent completed objectives also collapse to readiness.
+	for _, member in ipairs(state.members) do
+		member.objectiveDetails[42].notice = nil -- Local snapshots have no notice.
+	end
+	CheckReady()
 	for _, member in ipairs(state.members) do
 		member.entries[42].isComplete = false
 		member.objectiveDetails[42].notice = nil
 	end
 	objective.finished, objective.current = false, 0
-	rows = a:BuildQuestFocusRows(state)
+	local rows = a:BuildQuestFocusRows(state)
 	Equal(#rows, 4) -- Reverted readiness restores actual unfinished progress.
 	Equal(rows[2].hint, "0/1")
 	Equal(rows[2].fraction, 0)
@@ -780,7 +781,7 @@ QT:RegisterTest("POT status icons retain known readiness while details load and 
 	member.objectiveDetails[42].state = "loading"
 	a:QueueQuestFocusRefresh(); a:Drain()
 	local rows = a:BuildQuestFocusRows(state)
-	Equal(rows[2].status, "Loading")
+	Equal(rows[2].status, "Ready")
 	Equal(rows[2].questStatus, "Ready")
 	Equal(reused.statusIcon:GetAtlas(), "UI-QuestIcon-TurnIn-Normal")
 	Equal(reused.statusIcon:IsShown(), true)
@@ -1482,6 +1483,40 @@ QT:RegisterTest("quest focus native party changes refresh without incoming QT pa
 	Equal(rows[#rows].title, "Wolves 3/8")
 	a.ignored = "Friend"; a:UpdateQuestFocusWindow(); rows = a:BuildQuestFocusRows(a.questFocusState)
 	for _, row in ipairs(rows) do assert(row.title ~= "Wolves 3/8") end
+end)
+
+
+QT:RegisterTest("POT and PQL prioritize confirmed readiness without inferring it from finished objectives", function()
+	local a = Fixture()
+	a:UpdateQuestFocusWindow(); a:Drain()
+	local state = a.questFocusState
+	local objectives = {}
+	for i = 1, 3 do objectives[i] = { text = "Objective " .. i, kind = "monster", finished = true, current = 3, required = 3 } end
+	a.partyQuestCompareSession = {members = state.members, expandedQuestIds = {[42] = true}}
+	for _, member in ipairs(state.members) do
+		member.state = "ready"
+		member.entries[42] = {questId = 42, isComplete = true}
+		member.objectiveDetails[42] = {questId = 42, state = "ready", objectives = objectives}
+	end
+	for _, detailState in ipairs({"ready", "loading", "unknown", "absent"}) do
+		for _, member in ipairs(state.members) do
+			member.objectiveDetails[42] = detailState ~= "absent" and {questId = 42, state = detailState, objectives = objectives} or nil
+		end
+		local pot = a:BuildQuestFocusRows(state)
+		Equal(#pot, 2)
+		Equal(pot[1].title, "You are ready to turn in this quest.")
+		Equal(pot[2].title, "Friend is ready to turn in this quest.")
+		local pql = a:BuildPartyQuestCompareDisplayRows({{questId = 42, cells = {"Ready", "Ready"}}})
+		Equal(#pql, 3); Equal(pql[2].hint, "Ready"); Equal(pql[3].hint, "Ready")
+	end
+	for _, member in ipairs(state.members) do
+		member.entries[42].isComplete = false
+		member.objectiveDetails[42] = {questId = 42, state = "ready", objectives = objectives}
+	end
+	local pot = a:BuildQuestFocusRows(state)
+	Equal(#pot, 8); Equal(pot[1].questStatus, "Have"); Equal(pot[1].status, nil)
+	Equal(pot[2].fraction, 1)
+	Equal(#objectives, 3); Equal(objectives[1].current, 3)
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_quest_focus.lua")
