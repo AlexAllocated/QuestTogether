@@ -1,15 +1,14 @@
 {
-  "source_sha256": "a716742da4869936d901fb29e9539347ea2d910556266c44af9f9f71d6550a34",
+  "source_sha256": "beab562bf40b3ed333f0a9830ea96e5c301394d01aa072e9ce7ad721890c7673",
   "notes": {
-    "version": "10.5.2",
-    "welcome": "Des mises ? jour en arri?re-plan plus fluides en combat et en donjon.",
+    "version": "10.5.3",
+    "welcome": "Les qu?tes pr?tes ? ?tre rendues sont d?sormais pr?sent?es de fa?on coh?rente dans les vues de groupe.",
     "sections": [
       {
-        "title": "Am?liorations des performances",
+        "title": "Un statut de remise clair",
         "items": [
-          "QT r?partit d?sormais les t?ches de fond les plus lourdes sur plusieurs images pour limiter les d?passements du temps d?ex?cution des scripts. La synchronisation du groupe et les annonces restent actives en combat.",
-          "Les marqueurs de minicarte d?j? masqu?s ne sont plus nettoy?s ? chaque image. La file d?envoi n?est plus parcourue inutilement lorsque le quota d?envoi est ?puis?.",
-          "La reprise apr?s les ?crans de chargement est am?lior?e. Les diagnostics mesurent d?sormais les dur?es pour aider ? rep?rer les mises ? jour lentes ou interrompues."
+          "Le suivi des objectifs de groupe et les d?tails d?pli?s du journal de qu?tes de groupe affichent d?sormais le statut de remise lorsque la qu?te est confirm?e termin?e, ? la place des objectifs individuels.",
+          "Cela concerne vos qu?tes et celles des membres utilisant QT, m?me si les d?tails des objectifs sont encore en cours de chargement ou contredisent le statut de la qu?te. Les autres qu?tes conservent leur progression d?taill?e."
         ]
       }
     ]

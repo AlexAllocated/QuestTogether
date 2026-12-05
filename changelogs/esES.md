@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.3
+
+Ahora resulta m?s f?cil reconocer las misiones listas para entregar en las vistas del grupo.
+
+### Estado de entrega coherente
+
+- El seguimiento de objetivos del grupo y los detalles desplegados del registro de misiones del grupo muestran que una misi?n est? lista para entregar cuando se confirma que est? completada, en lugar de enumerar sus objetivos.
+- Se aplica tanto a tus misiones como a las de compa?eros con QT, incluso si los datos de los objetivos siguen carg?ndose o no coinciden con el estado de la misi?n. Las misiones cuya finalizaci?n no est? confirmada conservan el progreso de sus objetivos.
+
 ## 10.5.2
 
 Actualizaciones en segundo plano m?s fluidas durante los combates y las mazmorras.

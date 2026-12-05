@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.3
+
+Les qu?tes pr?tes ? ?tre rendues sont d?sormais pr?sent?es de fa?on coh?rente dans les vues de groupe.
+
+### Un statut de remise clair
+
+- Le suivi des objectifs de groupe et les d?tails d?pli?s du journal de qu?tes de groupe affichent d?sormais le statut de remise lorsque la qu?te est confirm?e termin?e, ? la place des objectifs individuels.
+- Cela concerne vos qu?tes et celles des membres utilisant QT, m?me si les d?tails des objectifs sont encore en cours de chargement ou contredisent le statut de la qu?te. Les autres qu?tes conservent leur progression d?taill?e.
+
 ## 10.5.2
 
 Des mises ? jour en arri?re-plan plus fluides en combat et en donjon.

@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.3
+
+Agora ficou mais f?cil identificar miss?es prontas para entrega nas visualiza??es do grupo.
+
+### Status de entrega consistente
+
+- O rastreador de objetivos do grupo e os detalhes expandidos do registro de miss?es do grupo agora mostram o status de pronta para entrega quando a conclus?o da miss?o ? confirmada, em vez de listar cada objetivo.
+- Isso vale para suas miss?es e para as de integrantes com QT, mesmo quando os detalhes dos objetivos ainda est?o carregando ou divergem do status da miss?o. Sem confirma??o de conclus?o, o progresso dos objetivos continua aparecendo.
+
 ## 10.5.2
 
 Atualiza??es em segundo plano mais leves durante combates e masmorras.

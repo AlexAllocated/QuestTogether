@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.3
+
+Las misiones listas para entregar ahora se distinguen mejor en las vistas del grupo.
+
+### Un estado de entrega claro
+
+- El rastreador de objetivos del grupo y los detalles expandidos del registro de misiones del grupo muestran el estado de entrega cuando se confirma que una misi?n est? completada, en vez de listar cada objetivo.
+- Funciona para tus misiones y las de compa?eros que usan QT, aunque los detalles de los objetivos sigan cargando o contradigan el estado de la misi?n. Si no se ha confirmado que est? lista, se sigue mostrando el progreso de los objetivos.
+
 ## 10.5.2
 
 Menos trabajo innecesario en segundo plano durante combates y calabozos.

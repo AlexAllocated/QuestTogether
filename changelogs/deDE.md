@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.3
+
+Abgabebereite Quests werden in den Gruppenansichten jetzt einheitlich angezeigt.
+
+### Abgabestatus auf einen Blick
+
+- Der Gruppen-Zieltracker und die aufgeklappte Gruppen-Quest?bersicht zeigen bei best?tigt abgeschlossenen Quests die Abgabebereitschaft an, statt einzelne Ziele aufzulisten.
+- Das gilt f?r eigene Quests und Gruppenmitglieder mit QT ? auch wenn Zieldaten noch geladen werden oder vom Queststatus abweichen. Ohne best?tigte Abgabebereitschaft bleibt der Zielfortschritt sichtbar.
+
 ## 10.5.2
 
 Weniger Hintergrundlast im Kampf und in Dungeons.

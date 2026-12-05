@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.3
+
+Le missioni pronte per la consegna ora sono riconoscibili in tutte le viste del gruppo.
+
+### Stato di consegna coerente
+
+- Il tracciatore degli obiettivi del gruppo e i dettagli espansi del registro missioni del gruppo mostrano lo stato di consegna, anzich? i singoli obiettivi, quando il completamento della missione ? confermato.
+- Vale per le tue missioni e per quelle dei compagni con QT, anche quando i dettagli degli obiettivi sono ancora in caricamento o non corrispondono allo stato della missione. Senza conferma del completamento, resta visibile il progresso degli obiettivi.
+
 ## 10.5.2
 
 Aggiornamenti in background pi? fluidi durante i combattimenti e nelle spedizioni.

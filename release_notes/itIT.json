@@ -1,15 +1,14 @@
 {
-  "source_sha256": "a716742da4869936d901fb29e9539347ea2d910556266c44af9f9f71d6550a34",
+  "source_sha256": "beab562bf40b3ed333f0a9830ea96e5c301394d01aa072e9ce7ad721890c7673",
   "notes": {
-    "version": "10.5.2",
-    "welcome": "Aggiornamenti in background pi? fluidi durante i combattimenti e nelle spedizioni.",
+    "version": "10.5.3",
+    "welcome": "Le missioni pronte per la consegna ora sono riconoscibili in tutte le viste del gruppo.",
     "sections": [
       {
-        "title": "Miglioramenti alle prestazioni",
+        "title": "Stato di consegna coerente",
         "items": [
-          "QT distribuisce ora le attivit? in background pi? impegnative su pi? fotogrammi, per ridurre il rischio di superare il tempo di esecuzione degli script. La sincronizzazione del gruppo e gli annunci restano attivi in combattimento.",
-          "Eliminata la pulizia ripetuta a ogni fotogramma dei segnalini gi? nascosti sulla minimappa. Vengono inoltre evitate scansioni inutili della coda quando non ? disponibile capacit? per inviare messaggi.",
-          "Migliorata la ripresa dopo le schermate di caricamento. La diagnostica include misurazioni dei tempi per individuare aggiornamenti lenti o interrotti."
+          "Il tracciatore degli obiettivi del gruppo e i dettagli espansi del registro missioni del gruppo mostrano lo stato di consegna, anzich? i singoli obiettivi, quando il completamento della missione ? confermato.",
+          "Vale per le tue missioni e per quelle dei compagni con QT, anche quando i dettagli degli obiettivi sono ancora in caricamento o non corrispondono allo stato della missione. Senza conferma del completamento, resta visibile il progresso degli obiettivi."
         ]
       }
     ]

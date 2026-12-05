@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.5.3
+
+Ready quests now look ready throughout your party views.
+
+### Clear turn-in status
+
+- The Party Objective Tracker and expanded Party Quest Log now show ?Ready to turn in? when the quest is confirmed complete, instead of listing its individual objectives.
+- This works for your own quests and QT party members, even if objective details are still loading or disagree with the quest status. Quests not confirmed ready keep their objective progress.
+
 ## 10.5.2
 
 Smoother background updates during combat and dungeon runs.
