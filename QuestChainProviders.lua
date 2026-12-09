@@ -250,7 +250,7 @@ function QT:RevalidateQuestChainProvider(owner, onChange)
 		if type(getProvider) == "function" then
 			-- Contract 4 is the data API we use, not the version that introduced this lookup.
 			local ok, library = pcall(getProvider, 4, "QuestTogether")
-			if not ok then self:Debugf("QUEST", "QuestieDB lookup failed: %s", Text(library) or "unknown error") end
+			if not ok then self:Debugf("quest_chain_provider", "questiedb_lookup_failed") end
 			if not ok or type(library) ~= "table" then
 				Fail(self, state, "provider_contract"); return self:GetQuestChainProviderCapability()
 			end
