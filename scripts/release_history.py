@@ -92,13 +92,18 @@ def outputs(root, current, generated, previous_version=None):
     legacy = read(root / LEGACY_FILE)
     if not isinstance(legacy, list):
         raise NotesError('legacy notes must be a list')
-    entries = {}
-    for entry in history + legacy:
+    entries, seen = {}, set()
+    for index, entry in enumerate(history + legacy):
         version = validate_entry(entry)
         if set(entry) != {'enUS', *LOCALES}:
             raise NotesError('release history requires all locales: ' + version)
-        if version in entries:
+        if version in seen:
             raise NotesError('duplicate release history: ' + version)
+        seen.add(version)
+        # A committed correction to the latest published release may already be
+        # archived. Its current page is rendered separately until the next bump.
+        if index < len(history) and version == current['version']:
+            continue
         if version_key(version) >= version_key(current['version']):
             raise NotesError('history must be older than current release: ' + version)
         entries[version] = entry

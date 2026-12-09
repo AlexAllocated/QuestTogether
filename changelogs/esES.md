@@ -4,21 +4,21 @@
 
 ## 10.6.0
 
-Consulta el progreso de tu grupo sin renunciar al rastreador de FlareUI. QT a?ade sus detalles al pasar el cursor y sus controles de seguimiento, adem?s de un icono de mapa m?s claro en el diario del grupo.
+Consulta el progreso de tu grupo sin renunciar al rastreador de FlareUI. QT añade sus detalles al pasar el cursor y sus controles de seguimiento, además de un icono de mapa más claro en el diario del grupo.
 
 ### El progreso del grupo en FlareUI
 
-- QT detecta FlareUI autom?ticamente cuando est? disponible su API p?blica del rastreador. Abre los ajustes con /qt y, en ?Seguimiento y objetivo del grupo?, selecciona ?Misi?n bajo el cursor? o ?Enfoque y cursor? en ?Visualizaci?n?.
-- Al pasar el cursor por el t?tulo o los objetivos de una misi?n, el panel de objetivos del grupo sustituye la descripci?n de FlareUI. Tambi?n funciona en filas parcialmente visibles y mantiene la posici?n junto al t?tulo, aunque los objetivos est?n sangrados.
-- La descripci?n de FlareUI ya no aparece un instante antes del panel. Los botones de objeto de misi?n y enfoque conservan su funcionamiento; los modos sin vista de QT al pasar el cursor mantienen la descripci?n original.
+- QT detecta FlareUI automáticamente cuando está disponible su API pública del rastreador. Abre los ajustes con /qt y, en «Seguimiento y objetivo del grupo», selecciona «Misión bajo el cursor» o «Enfoque y cursor» en «Visualización».
+- Al pasar el cursor por el título o los objetivos de una misión, el panel de objetivos del grupo sustituye la descripción de FlareUI. También funciona en filas parcialmente visibles y mantiene la posición junto al título, aunque los objetivos estén sangrados.
+- La descripción de FlareUI ya no aparece un instante antes del panel. Los botones de objeto de misión y enfoque conservan su funcionamiento; los modos sin vista de QT al pasar el cursor mantienen la descripción original.
 
-> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Consejo: Para probarlo a solas, desactiva ?Ocultar cuando no est?s en un grupo? en ?Seguimiento y objetivo del grupo?.
+> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Consejo: Para probarlo a solas, desactiva «Ocultar cuando no estés en un grupo» en «Seguimiento y objetivo del grupo».
 
-### Seguimiento y navegaci?n
+### Seguimiento y navegación
 
-- Los indicadores de enfoque y seguimiento del grupo aparecen junto a las misiones de FlareUI con los controles habituales de QT. En el modo de edici?n del HUD tambi?n puedes acoplar el panel de la misi?n enfocada al rastreador compatible activo.
-- El libro del diario de misiones del grupo se sustituye por un icono de mapa delineado. Sigue abriendo la misi?n en el diario y el mapa de Blizzard.
-- Otros autores de rastreadores disponen de una API p?blica de registro documentada. Cada rastreador necesita un adaptador: instalar uno distinto no basta para que sea compatible.
+- Los indicadores de enfoque y seguimiento del grupo aparecen junto a las misiones de FlareUI con los controles habituales de QT. En el modo de edición del HUD también puedes acoplar el panel de la misión enfocada al rastreador compatible activo.
+- El libro del diario de misiones del grupo se sustituye por un icono de mapa delineado. Sigue abriendo la misión en el diario y el mapa de Blizzard.
+- Otros autores de rastreadores disponen de una API pública de registro documentada. Cada rastreador necesita un adaptador: instalar uno distinto no basta para que sea compatible.
 
 ## 10.5.4
 

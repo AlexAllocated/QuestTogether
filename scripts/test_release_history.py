@@ -182,6 +182,29 @@ class HistoryTests(test_changelogs.ChangelogFixture, unittest.TestCase):
         with self.assertRaises(ValueError):
             check_manifest('Core.lua\nReleaseNotesHistory.lua\nReleaseNotes.lua\nLocalizedReleaseNotes.lua\n')
 
+    def test_latest_editorial_correction_survives_next_bump_without_duplicate_page(self):
+        from generate_localized_notes import revision_output
+        from localization import read
+        self.generate()
+        self.git('init', '-q'); self.git('add', '.'); self.git('commit', '-qm', 'Published'); self.git('tag', 'v1.0.0')
+        corrected = copy.deepcopy(self.notes)
+        corrected['welcome'] = 'Your party\u2019s quest progress.'
+        self.write_source(corrected)
+        entry = {'enUS': corrected, **{loc: read(self.root / 'release_notes' / (loc + '.json'))['notes'] for loc in LOCALES}}
+        (self.root / 'changelogs/history.json').write_text(dumps({'schema': 1, 'releases': [entry]}))
+        self.generate()
+        self.assertNotIn('Your party', (self.root / h.LUA_FILE).read_text())
+        self.git('add', '.'); self.git('commit', '-qm', 'Correct published text')
+        for path, text in revision_output(self.root, {'1.0.0': entry}, create=True).items():
+            path.write_text(text)
+        draft = copy.deepcopy(corrected); draft['welcome'] = 'The next patch.'
+        self.write_source(draft)
+        self.generate()  # Preparing new notes at the existing version is valid.
+        toc = self.root / 'QuestTogether.toc'; toc.write_text(toc.read_text().replace('1.0.0', '1.0.1'))
+        self.assertEqual(notes_main(['--root', str(self.root), '--write', '--set-version', '1.0.1']), 0)
+        self.assertEqual(read(self.root / 'changelogs/history.json')['releases'][0], entry)
+        self.assertIn('Your party\u2019s quest progress.', (self.root / h.LUA_FILE).read_text())
+
     def test_version_bump_records_date_once_and_archives_baseline(self):
         self.notes['sections'][0]['tip']={'label':'Tip:','text':'Try /qt compare for party quests.'}
         self.write_source(self.notes)

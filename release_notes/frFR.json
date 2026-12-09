@@ -1,27 +1,27 @@
 {
-  "source_sha256": "d470ec8eb7feac036c1ce6ee70c808b8054368a00b864c4c5b04889bcd6e771b",
+  "source_sha256": "739166398ce286e6d425c220fdafe1d38618da429000a1eb23203a52d5cfe651",
   "notes": {
     "version": "10.6.0",
-    "welcome": "Gardez le suivi de qu?tes de FlareUI tout en profitant des d?tails du groupe au survol et des commandes de suivi de QT. Une nouvelle ic?ne de carte rend aussi le raccourci du journal de groupe plus clair.",
+    "welcome": "Gardez le suivi de quêtes de FlareUI tout en profitant des détails du groupe au survol et des commandes de suivi de QT. Une nouvelle icône de carte rend aussi le raccourci du journal de groupe plus clair.",
     "sections": [
       {
-        "title": "Les d?tails du groupe dans FlareUI",
+        "title": "Les détails du groupe dans FlareUI",
         "items": [
-          "QT reconna?t automatiquement FlareUI si son API publique de suivi des qu?tes est disponible. Ouvrez les r?glages avec /qt, puis choisissez ? Qu?te survol?e ? ou ? Ciblage et survol ? dans ? Suivi et objectif du groupe ?, sous ? Affichage ?.",
-          "Survolez le titre ou les objectifs d?une qu?te : le panneau des objectifs du groupe remplace l?infobulle de FlareUI, y compris sur les lignes partiellement visibles. Il reste align? sur le titre lorsque vous passez sur un objectif en retrait.",
-          "L?infobulle de FlareUI ne clignote plus bri?vement avant le panneau de QT. Les boutons d?objet de qu?te et de ciblage gardent leur fonctionnement. Sans affichage QT au survol, l?infobulle d?origine reste disponible."
+          "QT reconnaît automatiquement FlareUI si son API publique de suivi des quêtes est disponible. Ouvrez les réglages avec /qt, puis choisissez « Quête survolée » ou « Ciblage et survol » dans « Suivi et objectif du groupe », sous « Affichage ».",
+          "Survolez le titre ou les objectifs d’une quête : le panneau des objectifs du groupe remplace l’infobulle de FlareUI, y compris sur les lignes partiellement visibles. Il reste aligné sur le titre lorsque vous passez sur un objectif en retrait.",
+          "L’infobulle de FlareUI ne clignote plus brièvement avant le panneau de QT. Les boutons d’objet de quête et de ciblage gardent leur fonctionnement. Sans affichage QT au survol, l’infobulle d’origine reste disponible."
         ],
         "tip": {
           "label": "Astuce :",
-          "text": "Pour tester en solo, d?sactivez ? Masquer hors groupe ? dans ? Suivi et objectif du groupe ?."
+          "text": "Pour tester en solo, désactivez « Masquer hors groupe » dans « Suivi et objectif du groupe »."
         }
       },
       {
         "title": "Suivi et navigation",
         "items": [
-          "Les indicateurs de qu?te cibl?e et de suivi des membres du groupe apparaissent ? c?t? des qu?tes de FlareUI et utilisent les commandes QT habituelles. Le mode de modification du HUD permet aussi d?ancrer le panneau de la qu?te cibl?e au suivi compatible actif.",
-          "Dans le journal de qu?tes du groupe, une carte dessin?e au trait remplace le livre. Ce raccourci ouvre toujours la qu?te dans le journal et sur la carte de Blizzard.",
-          "Une API publique de d?claration des trackers est document?e pour les autres auteurs d?addons. Un adaptateur reste n?cessaire pour chaque tracker : leur simple installation ne suffit pas."
+          "Les indicateurs de quête ciblée et de suivi des membres du groupe apparaissent à côté des quêtes de FlareUI et utilisent les commandes QT habituelles. Le mode de modification du HUD permet aussi d’ancrer le panneau de la quête ciblée au suivi compatible actif.",
+          "Dans le journal de quêtes du groupe, une carte dessinée au trait remplace le livre. Ce raccourci ouvre toujours la quête dans le journal et sur la carte de Blizzard.",
+          "Une API publique de déclaration des trackers est documentée pour les autres auteurs d’addons. Un adaptateur reste nécessaire pour chaque tracker : leur simple installation ne suffit pas."
         ]
       }
     ]

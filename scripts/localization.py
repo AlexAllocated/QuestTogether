@@ -157,12 +157,13 @@ def validate_release_locale(source, target, label):
         raise ValueError(label+' commands/links mismatch')
 
 def release_note_outputs(root,notes,previous_version=None):
-    from check_release_notes import parse_notes
+    from check_release_notes import parse_notes, check_note_encoding
     root=Path(root); outputs={}; tables={}; expected=digest(notes)
     for locale in LOCALES:
         path=root/'release_notes'/f'{locale}.json'; wrapper=read(path)
         if not isinstance(wrapper,dict) or set(wrapper)!={'source_sha256','notes'} or wrapper['source_sha256']!=expected:raise ValueError(locale+' release translation is stale')
         translated=parse_notes(json.dumps(wrapper['notes'],ensure_ascii=False))
+        check_note_encoding(translated, locale + ' release notes')
         if translated['version']!=(previous_version or notes['version']):raise ValueError(locale+' translated version mismatch')
         validate_release_locale({**notes,'version':translated['version']},translated,locale+' localized notes')
         translated['version']=notes['version'];tables[locale]=translated

@@ -4,21 +4,21 @@
 
 ## 10.6.0
 
-QuestTogether erg?nzt die Questverfolgung von FlareUI um den Gruppenfortschritt beim ?berfahren mit der Maus und die bekannten Fokusfunktionen. Im Gruppenquestlog weist ein neues Kartensymbol den Weg zur Quest.
+QuestTogether ergänzt die Questverfolgung von FlareUI um den Gruppenfortschritt beim Überfahren mit der Maus und die bekannten Fokusfunktionen. Im Gruppenquestlog weist ein neues Kartensymbol den Weg zur Quest.
 
 ### Gruppenfortschritt direkt in FlareUI
 
-- Ist FlareUI mit seiner ?ffentlichen Questtracker-API verf?gbar, erkennt QT es automatisch. ?ffne mit /qt die Einstellungen und w?hle unter ?Gruppenverfolgung & Fokus? bei ?Anzeige? entweder ?Quest unter dem Mauszeiger? oder ?Fokus und Mauszeiger?.
-- ?ber Questtiteln und Zielen erscheint nun die Gruppen?bersicht von QT anstelle des FlareUI-Questtooltips. Das funktioniert auch bei teilweise sichtbaren Zeilen. Die ?bersicht bleibt am Titel ausgerichtet und r?ckt bei einger?ckten Zielen nicht seitlich ein.
-- Der Wechsel erfolgt ohne kurzes Aufblitzen des FlareUI-Tooltips. Questgegenstands- und Fokusbuttons behalten ihre Funktion. In Anzeigemodi ohne QT-Mauszeigeransicht bleibt der urspr?ngliche Tooltip erhalten.
+- Ist FlareUI mit seiner öffentlichen Questtracker-API verfügbar, erkennt QT es automatisch. Öffne mit /qt die Einstellungen und wähle unter „Gruppenverfolgung & Fokus“ bei „Anzeige“ entweder „Quest unter dem Mauszeiger“ oder „Fokus und Mauszeiger“.
+- Über Questtiteln und Zielen erscheint nun die Gruppenübersicht von QT anstelle des FlareUI-Questtooltips. Das funktioniert auch bei teilweise sichtbaren Zeilen. Die Übersicht bleibt am Titel ausgerichtet und rückt bei eingerückten Zielen nicht seitlich ein.
+- Der Wechsel erfolgt ohne kurzes Aufblitzen des FlareUI-Tooltips. Questgegenstands- und Fokusbuttons behalten ihre Funktion. In Anzeigemodi ohne QT-Mauszeigeransicht bleibt der ursprüngliche Tooltip erhalten.
 
-> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Tipp: Zum Ausprobieren ohne Gruppe deaktiviere ?Au?erhalb einer Gruppe ausblenden? unter ?Gruppenverfolgung & Fokus?.
+> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Tipp: Zum Ausprobieren ohne Gruppe deaktiviere „Außerhalb einer Gruppe ausblenden“ unter „Gruppenverfolgung & Fokus“.
 
 ### Fokus und Navigation
 
-- Neben FlareUI-Quests erscheinen die Fokus- und Folgemarkierungen der Gruppe mit den bisherigen QT-Folgefunktionen. Im HUD-Bearbeitungsmodus l?sst sich die ?bersicht zur fokussierten Quest am aktiven unterst?tzten Tracker einrasten.
-- Ein umrandetes Kartensymbol ersetzt das Buch im Gruppenquestlog. Dar?ber ?ffnest du weiterhin die Quest im Blizzard-Questlog und auf der Karte.
-- F?r andere Tracker ist eine ?ffentliche Registrierungs-API dokumentiert. Deren Autoren k?nnen damit einen Adapter erstellen; andere Tracker werden nicht allein durch ihre Installation unterst?tzt.
+- Neben FlareUI-Quests erscheinen die Fokus- und Folgemarkierungen der Gruppe mit den bisherigen QT-Folgefunktionen. Im HUD-Bearbeitungsmodus lässt sich die Übersicht zur fokussierten Quest am aktiven unterstützten Tracker einrasten.
+- Ein umrandetes Kartensymbol ersetzt das Buch im Gruppenquestlog. Darüber öffnest du weiterhin die Quest im Blizzard-Questlog und auf der Karte.
+- Für andere Tracker ist eine öffentliche Registrierungs-API dokumentiert. Deren Autoren können damit einen Adapter erstellen; andere Tracker werden nicht allein durch ihre Installation unterstützt.
 
 ## 10.5.4
 

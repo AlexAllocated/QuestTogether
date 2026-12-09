@@ -4,21 +4,21 @@
 
 ## 10.6.0
 
-Consulta i progressi del gruppo direttamente dal tracciatore di FlareUI, con i dettagli al passaggio del cursore e i controlli di selezione di QT. Nel diario del gruppo arriva anche un?icona della mappa pi? riconoscibile.
+Consulta i progressi del gruppo direttamente dal tracciatore di FlareUI, con i dettagli al passaggio del cursore e i controlli di selezione di QT. Nel diario del gruppo arriva anche un’icona della mappa più riconoscibile.
 
 ### I progressi del gruppo in FlareUI
 
-- QT rileva automaticamente FlareUI quando ? disponibile la sua API pubblica per il tracciatore. Apri le impostazioni con /qt: in ?Tracciatore e obiettivo del gruppo?, imposta ?Visualizzazione? su ?Missione sotto il cursore? o ?Selezione e cursore?.
+- QT rileva automaticamente FlareUI quando è disponibile la sua API pubblica per il tracciatore. Apri le impostazioni con /qt: in “Tracciatore e obiettivo del gruppo”, imposta “Visualizzazione” su “Missione sotto il cursore” o “Selezione e cursore”.
 - Passando sul titolo o sugli obiettivi, il pannello degli obiettivi del gruppo prende il posto del tooltip di FlareUI. Funziona anche sulle righe parzialmente visibili e resta allineato al titolo quando il cursore raggiunge gli obiettivi rientrati.
-- Il tooltip di FlareUI non compare pi? per un istante prima del pannello. I pulsanti degli oggetti di missione e di selezione mantengono il proprio comportamento. Le modalit? senza pannello QT al passaggio del cursore conservano il tooltip originale.
+- Il tooltip di FlareUI non compare più per un istante prima del pannello. I pulsanti degli oggetti di missione e di selezione mantengono il proprio comportamento. Le modalità senza pannello QT al passaggio del cursore conservano il tooltip originale.
 
-> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Consiglio: Per provarlo senza gruppo, disattiva ?Nascondi quando non sei in gruppo? in ?Tracciatore e obiettivo del gruppo?.
+> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Consiglio: Per provarlo senza gruppo, disattiva “Nascondi quando non sei in gruppo” in “Tracciatore e obiettivo del gruppo”.
 
 ### Selezione e navigazione
 
-- Gli indicatori della missione selezionata e di chi la segue compaiono accanto alle missioni di FlareUI, con i consueti controlli QT. Modificando l?HUD puoi anche agganciare il pannello della missione selezionata al tracciatore compatibile attivo.
-- Nel diario delle missioni del gruppo, il libro ? sostituito da una mappa stilizzata con contorno. Il pulsante continua ad aprire la missione nel diario e sulla mappa di Blizzard.
-- Gli autori di altri tracciatori possono usare l?API pubblica di registrazione documentata. Serve comunque un adattatore per ciascun tracciatore: installarlo non lo rende automaticamente compatibile.
+- Gli indicatori della missione selezionata e di chi la segue compaiono accanto alle missioni di FlareUI, con i consueti controlli QT. Modificando l’HUD puoi anche agganciare il pannello della missione selezionata al tracciatore compatibile attivo.
+- Nel diario delle missioni del gruppo, il libro è sostituito da una mappa stilizzata con contorno. Il pulsante continua ad aprire la missione nel diario e sulla mappa di Blizzard.
+- Gli autori di altri tracciatori possono usare l’API pubblica di registrazione documentata. Serve comunque un adattatore per ciascun tracciatore: installarlo non lo rende automaticamente compatibile.
 
 ## 10.5.4
 

@@ -3,6 +3,294 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.6.0",
+        "welcome": "Bring your party’s quest progress into FlareUI, with QT hover details and focus controls alongside its quest tracker. The Party Quest Log also gets a clearer map shortcut.",
+        "sections": [
+          {
+            "title": "Party progress in FlareUI",
+            "items": [
+              "QT automatically detects FlareUI when its public quest-tracker API is available. In /qt settings, open “Party Tracker & Focus” and set “Display” to “Hovered Quest” or “Focus and Hover”.",
+              "Hover a quest title or its objectives to see the Party Objective Tracker instead of FlareUI’s quest tooltip. Partially visible rows work too, and the panel stays aligned with the title as you move over indented objectives.",
+              "The handoff avoids a brief flash of FlareUI’s tooltip. Quest-item and focus buttons keep their own behavior; display modes without QT hover retain the original tooltip."
+            ],
+            "tip": {
+              "label": "Tip:",
+              "text": "Trying it on your own? Turn off “Hide when not in a party” under “Party Tracker & Focus” to see the panel while solo."
+            }
+          },
+          {
+            "title": "Focus controls and clearer navigation",
+            "items": [
+              "Party focus rings and follower markers appear beside FlareUI quests and use QT’s existing follow controls. In HUD edit mode, the focused quest panel can also snap to the active supported tracker.",
+              "The Party Quest Log’s book shortcut is now an outlined map icon. It still opens the quest in Blizzard’s quest log and map.",
+              "Other tracker authors can integrate through the documented public registration API. Each tracker still needs an adapter; installing an arbitrary tracker does not automatically add support."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.6.0",
+        "welcome": "QuestTogether ergänzt die Questverfolgung von FlareUI um den Gruppenfortschritt beim Überfahren mit der Maus und die bekannten Fokusfunktionen. Im Gruppenquestlog weist ein neues Kartensymbol den Weg zur Quest.",
+        "sections": [
+          {
+            "title": "Gruppenfortschritt direkt in FlareUI",
+            "items": [
+              "Ist FlareUI mit seiner öffentlichen Questtracker-API verfügbar, erkennt QT es automatisch. Öffne mit /qt die Einstellungen und wähle unter „Gruppenverfolgung & Fokus“ bei „Anzeige“ entweder „Quest unter dem Mauszeiger“ oder „Fokus und Mauszeiger“.",
+              "Über Questtiteln und Zielen erscheint nun die Gruppenübersicht von QT anstelle des FlareUI-Questtooltips. Das funktioniert auch bei teilweise sichtbaren Zeilen. Die Übersicht bleibt am Titel ausgerichtet und rückt bei eingerückten Zielen nicht seitlich ein.",
+              "Der Wechsel erfolgt ohne kurzes Aufblitzen des FlareUI-Tooltips. Questgegenstands- und Fokusbuttons behalten ihre Funktion. In Anzeigemodi ohne QT-Mauszeigeransicht bleibt der ursprüngliche Tooltip erhalten."
+            ],
+            "tip": {
+              "label": "Tipp:",
+              "text": "Zum Ausprobieren ohne Gruppe deaktiviere „Außerhalb einer Gruppe ausblenden“ unter „Gruppenverfolgung & Fokus“."
+            }
+          },
+          {
+            "title": "Fokus und Navigation",
+            "items": [
+              "Neben FlareUI-Quests erscheinen die Fokus- und Folgemarkierungen der Gruppe mit den bisherigen QT-Folgefunktionen. Im HUD-Bearbeitungsmodus lässt sich die Übersicht zur fokussierten Quest am aktiven unterstützten Tracker einrasten.",
+              "Ein umrandetes Kartensymbol ersetzt das Buch im Gruppenquestlog. Darüber öffnest du weiterhin die Quest im Blizzard-Questlog und auf der Karte.",
+              "Für andere Tracker ist eine öffentliche Registrierungs-API dokumentiert. Deren Autoren können damit einen Adapter erstellen; andere Tracker werden nicht allein durch ihre Installation unterstützt."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.6.0",
+        "welcome": "Gardez le suivi de quêtes de FlareUI tout en profitant des détails du groupe au survol et des commandes de suivi de QT. Une nouvelle icône de carte rend aussi le raccourci du journal de groupe plus clair.",
+        "sections": [
+          {
+            "title": "Les détails du groupe dans FlareUI",
+            "items": [
+              "QT reconnaît automatiquement FlareUI si son API publique de suivi des quêtes est disponible. Ouvrez les réglages avec /qt, puis choisissez « Quête survolée » ou « Ciblage et survol » dans « Suivi et objectif du groupe », sous « Affichage ».",
+              "Survolez le titre ou les objectifs d’une quête : le panneau des objectifs du groupe remplace l’infobulle de FlareUI, y compris sur les lignes partiellement visibles. Il reste aligné sur le titre lorsque vous passez sur un objectif en retrait.",
+              "L’infobulle de FlareUI ne clignote plus brièvement avant le panneau de QT. Les boutons d’objet de quête et de ciblage gardent leur fonctionnement. Sans affichage QT au survol, l’infobulle d’origine reste disponible."
+            ],
+            "tip": {
+              "label": "Astuce :",
+              "text": "Pour tester en solo, désactivez « Masquer hors groupe » dans « Suivi et objectif du groupe »."
+            }
+          },
+          {
+            "title": "Suivi et navigation",
+            "items": [
+              "Les indicateurs de quête ciblée et de suivi des membres du groupe apparaissent à côté des quêtes de FlareUI et utilisent les commandes QT habituelles. Le mode de modification du HUD permet aussi d’ancrer le panneau de la quête ciblée au suivi compatible actif.",
+              "Dans le journal de quêtes du groupe, une carte dessinée au trait remplace le livre. Ce raccourci ouvre toujours la quête dans le journal et sur la carte de Blizzard.",
+              "Une API publique de déclaration des trackers est documentée pour les autres auteurs d’addons. Un adaptateur reste nécessaire pour chaque tracker : leur simple installation ne suffit pas."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.6.0",
+        "welcome": "Consulta el progreso de tu grupo sin renunciar al rastreador de FlareUI. QT añade sus detalles al pasar el cursor y sus controles de seguimiento, además de un icono de mapa más claro en el diario del grupo.",
+        "sections": [
+          {
+            "title": "El progreso del grupo en FlareUI",
+            "items": [
+              "QT detecta FlareUI automáticamente cuando está disponible su API pública del rastreador. Abre los ajustes con /qt y, en «Seguimiento y objetivo del grupo», selecciona «Misión bajo el cursor» o «Enfoque y cursor» en «Visualización».",
+              "Al pasar el cursor por el título o los objetivos de una misión, el panel de objetivos del grupo sustituye la descripción de FlareUI. También funciona en filas parcialmente visibles y mantiene la posición junto al título, aunque los objetivos estén sangrados.",
+              "La descripción de FlareUI ya no aparece un instante antes del panel. Los botones de objeto de misión y enfoque conservan su funcionamiento; los modos sin vista de QT al pasar el cursor mantienen la descripción original."
+            ],
+            "tip": {
+              "label": "Consejo:",
+              "text": "Para probarlo a solas, desactiva «Ocultar cuando no estés en un grupo» en «Seguimiento y objetivo del grupo»."
+            }
+          },
+          {
+            "title": "Seguimiento y navegación",
+            "items": [
+              "Los indicadores de enfoque y seguimiento del grupo aparecen junto a las misiones de FlareUI con los controles habituales de QT. En el modo de edición del HUD también puedes acoplar el panel de la misión enfocada al rastreador compatible activo.",
+              "El libro del diario de misiones del grupo se sustituye por un icono de mapa delineado. Sigue abriendo la misión en el diario y el mapa de Blizzard.",
+              "Otros autores de rastreadores disponen de una API pública de registro documentada. Cada rastreador necesita un adaptador: instalar uno distinto no basta para que sea compatible."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.6.0",
+        "welcome": "Ahora puedes ver el progreso de tu grupo desde el rastreador de FlareUI, con los detalles al pasar el cursor y las funciones de seguimiento de QT. El diario del grupo también estrena un acceso con icono de mapa.",
+        "sections": [
+          {
+            "title": "Consulta a tu grupo desde FlareUI",
+            "items": [
+              "Si FlareUI ofrece su API pública del rastreador de misiones, QT lo reconoce sin configuración adicional. En los ajustes de /qt, entra a «Seguimiento y objetivo del grupo» y elige «Misión bajo el cursor» o «Enfoque y cursor» en «Visualización».",
+              "Pasa el cursor por un título o sus objetivos para mostrar el panel de objetivos del grupo en lugar de la descripción de FlareUI. Incluso las filas que solo se ven en parte funcionan. El panel se alinea con el título y no se desplaza hacia adentro al recorrer los objetivos.",
+              "El cambio evita que la descripción de FlareUI aparezca brevemente antes del panel. Los botones de objetos de misión y enfoque siguen funcionando como antes. En los modos sin vista de QT al pasar el cursor se conserva la descripción original."
+            ],
+            "tip": {
+              "label": "Consejo:",
+              "text": "Si quieres probarlo sin grupo, desmarca «Ocultar cuando no estés en un grupo» dentro de «Seguimiento y objetivo del grupo»."
+            }
+          },
+          {
+            "title": "Foco del grupo y acceso al mapa",
+            "items": [
+              "Las marcas de enfoque y seguimiento aparecen junto a las misiones de FlareUI y usan los controles existentes de QT. Desde la edición del HUD puedes ajustar el panel de la misión enfocada al rastreador compatible que esté activo.",
+              "El acceso del diario de misiones del grupo ahora muestra el contorno de un mapa en vez de un libro. Su función sigue siendo abrir esa misión en el diario y el mapa de Blizzard.",
+              "La API pública de registro cuenta con documentación para que otros autores conecten sus rastreadores. Hace falta un adaptador para cada uno; no se vuelven compatibles solo por instalarlos."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.6.0",
+        "welcome": "Use o rastreador do FlareUI com os detalhes de progresso do grupo e os controles de foco do QT. O diário de missões do grupo também ganhou um atalho com ícone de mapa mais fácil de reconhecer.",
+        "sections": [
+          {
+            "title": "Seu grupo no rastreador do FlareUI",
+            "items": [
+              "O QT reconhece o FlareUI automaticamente quando a API pública do rastreador está disponível. Abra as configurações com /qt e, em “Rastreador e foco do grupo”, escolha “Missão sob o cursor” ou “Foco e cursor” na opção “Exibição”.",
+              "Passe o cursor sobre o título ou os objetivos para ver o painel de objetivos do grupo no lugar da dica do FlareUI. Linhas parcialmente visíveis também funcionam. O painel fica alinhado ao título, sem se deslocar ao passar sobre objetivos recuados.",
+              "A dica do FlareUI não pisca mais antes de ser substituída. Os botões de item de missão e foco mantêm seu comportamento; nos modos sem exibição do QT ao passar o cursor, a dica original continua disponível."
+            ],
+            "tip": {
+              "label": "Dica:",
+              "text": "Para experimentar jogando sozinho, desative “Ocultar fora de um grupo” em “Rastreador e foco do grupo”."
+            }
+          },
+          {
+            "title": "Foco e navegação",
+            "items": [
+              "As marcações de foco e de acompanhamento do grupo aparecem ao lado das missões do FlareUI e usam os controles existentes do QT. Na edição do HUD, o painel da missão em foco também pode se encaixar no rastreador compatível ativo.",
+              "O livro no diário de missões do grupo deu lugar a um ícone de mapa contornado. O atalho continua abrindo a missão no diário e no mapa da Blizzard.",
+              "Outros autores podem usar a API pública de registro de rastreadores, agora documentada. Cada rastreador ainda precisa de um adaptador; a instalação de outro addon não garante compatibilidade."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.6.0",
+        "welcome": "QuestTogether теперь показывает прогресс группы при наведении на задания в FlareUI и добавляет привычные элементы управления фокусом. В журнале заданий группы появился более понятный значок карты.",
+        "sections": [
+          {
+            "title": "Прогресс группы в FlareUI",
+            "items": [
+              "QT автоматически распознаёт FlareUI, если доступен его публичный API отслеживания заданий. Откройте настройки командой /qt и в разделе «Отслеживание и фокус группы» задайте для «Отображение» режим «Задание под курсором» или «Выбор и наведение».",
+              "Наведите курсор на название или цели задания: вместо подсказки FlareUI появится панель целей группы. Поддерживаются и частично видимые строки. При переходе на цели с отступом панель остаётся привязана к названию и не сдвигается в сторону.",
+              "Подсказка FlareUI больше не мелькает перед появлением панели QT. Кнопки предметов заданий и выбора фокуса работают как прежде. В режимах без показа QT при наведении сохраняется исходная подсказка."
+            ],
+            "tip": {
+              "label": "Совет:",
+              "text": "Проверяете без группы? Отключите «Скрывать вне группы» в разделе «Отслеживание и фокус группы»."
+            }
+          },
+          {
+            "title": "Фокус группы и навигация",
+            "items": [
+              "Рядом с заданиями FlareUI отображаются отметки фокуса и следования участников группы. Они используют существующие команды QT. В режиме редактирования HUD панель выбранного задания можно прикрепить к активному поддерживаемому трекеру.",
+              "В журнале заданий группы значок книги заменён контурным значком карты. Он по-прежнему открывает задание в журнале и на карте Blizzard.",
+              "Для авторов других трекеров описан публичный API регистрации. Для каждого трекера нужен адаптер: одна лишь установка другого аддона не добавляет поддержку."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.6.0",
+        "welcome": "Consulta i progressi del gruppo direttamente dal tracciatore di FlareUI, con i dettagli al passaggio del cursore e i controlli di selezione di QT. Nel diario del gruppo arriva anche un’icona della mappa più riconoscibile.",
+        "sections": [
+          {
+            "title": "I progressi del gruppo in FlareUI",
+            "items": [
+              "QT rileva automaticamente FlareUI quando è disponibile la sua API pubblica per il tracciatore. Apri le impostazioni con /qt: in “Tracciatore e obiettivo del gruppo”, imposta “Visualizzazione” su “Missione sotto il cursore” o “Selezione e cursore”.",
+              "Passando sul titolo o sugli obiettivi, il pannello degli obiettivi del gruppo prende il posto del tooltip di FlareUI. Funziona anche sulle righe parzialmente visibili e resta allineato al titolo quando il cursore raggiunge gli obiettivi rientrati.",
+              "Il tooltip di FlareUI non compare più per un istante prima del pannello. I pulsanti degli oggetti di missione e di selezione mantengono il proprio comportamento. Le modalità senza pannello QT al passaggio del cursore conservano il tooltip originale."
+            ],
+            "tip": {
+              "label": "Consiglio:",
+              "text": "Per provarlo senza gruppo, disattiva “Nascondi quando non sei in gruppo” in “Tracciatore e obiettivo del gruppo”."
+            }
+          },
+          {
+            "title": "Selezione e navigazione",
+            "items": [
+              "Gli indicatori della missione selezionata e di chi la segue compaiono accanto alle missioni di FlareUI, con i consueti controlli QT. Modificando l’HUD puoi anche agganciare il pannello della missione selezionata al tracciatore compatibile attivo.",
+              "Nel diario delle missioni del gruppo, il libro è sostituito da una mappa stilizzata con contorno. Il pulsante continua ad aprire la missione nel diario e sulla mappa di Blizzard.",
+              "Gli autori di altri tracciatori possono usare l’API pubblica di registrazione documentata. Serve comunque un adattatore per ciascun tracciatore: installarlo non lo rende automaticamente compatibile."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.6.0",
+        "welcome": "이제 FlareUI 퀘스트 추적기에서도 QT의 파티 진행 정보와 집중 퀘스트 기능을 사용할 수 있습니다. 파티 퀘스트 목록의 지도 바로가기 아이콘도 더 알아보기 쉽게 바뀌었습니다.",
+        "sections": [
+          {
+            "title": "FlareUI에서 파티 진행 상황 확인",
+            "items": [
+              "FlareUI의 공개 퀘스트 추적기 API를 사용할 수 있으면 QT가 자동으로 연동합니다. /qt 설정의 “파티 추적기 및 집중 퀘스트”에서 “표시”를 “마우스를 올린 퀘스트” 또는 “집중 및 마우스 오버”로 선택하세요.",
+              "퀘스트 제목이나 목표에 마우스를 올리면 FlareUI 툴팁 대신 파티 목표 창이 나타납니다. 일부만 보이는 행에서도 작동하며, 들여쓴 목표로 마우스를 옮겨도 창은 제목을 기준으로 정렬되어 옆으로 밀리지 않습니다.",
+              "QT 창이 뜨기 전에 FlareUI 툴팁이 잠깐 깜빡이던 현상을 방지했습니다. 퀘스트 아이템 및 집중 버튼의 동작은 유지됩니다. 마우스 오버 표시를 사용하지 않는 모드에서는 기존 툴팁이 표시됩니다."
+            ],
+            "tip": {
+              "label": "팁:",
+              "text": "혼자서 확인하려면 “파티 추적기 및 집중 퀘스트”의 “파티가 아닐 때 숨기기”를 해제하세요."
+            }
+          },
+          {
+            "title": "집중 퀘스트와 지도 바로가기",
+            "items": [
+              "FlareUI 퀘스트 옆에 파티의 집중 퀘스트 및 따라가기 표시가 나타나며 기존 QT 따라가기 기능을 사용합니다. HUD 편집 모드에서는 집중 퀘스트 창을 현재 사용 중인 지원 추적기에 맞춰 배치할 수도 있습니다.",
+              "파티 퀘스트 목록의 책 아이콘을 윤곽선 지도 아이콘으로 바꿨습니다. 누르면 이전처럼 블리자드 퀘스트 목록과 지도에서 해당 퀘스트를 엽니다.",
+              "다른 추적기 제작자를 위한 공개 등록 API 문서를 추가했습니다. 추적기마다 어댑터를 구현해야 하며, 다른 애드온을 설치하는 것만으로 연동되지는 않습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.6.0",
+        "welcome": "现在可以在 FlareUI 任务追踪器中查看 QT 的队伍进度，并使用焦点与跟随功能。队伍任务日志也换上了更直观的地图快捷图标。",
+        "sections": [
+          {
+            "title": "在 FlareUI 中查看队伍进度",
+            "items": [
+              "只要 FlareUI 提供可用的公开任务追踪 API，QT 就会自动识别。通过 /qt 打开设置，在“队伍追踪与焦点”的“显示”中选择“悬停任务”或“聚焦和悬停”。",
+              "将鼠标移到任务标题或目标上，队伍目标面板就会替代 FlareUI 的任务提示。只露出一部分的行也能触发。面板始终以任务标题为锚点，移到缩进的目标文字上时不会跟着向内偏移。",
+              "交接时不再先闪一下 FlareUI 提示。任务物品按钮和焦点按钮仍保留原有行为；未启用 QT 悬停显示的模式会保留原来的提示。"
+            ],
+            "tip": {
+              "label": "提示：",
+              "text": "想单人测试？请在“队伍追踪与焦点”中关闭“不在队伍中时隐藏”。"
+            }
+          },
+          {
+            "title": "焦点标记与地图快捷入口",
+            "items": [
+              "FlareUI 任务旁会显示队伍焦点圆环及跟随标记，并使用 QT 现有的跟随操作。在 HUD 编辑模式中，还可将焦点任务面板吸附到当前启用且受支持的追踪器旁。",
+              "队伍任务日志中的书本快捷图标改成了轮廓式地图图标。点击后仍会在暴雪任务日志和地图中打开该任务。",
+              "我们为其他追踪器作者提供了公开注册 API 文档。每种追踪器仍需适配代码，并不是安装任意追踪插件就能自动获得支持。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.6.0",
+        "welcome": "使用 FlareUI 追蹤任務時，現在也能直接查看 QT 的隊伍進度，並使用焦點及跟隨功能。隊伍任務日誌的捷徑則換成了更容易辨識的地圖圖示。",
+        "sections": [
+          {
+            "title": "讓 FlareUI 顯示隊伍進度",
+            "items": [
+              "當 FlareUI 的公開任務追蹤 API 可用時，QT 會自動偵測並整合。輸入 /qt 開啟設定，在「隊伍追蹤與焦點」的「顯示」中選擇「懸停任務」或「聚焦與懸停」。",
+              "將滑鼠移到任務標題或目標文字上，就會以隊伍目標面板取代 FlareUI 的任務提示。僅部分露出的列也能使用。即使移到內縮的目標文字，面板仍以標題為定位基準，不會跟著向內移動。",
+              "切換時不再短暫閃出 FlareUI 提示。任務物品及焦點按鈕維持原有功能；不使用 QT 滑鼠懸停顯示的模式仍會保留原本的提示。"
+            ],
+            "tip": {
+              "label": "小提示：",
+              "text": "想自己試用看看？請到「隊伍追蹤與焦點」取消勾選「不在隊伍中時隱藏」。"
+            }
+          },
+          {
+            "title": "焦點與地圖導覽",
+            "items": [
+              "隊伍焦點圓環和跟隨標記會出現在 FlareUI 任務旁，使用 QT 既有的跟隨操作。在 HUD 編輯模式中，也能將焦點任務面板吸附至目前啟用且受支援的追蹤器旁。",
+              "隊伍任務日誌原本的書本按鈕改用線條式地圖圖示。功能不變，仍會在暴雪任務日誌與地圖中開啟該任務。",
+              "其他追蹤器作者可以參考新增的公開註冊 API 文件來整合。每個追蹤器仍需要適配程式，並非安裝任何追蹤插件就能直接支援。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.5.4",
         "welcome": "Quest chain support on WoW: Forever stays compatible with the new QuestieDB lookup.",
         "sections": [

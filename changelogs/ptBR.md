@@ -4,21 +4,21 @@
 
 ## 10.6.0
 
-Use o rastreador do FlareUI com os detalhes de progresso do grupo e os controles de foco do QT. O di?rio de miss?es do grupo tamb?m ganhou um atalho com ?cone de mapa mais f?cil de reconhecer.
+Use o rastreador do FlareUI com os detalhes de progresso do grupo e os controles de foco do QT. O diário de missões do grupo também ganhou um atalho com ícone de mapa mais fácil de reconhecer.
 
 ### Seu grupo no rastreador do FlareUI
 
-- O QT reconhece o FlareUI automaticamente quando a API p?blica do rastreador est? dispon?vel. Abra as configura??es com /qt e, em ?Rastreador e foco do grupo?, escolha ?Miss?o sob o cursor? ou ?Foco e cursor? na op??o ?Exibi??o?.
-- Passe o cursor sobre o t?tulo ou os objetivos para ver o painel de objetivos do grupo no lugar da dica do FlareUI. Linhas parcialmente vis?veis tamb?m funcionam. O painel fica alinhado ao t?tulo, sem se deslocar ao passar sobre objetivos recuados.
-- A dica do FlareUI n?o pisca mais antes de ser substitu?da. Os bot?es de item de miss?o e foco mant?m seu comportamento; nos modos sem exibi??o do QT ao passar o cursor, a dica original continua dispon?vel.
+- O QT reconhece o FlareUI automaticamente quando a API pública do rastreador está disponível. Abra as configurações com /qt e, em “Rastreador e foco do grupo”, escolha “Missão sob o cursor” ou “Foco e cursor” na opção “Exibição”.
+- Passe o cursor sobre o título ou os objetivos para ver o painel de objetivos do grupo no lugar da dica do FlareUI. Linhas parcialmente visíveis também funcionam. O painel fica alinhado ao título, sem se deslocar ao passar sobre objetivos recuados.
+- A dica do FlareUI não pisca mais antes de ser substituída. Os botões de item de missão e foco mantêm seu comportamento; nos modos sem exibição do QT ao passar o cursor, a dica original continua disponível.
 
-> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Dica: Para experimentar jogando sozinho, desative ?Ocultar fora de um grupo? em ?Rastreador e foco do grupo?.
+> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Dica: Para experimentar jogando sozinho, desative “Ocultar fora de um grupo” em “Rastreador e foco do grupo”.
 
-### Foco e navega??o
+### Foco e navegação
 
-- As marca??es de foco e de acompanhamento do grupo aparecem ao lado das miss?es do FlareUI e usam os controles existentes do QT. Na edi??o do HUD, o painel da miss?o em foco tamb?m pode se encaixar no rastreador compat?vel ativo.
-- O livro no di?rio de miss?es do grupo deu lugar a um ?cone de mapa contornado. O atalho continua abrindo a miss?o no di?rio e no mapa da Blizzard.
-- Outros autores podem usar a API p?blica de registro de rastreadores, agora documentada. Cada rastreador ainda precisa de um adaptador; a instala??o de outro addon n?o garante compatibilidade.
+- As marcações de foco e de acompanhamento do grupo aparecem ao lado das missões do FlareUI e usam os controles existentes do QT. Na edição do HUD, o painel da missão em foco também pode se encaixar no rastreador compatível ativo.
+- O livro no diário de missões do grupo deu lugar a um ícone de mapa contornado. O atalho continua abrindo a missão no diário e no mapa da Blizzard.
+- Outros autores podem usar a API pública de registro de rastreadores, agora documentada. Cada rastreador ainda precisa de um adaptador; a instalação de outro addon não garante compatibilidade.
 
 ## 10.5.4
 

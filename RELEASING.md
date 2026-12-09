@@ -65,6 +65,14 @@ again omitting `--include-working-tree` for a clean, committed checkout:
 python3 scripts/prepare_release_notes.py context --include-working-tree --output .local/release-notes-draft/context.json
 ```
 
+When sending authored text from Windows PowerShell into WSL, set
+`$OutputEncoding = [System.Text.UTF8Encoding]::new($false)` before piping it.
+Windows PowerShell's default ASCII pipe encoding silently replaces non-ASCII
+characters with question marks, including entire translated notes. Read the
+saved files back and verify apostrophes, accents and destination-language text
+before finalizing. New-note checks reject replacement characters and common
+question-mark corruption; they cannot certify translation quality.
+
 For either route, establish a shared factual brief from the evidence before
 writing publication prose. Check the facts against the code and
 approved release scope, including prerequisites, defaults, limits, privacy and

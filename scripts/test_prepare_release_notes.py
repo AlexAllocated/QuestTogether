@@ -99,6 +99,19 @@ class SessionNotesTests(unittest.TestCase):
                 self.assertEqual(self.canonical_bytes(), before)
                 path.write_bytes(original)
 
+    def test_ascii_pipe_corruption_blocks_all_canonical_writes(self):
+        for locale, text in [('enUS', 'Your party\u2019s progress.'), ('zhTW', '\u4efb\u52d9\u9032\u5ea6')]:
+            path = self.draft_dir / (locale + '.json')
+            original = path.read_bytes()
+            notes = read(path)
+            notes['welcome'] = text.encode('ascii', 'replace').decode('ascii')
+            path.write_text(dumps(notes))
+            before = self.canonical_bytes()
+            with self.assertRaisesRegex(ValueError, 'encoding damage'):
+                P.finalize(self.root, self.draft_dir, self.context)
+            self.assertEqual(self.canonical_bytes(), before)
+            path.write_bytes(original)
+
     def test_lost_command_asset_or_fact_blocks_installation(self):
         path = self.draft_dir / 'deDE.json'
         original = read(path)

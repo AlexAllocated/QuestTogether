@@ -131,10 +131,12 @@ def validate_drafts(root, draft_dir, context):
     """Check an entire authored set without writing canonical release files."""
     root, draft_dir = Path(root), Path(draft_dir)
     previous = validate_context(root, context)
+    from check_release_notes import check_note_encoding
     entry = {}
     for locale in ('enUS', *LOCALES):
         path = draft_dir / (locale + '.json')
         entry[locale] = parse_notes(path.read_text(encoding='utf-8'), str(path))
+        check_note_encoding(entry[locale], str(path))
     source = entry['enUS']
     if source['version'] != context['version']:
         raise NotesError('draft version must match the current TOC; the release script bumps versions later')

@@ -264,6 +264,18 @@ class NotesTests(unittest.TestCase):
         with self.assertRaises(CHECKER.NotesError):
             CHECKER.parse_notes('{"version":"1.2.3","version":"1.2.4"}')
 
+    def test_new_notes_reject_lossy_encoding_without_rejecting_real_questions(self):
+        for text in ("Your party?s progress.", "Gr??e aus der Gruppe.", "?? FlareUI ??? QT.", "Broken \ufffd text."):
+            with self.subTest(text=text):
+                notes = sample_notes(item=text)
+                with self.assertRaisesRegex(CHECKER.NotesError, "encoding damage"):
+                    CHECKER.check_note_encoding(notes)
+                # Historical tags remain readable for explicit editorial repair.
+                CHECKER.parse_notes(json.dumps(notes))
+        notes = sample_notes(item="Solo? Try https://example.com/notes?lang=de and enjoy your party\u2019s progress.")
+        notes["welcome"] = "Gr\u00fc\u00dfe \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u4e2d\u6587 \ud55c\uad6d\uc5b4"
+        CHECKER.check_note_encoding(notes)
+
     def test_toc_version_must_be_unique_and_match(self):
         self.set_toc_version("1.2.4")
         self.assertIn("does not match TOC", self.check(success=False))

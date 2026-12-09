@@ -89,6 +89,23 @@ def meaningful_text(value, label, limit, single_line=False, minimum=3):
     return value
 
 
+def check_note_encoding(notes, label=NOTES_FILE):
+    """Reject signs of lossy text transport in new notes, not immutable history."""
+    def check(value):
+        if isinstance(value, str):
+            # Query strings may legitimately contain an unspaced question mark.
+            prose = re.sub(r"https?://\S+", "", value)
+            if "\ufffd" in value or re.search(r"\?{2,}|[A-Za-z]\?[A-Za-z]", prose):
+                raise NotesError(label + " contains likely encoding damage; restore the original UTF-8 text")
+        elif isinstance(value, dict):
+            for child in value.values():
+                check(child)
+        elif isinstance(value, list):
+            for child in value:
+                check(child)
+    check(notes)
+
+
 def parse_tip(value, label):
     if not isinstance(value, dict) or set(value) != {"label", "text"}:
         raise NotesError(label + " must contain exactly label and text")
@@ -362,6 +379,7 @@ def main(argv=None):
         root = args.root.resolve()
         acknowledged = read_note_reuse(root)
         notes = parse_notes((root / NOTES_FILE).read_text(encoding="utf-8"))
+        check_note_encoding(notes)
         previous_version = notes["version"]
         if args.set_version:
             version_key(args.set_version)
