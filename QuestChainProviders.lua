@@ -244,11 +244,24 @@ function QT:RevalidateQuestChainProvider(owner, onChange)
 	self.questChainProviderState = state
 	if client == "forever" then
 		state.kind = "questiedb"
-		local provider = rawget(_G, "LibQuestieDB")
 		self.questChainProviderSnapshot = Snapshot(state, "loading", "index_loading")
-		if type(provider) ~= "table" then Fail(self, state, "provider_missing"); return self:GetQuestChainProviderCapability() end
-		local ok, compatible = pcall(function() return provider.RequireContract(4) end)
-		if not ok or compatible ~= true then Fail(self, state, "provider_contract"); return self:GetQuestChainProviderCapability() end
+		local getProvider = rawget(_G, "GetLibQuestieDB")
+		local provider
+		if type(getProvider) == "function" then
+			-- Contract 4 is the data API we use, not the version that introduced this lookup.
+			local ok, library = pcall(getProvider, 4, "QuestTogether")
+			if not ok then self:Debugf("QUEST", "QuestieDB lookup failed: %s", Text(library) or "unknown error") end
+			if not ok or type(library) ~= "table" then
+				Fail(self, state, "provider_contract"); return self:GetQuestChainProviderCapability()
+			end
+			provider = library
+		else
+			-- Older installations only expose the legacy global.
+			provider = rawget(_G, "LibQuestieDB")
+			if type(provider) ~= "table" then Fail(self, state, "provider_missing"); return self:GetQuestChainProviderCapability() end
+			local ok, compatible = pcall(function() return provider.RequireContract(4) end)
+			if not ok or compatible ~= true then Fail(self, state, "provider_contract"); return self:GetQuestChainProviderCapability() end
+		end
 		local status = SafeCall(provider.ModeIndicator and provider.ModeIndicator.GetStatus)
 		if not HasForeverData(self, state, status) then
 			Fail(self, state, "provider_flavor"); return self:GetQuestChainProviderCapability()

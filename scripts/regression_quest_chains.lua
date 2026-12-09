@@ -50,11 +50,11 @@ local function Fixture(client)
 	end
 	return a
 end
-local function WithProvider(provider, callback)
-	local old = _G.LibQuestieDB
-	_G.LibQuestieDB = provider
+local function WithProvider(provider, callback, getter)
+	local old, oldGetter = _G.LibQuestieDB, _G.GetLibQuestieDB
+	_G.LibQuestieDB, _G.GetLibQuestieDB = provider, getter
 	local ok, message = pcall(callback)
-	_G.LibQuestieDB = old
+	_G.LibQuestieDB, _G.GetLibQuestieDB = old, oldGetter
 	if not ok then error(message, 0) end
 end
 local function Metadata(a, ids)
@@ -96,6 +96,60 @@ QT:RegisterTest("quest chains reject missing wrong contract wrong flavor and rec
 		c.API.GetQuestLineInfo, c.API.GetQuestLineQuests = function() end, function() end
 		c.API.CanReadNativeQuestChains = function() return false end
 		c:Open(); Equal(c:GetQuestChainProviderCapability().reason, "native_unavailable")
+	end)
+end, { offline = true })
+
+QT:RegisterTest("quest chains prefer the named QuestieDB accessor and keep contract four", function()
+	local named = Provider({ [42] = { name = "Named quest" } })
+	local legacy = Provider({ [99] = { name = "Legacy quest" } })
+	local calls, legacyReads = 0, 0
+	named.RequireContract = nil
+	legacy.RequireContract = function() legacyReads = legacyReads + 1; return true end
+	WithProvider(legacy, function()
+		local a = Fixture(); a:Open(); a:Flush(); Metadata(a, { 42 })
+		Equal(a:GetQuestChainProviderCapability().state, "ready")
+		Equal(a:GetQuestChainQuestInfo(42).title, "Named quest")
+		Equal(calls, 1); Equal(legacyReads, 0); Equal(legacy.calls, 0)
+	end, function(contract, name)
+		Equal(contract, 4); Equal(name, "QuestTogether")
+		calls = calls + 1
+		return named
+	end)
+end, { offline = true })
+
+QT:RegisterTest("quest chains do not bypass a named QuestieDB refusal or error", function()
+	local attempts, legacyReads = 0, 0
+	local legacy = Provider({ [1] = { name = "Legacy quest" } })
+	legacy.RequireContract = function() legacyReads = legacyReads + 1; return true end
+	WithProvider(legacy, function()
+		local a = Fixture()
+		local logged = 0
+		a.Debugf = function() logged = logged + 1 end
+		a:Open(); a:Flush()
+		Equal(a:GetQuestChainProviderCapability().reason, "provider_contract")
+		a:Open(); a:Flush()
+		Equal(a:GetQuestChainProviderCapability().reason, "provider_contract")
+		Equal(attempts, 2); Equal(logged, 1); Equal(legacyReads, 0); Equal(legacy.calls, 0)
+	end, function()
+		attempts = attempts + 1
+		if attempts == 2 then error("broken accessor") end
+		return nil, "unsupported contract"
+	end)
+end, { offline = true })
+
+QT:RegisterTest("quest chains discover a late named QuestieDB without touching Retail", function()
+	WithProvider(nil, function()
+		local a = Fixture(); a:Open()
+		Equal(a:GetQuestChainProviderCapability().reason, "provider_missing")
+		local calls = 0
+		_G.GetLibQuestieDB = function() calls = calls + 1; return Provider({}) end
+		a:OnQuestChainDataEvent("ADDON_LOADED", "OtherAddon"); Equal(calls, 0)
+		a:OnQuestChainDataEvent("ADDON_LOADED", "QuestieDB"); a:Flush()
+		Equal(a:GetQuestChainProviderCapability().state, "ready"); Equal(calls, 1)
+		local retail = Fixture("retail")
+		retail.API.GetQuestLineInfo, retail.API.GetQuestLineQuests = function() end, function() end
+		retail:Open()
+		Equal(retail:GetQuestChainProviderCapability().reason, "membership_only"); Equal(calls, 1)
 	end)
 end, { offline = true })
 
