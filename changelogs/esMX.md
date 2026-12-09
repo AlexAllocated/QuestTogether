@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.4
+
+Las cadenas de misiones de WoW: Forever ya son compatibles con la nueva forma de consultar QuestieDB.
+
+### Compatibilidad con QuestieDB
+
+- Si tu versión de QuestieDB ofrece la nueva interfaz, QuestTogether la usa para consultar las cadenas de misiones.
+- Las versiones anteriores de QuestieDB también funcionan. No necesitas cambiar tu configuración.
+
 ## 10.5.3
 
 Las misiones listas para entregar ahora se distinguen mejor en las vistas del grupo.

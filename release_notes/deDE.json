@@ -1,14 +1,14 @@
 {
-  "source_sha256": "beab562bf40b3ed333f0a9830ea96e5c301394d01aa072e9ce7ad721890c7673",
+  "source_sha256": "6655132550e5a0e529d5e47dbcbe1d5a7f2149d512677930a94c485aaf6c312f",
   "notes": {
-    "version": "10.5.3",
-    "welcome": "Abgabebereite Quests werden in den Gruppenansichten jetzt einheitlich angezeigt.",
+    "version": "10.5.4",
+    "welcome": "Die Questketten in WoW: Forever funktionieren auch mit der neuen QuestieDB-Schnittstelle.",
     "sections": [
       {
-        "title": "Abgabestatus auf einen Blick",
+        "title": "Kompatibilität mit QuestieDB",
         "items": [
-          "Der Gruppen-Zieltracker und die aufgeklappte Gruppen-Quest?bersicht zeigen bei best?tigt abgeschlossenen Quests die Abgabebereitschaft an, statt einzelne Ziele aufzulisten.",
-          "Das gilt f?r eigene Quests und Gruppenmitglieder mit QT ? auch wenn Zieldaten noch geladen werden oder vom Queststatus abweichen. Ohne best?tigte Abgabebereitschaft bleibt der Zielfortschritt sichtbar."
+          "Für Questketten nutzt QuestTogether die neue Schnittstelle von QuestieDB, sofern sie verfügbar ist.",
+          "Ältere QuestieDB-Versionen werden weiterhin unterstützt. Deine Einstellungen bleiben unverändert."
         ]
       }
     ]

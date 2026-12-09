@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.4
+
+Die Questketten in WoW: Forever funktionieren auch mit der neuen QuestieDB-Schnittstelle.
+
+### Kompatibilität mit QuestieDB
+
+- Für Questketten nutzt QuestTogether die neue Schnittstelle von QuestieDB, sofern sie verfügbar ist.
+- Ältere QuestieDB-Versionen werden weiterhin unterstützt. Deine Einstellungen bleiben unverändert.
+
 ## 10.5.3
 
 Abgabebereite Quests werden in den Gruppenansichten jetzt einheitlich angezeigt.

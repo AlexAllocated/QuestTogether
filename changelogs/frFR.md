@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.4
+
+Les suites de quêtes de WoW: Forever restent compatibles avec la nouvelle interface de QuestieDB.
+
+### Compatibilité avec QuestieDB
+
+- QuestTogether passe par la nouvelle interface de QuestieDB pour les suites de quêtes lorsqu’elle est disponible.
+- Les anciennes versions de QuestieDB restent prises en charge. Aucun réglage à modifier.
+
 ## 10.5.3
 
 Les qu?tes pr?tes ? ?tre rendues sont d?sormais pr?sent?es de fa?on coh?rente dans les vues de groupe.

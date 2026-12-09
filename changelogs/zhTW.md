@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.4
+
+WoW: Forever 的任務鏈已支援 QuestieDB 的新查詢介面。
+
+### QuestieDB 相容性
+
+- 若新版介面可用，QuestTogether 會透過它查詢任務鏈。
+- 舊版 QuestieDB 仍可正常使用，不必變更設定。
+
 ## 10.5.3
 
 ????????????????????

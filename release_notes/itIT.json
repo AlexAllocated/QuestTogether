@@ -1,14 +1,14 @@
 {
-  "source_sha256": "beab562bf40b3ed333f0a9830ea96e5c301394d01aa072e9ce7ad721890c7673",
+  "source_sha256": "6655132550e5a0e529d5e47dbcbe1d5a7f2149d512677930a94c485aaf6c312f",
   "notes": {
-    "version": "10.5.3",
-    "welcome": "Le missioni pronte per la consegna ora sono riconoscibili in tutte le viste del gruppo.",
+    "version": "10.5.4",
+    "welcome": "Le serie di missioni in WoW: Forever funzionano anche con la nuova interfaccia di QuestieDB.",
     "sections": [
       {
-        "title": "Stato di consegna coerente",
+        "title": "Compatibilità con QuestieDB",
         "items": [
-          "Il tracciatore degli obiettivi del gruppo e i dettagli espansi del registro missioni del gruppo mostrano lo stato di consegna, anzich? i singoli obiettivi, quando il completamento della missione ? confermato.",
-          "Vale per le tue missioni e per quelle dei compagni con QT, anche quando i dettagli degli obiettivi sono ancora in caricamento o non corrispondono allo stato della missione. Senza conferma del completamento, resta visibile il progresso degli obiettivi."
+          "Quando la nuova interfaccia è disponibile, QuestTogether la usa per consultare le serie di missioni.",
+          "Le versioni precedenti di QuestieDB restano compatibili. Non serve modificare le impostazioni."
         ]
       }
     ]

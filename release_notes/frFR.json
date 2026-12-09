@@ -1,14 +1,14 @@
 {
-  "source_sha256": "beab562bf40b3ed333f0a9830ea96e5c301394d01aa072e9ce7ad721890c7673",
+  "source_sha256": "6655132550e5a0e529d5e47dbcbe1d5a7f2149d512677930a94c485aaf6c312f",
   "notes": {
-    "version": "10.5.3",
-    "welcome": "Les qu?tes pr?tes ? ?tre rendues sont d?sormais pr?sent?es de fa?on coh?rente dans les vues de groupe.",
+    "version": "10.5.4",
+    "welcome": "Les suites de quêtes de WoW: Forever restent compatibles avec la nouvelle interface de QuestieDB.",
     "sections": [
       {
-        "title": "Un statut de remise clair",
+        "title": "Compatibilité avec QuestieDB",
         "items": [
-          "Le suivi des objectifs de groupe et les d?tails d?pli?s du journal de qu?tes de groupe affichent d?sormais le statut de remise lorsque la qu?te est confirm?e termin?e, ? la place des objectifs individuels.",
-          "Cela concerne vos qu?tes et celles des membres utilisant QT, m?me si les d?tails des objectifs sont encore en cours de chargement ou contredisent le statut de la qu?te. Les autres qu?tes conservent leur progression d?taill?e."
+          "QuestTogether passe par la nouvelle interface de QuestieDB pour les suites de quêtes lorsqu’elle est disponible.",
+          "Les anciennes versions de QuestieDB restent prises en charge. Aucun réglage à modifier."
         ]
       }
     ]

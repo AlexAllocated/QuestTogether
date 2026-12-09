@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.4
+
+WoW: Forever 的任务链现已兼容 QuestieDB 的新查询接口。
+
+### QuestieDB 兼容性
+
+- 新版接口可用时，QuestTogether 会用它查询任务链。
+- 旧版 QuestieDB 仍可使用，无需更改设置。
+
 ## 10.5.3
 
 ??????????????????????

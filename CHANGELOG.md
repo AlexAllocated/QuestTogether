@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.5.4
+
+Quest chain support on WoW: Forever stays compatible with the new QuestieDB lookup.
+
+### QuestieDB compatibility
+
+- QuestTogether now uses QuestieDB’s new lookup for quest chains when it’s available.
+- Older QuestieDB versions still work. No settings changes needed.
+
 ## 10.5.3
 
 Ready quests now look ready throughout your party views.

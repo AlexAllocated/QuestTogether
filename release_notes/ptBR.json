@@ -1,14 +1,14 @@
 {
-  "source_sha256": "beab562bf40b3ed333f0a9830ea96e5c301394d01aa072e9ce7ad721890c7673",
+  "source_sha256": "6655132550e5a0e529d5e47dbcbe1d5a7f2149d512677930a94c485aaf6c312f",
   "notes": {
-    "version": "10.5.3",
-    "welcome": "Agora ficou mais f?cil identificar miss?es prontas para entrega nas visualiza??es do grupo.",
+    "version": "10.5.4",
+    "welcome": "As cadeias de missões em WoW: Forever continuam funcionando com a nova interface do QuestieDB.",
     "sections": [
       {
-        "title": "Status de entrega consistente",
+        "title": "Compatibilidade com o QuestieDB",
         "items": [
-          "O rastreador de objetivos do grupo e os detalhes expandidos do registro de miss?es do grupo agora mostram o status de pronta para entrega quando a conclus?o da miss?o ? confirmada, em vez de listar cada objetivo.",
-          "Isso vale para suas miss?es e para as de integrantes com QT, mesmo quando os detalhes dos objetivos ainda est?o carregando ou divergem do status da miss?o. Sem confirma??o de conclus?o, o progresso dos objetivos continua aparecendo."
+          "Quando a nova interface está disponível, o QuestTogether usa esse acesso para consultar as cadeias de missões.",
+          "As versões antigas do QuestieDB continuam funcionando, sem precisar mexer nas configurações."
         ]
       }
     ]

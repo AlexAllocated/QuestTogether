@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.4
+
+Le serie di missioni in WoW: Forever funzionano anche con la nuova interfaccia di QuestieDB.
+
+### Compatibilità con QuestieDB
+
+- Quando la nuova interfaccia è disponibile, QuestTogether la usa per consultare le serie di missioni.
+- Le versioni precedenti di QuestieDB restano compatibili. Non serve modificare le impostazioni.
+
 ## 10.5.3
 
 Le missioni pronte per la consegna ora sono riconoscibili in tutte le viste del gruppo.

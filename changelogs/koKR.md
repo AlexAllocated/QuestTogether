@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.5.4
+
+WoW: Forever의 연계 퀘스트가 QuestieDB의 새 조회 방식도 지원합니다.
+
+### QuestieDB 호환성
+
+- QuestTogether는 새 조회 방식을 사용할 수 있으면 해당 방식으로 연계 퀘스트 정보를 불러옵니다.
+- 이전 QuestieDB 버전도 계속 지원합니다. 설정을 바꿀 필요는 없습니다.
+
 ## 10.5.3
 
 ?? ?? ???? ?? ??? ? ?? ???? ???? ?????.
