@@ -12,6 +12,7 @@ Release ZIPs must include all addon-owned runtime textures:
 - `Media/DeveloperGear.tga` — white, class-tinted gear for signature-verified developer map and minimap dots. Regenerate with `python3 scripts/build_party_icons.py`.
 - `Media/VIPStar.tga` — class-tinted VIP marker, built with `python3 scripts/build_party_icons.py`.
 - `Media/FocusFollower.tga` — class-tinted double chevron replacing the party focus ring when that player follows your quest focus. Regenerate from its SVG with `python3 scripts/build_party_icons.py`.
+- `Media/QuestMap.tga` ? outlined folded-map symbol used by the Party Quest Log to open the native quest log. Regenerate from its SVG with `python3 scripts/build_party_icons.py`.
 - `Media/QuestChain.tga` — chain links used by the Party Quest Log's View chain control. Regenerate from its SVG with `python3 scripts/build_party_icons.py`.
 - `Media/QuestTogetherVIPIcon.tga` — rear scroll and gold VIP star. Build with `python3 scripts/build_minimap_icon.py --vip`; `--vip-glow` builds the LFQP variant. Both produce PNG and SVG previews.
 - `Media/Minimap{,VIP,Developer}Button.tga` — launcher-specific scroll, star, and gear icons with a metallic contour instead of a circular overlay. `python3 scripts/build_minimap_buttons.py` also builds matching `Highlight` and `Glow` textures. Chat and map artwork stay separate.

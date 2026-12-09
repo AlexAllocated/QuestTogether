@@ -592,7 +592,7 @@
   "Open patch notes once after a new major or minor release. Patch-only updates do not open them automatically. You can still open Patch Notes yourself when this is off.": "새 주 버전이나 부 버전이 나오면 패치 노트를 한 번 엽니다. 수정 패치만 있는 업데이트에서는 자동으로 열지 않습니다. 이 옵션을 꺼도 패치 노트를 직접 열 수 있습니다.",
   "Open the Discord invite link to share feedback or ask for help.": "의견을 보내거나 도움을 요청할 수 있는 Discord 초대 링크를 엽니다.",
   "Open the Party Quest Log when you need it. Keep the minimap and controller shortcuts; hide other additions.": "필요할 때 파티 퀘스트 기록을 여세요. 미니맵 및 컨트롤러 바로가기는 유지하고 다른 추가 요소는 숨깁니다.",
-  "Open the tracker placement preview to move or resize it, adjust its background, or snap it to Blizzard's objective tracker.": "추적기 배치 미리보기를 열어 이동, 크기와 배경 조절, 블리자드 목표 추적기에 붙이기를 할 수 있습니다.",
+  "Open HUD Edit Mode to move or resize the panel, adjust its background, or snap it beside the active supported objective tracker.": "HUD ?? ???? ??? ??, ??, ??? ????? ?? ?? ?? ?? ?? ?? ??? ?? ?????.",
   "Open this quest in your quest log.": "이 퀘스트를 퀘스트 일지에서 엽니다.",
   "Opening the quest log is unavailable on this client.": "이 클라이언트에서는 퀘스트 일지를 열 수 없습니다.",
   "Opening the quest log is unavailable while restricted.": "제한 상태에서는 퀘스트 일지를 열 수 없습니다.",
@@ -944,7 +944,7 @@
   "Simulated": "가상",
   "Skill requirement": "숙련도 조건",
   "Skip confirmation when starting focus follow": "집중 퀘스트 따라가기 시작 시 확인 생략",
-  "Snap to Blizzard's Objective Tracker": "블리자드 목표 추적기에 맞추기",
+  "Snap to the objective tracker": "?? ???? ?? ??",
   "Snapshot received": "스냅샷 수신됨",
   "Snapshot unavailable": "스냅샷 이용 불가",
   "Soft pluck": "부드러운 현 소리",
@@ -1248,6 +1248,6 @@
   "QT Dark": "QT 어둡게",
   "QT Light": "QT 밝게",
   "Show or hide the Party Objective Tracker, expand objectives and quest chains, and scroll immediately, without movement or fade animations.": "파티 목표 추적기를 즉시 표시하거나 숨기고, 목표와 연계 퀘스트를 즉시 펼치며, 이동 및 페이드 애니메이션 없이 스크롤합니다.",
-  "Choose a fixed panel for your focused quest, a replacement for Blizzard's quest tooltip beside the hovered tracker block, or both. Hover anywhere over a quest's title or objectives, excluding its focus and item buttons. Focus and Hover returns the panel to your focus position when you leave; hover-only panels fade away after a short delay.": "집중 퀘스트를 고정 패널로 표시하거나, 가리킨 퀘스트 블록 옆에서 블리자드 툴팁을 대체하거나, 둘 다 사용할 수 있습니다. 집중 버튼과 아이템 버튼을 제외한 퀘스트 제목이나 목표 어디에든 마우스를 올릴 수 있습니다. 집중 및 마우스 오버 모드에서는 마우스를 떼면 패널이 고정 위치로 돌아갑니다. 마우스 오버 전용 패널은 잠시 후 서서히 사라집니다.",
-  "Snap the focused quest panel beside Blizzard's objective tracker. Turn this off to position it freely in HUD Edit Mode. Hovered quests always appear beside their tracker block; snapping only applies to Focused Quest and Focus and Hover.": "집중 퀘스트 패널을 블리자드 목표 추적기 옆에 붙입니다. 끄면 HUD 편집 모드에서 자유롭게 배치할 수 있습니다. 마우스로 가리킨 퀘스트는 항상 해당 블록 옆에 표시됩니다. 붙이기는 집중 퀘스트 및 집중 및 마우스 오버 모드에만 적용됩니다."
+  "Show your focused quest, replace a hovered quest's tooltip, or do both. Works with Blizzard's tracker and supported trackers such as FlareUI. Hover the quest title or objectives; focus and item buttons keep their own behavior. After hovering, the panel returns to your focused quest or fades away after a short delay.": "?? ?? ???? ?????, ???? ?? ???? ??? ?????, ? ??? ?? ?????. ???? ???? FlareUI ? ?? ?? ????? ?????. ???? ??? ???? ????. ?? ? ??? ??? ???? ?????. ???? ?? ?? ?? ??? ??? ????? ?? ? ?????.",
+  "Place the focused quest panel beside the active supported objective tracker, including FlareUI. Turn this off for free positioning in HUD Edit Mode. Snapping affects focused quests only; hover panels stay beside the hovered quest.": "?? ?? ??? ??? ?? ?? ?? ?? ?? ?? ??? ?? ?????. FlareUI? ?????. ?? HUD ?? ???? ???? ??? ? ????. ?? ?? ????? ????, ???? ??? ? ???? ??? ?? ??? ?? ?????."
 }

@@ -295,7 +295,7 @@ function QT:RefreshQuestFocusEditControls(frame, editing)
 		self:SetOption("questTrackerHideSolo", value)
 	end)
 	local snap = self:GetOption("questTrackerSnapToBlizzard") ~= false
-	self:ConfigureHUDEditCheckbox(panel.SnapCheckbox, L("Snap to Blizzard's Objective Tracker"), snap, function(value)
+	self:ConfigureHUDEditCheckbox(panel.SnapCheckbox, L("Snap to the objective tracker"), snap, function(value)
 		if self.db.profile ~= profile or not self.questFocusEditing or not frame.editSelected
 			or self:IsWorkBlocked("foreign_frame_mutation") or not self:CanMutateOwnedUI(frame)
 			or (self:GetQuestTrackerMode() ~= "focus" and self:GetQuestTrackerMode() ~= "both") then return end

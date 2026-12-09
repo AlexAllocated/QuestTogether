@@ -38,6 +38,6 @@ function QT:GetGamepadTrackerQuestHover(modules)
 	if state.mouseOwnsHover then return end
 	-- The selected control may be a pooled POI button or a header child. Resolve
 	-- its current ancestors on every presentation pass; never cache its quest ID.
-	local id, block, native = self:ResolveQuestTrackerHoverFrame(state.button, modules)
-	return id, block, native, true
+	local id, block, native, _, external = self:ResolveQuestTrackerHoverFrame(state.button, modules)
+	return id, block, native, true, external
 end

@@ -368,4 +368,36 @@ QT:RegisterTest("native tracker focus indicators retire immediately for restrict
 	end
 end)
 
+QT:RegisterTest("external tracker party markers keep shared follow actions and clear stale clicks", function()
+	local a = Fixture()
+	a:InitializeQuestTrackerProviders()
+	function a:GetFlareUIQuestTrackerAPI() return nil end
+	function a:ScheduleRuntimeWork() end -- geometry is advanced explicitly here
+	function a:GetPartyQuestFocusTrackerModules() return {} end
+	for _, peer in pairs(a.partyNavigationState.peers) do peer.questID = 41 end
+	a.root.top = 900
+	a.first.questID = 41
+	a.first.left, a.first.top = 800, 700
+	a.first:SetSize(200, 20)
+	local rows = {{ questID = 41, frame = a.first, marker = { point = "TOPRIGHT", x = 760, y = 700, size = 22 } }}
+	assert(a:RegisterQuestTrackerProvider({ name = "PrivateTracker", getRows = function() return rows end,
+		getQuestID = function(f) return f.questID end }))
+	local requested
+	function a:RequestPartyQuestFocusFollow(name) requested = name end
+	a:FreezeNativeWrites()
+	a:UpdatePartyQuestFocusIndicators()
+	local pins = Visible(a); Equal(#pins, 4)
+	assert(pins[1].geometry.x < 760)
+	assert(pins[2].geometry.x < pins[1].geometry.x)
+	pins[1].frame.scripts.OnClick(nil, "LeftButton"); Equal(requested, "Mage Realm")
+	rows[1].marker.point = "TOPLEFT"
+	a:UpdatePartyQuestFocusIndicators()
+	assert(pins[1].geometry.x > 760); assert(pins[2].geometry.x > pins[1].geometry.x)
+	local click = pins[1].frame.scripts.OnClick
+	requested = nil; a.first.questID = 42
+	click(nil, "LeftButton"); Equal(requested, nil, "recycled row invalidates old click immediately")
+	a:RefreshPartyQuestFocusIndicatorGeometry(); Equal(#Visible(a), 0)
+	a:AssertNativeReadOnly()
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_party_focus_indicators.lua")

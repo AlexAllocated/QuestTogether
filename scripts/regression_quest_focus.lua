@@ -1519,4 +1519,251 @@ QT:RegisterTest("POT and PQL prioritize confirmed readiness without inferring it
 	Equal(#objectives, 3); Equal(objectives[1].current, 3)
 end)
 
+local function ExternalTrackerFixture()
+	local a, tip = TooltipFixture()
+	a:InitializeQuestTrackerProviders()
+	function a:BindQuestFocusTooltipShow(tooltip, callback)
+		self.tooltipShowBindings = (self.tooltipShowBindings or 0) + 1
+		local show = tooltip.Show
+		function tooltip:Show() show(self); callback(self) end
+		return true
+	end
+	a.GetHoveredTrackerQuestID = QT.GetHoveredTrackerQuestID
+	a.GetQuestTrackerAnchorFrame = QT.GetQuestTrackerAnchorFrame
+	function a:UpdatePartyQuestFocusIndicators() end -- unrelated routing uses its own private fixture
+	function a:GetFlareUIQuestTrackerAPI() return self.flare end
+	function a:GetFlareUIQuestTrackerFrame() return self.nativeTracker end
+	a.trackerClip = a:CreateTestUIRegion(a, a.nativeTracker)
+	a.trackerClip.left, a.trackerClip.top = 900, 750
+	a.trackerClip:SetSize(240, 300)
+	a.content = a:CreateTestUIRegion(a, a.trackerClip)
+	function a.trackerClip:GetScrollChild() return a.content end
+	a.line = a:CreateTestUIRegion(a, a.content)
+	a.line.questID, a.line.kind = 42, "title"
+	a.line.left, a.line.top = 900, 700
+	a.line:SetSize(240, 20)
+	function a.line:GetFrameStrata() return "MEDIUM" end
+	a.objective = a:CreateTestUIRegion(a, a.content)
+	a.objective.questID, a.objective.kind = 42, "objective"
+	a.objective.left, a.objective.top = 910, 675
+	a.objective:SetSize(230, 30)
+	a.line.focusButton = a:CreateTestUIRegion(a, a.line)
+	a.line.focusButton.left, a.line.focusButton.top = 880, 700
+	a.line.focusButton:SetSize(12, 12)
+	a.foci = { a.line }
+	function a:GetQuestFocusHoverSources() return self.foci, {}, self.root end
+	a.flareRows = { { questID = 42, line = a.line, point = "TOPRIGHT", x = 875, y = 702, size = 22 } }
+	a.flareActive = true
+	local api = {}
+	function api:IsActive() return a.flareActive end
+	function api:GetRows() return a.flareRows end
+	function api:RegisterCallback(owner, callback) a.observerOwner, a.observer = owner, callback end
+	function api:UnregisterCallback(owner) Equal(owner, a.observerOwner); a.observer = nil end
+	a.testFlareAPI = api
+	tip.tooltipOwner = a.line
+	return a, tip
+end
+
+QT:RegisterTest("FlareUI public rows support late loading objective hover proxy controls and recycling without frame hooks", function()
+	local a = ExternalTrackerFixture()
+	Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.flare = a.testFlareAPI
+	Equal(a:GetHoveredTrackerQuestID(), 42)
+	local nativeWrites = a.line.writes
+	a.foci = { a.objective }; Equal(a:GetHoveredTrackerQuestID(), 42)
+	local proxy = a:CreateTestUIRegion(a, a.root)
+	proxy.line = a.objective
+	a.foci = { proxy }; Equal(a:GetHoveredTrackerQuestID(), 42)
+	a.foci = { a.line.focusButton }; Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.foci = { a.root }; a.cursorX, a.cursorY = 930, 660
+	Equal(a:GetHoveredTrackerQuestID(), 42, "whole objective area works without mouse-enabled text")
+	local overlay = a:CreateTestUIRegion(a, a.root)
+	a.foci = { overlay }; Equal(a:GetHoveredTrackerQuestID(), nil, "unrelated window covers the tracker")
+	a.foci = { a.line }
+	a.line.questID = 99
+	Equal(a:GetHoveredTrackerQuestID(), 99, "recycled titles use current identity, never the stale API ID")
+	Equal(a:GetExternalQuestTrackerMarker(99), nil)
+	a.line.questID = 42
+	a.objective.questID = 99; a.foci = { a.objective }
+	Equal(a:GetHoveredTrackerQuestID(), 99, "recycled objectives cannot retain old membership")
+	Equal(a.line.writes, nativeWrites)
+	Equal(a.line.scripts.OnEnter, nil); Equal(a.line.scripts.OnLeave, nil)
+	a.flareActive = false; a.foci = { a.line }; Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.flareActive = true; a.line:Hide(); Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.line:Show(); a.line.forbidden = true; Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.line.forbidden = false
+	local callback = a.observer
+	a.flare = nil; a:RefreshExternalQuestTrackerRows()
+	Equal(a.observer, nil)
+	callback(); a:Drain(); Equal(a:GetHoveredTrackerQuestID(), nil)
+end)
+
+QT:RegisterTest("FlareUI POT replaces only its live quest tooltip and restores alpha for other modes and owners", function()
+	for _, mode in ipairs({ "focus", "hidden" }) do
+		local a, tip = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+		tip:SetAlpha(0.8)
+		a:UpdateQuestFocusWindow(); a:Drain()
+		Equal(a.questFocusState.id, 42); Equal(tip:GetAlpha(), 0); Equal(tip:IsShown(), true)
+		Equal(a.questFocusWindow.panel.strata, "TOOLTIP")
+		a:SetOption("questTrackerMode", mode); a:Drain()
+		Equal(tip:GetAlpha(), 0.8); Equal(tip:IsShown(), true)
+	end
+	local a, tip = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+	a:UpdateQuestFocusWindow(); a:Drain(); Equal(tip:GetAlpha(), 0)
+	tip.tooltipOwner = a:CreateTestUIRegion(a, a.root)
+	a:UpdateQuestFocusWindow(); a:Drain(); Equal(tip:GetAlpha(), 1, "item and unrelated tooltips recover")
+	tip.tooltipOwner = a.objective; a.foci = { a.objective }
+	a:UpdateQuestFocusWindow(); a:Drain(); Equal(tip:GetAlpha(), 0)
+	a.db.profile = { questTrackerMode = "focus" }; a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(tip:GetAlpha(), 1)
+	a.db.profile.questTrackerMode = "both"; a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(tip:GetAlpha(), 0)
+	a.isEnabled = false; a:UpdateQuestFocusWindow(); a:Drain(); Equal(tip:GetAlpha(), 1)
+end)
+
+QT:RegisterTest("external tracker registration validates providers and preserves native fallback through errors", function()
+	local a = ExternalTrackerFixture()
+	assert(not a:RegisterQuestTrackerProvider({ name = "Broken", getRows = true }))
+	local rows = { {questID = 42, frame = a.line} }
+	local config = { name = "Other", getRows = function() return rows end,
+		getQuestID = function(f) return f.questID end }
+	assert(a:RegisterQuestTrackerProvider(config)); config.getRows = function() error("changed config") end
+	Equal(a:GetHoveredTrackerQuestID(), 42, "registration owns its callback configuration")
+	assert(a:UnregisterQuestTrackerProvider("Other")); Equal(a:GetHoveredTrackerQuestID(), nil)
+	assert(not a:RequestQuestTrackerProviderRefresh("Other"))
+	assert(a:RegisterQuestTrackerProvider({name = "Broken", getRows = function() error("provider failed") end,
+		getQuestID = function(f) return f.questID end}))
+	Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.isEnabled = false; a:Drain()
+	Equal(#a.questTrackerProviderState.rows, 0)
+end)
+
+QT:RegisterTest("FlareUI focus markers use the public item-safe edge and retire on collapse", function()
+	local a = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+	a:RefreshExternalQuestTrackerRows()
+	local marker = a:GetExternalQuestTrackerMarker(42)
+	assert(marker); Equal(marker.edge, 875); Equal(marker.direction, -1)
+	Equal(a:GetQuestTrackerAnchorFrame(), a.nativeTracker)
+	a.flareRows[1].point, a.flareRows[1].x = "TOPLEFT", 1165
+	a:RefreshExternalQuestTrackerRows(); marker = a:GetExternalQuestTrackerMarker(42)
+	Equal(marker.edge, 1165); Equal(marker.direction, 1)
+	a.flareRows = {}; a.trackerClip:Hide(); a.observer(); a:Drain()
+	Equal(a:GetExternalQuestTrackerMarker(42), nil)
+end)
+
+QT:RegisterTest("FlareUI controller hover retains provider identity and recovers from inaccessible rows", function()
+	local a, tip = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+	function a:IsNativeGamepadMode() return true end
+	function a:GetPlayerLocationHoverCursorPosition() return 0, 0 end
+	a.foci = {}
+	a.gamepadTracker = { available = true, uiFocused = true, button = a.objective, mouseX = 0, mouseY = 0 }
+	tip.tooltipOwner = a.objective
+	a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(a.questFocusState.hoverExternal.questID, 42); Equal(tip:GetAlpha(), 0)
+	Equal(a.focus, 42, "controller browsing does not change quest focus")
+	a.gamepadTracker.button = a.line.focusButton
+	a:UpdateQuestFocusWindow(); a:Drain(); Equal(tip:GetAlpha(), 1)
+	a.gamepadTracker.button = a.objective
+	a.objective.forbidden = true
+	Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.objective.forbidden = false
+	Equal(a:GetHoveredTrackerQuestID(), 42)
+	a.restricted = true; Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.restricted = false; Equal(a:GetHoveredTrackerQuestID(), 42)
+	a.flareRows = {}; a.trackerClip:Hide(); a.observer(); a:Drain()
+	Equal(a:GetHoveredTrackerQuestID(), nil); Equal(tip:GetAlpha(), 1)
+end)
+
+QT:RegisterTest("FlareUI tooltip Show replaces first and repeated hovers before a presentation tick", function()
+	local a, tip = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+	a.db.profile.reduceMotion = false
+	a:RefreshExternalQuestTrackerRows()
+	Equal(a.questFocusState, nil)
+	Equal(a.tooltipShowBindings, 1)
+	tip:Hide(); tip:SetAlpha(0.8); tip:Show()
+	Equal(a.questFocusState.id, 42)
+	Equal(a.questFocusWindow:IsShown(), true)
+	Equal(tip:GetAlpha(), 0, "original tooltip must disappear during Show, without a paced tick")
+	-- FlareUI can reuse an already-shown tooltip and pooled rows before its
+	-- layout notification is delivered. OnShow alone would miss this change.
+	a.line.questID, a.objective.questID, a.flareRows[1].questID = 99, 99, 99
+	tip:Show()
+	Equal(a.questFocusState.id, 99); Equal(tip:GetAlpha(), 0)
+	Equal(a.tooltipShowBindings, 1, "refreshes must not stack hooks")
+	tip.tooltipOwner = a:CreateTestUIRegion(a, a.root)
+	tip:Show(); Equal(tip:GetAlpha(), 0.8, "unrelated item tooltip is restored synchronously")
+	tip.tooltipOwner = a.line
+	tip:Show(); Equal(tip:GetAlpha(), 0)
+	tip:Hide(); a:ReleaseExternalQuestFocusTooltip()
+	Equal(tip:GetAlpha(), 0.8, "hidden shared tooltip must not retain our alpha")
+	a:Drain()
+end)
+
+QT:RegisterTest("FlareUI immediate tooltip replacement respects modes solo hiding restrictions and render failures", function()
+	for _, reason in ipairs({ "hidden", "focus", "solo", "disabled", "restricted", "failed" }) do
+		local a, tip = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+		a:RefreshExternalQuestTrackerRows()
+		if reason == "hidden" or reason == "focus" then a.db.profile.questTrackerMode = reason
+		elseif reason == "solo" then a.db.profile.questTrackerHideSolo = true; a.partyMemberOrder = { "Me" }
+		elseif reason == "disabled" then a.isEnabled = false
+		elseif reason == "restricted" then a.restricted = true
+		else function a:RenderQuestFocusWindow() return false end end
+		tip:Hide(); tip:Show()
+		Equal(tip:GetAlpha(), 1, reason .. " must leave original tooltip available")
+	end
+	local a, tip = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+	a:RefreshExternalQuestTrackerRows(); tip:Show(); Equal(tip:GetAlpha(), 0)
+	a.isEnabled = false; tip:Show(); Equal(tip:GetAlpha(), 1)
+	a.isEnabled = true
+	function a:UpdateQuestFocusWindow() tip:Show(); error("render failed") end
+	tip:Show(); Equal(tip:GetAlpha(), 1, "reentrant Show and failed rendering leave the original usable")
+	Equal(a.questFocusTooltipShowObserver.running, nil)
+end)
+
+QT:RegisterTest("FlareUI partial titles and orphaned visible objectives hover without full button slots", function()
+	local a, tip = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+	a.flareRows = {} -- FlareUI omits a title without a full 22px button slot.
+	a.line.top, a.objective.top = 457, 430 -- viewport ends at 450
+	a:RefreshExternalQuestTrackerRows()
+	Equal(a:GetHoveredTrackerQuestID(), 42)
+	Equal(a:GetExternalQuestTrackerMarker(42), nil)
+	tip:Show(); Equal(tip:GetAlpha(), 0, "partial title replaces tooltip synchronously")
+	local proxy = a:CreateTestUIRegion(a, a.root); proxy.line = a.line
+	a.foci = { proxy }; Equal(a:GetHoveredTrackerQuestID(), 42)
+	a.foci = { a.objective }; Equal(a:GetHoveredTrackerQuestID(), nil, "fully clipped objective is not hoverable")
+	a.foci = { a.root }; a.cursorX, a.cursorY = 930, 453
+	Equal(a:GetHoveredTrackerQuestID(), 42)
+	a.cursorY = 445; Equal(a:GetHoveredTrackerQuestID(), nil, "geometry fallback cannot reach outside viewport")
+	-- At the top, a title may be completely scrolled away while objectives remain.
+	a.line.top, a.objective.top = 790, 755
+	a.foci = { a.objective }; tip.tooltipOwner = a.objective
+	Equal(a:GetHoveredTrackerQuestID(), 42); tip:Show(); Equal(tip:GetAlpha(), 0)
+	Equal(a:GetExternalQuestTrackerMarker(42), nil)
+	a.objective.kind = "heading"; Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.objective.kind, a.objective.questID = "objective", nil; Equal(a:GetHoveredTrackerQuestID(), nil)
+	a.objective.questID = 42
+	a.trackerClip:Hide(); a:UpdateQuestFocusWindow(); a:Drain()
+	Equal(a:GetHoveredTrackerQuestID(), nil); Equal(tip:GetAlpha(), 1)
+end)
+
+QT:RegisterTest("FlareUI objectives keep their title anchor while hover ownership follows the active line", function()
+	local a, tip = ExternalTrackerFixture(); a.flare = a.testFlareAPI
+	a:UpdateQuestFocusWindow(); a:Drain()
+	local frame = a.questFocusWindow
+	local x, y = a:GetQuestFocusPanelPosition(frame, a.questFocusState)
+	a.foci = { a.objective }; tip.tooltipOwner = a.objective
+	tip:Show()
+	Equal(a.questFocusState.hoverBlock, a.objective)
+	local ox, oy = a:GetQuestFocusPanelPosition(frame, a.questFocusState)
+	Equal(ox, x, "objective indentation must not move POT sideways")
+	Equal(oy, y, "objectives share the title's vertical anchor")
+	Equal(tip:GetAlpha(), 0)
+	local row = a.questFocusState.hoverExternal
+	a.line.questID = 99
+	Equal(a:GetExternalQuestTrackerHoverAnchor(row), nil, "a recycled title cannot anchor another quest")
+	a.line.questID = 42
+	a.line:Hide()
+	Equal(a:GetExternalQuestTrackerHoverAnchor(row), nil)
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_quest_focus.lua")

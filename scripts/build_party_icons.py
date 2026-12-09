@@ -39,5 +39,5 @@ def render(name):
 
 
 if __name__ == "__main__":
-    for name in ("PartyBadge", "PartyLeader", "PartyHighlight", "DeveloperGear", "VIPStar", "FocusFollower", "QuestChain"):
+    for name in ("PartyBadge", "PartyLeader", "PartyHighlight", "DeveloperGear", "VIPStar", "FocusFollower", "QuestChain", "QuestMap"):
         render(name)

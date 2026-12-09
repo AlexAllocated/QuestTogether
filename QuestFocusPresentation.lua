@@ -5,6 +5,7 @@ local FADE_IN, FADE_OUT, MOVE_TIME, LEAVE_DELAY = 0.16, 0.12, 0.18, 0.25
 local function Ease(t) return 1 - (1 - t) ^ 3 end
 
 function QT:StopQuestFocusPresentation(frame)
+	self:ReleaseExternalQuestFocusTooltip()
 	if not frame then return end
 	frame.presentation = nil
 	if not self.LibChev.CanMutateOwnedRegion(frame) then return end

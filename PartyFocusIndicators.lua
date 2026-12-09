@@ -56,6 +56,8 @@ function QT:GetPartyQuestFocusTrackerModules()
 end
 
 local function HeaderGeometry(a, modules, questID)
+	local external = a:GetExternalQuestTrackerMarker(questID)
+	if external then return external end
 	for _, module in ipairs(modules) do
 		-- GetExistingBlock is a lookup, unlike GetBlock which allocates and lays
 		-- out native frames. Never retain a block: Blizzard recycles them.
@@ -192,6 +194,7 @@ function QT:ResetPartyQuestFocusIndicators()
 end
 
 function QT:UpdatePartyQuestFocusIndicators()
+	self:RefreshExternalQuestTrackerRows()
 	if not self.isEnabled or self.isLoggingOut or self:IsWorkBlocked("foreign_frame_mutation") then
 		self:ResetPartyQuestFocusIndicators()
 		return
@@ -240,7 +243,7 @@ function QT:RefreshPartyQuestFocusIndicatorGeometry()
 				-- Grow leftward along the title row, not vertically into adjacent
 				-- quests whose objective lists may be collapsed or empty. Rings
 				-- and follower chevrons occupy the same slot and hover/click target.
-				local x = header.edge - DOT_SIZE / 2 - 3 - (slots[row.questID] or 0)
+				local x = header.edge + (header.direction or -1) * (DOT_SIZE / 2 + 3 + (slots[row.questID] or 0))
 					- left * scale / header.scale
 				slots[row.questID] = (slots[row.questID] or 0) + DOT_SPACING
 				local y = header.top - math.min(7, header.height / 2)

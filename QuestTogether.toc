@@ -137,6 +137,8 @@ PartyJoin.lua
 PartyVisuals.lua
 PartyFocusController.lua
 PartyNavigation.lua
+QuestTrackerProviders.lua
+FlareUITracker.lua
 PartyFocusIndicators.lua
 QuestFocusWindow.lua
 QuestFocusTooltip.lua

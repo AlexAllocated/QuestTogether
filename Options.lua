@@ -2239,7 +2239,7 @@ function QuestTogether:InitializeTrackerSettingsWindow(parentCategory)
 	ui:Check("showTrackerFocusIndicators")
 	ui:Text(L("Party Objective Tracker"), true)
 	self.questTrackerModeDropdown = CreateDropdown(content, L("Display"),
-		L("Choose a fixed panel for your focused quest, a replacement for Blizzard's quest tooltip beside the hovered tracker block, or both. Hover anywhere over a quest's title or objectives, excluding its focus and item buttons. Focus and Hover returns the panel to your focus position when you leave; hover-only panels fade away after a short delay."),
+		L("Show your focused quest, replace a hovered quest's tooltip, or do both. Works with Blizzard's tracker and supported trackers such as FlareUI. Hover the quest title or objectives; focus and item buttons keep their own behavior. After hovering, the panel returns to your focused quest or fades away after a short delay."),
 		16, 0, 240, function(dropdown)
 			for _, option in ipairs(self:GetQuestTrackerModeOptions()) do
 				local value = option.value
@@ -2256,7 +2256,7 @@ function QuestTogether:InitializeTrackerSettingsWindow(parentCategory)
 	ui:Add(self.questTrackerModeDropdown, "dropdown")
 	ui:Check("questTrackerHideSolo")
 	ui:Add(self.questFocusOpacitySlider, "slider", 24)
-	ui:Action("edit", L("Open HUD Edit Mode"), L("Open the tracker placement preview to move or resize it, adjust its background, or snap it to Blizzard's objective tracker."), function() self:OpenHudEditMode() end)
+	ui:Action("edit", L("Open HUD Edit Mode"), L("Open HUD Edit Mode to move or resize the panel, adjust its background, or snap it beside the active supported objective tracker."), function() self:OpenHudEditMode() end)
 	self.trackerSettingsFrame, self.trackerSettingsControls = frame, ui
 	frame:SetScript("OnShow", function() self:RefreshTrackerSettingsWindow() end)
 	self.trackerSettingsCategory = RegisterSubcategory(parentCategory, frame, frame.name)

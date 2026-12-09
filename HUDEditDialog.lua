@@ -8,9 +8,9 @@ local SETTING_HELP = {
 	WidthSlider = { L("Width"), L("Set the width of the Party Objective Tracker. Longer text wraps to fit; this does not resize Blizzard's tracker.") },
 	HeightSlider = { L("Max height"), L("Limit the Party Objective Tracker height. Longer objective lists scroll within it instead of growing beyond this height.") },
 	OpacitySlider = { L("Background opacity"), L("Adjust the Party Objective Tracker background from transparent to opaque. Quest text and player indicators keep their normal visibility.") },
-	ModeDropdown = { L("Display"), L("Choose a fixed panel for your focused quest, a replacement for Blizzard's quest tooltip beside the hovered tracker block, or both. Hover anywhere over a quest's title or objectives, excluding its focus and item buttons. Focus and Hover returns the panel to your focus position when you leave; hover-only panels fade away after a short delay.") },
+	ModeDropdown = { L("Display"), L("Show your focused quest, replace a hovered quest's tooltip, or do both. Works with Blizzard's tracker and supported trackers such as FlareUI. Hover the quest title or objectives; focus and item buttons keep their own behavior. After hovering, the panel returns to your focused quest or fades away after a short delay.") },
 	HideSoloCheckbox = { L("Hide when not in a party"), L("Hide the Party Objective Tracker while solo. Its placement preview remains visible in HUD Edit Mode.") },
-	SnapCheckbox = { L("Snap to Blizzard's Objective Tracker"), L("Snap the focused quest panel beside Blizzard's objective tracker. Turn this off to position it freely in HUD Edit Mode. Hovered quests always appear beside their tracker block; snapping only applies to Focused Quest and Focus and Hover.") },
+	SnapCheckbox = { L("Snap to the objective tracker"), L("Place the focused quest panel beside the active supported objective tracker, including FlareUI. Turn this off for free positioning in HUD Edit Mode. Snapping affects focused quests only; hover panels stay beside the hovered quest.") },
 }
 
 function QuestTogether:EnsureHUDEditSelection(hostFrame, label)

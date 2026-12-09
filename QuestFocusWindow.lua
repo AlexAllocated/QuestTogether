@@ -45,6 +45,7 @@ function QT:ObserveLocalQuestFocusProgress(event)
 end
 
 function QT:ResetQuestFocusWindow(keepEditSelection, keepPresentation)
+	self:ReleaseExternalQuestFocusTooltip()
 	if not keepEditSelection then self:DeselectQuestFocusWindow() end
 	local state = rawget(self, "questFocusState")
 	self.questFocusState = nil
@@ -109,6 +110,8 @@ local function ExcludedControl(addon, block, frame)
 end
 
 function QT:ResolveQuestTrackerHoverFrame(frame, modules)
+	local id, block, native, excluded, external = self:ResolveExternalQuestTrackerHover(frame)
+	if id or excluded then return id, block, native, excluded, external end
 	local source = frame
 	for _ = 1, 12 do
 		if not self:CanAccessForeignFrame(frame, true) then return end
@@ -162,6 +165,7 @@ function QT:FindQuestTrackerBlockAtCursor(foci, modules, worldFrame)
 end
 
 function QT:GetHoveredTrackerQuestID()
+	self:RefreshExternalQuestTrackerRows()
 	if self:IsWorkBlocked("foreign_frame_mutation") then
 		return nil
 	end
@@ -170,16 +174,18 @@ function QT:GetHoveredTrackerQuestID()
 		return nil
 	end
 	if self.GetGamepadTrackerQuestHover then
-		local id, block, native, ownsHover = self:GetGamepadTrackerQuestHover(modules)
-		if ownsHover then return id, block, native end
+		local id, block, native, ownsHover, external = self:GetGamepadTrackerQuestHover(modules)
+		if ownsHover then return id, block, native, external end
 	end
 	local hovered
 	for i = 1, math.min(#foci, 8) do
-		local id, block, native, excluded = self:ResolveQuestTrackerHoverFrame(foci[i], modules)
+		local id, block, native, excluded, external = self:ResolveQuestTrackerHoverFrame(foci[i], modules)
 		if excluded then return end
-		if id and not hovered then hovered = { id, block, native } end
+		if id and not hovered then hovered = { id, block, native, external } end
 	end
 	if hovered then return unpack(hovered) end
+	local id, block, native, external = self:FindExternalQuestTrackerAtCursor(foci, worldFrame)
+	if id then return id, block, native, external end
 	return self:FindQuestTrackerBlockAtCursor(foci, modules, worldFrame)
 end
 
@@ -230,8 +236,8 @@ function QT:UpdateQuestFocusWindow()
 		return
 	end
 	local names, own = self:GetQuestFocusMembers()
-	local id, hoverBlock, hoverNative
-	if not editing and (mode == "hover" or mode == "both") then id, hoverBlock, hoverNative = self:GetHoveredTrackerQuestID() end
+	local id, hoverBlock, hoverNative, hoverExternal
+	if not editing and (mode == "hover" or mode == "both") then id, hoverBlock, hoverNative, hoverExternal = self:GetHoveredTrackerQuestID() end
 	local hoverID = id
 	if not id and (mode == "focus" or mode == "both") then
 		id = own and self:NormalizeQuestID(self:GetPartyQuestFocusID(own))
@@ -309,12 +315,12 @@ function QT:UpdateQuestFocusWindow()
 		state.editing, state.dirty = editing, true
 	end
 	if state.hoverID ~= hoverID then state.dirty = true end
-	state.hoverID, state.hoverBlock, state.hoverNative = hoverID, hoverBlock, hoverNative
+	state.hoverID, state.hoverBlock, state.hoverNative, state.hoverExternal = hoverID, hoverBlock, hoverNative, hoverExternal
 	self:PresentQuestFocusWindow(state)
 end
 
 function QT:GetQuestTrackerAnchorFrame()
-	return ObjectiveTrackerFrame
+	return self:GetExternalQuestTrackerAnchor() or ObjectiveTrackerFrame
 end
 
 function QT:ApplyQuestTrackerDefaultAnchor(frame)

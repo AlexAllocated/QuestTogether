@@ -336,6 +336,9 @@
       "WHISPER",
       "private directories"
     ],
+    "FlareUITracker.lua": [
+      "FlareUI layout callback unavailable"
+    ],
     "GamepadActions.lua": [
       "ADD",
       "ARTWORK",
@@ -1064,6 +1067,7 @@
     ],
     "QuestFocusTooltip.lua": [
       "Hide",
+      "Show",
       "quest tooltip hover"
     ],
     "QuestFocusWindow.lua": [
@@ -1115,6 +1119,12 @@
       "Ready",
       "Show",
       "TOPLEFT"
+    ],
+    "QuestTrackerProviders.lua": [
+      " failed",
+      "TOPLEFT",
+      "TOPRIGHT",
+      "external tracker layout"
     ],
     "QuestTracking.lua": [
       "Unknown"

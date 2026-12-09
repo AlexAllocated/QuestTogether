@@ -592,7 +592,7 @@
   "Open patch notes once after a new major or minor release. Patch-only updates do not open them automatically. You can still open Patch Notes yourself when this is off.": "Abre as notas uma vez após uma nova versão principal ou secundária. Atualizações apenas de correção não as abrem automaticamente. Você ainda pode abrir as notas manualmente com esta opção desligada.",
   "Open the Discord invite link to share feedback or ask for help.": "Abra o convite do Discord para enviar comentários ou pedir ajuda.",
   "Open the Party Quest Log when you need it. Keep the minimap and controller shortcuts; hide other additions.": "Abra o diário de missões do grupo quando precisar. Mantenha os atalhos do minimapa e do controle; oculte os outros elementos.",
-  "Open the tracker placement preview to move or resize it, adjust its background, or snap it to Blizzard's objective tracker.": "Abre a prévia de posicionamento do rastreador para movê-lo, redimensioná-lo, ajustar o fundo ou encaixá-lo no rastreador da Blizzard.",
+  "Open HUD Edit Mode to move or resize the panel, adjust its background, or snap it beside the active supported objective tracker.": "Abra o modo de edi??o do HUD para mover ou redimensionar o painel, ajustar o fundo ou alinh?-lo ao rastreador de objetivos compat?vel ativo.",
   "Open this quest in your quest log.": "Abrir esta missão no seu diário de missões.",
   "Opening the quest log is unavailable on this client.": "Abrir o diário de missões está indisponível neste cliente.",
   "Opening the quest log is unavailable while restricted.": "Abrir o diário de missões está indisponível enquanto restrito.",
@@ -944,7 +944,7 @@
   "Simulated": "Simulado",
   "Skill requirement": "Requisito de perícia",
   "Skip confirmation when starting focus follow": "Seguir o foco sem confirmação inicial",
-  "Snap to Blizzard's Objective Tracker": "Encaixar no rastreador de objetivos da Blizzard",
+  "Snap to the objective tracker": "Alinhar ao rastreador de objetivos",
   "Snapshot received": "Retrato recebido",
   "Snapshot unavailable": "Retrato indisponível",
   "Soft pluck": "Dedilhado suave",
@@ -1248,6 +1248,6 @@
   "QT Dark": "QT escuro",
   "QT Light": "QT claro",
   "Show or hide the Party Objective Tracker, expand objectives and quest chains, and scroll immediately, without movement or fade animations.": "Mostra ou oculta o rastreador de objetivos do grupo, expande objetivos e sequências de missões e rola o conteúdo imediatamente, sem animações de movimento ou transição de opacidade.",
-  "Choose a fixed panel for your focused quest, a replacement for Blizzard's quest tooltip beside the hovered tracker block, or both. Hover anywhere over a quest's title or objectives, excluding its focus and item buttons. Focus and Hover returns the panel to your focus position when you leave; hover-only panels fade away after a short delay.": "Escolha um painel fixo para a missão em foco, uma dica que substitui a da Blizzard ao lado do bloco de missão apontado, ou ambos. Passe o cursor sobre o título ou os objetivos, exceto nos botões de foco e de item. Em Foco e cursor, o painel volta à posição fixa quando o cursor sai. No modo somente cursor, ele desaparece suavemente após uma breve pausa.",
-  "Snap the focused quest panel beside Blizzard's objective tracker. Turn this off to position it freely in HUD Edit Mode. Hovered quests always appear beside their tracker block; snapping only applies to Focused Quest and Focus and Hover.": "Encaixa o painel da missão em foco ao lado do rastreador de objetivos da Blizzard. Desative para posicioná-lo livremente no modo de edição do HUD. Missões apontadas sempre aparecem ao lado de seu bloco; o encaixe só vale para Missão em foco e Foco e cursor."
+  "Show your focused quest, replace a hovered quest's tooltip, or do both. Works with Blizzard's tracker and supported trackers such as FlareUI. Hover the quest title or objectives; focus and item buttons keep their own behavior. After hovering, the panel returns to your focused quest or fades away after a short delay.": "Mostre a miss?o em foco, substitua a dica de uma miss?o ao passar o cursor ou combine as duas op??es. Funciona com o rastreador da Blizzard e outros compat?veis, como o FlareUI. Passe o cursor pelo t?tulo ou objetivos; bot?es de foco e de itens mant?m seu comportamento. Depois, o painel volta ? miss?o em foco ou desaparece ap?s uma breve espera.",
+  "Place the focused quest panel beside the active supported objective tracker, including FlareUI. Turn this off for free positioning in HUD Edit Mode. Snapping affects focused quests only; hover panels stay beside the hovered quest.": "Posiciona o painel da miss?o em foco ao lado do rastreador de objetivos compat?vel ativo, incluindo o FlareUI. Desative para posicion?-lo livremente no modo de edi??o do HUD. O alinhamento s? afeta miss?es em foco; pain?is ao passar o cursor ficam ao lado da miss?o apontada."
 }

@@ -592,7 +592,7 @@
   "Open patch notes once after a new major or minor release. Patch-only updates do not open them automatically. You can still open Patch Notes yourself when this is off.": "發布新的主版本或次版本後，自動開啟一次更新說明。僅修正問題的補丁更新不會自動開啟。關閉後仍可手動查看更新說明。",
   "Open the Discord invite link to share feedback or ask for help.": "開啟 Discord 邀請連結以提供意見或尋求協助。",
   "Open the Party Quest Log when you need it. Keep the minimap and controller shortcuts; hide other additions.": "需要時再開啟隊伍任務日誌。保留小地圖和控制器入口，隱藏其他附加內容。",
-  "Open the tracker placement preview to move or resize it, adjust its background, or snap it to Blizzard's objective tracker.": "開啟追蹤器配置預覽，可移動、調整大小與背景，或將其吸附到暴雪目標追蹤器。",
+  "Open HUD Edit Mode to move or resize the panel, adjust its background, or snap it beside the active supported objective tracker.": "?? HUD ???????????????????????????????????????",
   "Open this quest in your quest log.": "在你的任務日誌中開啟此任務。",
   "Opening the quest log is unavailable on this client.": "此用戶端無法開啟任務日誌。",
   "Opening the quest log is unavailable while restricted.": "受限制時無法開啟任務日誌。",
@@ -944,7 +944,7 @@
   "Simulated": "模擬",
   "Skill requirement": "技能條件",
   "Skip confirmation when starting focus follow": "開始跟隨焦點時略過確認",
-  "Snap to Blizzard's Objective Tracker": "貼齊暴雪目標追蹤器",
+  "Snap to the objective tracker": "???????",
   "Snapshot received": "已收到快照",
   "Snapshot unavailable": "快照無法使用",
   "Soft pluck": "輕撥琴弦",
@@ -1248,6 +1248,6 @@
   "QT Dark": "QT 深色",
   "QT Light": "QT 淺色",
   "Show or hide the Party Objective Tracker, expand objectives and quest chains, and scroll immediately, without movement or fade animations.": "立即顯示或隱藏隊伍目標追蹤器、展開目標與任務鏈以及捲動內容，不使用移動或淡入淡出動畫。",
-  "Choose a fixed panel for your focused quest, a replacement for Blizzard's quest tooltip beside the hovered tracker block, or both. Hover anywhere over a quest's title or objectives, excluding its focus and item buttons. Focus and Hover returns the panel to your focus position when you leave; hover-only panels fade away after a short delay.": "可將聚焦任務顯示在固定面板中，在懸停的任務區塊旁取代暴雪任務提示，或同時啟用兩者。懸停任務標題或目標的任意位置均可觸發，但聚焦按鈕與物品按鈕除外。在聚焦與懸停模式下，移開游標後面板返回固定位置；僅懸停模式的面板會在短暫延遲後淡出。",
-  "Snap the focused quest panel beside Blizzard's objective tracker. Turn this off to position it freely in HUD Edit Mode. Hovered quests always appear beside their tracker block; snapping only applies to Focused Quest and Focus and Hover.": "將聚焦任務的面板吸附在暴雪目標追蹤器旁。關閉後可在HUD編輯模式中自由擺放。懸停任務始終顯示在對應任務區塊旁；吸附僅適用於聚焦任務和聚焦與懸停模式。"
+  "Show your focused quest, replace a hovered quest's tooltip, or do both. Works with Blizzard's tracker and supported trackers such as FlareUI. Hover the quest title or objectives; focus and item buttons keep their own behavior. After hovering, the panel returns to your focused quest or fades away after a short delay.": "????????????????????????????????????? FlareUI ????????????????????????????????????????????????????????????????",
+  "Place the focused quest panel beside the active supported objective tracker, including FlareUI. Turn this off for free positioning in HUD Edit Mode. Snapping affects focused quests only; hover panels stay beside the hovered quest.": "?????????????????????????? FlareUI?????? HUD ?????????????????????????????????????"
 }

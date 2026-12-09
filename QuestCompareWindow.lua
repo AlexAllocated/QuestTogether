@@ -475,6 +475,7 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			row.chain:SetEnabled(chainVisible and not chainLoading and not self:IsWorkBlocked("foreign_frame_mutation"))
 			if chainVisible then row.chain:Show() else row.chain:Hide() end
 			if journalVisible then
+				row.journalIcon:SetVertexColor(unpack(theme.muted))
 				row.journal:SetEnabled(not self:IsWorkBlocked("foreign_frame_mutation"))
 				row.journal:Show()
 			else
@@ -1618,9 +1619,10 @@ function Presenter:CreatePartyQuestCompareWindow()
 			row.journal:SetPoint("TOPLEFT", QUEST_WIDTH - 32, -4)
 			row.journal:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
 			local journalIcon = row.journal:CreateTexture(nil, "ARTWORK")
-			journalIcon:SetTexture("Interface\\Icons\\INV_Misc_Book_09")
+			journalIcon:SetTexture("Interface\\AddOns\\QuestTogether\\Media\\QuestMap.tga")
 			journalIcon:SetSize(18, 18)
 			journalIcon:SetPoint("CENTER")
+			row.journalIcon = journalIcon
 			row.journal:SetScript("OnEnter", function()
 				if row.data and (not row.data.kind or row.data.kind == "chainStep") and row.session == self.partyQuestCompareSession then
 					self:ShowSettingsTooltip(row.journal, L("Open in Quest Log"), self:AppendQuestIDToTooltipText(row.data.questId, QuestTitle(row.data)))
