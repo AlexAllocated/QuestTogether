@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.1
+
+Die Versionshinweise sind wieder in allen unterstützten Sprachen lesbar.
+
+### Korrigierte Versionshinweise
+
+- In den Hinweisen zum letzten kleineren Versionssprung wurden Apostrophe, Umlaute und übersetzte Texte teilweise durch Fragezeichen ersetzt. Diese Zeichen sind in allen elf Sprachen wiederhergestellt. Die korrigierten Hinweise bleiben auch im Versionsverlauf im Spiel erhalten.
+
 ## 10.6.0
 
 QuestTogether ergänzt die Questverfolgung von FlareUI um den Gruppenfortschritt beim Überfahren mit der Maus und die bekannten Fokusfunktionen. Im Gruppenquestlog weist ein neues Kartensymbol den Weg zur Quest.

@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.1
+
+Le note di aggiornamento tornano leggibili in tutte le lingue supportate.
+
+### Testo delle note ripristinato
+
+- Nelle note della precedente versione minore, alcuni apostrofi, accenti e testi tradotti erano stati sostituiti da punti interrogativi. Li abbiamo ripristinati in tutte le undici lingue del gioco. Le note corrette verranno conservate anche nella cronologia delle versioni.
+
 ## 10.6.0
 
 Consulta i progressi del gruppo direttamente dal tracciatore di FlareUI, con i dettagli al passaggio del cursore e i controlli di selezione di QT. Nel diario del gruppo arriva anche un’icona della mappa più riconoscibile.

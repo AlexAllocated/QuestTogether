@@ -1,27 +1,13 @@
 {
-  "source_sha256": "739166398ce286e6d425c220fdafe1d38618da429000a1eb23203a52d5cfe651",
+  "source_sha256": "4944b4cbf29dcad7260d9b1050a1908259b2791216460db7d03e58a1a0b92d91",
   "notes": {
-    "version": "10.6.0",
-    "welcome": "QuestTogether ergänzt die Questverfolgung von FlareUI um den Gruppenfortschritt beim Überfahren mit der Maus und die bekannten Fokusfunktionen. Im Gruppenquestlog weist ein neues Kartensymbol den Weg zur Quest.",
+    "version": "10.6.1",
+    "welcome": "Die Versionshinweise sind wieder in allen unterstützten Sprachen lesbar.",
     "sections": [
       {
-        "title": "Gruppenfortschritt direkt in FlareUI",
+        "title": "Korrigierte Versionshinweise",
         "items": [
-          "Ist FlareUI mit seiner öffentlichen Questtracker-API verfügbar, erkennt QT es automatisch. Öffne mit /qt die Einstellungen und wähle unter „Gruppenverfolgung & Fokus“ bei „Anzeige“ entweder „Quest unter dem Mauszeiger“ oder „Fokus und Mauszeiger“.",
-          "Über Questtiteln und Zielen erscheint nun die Gruppenübersicht von QT anstelle des FlareUI-Questtooltips. Das funktioniert auch bei teilweise sichtbaren Zeilen. Die Übersicht bleibt am Titel ausgerichtet und rückt bei eingerückten Zielen nicht seitlich ein.",
-          "Der Wechsel erfolgt ohne kurzes Aufblitzen des FlareUI-Tooltips. Questgegenstands- und Fokusbuttons behalten ihre Funktion. In Anzeigemodi ohne QT-Mauszeigeransicht bleibt der ursprüngliche Tooltip erhalten."
-        ],
-        "tip": {
-          "label": "Tipp:",
-          "text": "Zum Ausprobieren ohne Gruppe deaktiviere „Außerhalb einer Gruppe ausblenden“ unter „Gruppenverfolgung & Fokus“."
-        }
-      },
-      {
-        "title": "Fokus und Navigation",
-        "items": [
-          "Neben FlareUI-Quests erscheinen die Fokus- und Folgemarkierungen der Gruppe mit den bisherigen QT-Folgefunktionen. Im HUD-Bearbeitungsmodus lässt sich die Übersicht zur fokussierten Quest am aktiven unterstützten Tracker einrasten.",
-          "Ein umrandetes Kartensymbol ersetzt das Buch im Gruppenquestlog. Darüber öffnest du weiterhin die Quest im Blizzard-Questlog und auf der Karte.",
-          "Für andere Tracker ist eine öffentliche Registrierungs-API dokumentiert. Deren Autoren können damit einen Adapter erstellen; andere Tracker werden nicht allein durch ihre Installation unterstützt."
+          "In den Hinweisen zum letzten kleineren Versionssprung wurden Apostrophe, Umlaute und übersetzte Texte teilweise durch Fragezeichen ersetzt. Diese Zeichen sind in allen elf Sprachen wiederhergestellt. Die korrigierten Hinweise bleiben auch im Versionsverlauf im Spiel erhalten."
         ]
       }
     ]

@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.1
+
+Ya puedes leer las notas de actualización correctamente en todos los idiomas disponibles.
+
+### Notas sin caracteres dañados
+
+- Las notas de la versión menor anterior mostraban signos de interrogación en lugar de apóstrofos, acentos y texto traducido. Restauramos esos caracteres en los once idiomas del juego y conservaremos las notas corregidas en el historial de versiones.
+
 ## 10.6.0
 
 Ahora puedes ver el progreso de tu grupo desde el rastreador de FlareUI, con los detalles al pasar el cursor y las funciones de seguimiento de QT. El diario del grupo también estrena un acceso con icono de mapa.

@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.1
+
+Las notas de actualización vuelven a leerse correctamente en todos los idiomas compatibles.
+
+### Texto de las notas corregido
+
+- Hemos recuperado los apóstrofos, las tildes y los textos traducidos que aparecían como signos de interrogación en las notas de la última versión menor. La corrección está incluida en los once idiomas dentro del juego y se conservará en el historial.
+
 ## 10.6.0
 
 Consulta el progreso de tu grupo sin renunciar al rastreador de FlareUI. QT añade sus detalles al pasar el cursor y sus controles de seguimiento, además de un icono de mapa más claro en el diario del grupo.

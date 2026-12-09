@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.1
+
+As notas de atualização voltaram a ficar legíveis em todos os idiomas disponíveis.
+
+### Correção no texto das notas
+
+- Restauramos os apóstrofos, acentos e textos traduzidos que apareciam como pontos de interrogação nas notas da versão menor anterior. As notas no jogo foram corrigidas nos onze idiomas, e essas correções serão mantidas no histórico de versões.
+
 ## 10.6.0
 
 Use o rastreador do FlareUI com os detalhes de progresso do grupo e os controles de foco do QT. O diário de missões do grupo também ganhou um atalho com ícone de mapa mais fácil de reconhecer.

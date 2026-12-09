@@ -1,27 +1,13 @@
 {
-  "source_sha256": "739166398ce286e6d425c220fdafe1d38618da429000a1eb23203a52d5cfe651",
+  "source_sha256": "4944b4cbf29dcad7260d9b1050a1908259b2791216460db7d03e58a1a0b92d91",
   "notes": {
-    "version": "10.6.0",
-    "welcome": "Consulta el progreso de tu grupo sin renunciar al rastreador de FlareUI. QT añade sus detalles al pasar el cursor y sus controles de seguimiento, además de un icono de mapa más claro en el diario del grupo.",
+    "version": "10.6.1",
+    "welcome": "Las notas de actualización vuelven a leerse correctamente en todos los idiomas compatibles.",
     "sections": [
       {
-        "title": "El progreso del grupo en FlareUI",
+        "title": "Texto de las notas corregido",
         "items": [
-          "QT detecta FlareUI automáticamente cuando está disponible su API pública del rastreador. Abre los ajustes con /qt y, en «Seguimiento y objetivo del grupo», selecciona «Misión bajo el cursor» o «Enfoque y cursor» en «Visualización».",
-          "Al pasar el cursor por el título o los objetivos de una misión, el panel de objetivos del grupo sustituye la descripción de FlareUI. También funciona en filas parcialmente visibles y mantiene la posición junto al título, aunque los objetivos estén sangrados.",
-          "La descripción de FlareUI ya no aparece un instante antes del panel. Los botones de objeto de misión y enfoque conservan su funcionamiento; los modos sin vista de QT al pasar el cursor mantienen la descripción original."
-        ],
-        "tip": {
-          "label": "Consejo:",
-          "text": "Para probarlo a solas, desactiva «Ocultar cuando no estés en un grupo» en «Seguimiento y objetivo del grupo»."
-        }
-      },
-      {
-        "title": "Seguimiento y navegación",
-        "items": [
-          "Los indicadores de enfoque y seguimiento del grupo aparecen junto a las misiones de FlareUI con los controles habituales de QT. En el modo de edición del HUD también puedes acoplar el panel de la misión enfocada al rastreador compatible activo.",
-          "El libro del diario de misiones del grupo se sustituye por un icono de mapa delineado. Sigue abriendo la misión en el diario y el mapa de Blizzard.",
-          "Otros autores de rastreadores disponen de una API pública de registro documentada. Cada rastreador necesita un adaptador: instalar uno distinto no basta para que sea compatible."
+          "Hemos recuperado los apóstrofos, las tildes y los textos traducidos que aparecían como signos de interrogación en las notas de la última versión menor. La corrección está incluida en los once idiomas dentro del juego y se conservará en el historial."
         ]
       }
     ]

@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.1
+
+Les notes de mise à jour sont de nouveau lisibles dans toutes les langues prises en charge.
+
+### Texte des notes corrigé
+
+- Les apostrophes, accents et textes traduits remplacés par des points d’interrogation dans les notes de la dernière version mineure ont été rétablis. Les notes en jeu sont corrigées dans les onze langues, et l’historique conservera ces corrections.
+
 ## 10.6.0
 
 Gardez le suivi de quêtes de FlareUI tout en profitant des détails du groupe au survol et des commandes de suivi de QT. Une nouvelle icône de carte rend aussi le raccourci du journal de groupe plus clair.

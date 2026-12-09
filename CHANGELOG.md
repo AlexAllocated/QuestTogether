@@ -4,6 +4,14 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.6.1
+
+Release notes are readable again in every supported language.
+
+### Release-note text repaired
+
+- Restored apostrophes, accents, and translated text that appeared as question marks in the previous minor release notes. The corrected in-game notes are included in all eleven languages and will remain intact in release history.
+
 ## 10.6.0
 
 Bring your party’s quest progress into FlareUI, with QT hover details and focus controls alongside its quest tracker. The Party Quest Log also gets a clearer map shortcut.

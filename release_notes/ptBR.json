@@ -1,27 +1,13 @@
 {
-  "source_sha256": "739166398ce286e6d425c220fdafe1d38618da429000a1eb23203a52d5cfe651",
+  "source_sha256": "4944b4cbf29dcad7260d9b1050a1908259b2791216460db7d03e58a1a0b92d91",
   "notes": {
-    "version": "10.6.0",
-    "welcome": "Use o rastreador do FlareUI com os detalhes de progresso do grupo e os controles de foco do QT. O diário de missões do grupo também ganhou um atalho com ícone de mapa mais fácil de reconhecer.",
+    "version": "10.6.1",
+    "welcome": "As notas de atualização voltaram a ficar legíveis em todos os idiomas disponíveis.",
     "sections": [
       {
-        "title": "Seu grupo no rastreador do FlareUI",
+        "title": "Correção no texto das notas",
         "items": [
-          "O QT reconhece o FlareUI automaticamente quando a API pública do rastreador está disponível. Abra as configurações com /qt e, em “Rastreador e foco do grupo”, escolha “Missão sob o cursor” ou “Foco e cursor” na opção “Exibição”.",
-          "Passe o cursor sobre o título ou os objetivos para ver o painel de objetivos do grupo no lugar da dica do FlareUI. Linhas parcialmente visíveis também funcionam. O painel fica alinhado ao título, sem se deslocar ao passar sobre objetivos recuados.",
-          "A dica do FlareUI não pisca mais antes de ser substituída. Os botões de item de missão e foco mantêm seu comportamento; nos modos sem exibição do QT ao passar o cursor, a dica original continua disponível."
-        ],
-        "tip": {
-          "label": "Dica:",
-          "text": "Para experimentar jogando sozinho, desative “Ocultar fora de um grupo” em “Rastreador e foco do grupo”."
-        }
-      },
-      {
-        "title": "Foco e navegação",
-        "items": [
-          "As marcações de foco e de acompanhamento do grupo aparecem ao lado das missões do FlareUI e usam os controles existentes do QT. Na edição do HUD, o painel da missão em foco também pode se encaixar no rastreador compatível ativo.",
-          "O livro no diário de missões do grupo deu lugar a um ícone de mapa contornado. O atalho continua abrindo a missão no diário e no mapa da Blizzard.",
-          "Outros autores podem usar a API pública de registro de rastreadores, agora documentada. Cada rastreador ainda precisa de um adaptador; a instalação de outro addon não garante compatibilidade."
+          "Restauramos os apóstrofos, acentos e textos traduzidos que apareciam como pontos de interrogação nas notas da versão menor anterior. As notas no jogo foram corrigidas nos onze idiomas, e essas correções serão mantidas no histórico de versões."
         ]
       }
     ]

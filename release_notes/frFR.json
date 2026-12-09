@@ -1,27 +1,13 @@
 {
-  "source_sha256": "739166398ce286e6d425c220fdafe1d38618da429000a1eb23203a52d5cfe651",
+  "source_sha256": "4944b4cbf29dcad7260d9b1050a1908259b2791216460db7d03e58a1a0b92d91",
   "notes": {
-    "version": "10.6.0",
-    "welcome": "Gardez le suivi de quêtes de FlareUI tout en profitant des détails du groupe au survol et des commandes de suivi de QT. Une nouvelle icône de carte rend aussi le raccourci du journal de groupe plus clair.",
+    "version": "10.6.1",
+    "welcome": "Les notes de mise à jour sont de nouveau lisibles dans toutes les langues prises en charge.",
     "sections": [
       {
-        "title": "Les détails du groupe dans FlareUI",
+        "title": "Texte des notes corrigé",
         "items": [
-          "QT reconnaît automatiquement FlareUI si son API publique de suivi des quêtes est disponible. Ouvrez les réglages avec /qt, puis choisissez « Quête survolée » ou « Ciblage et survol » dans « Suivi et objectif du groupe », sous « Affichage ».",
-          "Survolez le titre ou les objectifs d’une quête : le panneau des objectifs du groupe remplace l’infobulle de FlareUI, y compris sur les lignes partiellement visibles. Il reste aligné sur le titre lorsque vous passez sur un objectif en retrait.",
-          "L’infobulle de FlareUI ne clignote plus brièvement avant le panneau de QT. Les boutons d’objet de quête et de ciblage gardent leur fonctionnement. Sans affichage QT au survol, l’infobulle d’origine reste disponible."
-        ],
-        "tip": {
-          "label": "Astuce :",
-          "text": "Pour tester en solo, désactivez « Masquer hors groupe » dans « Suivi et objectif du groupe »."
-        }
-      },
-      {
-        "title": "Suivi et navigation",
-        "items": [
-          "Les indicateurs de quête ciblée et de suivi des membres du groupe apparaissent à côté des quêtes de FlareUI et utilisent les commandes QT habituelles. Le mode de modification du HUD permet aussi d’ancrer le panneau de la quête ciblée au suivi compatible actif.",
-          "Dans le journal de quêtes du groupe, une carte dessinée au trait remplace le livre. Ce raccourci ouvre toujours la quête dans le journal et sur la carte de Blizzard.",
-          "Une API publique de déclaration des trackers est documentée pour les autres auteurs d’addons. Un adaptateur reste nécessaire pour chaque tracker : leur simple installation ne suffit pas."
+          "Les apostrophes, accents et textes traduits remplacés par des points d’interrogation dans les notes de la dernière version mineure ont été rétablis. Les notes en jeu sont corrigées dans les onze langues, et l’historique conservera ces corrections."
         ]
       }
     ]

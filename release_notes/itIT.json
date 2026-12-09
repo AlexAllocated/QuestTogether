@@ -1,27 +1,13 @@
 {
-  "source_sha256": "739166398ce286e6d425c220fdafe1d38618da429000a1eb23203a52d5cfe651",
+  "source_sha256": "4944b4cbf29dcad7260d9b1050a1908259b2791216460db7d03e58a1a0b92d91",
   "notes": {
-    "version": "10.6.0",
-    "welcome": "Consulta i progressi del gruppo direttamente dal tracciatore di FlareUI, con i dettagli al passaggio del cursore e i controlli di selezione di QT. Nel diario del gruppo arriva anche un’icona della mappa più riconoscibile.",
+    "version": "10.6.1",
+    "welcome": "Le note di aggiornamento tornano leggibili in tutte le lingue supportate.",
     "sections": [
       {
-        "title": "I progressi del gruppo in FlareUI",
+        "title": "Testo delle note ripristinato",
         "items": [
-          "QT rileva automaticamente FlareUI quando è disponibile la sua API pubblica per il tracciatore. Apri le impostazioni con /qt: in “Tracciatore e obiettivo del gruppo”, imposta “Visualizzazione” su “Missione sotto il cursore” o “Selezione e cursore”.",
-          "Passando sul titolo o sugli obiettivi, il pannello degli obiettivi del gruppo prende il posto del tooltip di FlareUI. Funziona anche sulle righe parzialmente visibili e resta allineato al titolo quando il cursore raggiunge gli obiettivi rientrati.",
-          "Il tooltip di FlareUI non compare più per un istante prima del pannello. I pulsanti degli oggetti di missione e di selezione mantengono il proprio comportamento. Le modalità senza pannello QT al passaggio del cursore conservano il tooltip originale."
-        ],
-        "tip": {
-          "label": "Consiglio:",
-          "text": "Per provarlo senza gruppo, disattiva “Nascondi quando non sei in gruppo” in “Tracciatore e obiettivo del gruppo”."
-        }
-      },
-      {
-        "title": "Selezione e navigazione",
-        "items": [
-          "Gli indicatori della missione selezionata e di chi la segue compaiono accanto alle missioni di FlareUI, con i consueti controlli QT. Modificando l’HUD puoi anche agganciare il pannello della missione selezionata al tracciatore compatibile attivo.",
-          "Nel diario delle missioni del gruppo, il libro è sostituito da una mappa stilizzata con contorno. Il pulsante continua ad aprire la missione nel diario e sulla mappa di Blizzard.",
-          "Gli autori di altri tracciatori possono usare l’API pubblica di registrazione documentata. Serve comunque un adattatore per ciascun tracciatore: installarlo non lo rende automaticamente compatibile."
+          "Nelle note della precedente versione minore, alcuni apostrofi, accenti e testi tradotti erano stati sostituiti da punti interrogativi. Li abbiamo ripristinati in tutte le undici lingue del gioco. Le note corrette verranno conservate anche nella cronologia delle versioni."
         ]
       }
     ]
