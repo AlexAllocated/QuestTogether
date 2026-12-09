@@ -2,6 +2,24 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.0
+
+Gardez le suivi de qu?tes de FlareUI tout en profitant des d?tails du groupe au survol et des commandes de suivi de QT. Une nouvelle ic?ne de carte rend aussi le raccourci du journal de groupe plus clair.
+
+### Les d?tails du groupe dans FlareUI
+
+- QT reconna?t automatiquement FlareUI si son API publique de suivi des qu?tes est disponible. Ouvrez les r?glages avec /qt, puis choisissez ? Qu?te survol?e ? ou ? Ciblage et survol ? dans ? Suivi et objectif du groupe ?, sous ? Affichage ?.
+- Survolez le titre ou les objectifs d?une qu?te : le panneau des objectifs du groupe remplace l?infobulle de FlareUI, y compris sur les lignes partiellement visibles. Il reste align? sur le titre lorsque vous passez sur un objectif en retrait.
+- L?infobulle de FlareUI ne clignote plus bri?vement avant le panneau de QT. Les boutons d?objet de qu?te et de ciblage gardent leur fonctionnement. Sans affichage QT au survol, l?infobulle d?origine reste disponible.
+
+> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Astuce : Pour tester en solo, d?sactivez ? Masquer hors groupe ? dans ? Suivi et objectif du groupe ?.
+
+### Suivi et navigation
+
+- Les indicateurs de qu?te cibl?e et de suivi des membres du groupe apparaissent ? c?t? des qu?tes de FlareUI et utilisent les commandes QT habituelles. Le mode de modification du HUD permet aussi d?ancrer le panneau de la qu?te cibl?e au suivi compatible actif.
+- Dans le journal de qu?tes du groupe, une carte dessin?e au trait remplace le livre. Ce raccourci ouvre toujours la qu?te dans le journal et sur la carte de Blizzard.
+- Une API publique de d?claration des trackers est document?e pour les autres auteurs d?addons. Un adaptateur reste n?cessaire pour chaque tracker : leur simple installation ne suffit pas.
+
 ## 10.5.4
 
 Les suites de quêtes de WoW: Forever restent compatibles avec la nouvelle interface de QuestieDB.

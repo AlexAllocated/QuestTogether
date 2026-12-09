@@ -2,6 +2,24 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.0
+
+Consulta el progreso de tu grupo sin renunciar al rastreador de FlareUI. QT a?ade sus detalles al pasar el cursor y sus controles de seguimiento, adem?s de un icono de mapa m?s claro en el diario del grupo.
+
+### El progreso del grupo en FlareUI
+
+- QT detecta FlareUI autom?ticamente cuando est? disponible su API p?blica del rastreador. Abre los ajustes con /qt y, en ?Seguimiento y objetivo del grupo?, selecciona ?Misi?n bajo el cursor? o ?Enfoque y cursor? en ?Visualizaci?n?.
+- Al pasar el cursor por el t?tulo o los objetivos de una misi?n, el panel de objetivos del grupo sustituye la descripci?n de FlareUI. Tambi?n funciona en filas parcialmente visibles y mantiene la posici?n junto al t?tulo, aunque los objetivos est?n sangrados.
+- La descripci?n de FlareUI ya no aparece un instante antes del panel. Los botones de objeto de misi?n y enfoque conservan su funcionamiento; los modos sin vista de QT al pasar el cursor mantienen la descripci?n original.
+
+> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Consejo: Para probarlo a solas, desactiva ?Ocultar cuando no est?s en un grupo? en ?Seguimiento y objetivo del grupo?.
+
+### Seguimiento y navegaci?n
+
+- Los indicadores de enfoque y seguimiento del grupo aparecen junto a las misiones de FlareUI con los controles habituales de QT. En el modo de edici?n del HUD tambi?n puedes acoplar el panel de la misi?n enfocada al rastreador compatible activo.
+- El libro del diario de misiones del grupo se sustituye por un icono de mapa delineado. Sigue abriendo la misi?n en el diario y el mapa de Blizzard.
+- Otros autores de rastreadores disponen de una API p?blica de registro documentada. Cada rastreador necesita un adaptador: instalar uno distinto no basta para que sea compatible.
+
 ## 10.5.4
 
 Las cadenas de misiones de WoW: Forever son compatibles con la nueva interfaz de QuestieDB.

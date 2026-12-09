@@ -2,6 +2,24 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.0
+
+Ahora puedes ver el progreso de tu grupo desde el rastreador de FlareUI, con los detalles al pasar el cursor y las funciones de seguimiento de QT. El diario del grupo tambi?n estrena un acceso con icono de mapa.
+
+### Consulta a tu grupo desde FlareUI
+
+- Si FlareUI ofrece su API p?blica del rastreador de misiones, QT lo reconoce sin configuraci?n adicional. En los ajustes de /qt, entra a ?Seguimiento y objetivo del grupo? y elige ?Misi?n bajo el cursor? o ?Enfoque y cursor? en ?Visualizaci?n?.
+- Pasa el cursor por un t?tulo o sus objetivos para mostrar el panel de objetivos del grupo en lugar de la descripci?n de FlareUI. Incluso las filas que solo se ven en parte funcionan. El panel se alinea con el t?tulo y no se desplaza hacia adentro al recorrer los objetivos.
+- El cambio evita que la descripci?n de FlareUI aparezca brevemente antes del panel. Los botones de objetos de misi?n y enfoque siguen funcionando como antes. En los modos sin vista de QT al pasar el cursor se conserva la descripci?n original.
+
+> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Consejo: Si quieres probarlo sin grupo, desmarca ?Ocultar cuando no est?s en un grupo? dentro de ?Seguimiento y objetivo del grupo?.
+
+### Foco del grupo y acceso al mapa
+
+- Las marcas de enfoque y seguimiento aparecen junto a las misiones de FlareUI y usan los controles existentes de QT. Desde la edici?n del HUD puedes ajustar el panel de la misi?n enfocada al rastreador compatible que est? activo.
+- El acceso del diario de misiones del grupo ahora muestra el contorno de un mapa en vez de un libro. Su funci?n sigue siendo abrir esa misi?n en el diario y el mapa de Blizzard.
+- La API p?blica de registro cuenta con documentaci?n para que otros autores conecten sus rastreadores. Hace falta un adaptador para cada uno; no se vuelven compatibles solo por instalarlos.
+
 ## 10.5.4
 
 Las cadenas de misiones de WoW: Forever ya son compatibles con la nueva forma de consultar QuestieDB.

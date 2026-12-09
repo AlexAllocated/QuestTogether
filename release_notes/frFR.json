@@ -1,14 +1,27 @@
 {
-  "source_sha256": "6655132550e5a0e529d5e47dbcbe1d5a7f2149d512677930a94c485aaf6c312f",
+  "source_sha256": "d470ec8eb7feac036c1ce6ee70c808b8054368a00b864c4c5b04889bcd6e771b",
   "notes": {
-    "version": "10.5.4",
-    "welcome": "Les suites de quêtes de WoW: Forever restent compatibles avec la nouvelle interface de QuestieDB.",
+    "version": "10.6.0",
+    "welcome": "Gardez le suivi de qu?tes de FlareUI tout en profitant des d?tails du groupe au survol et des commandes de suivi de QT. Une nouvelle ic?ne de carte rend aussi le raccourci du journal de groupe plus clair.",
     "sections": [
       {
-        "title": "Compatibilité avec QuestieDB",
+        "title": "Les d?tails du groupe dans FlareUI",
         "items": [
-          "QuestTogether passe par la nouvelle interface de QuestieDB pour les suites de quêtes lorsqu’elle est disponible.",
-          "Les anciennes versions de QuestieDB restent prises en charge. Aucun réglage à modifier."
+          "QT reconna?t automatiquement FlareUI si son API publique de suivi des qu?tes est disponible. Ouvrez les r?glages avec /qt, puis choisissez ? Qu?te survol?e ? ou ? Ciblage et survol ? dans ? Suivi et objectif du groupe ?, sous ? Affichage ?.",
+          "Survolez le titre ou les objectifs d?une qu?te : le panneau des objectifs du groupe remplace l?infobulle de FlareUI, y compris sur les lignes partiellement visibles. Il reste align? sur le titre lorsque vous passez sur un objectif en retrait.",
+          "L?infobulle de FlareUI ne clignote plus bri?vement avant le panneau de QT. Les boutons d?objet de qu?te et de ciblage gardent leur fonctionnement. Sans affichage QT au survol, l?infobulle d?origine reste disponible."
+        ],
+        "tip": {
+          "label": "Astuce :",
+          "text": "Pour tester en solo, d?sactivez ? Masquer hors groupe ? dans ? Suivi et objectif du groupe ?."
+        }
+      },
+      {
+        "title": "Suivi et navigation",
+        "items": [
+          "Les indicateurs de qu?te cibl?e et de suivi des membres du groupe apparaissent ? c?t? des qu?tes de FlareUI et utilisent les commandes QT habituelles. Le mode de modification du HUD permet aussi d?ancrer le panneau de la qu?te cibl?e au suivi compatible actif.",
+          "Dans le journal de qu?tes du groupe, une carte dessin?e au trait remplace le livre. Ce raccourci ouvre toujours la qu?te dans le journal et sur la carte de Blizzard.",
+          "Une API publique de d?claration des trackers est document?e pour les autres auteurs d?addons. Un adaptateur reste n?cessaire pour chaque tracker : leur simple installation ne suffit pas."
         ]
       }
     ]

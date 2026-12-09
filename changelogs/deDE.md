@@ -2,6 +2,24 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.6.0
+
+QuestTogether erg?nzt die Questverfolgung von FlareUI um den Gruppenfortschritt beim ?berfahren mit der Maus und die bekannten Fokusfunktionen. Im Gruppenquestlog weist ein neues Kartensymbol den Weg zur Quest.
+
+### Gruppenfortschritt direkt in FlareUI
+
+- Ist FlareUI mit seiner ?ffentlichen Questtracker-API verf?gbar, erkennt QT es automatisch. ?ffne mit /qt die Einstellungen und w?hle unter ?Gruppenverfolgung & Fokus? bei ?Anzeige? entweder ?Quest unter dem Mauszeiger? oder ?Fokus und Mauszeiger?.
+- ?ber Questtiteln und Zielen erscheint nun die Gruppen?bersicht von QT anstelle des FlareUI-Questtooltips. Das funktioniert auch bei teilweise sichtbaren Zeilen. Die ?bersicht bleibt am Titel ausgerichtet und r?ckt bei einger?ckten Zielen nicht seitlich ein.
+- Der Wechsel erfolgt ohne kurzes Aufblitzen des FlareUI-Tooltips. Questgegenstands- und Fokusbuttons behalten ihre Funktion. In Anzeigemodi ohne QT-Mauszeigeransicht bleibt der urspr?ngliche Tooltip erhalten.
+
+> <img src="https://raw.githubusercontent.com/AlexAllocated/QuestTogether/v10.6.0/Media/QuestTogetherTipIcon.png" width="20" height="20" alt=""> Tipp: Zum Ausprobieren ohne Gruppe deaktiviere ?Au?erhalb einer Gruppe ausblenden? unter ?Gruppenverfolgung & Fokus?.
+
+### Fokus und Navigation
+
+- Neben FlareUI-Quests erscheinen die Fokus- und Folgemarkierungen der Gruppe mit den bisherigen QT-Folgefunktionen. Im HUD-Bearbeitungsmodus l?sst sich die ?bersicht zur fokussierten Quest am aktiven unterst?tzten Tracker einrasten.
+- Ein umrandetes Kartensymbol ersetzt das Buch im Gruppenquestlog. Dar?ber ?ffnest du weiterhin die Quest im Blizzard-Questlog und auf der Karte.
+- F?r andere Tracker ist eine ?ffentliche Registrierungs-API dokumentiert. Deren Autoren k?nnen damit einen Adapter erstellen; andere Tracker werden nicht allein durch ihre Installation unterst?tzt.
+
 ## 10.5.4
 
 Die Questketten in WoW: Forever funktionieren auch mit der neuen QuestieDB-Schnittstelle.

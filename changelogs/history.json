@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.5.4",
+        "welcome": "Quest chain support on WoW: Forever stays compatible with the new QuestieDB lookup.",
+        "sections": [
+          {
+            "title": "QuestieDB compatibility",
+            "items": [
+              "QuestTogether now uses QuestieDB’s new lookup for quest chains when it’s available.",
+              "Older QuestieDB versions still work. No settings changes needed."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.5.4",
+        "welcome": "Die Questketten in WoW: Forever funktionieren auch mit der neuen QuestieDB-Schnittstelle.",
+        "sections": [
+          {
+            "title": "Kompatibilität mit QuestieDB",
+            "items": [
+              "Für Questketten nutzt QuestTogether die neue Schnittstelle von QuestieDB, sofern sie verfügbar ist.",
+              "Ältere QuestieDB-Versionen werden weiterhin unterstützt. Deine Einstellungen bleiben unverändert."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.5.4",
+        "welcome": "Les suites de quêtes de WoW: Forever restent compatibles avec la nouvelle interface de QuestieDB.",
+        "sections": [
+          {
+            "title": "Compatibilité avec QuestieDB",
+            "items": [
+              "QuestTogether passe par la nouvelle interface de QuestieDB pour les suites de quêtes lorsqu’elle est disponible.",
+              "Les anciennes versions de QuestieDB restent prises en charge. Aucun réglage à modifier."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.5.4",
+        "welcome": "Las cadenas de misiones de WoW: Forever son compatibles con la nueva interfaz de QuestieDB.",
+        "sections": [
+          {
+            "title": "Compatibilidad con QuestieDB",
+            "items": [
+              "QuestTogether consulta las cadenas de misiones mediante la nueva interfaz de QuestieDB cuando está disponible.",
+              "Las versiones antiguas de QuestieDB siguen funcionando. No tienes que cambiar ningún ajuste."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.5.4",
+        "welcome": "Las cadenas de misiones de WoW: Forever ya son compatibles con la nueva forma de consultar QuestieDB.",
+        "sections": [
+          {
+            "title": "Compatibilidad con QuestieDB",
+            "items": [
+              "Si tu versión de QuestieDB ofrece la nueva interfaz, QuestTogether la usa para consultar las cadenas de misiones.",
+              "Las versiones anteriores de QuestieDB también funcionan. No necesitas cambiar tu configuración."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.5.4",
+        "welcome": "As cadeias de missões em WoW: Forever continuam funcionando com a nova interface do QuestieDB.",
+        "sections": [
+          {
+            "title": "Compatibilidade com o QuestieDB",
+            "items": [
+              "Quando a nova interface está disponível, o QuestTogether usa esse acesso para consultar as cadeias de missões.",
+              "As versões antigas do QuestieDB continuam funcionando, sem precisar mexer nas configurações."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.5.4",
+        "welcome": "Цепочки заданий в WoW: Forever совместимы с новым интерфейсом QuestieDB.",
+        "sections": [
+          {
+            "title": "Совместимость с QuestieDB",
+            "items": [
+              "QuestTogether получает данные о цепочках заданий через новый интерфейс QuestieDB, если он доступен.",
+              "Старые версии QuestieDB по-прежнему поддерживаются. Менять настройки не нужно."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.5.4",
+        "welcome": "Le serie di missioni in WoW: Forever funzionano anche con la nuova interfaccia di QuestieDB.",
+        "sections": [
+          {
+            "title": "Compatibilità con QuestieDB",
+            "items": [
+              "Quando la nuova interfaccia è disponibile, QuestTogether la usa per consultare le serie di missioni.",
+              "Le versioni precedenti di QuestieDB restano compatibili. Non serve modificare le impostazioni."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.5.4",
+        "welcome": "WoW: Forever의 연계 퀘스트가 QuestieDB의 새 조회 방식도 지원합니다.",
+        "sections": [
+          {
+            "title": "QuestieDB 호환성",
+            "items": [
+              "QuestTogether는 새 조회 방식을 사용할 수 있으면 해당 방식으로 연계 퀘스트 정보를 불러옵니다.",
+              "이전 QuestieDB 버전도 계속 지원합니다. 설정을 바꿀 필요는 없습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.5.4",
+        "welcome": "WoW: Forever 的任务链现已兼容 QuestieDB 的新查询接口。",
+        "sections": [
+          {
+            "title": "QuestieDB 兼容性",
+            "items": [
+              "新版接口可用时，QuestTogether 会用它查询任务链。",
+              "旧版 QuestieDB 仍可使用，无需更改设置。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.5.4",
+        "welcome": "WoW: Forever 的任務鏈已支援 QuestieDB 的新查詢介面。",
+        "sections": [
+          {
+            "title": "QuestieDB 相容性",
+            "items": [
+              "若新版介面可用，QuestTogether 會透過它查詢任務鏈。",
+              "舊版 QuestieDB 仍可正常使用，不必變更設定。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.5.3",
         "welcome": "Ready quests now look ready throughout your party views.",
         "sections": [

@@ -1,14 +1,27 @@
 {
-  "source_sha256": "6655132550e5a0e529d5e47dbcbe1d5a7f2149d512677930a94c485aaf6c312f",
+  "source_sha256": "d470ec8eb7feac036c1ce6ee70c808b8054368a00b864c4c5b04889bcd6e771b",
   "notes": {
-    "version": "10.5.4",
-    "welcome": "Die Questketten in WoW: Forever funktionieren auch mit der neuen QuestieDB-Schnittstelle.",
+    "version": "10.6.0",
+    "welcome": "QuestTogether erg?nzt die Questverfolgung von FlareUI um den Gruppenfortschritt beim ?berfahren mit der Maus und die bekannten Fokusfunktionen. Im Gruppenquestlog weist ein neues Kartensymbol den Weg zur Quest.",
     "sections": [
       {
-        "title": "Kompatibilität mit QuestieDB",
+        "title": "Gruppenfortschritt direkt in FlareUI",
         "items": [
-          "Für Questketten nutzt QuestTogether die neue Schnittstelle von QuestieDB, sofern sie verfügbar ist.",
-          "Ältere QuestieDB-Versionen werden weiterhin unterstützt. Deine Einstellungen bleiben unverändert."
+          "Ist FlareUI mit seiner ?ffentlichen Questtracker-API verf?gbar, erkennt QT es automatisch. ?ffne mit /qt die Einstellungen und w?hle unter ?Gruppenverfolgung & Fokus? bei ?Anzeige? entweder ?Quest unter dem Mauszeiger? oder ?Fokus und Mauszeiger?.",
+          "?ber Questtiteln und Zielen erscheint nun die Gruppen?bersicht von QT anstelle des FlareUI-Questtooltips. Das funktioniert auch bei teilweise sichtbaren Zeilen. Die ?bersicht bleibt am Titel ausgerichtet und r?ckt bei einger?ckten Zielen nicht seitlich ein.",
+          "Der Wechsel erfolgt ohne kurzes Aufblitzen des FlareUI-Tooltips. Questgegenstands- und Fokusbuttons behalten ihre Funktion. In Anzeigemodi ohne QT-Mauszeigeransicht bleibt der urspr?ngliche Tooltip erhalten."
+        ],
+        "tip": {
+          "label": "Tipp:",
+          "text": "Zum Ausprobieren ohne Gruppe deaktiviere ?Au?erhalb einer Gruppe ausblenden? unter ?Gruppenverfolgung & Fokus?."
+        }
+      },
+      {
+        "title": "Fokus und Navigation",
+        "items": [
+          "Neben FlareUI-Quests erscheinen die Fokus- und Folgemarkierungen der Gruppe mit den bisherigen QT-Folgefunktionen. Im HUD-Bearbeitungsmodus l?sst sich die ?bersicht zur fokussierten Quest am aktiven unterst?tzten Tracker einrasten.",
+          "Ein umrandetes Kartensymbol ersetzt das Buch im Gruppenquestlog. Dar?ber ?ffnest du weiterhin die Quest im Blizzard-Questlog und auf der Karte.",
+          "F?r andere Tracker ist eine ?ffentliche Registrierungs-API dokumentiert. Deren Autoren k?nnen damit einen Adapter erstellen; andere Tracker werden nicht allein durch ihre Installation unterst?tzt."
         ]
       }
     ]

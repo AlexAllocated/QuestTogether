@@ -1,14 +1,27 @@
 {
-  "source_sha256": "6655132550e5a0e529d5e47dbcbe1d5a7f2149d512677930a94c485aaf6c312f",
+  "source_sha256": "d470ec8eb7feac036c1ce6ee70c808b8054368a00b864c4c5b04889bcd6e771b",
   "notes": {
-    "version": "10.5.4",
-    "welcome": "Le serie di missioni in WoW: Forever funzionano anche con la nuova interfaccia di QuestieDB.",
+    "version": "10.6.0",
+    "welcome": "Consulta i progressi del gruppo direttamente dal tracciatore di FlareUI, con i dettagli al passaggio del cursore e i controlli di selezione di QT. Nel diario del gruppo arriva anche un?icona della mappa pi? riconoscibile.",
     "sections": [
       {
-        "title": "Compatibilità con QuestieDB",
+        "title": "I progressi del gruppo in FlareUI",
         "items": [
-          "Quando la nuova interfaccia è disponibile, QuestTogether la usa per consultare le serie di missioni.",
-          "Le versioni precedenti di QuestieDB restano compatibili. Non serve modificare le impostazioni."
+          "QT rileva automaticamente FlareUI quando ? disponibile la sua API pubblica per il tracciatore. Apri le impostazioni con /qt: in ?Tracciatore e obiettivo del gruppo?, imposta ?Visualizzazione? su ?Missione sotto il cursore? o ?Selezione e cursore?.",
+          "Passando sul titolo o sugli obiettivi, il pannello degli obiettivi del gruppo prende il posto del tooltip di FlareUI. Funziona anche sulle righe parzialmente visibili e resta allineato al titolo quando il cursore raggiunge gli obiettivi rientrati.",
+          "Il tooltip di FlareUI non compare pi? per un istante prima del pannello. I pulsanti degli oggetti di missione e di selezione mantengono il proprio comportamento. Le modalit? senza pannello QT al passaggio del cursore conservano il tooltip originale."
+        ],
+        "tip": {
+          "label": "Consiglio:",
+          "text": "Per provarlo senza gruppo, disattiva ?Nascondi quando non sei in gruppo? in ?Tracciatore e obiettivo del gruppo?."
+        }
+      },
+      {
+        "title": "Selezione e navigazione",
+        "items": [
+          "Gli indicatori della missione selezionata e di chi la segue compaiono accanto alle missioni di FlareUI, con i consueti controlli QT. Modificando l?HUD puoi anche agganciare il pannello della missione selezionata al tracciatore compatibile attivo.",
+          "Nel diario delle missioni del gruppo, il libro ? sostituito da una mappa stilizzata con contorno. Il pulsante continua ad aprire la missione nel diario e sulla mappa di Blizzard.",
+          "Gli autori di altri tracciatori possono usare l?API pubblica di registrazione documentata. Serve comunque un adattatore per ciascun tracciatore: installarlo non lo rende automaticamente compatibile."
         ]
       }
     ]

@@ -1,14 +1,27 @@
 {
-  "source_sha256": "6655132550e5a0e529d5e47dbcbe1d5a7f2149d512677930a94c485aaf6c312f",
+  "source_sha256": "d470ec8eb7feac036c1ce6ee70c808b8054368a00b864c4c5b04889bcd6e771b",
   "notes": {
-    "version": "10.5.4",
-    "welcome": "As cadeias de missões em WoW: Forever continuam funcionando com a nova interface do QuestieDB.",
+    "version": "10.6.0",
+    "welcome": "Use o rastreador do FlareUI com os detalhes de progresso do grupo e os controles de foco do QT. O di?rio de miss?es do grupo tamb?m ganhou um atalho com ?cone de mapa mais f?cil de reconhecer.",
     "sections": [
       {
-        "title": "Compatibilidade com o QuestieDB",
+        "title": "Seu grupo no rastreador do FlareUI",
         "items": [
-          "Quando a nova interface está disponível, o QuestTogether usa esse acesso para consultar as cadeias de missões.",
-          "As versões antigas do QuestieDB continuam funcionando, sem precisar mexer nas configurações."
+          "O QT reconhece o FlareUI automaticamente quando a API p?blica do rastreador est? dispon?vel. Abra as configura??es com /qt e, em ?Rastreador e foco do grupo?, escolha ?Miss?o sob o cursor? ou ?Foco e cursor? na op??o ?Exibi??o?.",
+          "Passe o cursor sobre o t?tulo ou os objetivos para ver o painel de objetivos do grupo no lugar da dica do FlareUI. Linhas parcialmente vis?veis tamb?m funcionam. O painel fica alinhado ao t?tulo, sem se deslocar ao passar sobre objetivos recuados.",
+          "A dica do FlareUI n?o pisca mais antes de ser substitu?da. Os bot?es de item de miss?o e foco mant?m seu comportamento; nos modos sem exibi??o do QT ao passar o cursor, a dica original continua dispon?vel."
+        ],
+        "tip": {
+          "label": "Dica:",
+          "text": "Para experimentar jogando sozinho, desative ?Ocultar fora de um grupo? em ?Rastreador e foco do grupo?."
+        }
+      },
+      {
+        "title": "Foco e navega??o",
+        "items": [
+          "As marca??es de foco e de acompanhamento do grupo aparecem ao lado das miss?es do FlareUI e usam os controles existentes do QT. Na edi??o do HUD, o painel da miss?o em foco tamb?m pode se encaixar no rastreador compat?vel ativo.",
+          "O livro no di?rio de miss?es do grupo deu lugar a um ?cone de mapa contornado. O atalho continua abrindo a miss?o no di?rio e no mapa da Blizzard.",
+          "Outros autores podem usar a API p?blica de registro de rastreadores, agora documentada. Cada rastreador ainda precisa de um adaptador; a instala??o de outro addon n?o garante compatibilidade."
         ]
       }
     ]
