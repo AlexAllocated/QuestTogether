@@ -4,11 +4,12 @@
 
 ## 10.6.1
 
-Die Versionshinweise sind wieder in allen unterstützten Sprachen lesbar.
+Mehr Diagnoseinformationen zum gemeldeten Weltkartenfehler.
 
-### Korrigierte Versionshinweise
+### Untersuchung des Weltkartenfehlers
 
-- In den Hinweisen zum letzten kleineren Versionssprung wurden Apostrophe, Umlaute und übersetzte Texte teilweise durch Fragezeichen ersetzt. Diese Zeichen sind in allen elf Sprachen wiederhergestellt. Die korrigierten Hinweise bleiben auch im Versionsverlauf im Spiel erhalten.
+- /qt diagnostics zeigt jetzt an, ob Blizzards Karten- und Questdetaildaten durch ein Addon verunreinigt wurden und welchem Addon dies zugeordnet wird. Blockiert WoW einen QT zugeschriebenen Zugriff auf einen Kartenmarker, hält QT zusätzlich eine begrenzte Momentaufnahme im Debugprotokoll fest. Im Chat erscheint nichts.
+- Diese Informationen helfen bei der Untersuchung des Fehlers beim Schließen der Weltkarte im Kampf. Die eigentliche Ursache ist noch nicht bestätigt oder behoben.
 
 ## 10.6.0
 

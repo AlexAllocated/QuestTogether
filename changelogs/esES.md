@@ -4,11 +4,12 @@
 
 ## 10.6.1
 
-Las notas de actualización vuelven a leerse correctamente en todos los idiomas compatibles.
+Más información de diagnóstico sobre el error del mapa del mundo.
 
-### Texto de las notas corregido
+### Investigación del mapa
 
-- Hemos recuperado los apóstrofos, las tildes y los textos traducidos que aparecían como signos de interrogación en las notas de la última versión menor. La corrección está incluida en los once idiomas dentro del juego y se conservará en el historial.
+- /qt diagnostics ahora indica si los datos del mapa y de los detalles de misión de Blizzard están contaminados por un addon y a cuál se atribuye. Si WoW bloquea una operación de marcador atribuida a QT, también se guarda un registro limitado en el historial de depuración, sin mensajes en el chat.
+- Estos datos ayudarán a investigar el error al cerrar el mapa del mundo durante el combate. La causa aún no se ha confirmado ni corregido.
 
 ## 10.6.0
 

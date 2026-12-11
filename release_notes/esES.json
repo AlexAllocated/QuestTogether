@@ -1,13 +1,14 @@
 {
-  "source_sha256": "4944b4cbf29dcad7260d9b1050a1908259b2791216460db7d03e58a1a0b92d91",
+  "source_sha256": "c031c3f88355774b462c8e2e7c6c306dbca791bd4ab512efd29ff29866cc954d",
   "notes": {
     "version": "10.6.1",
-    "welcome": "Las notas de actualización vuelven a leerse correctamente en todos los idiomas compatibles.",
+    "welcome": "Más información de diagnóstico sobre el error del mapa del mundo.",
     "sections": [
       {
-        "title": "Texto de las notas corregido",
+        "title": "Investigación del mapa",
         "items": [
-          "Hemos recuperado los apóstrofos, las tildes y los textos traducidos que aparecían como signos de interrogación en las notas de la última versión menor. La corrección está incluida en los once idiomas dentro del juego y se conservará en el historial."
+          "/qt diagnostics ahora indica si los datos del mapa y de los detalles de misión de Blizzard están contaminados por un addon y a cuál se atribuye. Si WoW bloquea una operación de marcador atribuida a QT, también se guarda un registro limitado en el historial de depuración, sin mensajes en el chat.",
+          "Estos datos ayudarán a investigar el error al cerrar el mapa del mundo durante el combate. La causa aún no se ha confirmado ni corregido."
         ]
       }
     ]

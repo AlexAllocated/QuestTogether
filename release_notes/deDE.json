@@ -1,13 +1,14 @@
 {
-  "source_sha256": "4944b4cbf29dcad7260d9b1050a1908259b2791216460db7d03e58a1a0b92d91",
+  "source_sha256": "c031c3f88355774b462c8e2e7c6c306dbca791bd4ab512efd29ff29866cc954d",
   "notes": {
     "version": "10.6.1",
-    "welcome": "Die Versionshinweise sind wieder in allen unterstützten Sprachen lesbar.",
+    "welcome": "Mehr Diagnoseinformationen zum gemeldeten Weltkartenfehler.",
     "sections": [
       {
-        "title": "Korrigierte Versionshinweise",
+        "title": "Untersuchung des Weltkartenfehlers",
         "items": [
-          "In den Hinweisen zum letzten kleineren Versionssprung wurden Apostrophe, Umlaute und übersetzte Texte teilweise durch Fragezeichen ersetzt. Diese Zeichen sind in allen elf Sprachen wiederhergestellt. Die korrigierten Hinweise bleiben auch im Versionsverlauf im Spiel erhalten."
+          "/qt diagnostics zeigt jetzt an, ob Blizzards Karten- und Questdetaildaten durch ein Addon verunreinigt wurden und welchem Addon dies zugeordnet wird. Blockiert WoW einen QT zugeschriebenen Zugriff auf einen Kartenmarker, hält QT zusätzlich eine begrenzte Momentaufnahme im Debugprotokoll fest. Im Chat erscheint nichts.",
+          "Diese Informationen helfen bei der Untersuchung des Fehlers beim Schließen der Weltkarte im Kampf. Die eigentliche Ursache ist noch nicht bestätigt oder behoben."
         ]
       }
     ]

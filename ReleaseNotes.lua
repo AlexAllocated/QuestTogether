@@ -4,12 +4,13 @@ local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
 	version = "10.6.1",
-	welcome = "Release notes are readable again in every supported language.",
+	welcome = "Better diagnostics for the reported world-map error.",
 	sections = {
 		{
-			title = "Release-note text repaired",
+			title = "World-map investigation",
 			items = {
-				"Restored apostrophes, accents, and translated text that appeared as question marks in the previous minor release notes. The corrected in-game notes are included in all eleven languages and will remain intact in release history.",
+				"/qt diagnostics now reports ownership information for Blizzard's map and quest-detail state. If WoW blocks a QT-attributed map-pin operation, QT also saves a limited snapshot in its debug log, without adding chat messages.",
+				"This update helps investigate the reported combat error when closing the world map. The underlying cause has not yet been confirmed or fixed.",
 			},
 		},
 	},

@@ -6,11 +6,12 @@
 
 ## 10.6.1
 
-Release notes are readable again in every supported language.
+Better diagnostics for the reported world-map error.
 
-### Release-note text repaired
+### World-map investigation
 
-- Restored apostrophes, accents, and translated text that appeared as question marks in the previous minor release notes. The corrected in-game notes are included in all eleven languages and will remain intact in release history.
+- /qt diagnostics now reports ownership information for Blizzard's map and quest-detail state. If WoW blocks a QT-attributed map-pin operation, QT also saves a limited snapshot in its debug log, without adding chat messages.
+- This update helps investigate the reported combat error when closing the world map. The underlying cause has not yet been confirmed or fixed.
 
 ## 10.6.0
 
