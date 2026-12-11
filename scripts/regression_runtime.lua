@@ -892,4 +892,32 @@ QT:RegisterTest("audit local history reader preserves sixty second evidence and 
 	Equal(calls, 2); Equal(member.questHistory[1].sampledAt, 160)
 end)
 
+
+QT:RegisterTest("blocked map pin diagnostics are local bounded and ignore other addons", function()
+	local a = setmetatable({ addonName = "QuestTogether", logs = {}, captures = 0,
+		errors = 0, API = {} }, { __index = QT })
+	function a:RecordDiagnosticError() self.errors = self.errors + 1 end
+	function a:Debug(text, category) self.logs[#self.logs + 1] = { text, category } end
+	a.API.GetWorldMapDiagnostics = function()
+		a.captures = a.captures + 1
+		return { available = true, ["details.questID"] = "tainted:QuestTogether" }
+	end
+	a:ADDON_ACTION_BLOCKED("ADDON_ACTION_BLOCKED", "OtherAddon", "Button:SetPassThroughButtons()")
+	Equal(a.errors, 0)
+	a:ADDON_ACTION_BLOCKED("ADDON_ACTION_BLOCKED", "QuestTogether", "OtherAction()")
+	Equal(a.captures, 0)
+	for _ = 1, 10 do
+		a:ADDON_ACTION_BLOCKED("ADDON_ACTION_BLOCKED", "QuestTogether", "Button:SetPassThroughButtons()")
+	end
+	Equal(a.captures, 3)
+	Equal(#a.logs, 3)
+	Equal(a.errors, 11)
+	Equal(a.logs[1][2], "MAP_TAINT")
+	assert(a.logs[1][1]:find("details.questID=tainted:QuestTogether", 1, true))
+	a.mapBlockedDiagnosticCaptures = nil
+	a.API.GetWorldMapDiagnostics = function() error("unavailable") end
+	a:ADDON_ACTION_BLOCKED("ADDON_ACTION_BLOCKED", "QuestTogether", "Button:SetPassThroughButtons()")
+	Equal(#a.logs, 3)
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_runtime.lua")

@@ -75,6 +75,37 @@ return pushable end or nil,
 			assert(ok, err)
 		end
 		do
+			local keys = { "issecurevariable", "WorldMapFrame", "QuestMapFrame" }
+			local saved = {}; for _, key in ipairs(keys) do saved[key] = _G[key] end
+			local ok, err = pcall(function()
+				local forbid = {
+					__index = function() error("diagnostics must not invoke native lookup") end,
+					__newindex = function() error("diagnostics must not modify native state") end,
+				}
+				local pool, details = setmetatable({}, forbid), setmetatable({}, forbid)
+				WorldMapFrame = setmetatable({ pinPools = { QuestPinTemplate = pool } }, forbid)
+				QuestMapFrame = setmetatable({ DetailsFrame = details }, forbid)
+				issecurevariable = function(object, field)
+					if object == details and field == "questID" then return false, "QuestTogether" end
+					if object == pool and field == "activeObjects" then return false, secret end
+					if field == "createFunc" then error("inaccessible") end
+					return true
+				end
+				local report = addon.API.GetWorldMapDiagnostics()
+				assert(report.available and report["details.questID"] == "tainted:QuestTogether")
+				assert(report["questPool.activeObjects"] == "tainted")
+				assert(report["questPool.createFunc"] == "unavailable")
+				assert(report["map.AcquirePin"] == "secure")
+				WorldMapFrame, QuestMapFrame = inaccessible, secret
+				report = addon.API.GetWorldMapDiagnostics()
+				assert(report.map == "unavailable" and report.details == "unavailable")
+				issecurevariable = nil
+				assert(addon.API.GetWorldMapDiagnostics().available == false)
+			end)
+			for _, key in ipairs(keys) do _G[key] = saved[key] end
+			assert(ok, err)
+		end
+		do
 			-- Only plain character addresses may escape social APIs. These fixtures
 			-- deliberately contain account data and inaccessible fields that the
 			-- discovery adapters must never inspect or serialize.

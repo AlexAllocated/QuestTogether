@@ -189,6 +189,8 @@ function QuestTogether:BuildDiagnosticReport(questId, extraFields)
 	for key, value in pairs(nativePartyMap or {}) do Add("partyMap.native." .. key, value) end
 	local tracker = self.API.GetObjectiveTrackerDiagnostics and self.API.GetObjectiveTrackerDiagnostics()
 	for key, value in pairs(tracker or {}) do Add("nativeTracker." .. key, value) end
+	local map = self.API.GetWorldMapDiagnostics and self.API.GetWorldMapDiagnostics()
+	for key, value in pairs(map or {}) do Add("nativeMap." .. key, value) end
 	Add("log.lines", #self:GetDebugLogStore())
 	Add("log.limit", self.DEBUG_LOG_MAX_LINES)
 	Add("log.dropped", self.diagnosticDroppedLogLines or 0)
@@ -245,6 +247,20 @@ function QuestTogether:ADDON_ACTION_BLOCKED(event, addon, action)
 		return
 	end
 	self:RecordDiagnosticError(event, action)
+	-- Capture before the player reloads or the map reuses its state. Only the
+	-- reported pin failure needs this snapshot; bound repeated combat errors.
+	if self:CanAccessValue(action) and type(action) == "string"
+		and action:find("SetPassThroughButtons", 1, true)
+		and (self.mapBlockedDiagnosticCaptures or 0) < 3 and self.API.GetWorldMapDiagnostics then
+		self.mapBlockedDiagnosticCaptures = (self.mapBlockedDiagnosticCaptures or 0) + 1
+		local ok, report = pcall(self.API.GetWorldMapDiagnostics)
+		if ok and type(report) == "table" then
+			local fields = {}
+			for key, value in pairs(report) do fields[#fields + 1] = key .. "=" .. tostring(value) end
+			table.sort(fields)
+			self:Debug(table.concat(fields, " "), "MAP_TAINT")
+		end
+	end
 end
 
 QuestTogether.ADDON_ACTION_FORBIDDEN = QuestTogether.ADDON_ACTION_BLOCKED

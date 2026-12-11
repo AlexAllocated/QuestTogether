@@ -6,6 +6,37 @@ local SafeText = Access.Text
 local tostring = SafeText
 local DIALOGUE_UI_FRAME_SCALES = { [0] = 0.9, [1] = 1, [2] = 1.1, [3] = 1.25, [4] = 1.4 }
 
+-- Ownership-only diagnostics: never call native layout/pool methods or retain
+-- Blizzard's frames in a report. Also safe when the affected UI is hidden.
+local function NativeOwnershipReport()
+	local check = issecurevariable
+	if not CanAccessForeignValue(check) or type(check) ~= "function" then return { available = false }, function() end end
+	local result = { available = true }
+	local function Inspect(prefix, object, fields)
+		if not CanAccessForeignTable(object) then result[prefix] = "unavailable"; return end
+		for _, field in ipairs(fields) do
+			local ok, secure, owner = pcall(check, object, field)
+			local status = "unavailable"
+			if ok and CanAccessForeignValue(secure) then
+				if secure == true then status = "secure"
+				elseif secure == false then
+					status = "tainted"
+					if CanAccessForeignValue(owner) and type(owner) == "string" and #owner <= 128
+						and owner:match("^[%w_%-]+$") then status = status .. ":" .. owner end
+				end
+			end
+			result[prefix .. "." .. field] = status
+		end
+	end
+	return result, Inspect
+end
+
+local function RawNativeMember(object, key)
+	if not CanAccessForeignTable(object) then return nil end
+	local ok, value = pcall(rawget, object, key)
+	return ok and CanAccessForeignValue(value) and value or nil
+end
+
 QuestTogether:RegisterNativeAPI("ui", {
 	Delay = function(seconds, callback)
 		C_Timer.After(seconds, callback)
@@ -13,29 +44,27 @@ QuestTogether:RegisterNativeAPI("ui", {
 	GetObjectiveTrackerDiagnostics = function()
 		-- Inspect ownership, not quest/aura contents. A failing deferred native
 		-- refresh can leave dirty set, so this is useful after combat too.
-		local check = issecurevariable
-		if not CanAccessForeignValue(check) or type(check) ~= "function" then return { available = false } end
-		local result = { available = true }
-		local function Inspect(prefix, object, fields)
-			if not CanAccessForeignTable(object) then result[prefix] = "unavailable"; return end
-			for _, field in ipairs(fields) do
-				local ok, secure, owner = pcall(check, object, field)
-				local status = "unavailable"
-				if ok and CanAccessForeignValue(secure) then
-					if secure == true then status = "secure"
-					elseif secure == false then
-						status = "tainted"
-						if CanAccessForeignValue(owner) and type(owner) == "string" and #owner <= 128
-							and owner:match("^[%w_%-]+$") then status = status .. ":" .. owner end
-					end
-				end
-				result[prefix .. "." .. field] = status
-			end
-		end
+		local result, Inspect = NativeOwnershipReport()
 		Inspect("globals", _G, { "RunNextFrame", "ShouldShowMawBuffs" })
 		Inspect("auras", C_UnitAuras, { "GetAuraDataByIndex" })
 		Inspect("container", ObjectiveTrackerFrame, { "dirty", "dirtyCallback", "Update", "modules" })
 		Inspect("scenario", ScenarioObjectiveTracker, { "dirty", "LayoutContents", "Update", "parentContainer" })
+		return result
+	end,
+	GetWorldMapDiagnostics = function()
+		local result, Inspect = NativeOwnershipReport()
+		if not result.available then return result end
+		Inspect("globals", _G, { "QuestMapFrame_OpenToQuestDetails", "OpenQuestLog",
+			"QuestMapFrame_CloseQuestDetails", "GetQuestsOnMapCached" })
+		Inspect("map", WorldMapFrame, { "pinPools", "dataProviders", "mapID",
+			"AcquirePin", "ClearFocusedQuestID", "callbacks", "executingEvents" })
+		Inspect("journal", QuestMapFrame, { "DetailsFrame", "displayMode" })
+		Inspect("details", RawNativeMember(QuestMapFrame, "DetailsFrame"),
+			{ "questID", "questMapID", "returnMapID" })
+		local pools = RawNativeMember(WorldMapFrame, "pinPools")
+		Inspect("pools", pools, { "QuestPinTemplate" })
+		Inspect("questPool", RawNativeMember(pools, "QuestPinTemplate"),
+			{ "activeObjects", "inactiveObjects", "resetFunc", "createFunc" })
 		return result
 	end,
 	GetEditModeManagerFrame = function()
