@@ -123,6 +123,7 @@ function QuestTogether:PrintPreviewHelp()
 	self:Print(L("/qt preview compare chains - Preview real quest chains with simulated teammates"))
 	self:Print(L("/qt pqlpreview chains - Preview real quest chains with simulated teammates"))
 	self:Print(L("/qt preview notes - Preview the welcome and patch-notes window"))
+	self:Print(L("/qt preview news - Preview the login announcement"))
 	self:Print(L("/qt preview announcement <text> - Run a local bubble preview for your current target"))
 	self:Print(
 		L(
@@ -149,6 +150,7 @@ function QuestTogether:HandlePreviewCommand(input)
 	if kind == "compare" then
 		return self:OpenPartyQuestComparePreview()
 	end
+	if kind == "news" then return self:PreviewLoginAnnouncement() end
 	if kind == "notes" or kind == "welcome" then
 		return self:OpenReleaseNotes()
 	end

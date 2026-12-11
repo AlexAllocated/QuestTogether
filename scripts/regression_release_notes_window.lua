@@ -890,4 +890,89 @@ Register("release notes controller history parks disappearing selections and ref
 	assert(not frame:IsShown())
 end)
 
+Register("login announcement animates on owned UI, offers the project link and returns to notes", function()
+	local a = Fixture()
+	a.hasLoggedIn = true
+	function a:GetAddonVersion() return "10.7.0" end
+	local news, version = a:GetLoginReleaseContent()
+	assert(a:RenderReleaseNotesWindow(news, version, false))
+	local frame = a.releaseNotesWindow
+	assert(frame.title:GetText():find("QuestTogether",1,true))
+	assert(frame.announcementLink:IsVisible() and frame.announcementNotes:IsVisible())
+	assert(not frame.discord:IsShown() and not frame.navigation[3]:IsShown())
+	local panel = frame.announcementTour
+	assert(panel.page == 1 and panel.pose == 1 and panel.scripts.OnUpdate)
+	panel.scripts.OnUpdate(panel, 1.23)
+	local advanced = panel.pose
+	assert(advanced > 1)
+	assert(a:RenderReleaseNotesWindow(news, version, false, true))
+	Equal(panel.pose, advanced)
+	Equal(panel.width, math.min(frame.width - 76, news.tour.width))
+	frame.userWidth = 1100
+	frame.LayoutManagedWindow()
+	Equal(panel.width, news.tour.width)
+	Equal(panel.pose, advanced)
+
+	function a:ShowCopyLinkDialog(url,title) self.copiedURL,self.copiedTitle=url,title end
+	frame.announcementLink.scripts.OnClick(frame.announcementLink)
+	assert(a.copiedURL==news.url and a.copiedTitle==news.title)
+	function a:GetCurrentReleaseNotes() return Notes(), "5.9.2" end
+	frame.announcementNotes.scripts.OnClick(frame.announcementNotes)
+	assert(frame.discord:IsVisible() and frame.navigation[3]:IsVisible() and not panel:IsShown())
+	assert(not frame.announcementLink:IsShown() and not frame.announcementNotes:IsShown())
+end)
+
+Register("login announcement opens with a single autoplaying flavor tour above the text", function()
+	local a = Fixture()
+	a.hasLoggedIn = true
+	function a:GetAddonVersion() return "10.7.0" end
+	assert(a:PreviewLoginAnnouncement())
+	local frame = a.releaseNotesWindow
+	local panel, news = frame.announcementTour, frame.notes
+	local tour = news.tour
+	Equal(#frame.labels, 4)
+	Equal(frame.labels[1]:GetText(), news.title)
+	Equal(frame.labels[2]:GetText(), news.intro)
+	Equal(frame.labels[4]:GetText(), news.signoff)
+	local introAnchor = {frame.labels[2]:GetPoint(1)}
+	assert(-introAnchor[#introAnchor] >= panel.contentTop + panel.contentHeight)
+	assert(not frame.announcementArt and not panel.scripts.OnClick)
+	frame.userHeight = 320
+	frame.LayoutManagedWindow()
+	assert(panel.scripts.OnUpdate and panel.page == 1)
+	for page = 1, 24 do
+		for pose, delay in ipairs(tour.durations) do
+			Equal(panel.pose, tour.poses[pose])
+			Equal(panel.page, page)
+			local expected = tour.source.flavors[page][panel.pose]
+			for index, tile in pairs(panel.tiles) do
+				Equal(tile.slot, expected[index])
+				local expectedPath = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\" ..
+					string.format("FlavorTour%02d_%d.blp", page, tile.sheet)
+				Equal(tile.region.texture, expectedPath)
+				local uv = tile.region.texCoords
+				assert(uv[1] >= 0 and uv[2] <= 1 and uv[1] < uv[2] and uv[3] >= 0 and uv[4] <= 1 and uv[3] < uv[4])
+			end
+			panel.scripts.OnUpdate(panel, delay + 0.000001)
+		end
+		if page == 1 then
+			frame.scroll.scripts.OnVerticalScroll(frame.scroll, frame.maximumScroll)
+			assert(not panel.scripts.OnUpdate)
+			frame.LayoutManagedWindow()
+			Equal(panel.page, 2)
+			frame.scroll.scripts.OnVerticalScroll(frame.scroll, 0)
+			assert(panel.scripts.OnUpdate and panel.page == 2)
+		end
+	end
+	Equal(panel.page, 1)
+	function a:GetCurrentReleaseNotes() return Notes(), "5.9.2" end
+	frame.announcementNotes.scripts.OnClick(frame.announcementNotes)
+	assert(not panel:IsShown() and not panel.scripts.OnUpdate and not panel.advance)
+	assert(a:PreviewLoginAnnouncement())
+	Equal(frame.announcementTour, panel)
+	Equal(panel.pose, 1)
+	Equal(frame.scrollOffset, 0)
+	assert(panel.scripts.OnUpdate)
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes_window.lua")

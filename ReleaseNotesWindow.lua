@@ -68,7 +68,7 @@ end
 
 local function PrepareControlChange(addon, frame, control)
 	if addon.IsGamepadWindowRegistered and addon:IsGamepadWindowRegistered(frame)
-		and not addon:PrepareGamepadControlHide(control, frame.navigation[3] or frame.close) then
+		and not addon:PrepareGamepadControlHide(control, frame.notes and frame.notes.announcement and frame.close or frame.navigation[3] or frame.close) then
 		error("release_notes_control_change_unavailable", 0)
 	end
 end
@@ -134,6 +134,22 @@ local function Button(addon, frame, parent, text, callback, arrow, jump)
 	return button
 end
 
+local function UpdateTourPlayback(addon, frame)
+	local tour = frame.announcementTour
+	if not tour or not tour.advance then return end
+	local top, height = frame.scrollOffset or 0, frame.viewportHeight or 0
+	local visibleHeight = math.min(top + height, tour.contentTop + tour.contentHeight) - math.max(top, tour.contentTop)
+	local playing = height > 0 and visibleHeight >= math.min(height, tour.contentHeight) / 2
+	if playing ~= tour.playing then
+		tour.playing = playing
+		if playing then
+			Script(addon, frame, tour, "OnUpdate", tour.advance)
+		else
+			Call(addon, tour, "SetScript", "OnUpdate", nil)
+		end
+	end
+end
+
 local function SyncScroll(addon, frame, value)
 	value = addon:SafeToNumber(value)
 	if not value then
@@ -141,6 +157,7 @@ local function SyncScroll(addon, frame, value)
 	end
 	value = math.max(0, math.min(frame.maximumScroll or 0, value))
 	frame.scrollOffset = value
+	UpdateTourPlayback(addon, frame)
 	addon:UpdateOwnedScrollBar(frame.scrollBar, value, frame.maximumScroll, frame.viewportHeight, 36)
 	return value
 end
@@ -517,6 +534,125 @@ function QuestTogether:QueueReleaseNotesThemeRefresh()
 	end, { lifetime = "ui", delay = 0, reason = "release notes theme" })
 end
 
+local function ShowPageControl(addon, frame, control, shown)
+	if not shown and Call(addon, control, "IsShown") then
+		PrepareControlChange(addon, frame, control)
+	end
+	Call(addon, control, shown and "Show" or "Hide")
+end
+
+local NEWS_TEXTURE = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\FlavorTour"
+
+local function LayoutAnnouncementTiles(addon, panel, clip, scale)
+	local source = clip.source
+	local index = 0
+	for y = 0, source.height - 1, source.tileHeight do
+		for x = 0, source.width - 1, source.tileWidth do
+			index = index + 1
+			local left, top = math.max(x, clip.left), math.max(y, clip.top)
+			local right = math.min(x + source.tileWidth, clip.left + clip.width)
+			local bottom = math.min(y + source.tileHeight, clip.top + clip.height)
+			local tile = panel.tiles[index]
+			if left < right and top < bottom then
+				if not tile then
+					local region = Texture(addon, panel, nil, "ARTWORK")
+					for method, value in pairs({SetSnapToPixelGrid = false, SetTexelSnappingBias = 0}) do
+						if type(addon:GetAccessibleFrameMember(region, method)) == "function" then
+							Call(addon, region, method, value)
+						end
+					end
+					tile = {region = region}
+					panel.tiles[index] = tile
+				end
+				tile.left, tile.top, tile.right, tile.bottom = left - x, top - y, right - x, bottom - y
+				Call(addon, tile.region, "SetPoint", "TOPLEFT", panel, "TOPLEFT", (left - clip.left) * scale, -(top - clip.top) * scale)
+				Call(addon, tile.region, "SetSize", (right - left) * scale, (bottom - top) * scale)
+				Call(addon, tile.region, "Show")
+			elseif tile then
+				Call(addon, tile.region, "Hide")
+				tile.left = nil
+			end
+		end
+	end
+end
+
+local function DrawAnnouncementPose(addon, panel, page, pose, force)
+	local source = panel.art.source
+	local slots = source.flavors[page][pose]
+	local cellW, cellH = source.tileWidth + source.gutter * 2, source.tileHeight + source.gutter * 2
+	for index, tile in pairs(panel.tiles) do
+		local slot = slots[index]
+		if tile.left and (force or tile.page ~= page or tile.slot ~= slot) then
+			local sheet = math.floor(slot / source.tilesPerSheet) + 1
+			if tile.sheet ~= sheet or tile.page ~= page then
+				local path = NEWS_TEXTURE .. string.format("%02d_%d.blp", page, sheet)
+				Call(addon, tile.region, "SetTexture", path)
+				tile.sheet, tile.page = sheet, page
+			end
+			local withinSheet = slot % source.tilesPerSheet
+			local x = withinSheet % source.tilesAcross * cellW + source.gutter
+			local y = math.floor(withinSheet / source.tilesAcross) * cellH + source.gutter
+			Call(addon, tile.region, "SetTexCoord", (x + tile.left) / source.sheetWidth, (x + tile.right) / source.sheetWidth,
+				(y + tile.top) / source.sheetHeight, (y + tile.bottom) / source.sheetHeight)
+			tile.slot = slot
+		end
+	end
+	panel.page, panel.pose = page, pose
+end
+
+local function RenderFlavorTour(addon, frame, art, width, offset, preserve)
+	local panel = frame.announcementTour
+	if not art then
+		if panel then
+			panel.art, panel.advance, panel.playing = nil, nil, nil
+			Call(addon, panel, "SetScript", "OnUpdate", nil)
+			Call(addon, panel, "Hide")
+		end
+		return offset
+	end
+	if not panel then
+		panel = New(addon, "Frame", frame.content)
+		panel.tiles = {}
+		frame.announcementTour = panel
+	end
+	local effectiveScale = ParentDimension(addon, panel, "GetEffectiveScale") or 1
+	local displayWidth = math.min(width, art.width / math.max(1, effectiveScale))
+	local scale, height = displayWidth / art.width, displayWidth * art.height / art.width
+	panel.contentTop, panel.contentHeight = offset, height
+	Call(addon, panel, "SetPoint", "TOPLEFT", frame.content, "TOPLEFT", (width - displayWidth) / 2, -offset)
+	Call(addon, panel, "SetSize", displayWidth, height)
+	LayoutAnnouncementTiles(addon, panel, art, scale)
+	Call(addon, panel, "Show")
+	if not preserve or panel.art ~= art then
+		panel.art = art
+		local page, index, elapsed = 1, 1, 0
+		local function Pose(force)
+			DrawAnnouncementPose(addon, panel, page, art.poses[index], force)
+		end
+		local pageDuration = 0
+		for _, delay in ipairs(art.durations) do pageDuration = pageDuration + delay end
+		Pose(true)
+		local function Advance(delta)
+			elapsed = elapsed + delta
+			if elapsed < art.durations[index] then return end
+			-- Skip complete flavors in one step after a long stall.
+			local skipped = math.floor(elapsed / pageDuration)
+			page = (page - 1 + skipped) % art.pages + 1
+			elapsed = elapsed - skipped * pageDuration
+			while elapsed >= art.durations[index] do
+				elapsed = elapsed - art.durations[index]
+				index = index + 1
+				if index > #art.durations then
+					page, index = page % art.pages + 1, 1
+				end
+			end
+			Pose()
+		end
+		panel.advance, panel.playing = Advance, nil
+	end
+	return offset + height + 16
+end
+
 local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutOnly)
 	if addon:IsRuntimeRestricted() or not addon:CanAccessTable(notes) then
 		return false
@@ -553,11 +689,40 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	local browser = rawget(addon, "releaseNotesBrowser")
 	local history = browser and browser.history
 	local entry = browser and browser.entries[browser.index]
+	local announcement = notes.announcement == true
+	local contentTop = announcement and 62 or CONTENT_TOP
+	Call(addon, frame.scroll, "SetPoint", "TOPLEFT", frame, "TOPLEFT", 30, -contentTop)
+	if announcement and not frame.announcementLink then
+		frame.announcementLink = Button(addon, frame, frame, notes.linkLabel, function()
+			local page = frame.notes
+			if page and page.announcement then addon:ShowCopyLinkDialog(page.url, page.title) end
+		end)
+		Call(addon, frame.announcementLink, "SetPoint", "BOTTOMLEFT", 30, ACTION_BOTTOM)
+		frame.announcementNotes = Button(addon, frame, frame, L("Patch Notes"), function()
+			addon:OpenReleaseNotes()
+		end)
+		Call(addon, frame.announcementNotes, "SetPoint", "BOTTOMRIGHT", -40, ACTION_BOTTOM)
+	end
+	for _, control in ipairs({frame.settings, frame.presets, frame.discord}) do
+		ShowPageControl(addon, frame, control, not announcement)
+	end
+	if frame.announcementLink then
+		ShowPageControl(addon, frame, frame.announcementLink, announcement)
+		ShowPageControl(addon, frame, frame.announcementNotes, announcement)
+		if announcement then
+			Call(addon, frame.announcementLink, "SetText", notes.linkLabel)
+			local linkWidth = (addon:SafeToNumber(Call(addon, frame.announcementLink.label, "GetStringWidth")) or 190) + 36
+			local notesWidth = math.max(110, (addon:SafeToNumber(Call(addon, frame.announcementNotes.label, "GetStringWidth")) or 100) + 30)
+			Call(addon, frame.announcementNotes, "SetSize", notesWidth, 26)
+			Call(addon, frame.announcementLink, "SetSize", math.min(contentWidth - notesWidth - 12, linkWidth), 26)
+		end
+	end
 	local historyWidth = 160
 	local navigationWidth = historyWidth + 4 * 32 + 4 * 6
 	local navigationLeft = 30 + (contentWidth - navigationWidth) / 2
 	local navigationX = { 0, 38, 76, 82 + historyWidth, 120 + historyWidth }
 	for index, button in ipairs(frame.navigation) do
+		ShowPageControl(addon, frame, button, not announcement)
 		local buttonWidth = index == 3 and historyWidth or 32
 		Call(addon, button, "ClearAllPoints")
 		Call(addon, button, "SetPoint", "TOPLEFT", navigationLeft + navigationX[index], -60)
@@ -573,7 +738,7 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 					and (index == 2 and browser.index < #browser.entries or index == 4 and browser.index > 1)
 				)
 			)
-		if not enabled then
+		if not enabled and not announcement then
 			PrepareControlChange(addon, frame, button)
 		end
 		Call(addon, button, "SetEnabled", enabled)
@@ -646,7 +811,15 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	for _, screenshot in pairs(frame.releaseScreenshots or {}) do
 		Call(addon, screenshot, "Hide")
 	end
-	if history then
+	if not announcement then RenderFlavorTour(addon, frame, nil) end
+	if announcement then
+		Call(addon, frame.title, "SetText", "QuestTogether — " .. notes.byline)
+		Add(notes.title, "GameFontNormalLarge", 10)
+		offset = RenderFlavorTour(addon, frame, notes.tour, contentWidth, offset, preserveScroll)
+		Add(notes.intro, "GameFontHighlight", 12)
+		Add(notes.body, "GameFontHighlight", 12)
+		Add(notes.signoff, "GameFontHighlight", 16)
+	elseif history then
 		offset = 0
 		Call(addon, frame.title, "SetText", "QuestTogether — " .. L("Release history"))
 		Add(L("Release history"), "GameFontNormalLarge", 12)
@@ -783,9 +956,9 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	local contentHeight = math.max(1, offset)
 	local height = math.min(
 		maximumHeight,
-		math.max(320, frame.userHeight or math.min(650, contentHeight + CONTENT_TOP + CONTENT_BOTTOM))
+		math.max(320, frame.userHeight or math.min(announcement and 720 or 650, contentHeight + contentTop + CONTENT_BOTTOM))
 	)
-	local viewportHeight = height - CONTENT_TOP - CONTENT_BOTTOM
+	local viewportHeight = height - contentTop - CONTENT_BOTTOM
 	Call(addon, frame, "SetSize", width, height)
 	Call(addon, frame.scroll, "SetSize", contentWidth, viewportHeight)
 	Call(addon, frame.content, "SetSize", contentWidth, math.max(contentHeight, viewportHeight))

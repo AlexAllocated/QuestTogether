@@ -1,3 +1,5 @@
+local _, namespace = ...
+local flavorArt = namespace.loginFlavorArt
 local L = _G.QuestTogether.Translate
 -- Welcome and release notes use account-wide version state, separate from the
 -- enabled runtime lifetime so disabled announcements do not suppress the UI.
@@ -77,6 +79,45 @@ function Addon:GetCurrentReleaseNotes()
 		return nil
 	end
 	return notes, version
+end
+
+-- Newest first. Scheduling is by release series, exactly like startup notes.
+-- Build the copy on demand so previews use the currently selected UI language.
+local loginAnnouncements = {
+	{
+		series = "10.7",
+		build = function()
+			return {
+				announcement = true, title = "ChocolateBars",
+				byline = L("A shameless plug from Chev"),
+				intro = L("I made a new addon! ChocolateBars lays out your action bars like your keyboard. Drag a heal onto F and press F to cast it. Hold Shift, drop your interrupt onto F, and now the same finger does both jobs."),
+				body = L("Keep one bar that changes when you hold Shift, Ctrl, or Alt, or snap a second bar alongside it. I like seeing my interrupt cooldown even when I'm not holding Shift."),
+				signoff = L("Druids, give F a different spell in Bear Form and your heal comes right back when you shift out. Pick a chocolate flavor, peel the wrapper, and give it a try on Retail or WoW Forever!"),
+				url = "https://www.curseforge.com/wow/addons/chocolatebars",
+				linkLabel = L("Find ChocolateBars on CurseForge"),
+				tour = { source = flavorArt, left = 0, top = 0, width = flavorArt.width, height = flavorArt.height,
+					pages = #flavorArt.flavors, poses = flavorArt.tourPoses,
+					durations = flavorArt.tourDelays },
+			}
+		end,
+	},
+}
+
+function Addon:GetScheduledLoginAnnouncement(version)
+	local major, minor = self:GetReleaseNotesSeries(version)
+	if major then
+		local series = major .. "." .. minor
+		for _, announcement in ipairs(loginAnnouncements) do
+			if announcement.series == series then return announcement end
+		end
+	end
+end
+
+function Addon:GetLoginReleaseContent()
+	local version = self:GetAddonVersion()
+	local announcement = self:GetScheduledLoginAnnouncement(version)
+	if announcement then return announcement.build(), version end
+	return self:GetCurrentReleaseNotes()
 end
 
 function Addon:CanPresentReleaseNotes()
@@ -171,8 +212,7 @@ function Addon:StopReleaseNotesWakeup()
 	end
 end
 
-function Addon:OpenReleaseNotes(automatic)
-	local notes, version = self:GetCurrentReleaseNotes()
+local function PresentLoginPage(self, notes, version, automatic, preview)
 	if not notes or not self:CanPresentReleaseNotes() then
 		if not automatic then
 			self:RecordDiagnosticWarning("welcome", L("Patch notes are unavailable right now. Try again when UI restrictions end."))
@@ -182,11 +222,15 @@ function Addon:OpenReleaseNotes(automatic)
 	local global = self.db and self.db.global
 	local seenMajor, seenMinor = self:GetReleaseNotesSeries(global and global.releaseNotesSeenVersion)
 	local previousBrowser = rawget(self, "releaseNotesBrowser")
-	self.releaseNotesBrowser = { entries = self:GetReleaseNotesCatalog(notes, version), index = 1, history = false }
+	self.releaseNotesBrowser = nil
+	if not notes.announcement then
+		self.releaseNotesBrowser = { entries = self:GetReleaseNotesCatalog(notes, version), index = 1, history = false }
+	end
 	-- Contain a partial installation or a failed UI build without breaking login.
 	-- The renderer guards native access itself; pcall is not a taint barrier.
-	local entry = self.releaseNotesBrowser.entries[1]
-	local ok, shown = pcall(self.RenderReleaseNotesWindow, self, entry.notes, entry.version, seenMajor == nil)
+	local entry = self.releaseNotesBrowser and self.releaseNotesBrowser.entries[1]
+	local ok, shown = pcall(self.RenderReleaseNotesWindow, self, entry and entry.notes or notes,
+		entry and entry.version or version, seenMajor == nil)
 	if not ok or shown ~= true then
 		self.releaseNotesBrowser = previousBrowser
 		if not automatic then
@@ -195,13 +239,13 @@ function Addon:OpenReleaseNotes(automatic)
 		return false
 	end
 	local major, minor = self:GetReleaseNotesSeries(version)
-	if global and (not seenMajor or major > seenMajor or (major == seenMajor and minor >= seenMinor)) then
+	if not preview and global and (not seenMajor or major > seenMajor or (major == seenMajor and minor >= seenMinor)) then
 		-- Record only a successfully visible window; never lower the remembered
 		-- release series on a downgrade, or repeat for another character/profile.
 		global.releaseNotesSeenVersion = version
 	end
 	self.releaseNotesAutomatic = automatic == true
-	self:StopReleaseNotesWakeup()
+	if not preview then self:StopReleaseNotesWakeup() end
 	if self.PresentStandardGamepadWindow then
 		local frame = rawget(self, "releaseNotesWindow")
 		if frame then
@@ -212,12 +256,23 @@ function Addon:OpenReleaseNotes(automatic)
 	return true
 end
 
+function Addon:OpenReleaseNotes(automatic)
+	local notes, version
+	if automatic then notes, version = self:GetLoginReleaseContent()
+	else notes, version = self:GetCurrentReleaseNotes() end
+	return PresentLoginPage(self, notes, version, automatic, false)
+end
+
+function Addon:PreviewLoginAnnouncement()
+	return PresentLoginPage(self, loginAnnouncements[1].build(), self:GetAddonVersion(), false, true)
+end
+
 function Addon:TryPendingReleaseNotes()
 	local pending = rawget(self, "pendingReleaseNotes")
 	if not pending then
 		return false
 	end
-	local notes, version = self:GetCurrentReleaseNotes()
+	local notes, version = self:GetLoginReleaseContent()
 	if self.isLoggingOut or not notes or version ~= pending.version or not self:ShouldShowReleaseNotes(version) then
 		self:StopReleaseNotesWakeup()
 		return false
@@ -235,7 +290,7 @@ function Addon:TryPendingReleaseNotes()
 end
 
 function Addon:InitializeReleaseNotes()
-	local notes, version = self:GetCurrentReleaseNotes()
+	local notes, version = self:GetLoginReleaseContent()
 	if not self.hasLoggedIn or not notes or not self:ShouldShowReleaseNotes(version) then
 		self:StopReleaseNotesWakeup()
 		return false

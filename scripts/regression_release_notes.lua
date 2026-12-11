@@ -374,4 +374,45 @@ QT:RegisterTest("minor upgrades show the base release and ordered patches on one
 	Equal(a.db.global.releaseNotesSeenVersion, "7.4.10")
 end)
 
+QT:RegisterTest("scheduled login news replaces notes once and previews preserve the account receipt", function()
+	local a = Fixture("10.7.0", {releaseNotesSeenVersion = "10.6.2"})
+	a.hasLoggedIn, a.blocked = true, true
+	assert(not a:InitializeReleaseNotes() and a.pendingReleaseNotes)
+	a.blocked = false
+	assert(a:HandleSlashCommand("preview news"))
+	assert(a.presentations[1].notes.announcement and a.pendingReleaseNotes)
+	Equal(a.db.global.releaseNotesSeenVersion, "10.6.2")
+	a.renderResult = false
+	assert(not a:TryPendingReleaseNotes())
+	Equal(a.db.global.releaseNotesSeenVersion, "10.6.2")
+	a.renderResult = true
+	assert(a:TryPendingReleaseNotes())
+	Equal(a.db.global.releaseNotesSeenVersion, "10.7.0")
+	assert(not a:InitializeReleaseNotes())
+	assert(a:HandleSlashCommand("notes") and not a.presentations[#a.presentations].notes.announcement)
+	local alt = Fixture("10.7.1", a.db.global)
+	alt:OnLogin()
+	Equal(#alt.presentations, 0)
+	local nextRelease = Fixture("10.8.0", a.db.global)
+	nextRelease:OnLogin()
+	assert(#nextRelease.presentations == 1 and not nextRelease.presentations[1].notes.announcement)
+	local optedOut = Fixture("10.7.0", {releaseNotesSeenVersion = "10.6.2"})
+	optedOut.db.profile.showAutomaticReleaseNotes = false
+	optedOut:OnLogin()
+	Equal(#optedOut.presentations, 0)
+	assert(optedOut:PreviewLoginAnnouncement())
+	Equal(optedOut.db.global.releaseNotesSeenVersion, "10.6.2")
+end)
+
+QT:RegisterTest("first install shows the scheduled announcement after selecting a preset", function()
+	local a = Fixture("10.7.0", {welcomeSetupComplete=false})
+	a.hasLoggedIn = true
+	function a:SetOptions() return true end
+	function a:RefreshOptionsWindow() end
+	assert(not a:InitializeReleaseNotes())
+	assert(a:ApplyPreset("full",true))
+	assert(#a.presentations==1 and a.presentations[1].notes.announcement)
+	Equal(a.db.global.releaseNotesSeenVersion,"10.7.0")
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes.lua")

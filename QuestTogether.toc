@@ -84,6 +84,7 @@ QuestDetails.lua
 ReleaseNotes.lua
 LocalizedReleaseNotes.lua
 ReleaseNotesHistory.lua
+LoginAnnouncementArt.lua
 Welcome.lua
 ReleaseNotesWindow.lua
 PresetWindow.lua

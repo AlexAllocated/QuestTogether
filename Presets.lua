@@ -162,7 +162,8 @@ function QT:ApplyPreset(id, useForNewCharacters)
 	if useForNewCharacters or first then self.db.global.defaultPreset = id end
 	if first then
 		self.db.global.welcomeSetupComplete = true
-		self.db.global.releaseNotesSeenVersion = self:GetAddonVersion()
+		local version = self:GetAddonVersion()
+		if not self:GetScheduledLoginAnnouncement(version) then self.db.global.releaseNotesSeenVersion = version end
 		self:OnLogin()
 	end
 	self:RefreshOptionsWindow()

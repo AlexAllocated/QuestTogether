@@ -660,9 +660,9 @@ presentation = {
 		category = "InitializeOptionsWindow",
 	},
 	showAutomaticReleaseNotes = {
-		label = L("Show patch notes automatically"),
+		label = L("Show patch notes and announcements on login"),
 		tooltip = L(
-			"Open patch notes once after a new major or minor release. Patch-only updates do not open them automatically. You can still open Patch Notes yourself when this is off."
+			"Show patch notes or a featured announcement once per account after a major or minor update. Patch updates do not open this window. You can always open Patch Notes yourself."
 		),
 		category = "InitializeOptionsWindow",
 	},

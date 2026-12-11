@@ -22,7 +22,7 @@ MANIFEST = "package-manifest.json"
 FLAVORS = ("forever", "retail-classic")
 # Runtime screenshot textures plus editable sources and both sets of notices.
 MAX_BYTES = 96 * 1024 * 1024
-ASSETS = ("Media/**/*.tga", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
+ASSETS = ("Media/**/*.tga", "Media/LoginAnnouncements/*.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
              "CLIENT_COMPATIBILITY.md", "GAMEPAD.md", "logo.png")
@@ -35,7 +35,7 @@ LEGAL_DOCUMENTS = ("LICENSE", "LICENSES/MIT.txt", "LICENSING.md", "NOTICE",
                    "Libs/Ed25519/README.md", "Media/Audio/NOTICE.txt")
 EDITABLE_ASSETS = ("logo.svg", "Media/README.md", "scripts/build_audio.py",
                    "scripts/build_chat_icon.py", "scripts/build_compare_scroll.py",
-                   "scripts/build_focus_ring.py", "scripts/build_minimap_buttons.py",
+                   "scripts/build_focus_ring.py", "scripts/build_login_flavor_tour.py", "scripts/build_minimap_buttons.py",
                    "scripts/build_minimap_icon.py", "scripts/build_minimap_ring.py",
                    "scripts/build_panel_corners.py", "scripts/build_party_icons.py",
                    "Media/ChatBubbleIcon.svg", "Media/DeveloperGear.svg",
