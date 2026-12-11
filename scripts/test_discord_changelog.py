@@ -645,6 +645,12 @@ class ArchiveTests(unittest.TestCase):
                 with self.assertRaises((changelog.ChangelogError, changelog.NotesError)):
                     verify()
 
+    def test_release_accepts_the_flavor_tour_package_size(self):
+        release = GitHub().release
+        asset = release["assets"][0]
+        asset["size"] = 24 * 1024 * 1024
+        self.assertEqual(changelog.release_archive(release, REPO, TAG), asset)
+
     def test_archive_paths_contents_and_uncompressed_sizes_are_bounded(self):
         for data in (b"not a zip", self.archive(duplicate=True), self.archive(extra="QuestTogether/../other.lua"),
                      self.archive(lua="x" * (changelog.MAX_ARCHIVE_ENTRY_BYTES + 1))):

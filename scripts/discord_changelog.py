@@ -26,6 +26,7 @@ import uuid
 
 sys.dont_write_bytecode = True
 
+from package import MAX_BYTES as MAX_ARCHIVE_BYTES
 from check_release_notes import (
     LUA_FILE, NOTES_FILE, TOC_FILE, NotesError, check_baseline, check_manifest,
     git, markdown_tip, parse_notes, previous_release, render_lua, tip_icon_path, TIP_ICON_PATH,
@@ -60,7 +61,6 @@ MAX_MESSAGES = 100
 MAX_ATTEMPTS = 5
 MAX_RETRY_DELAY = 60
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
-MAX_ARCHIVE_BYTES = 16 * 1024 * 1024
 MAX_ARCHIVE_ENTRY_BYTES = 1024 * 1024
 PUBLIC_ASSET_HOSTS = {"github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"}
 VIEW_CHANNEL, SEND_MESSAGES, EMBED_LINKS, ATTACH_FILES, READ_HISTORY = 1 << 10, 1 << 11, 1 << 14, 1 << 15, 1 << 16
