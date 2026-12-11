@@ -1,14 +1,14 @@
 {
-  "source_sha256": "c031c3f88355774b462c8e2e7c6c306dbca791bd4ab512efd29ff29866cc954d",
+  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
   "notes": {
-    "version": "10.6.2",
-    "welcome": "Des diagnostics plus précis pour le problème signalé sur la carte du monde.",
+    "version": "10.7.0",
+    "welcome": "Une petite annonce vous attend à votre première connexion après la mise à jour.",
     "sections": [
       {
-        "title": "Enquête sur la carte du monde",
+        "title": "Un mot de Chev",
         "items": [
-          "/qt diagnostics indique désormais si les données de la carte et des détails de quête de Blizzard portent la marque d'un addon, et lequel. Lorsqu'une opération sur un marqueur est bloquée et attribuée à QT, un relevé limité est aussi conservé dans le journal de débogage, sans message dans la discussion.",
-          "Ces informations serviront à rechercher la cause de l'erreur signalée à la fermeture de la carte en combat. Cette cause n'est pas encore confirmée ni corrigée."
+          "Chev présente ChocolateBars. Découvrez comment placer deux sorts sur une même touche, regardez les 24 tablettes se déballer et retrouvez le lien CurseForge pour essayer l’addon.",
+          "Cette annonce ne s’ouvre qu’une fois par compte. Vous pouvez désactiver les notes et annonces automatiques dans les réglages et lire les notes avec /qt notes."
         ]
       }
     ]

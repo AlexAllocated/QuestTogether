@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.0
+
+Ao entrar depois desta atualização, você vai encontrar um recado do Chev.
+
+### Novidades ao entrar
+
+- Chev apresenta o ChocolateBars. O anúncio mostra como usar dois feitiços na mesma tecla, tem uma prévia dos 24 sabores sendo desembrulhados e traz o link do CurseForge pra quem quiser experimentar.
+- O recado aparece uma vez por conta. Dá para desligar as notas e os anúncios automáticos nas configurações e continuar lendo as notas com /qt notes.
+
 ## 10.6.2
 
 Mais informações para investigar o erro relatado no mapa-múndi.

@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.0
+
+Chev tiene algo que contarte la primera vez que entres después de actualizar.
+
+### Un mensaje al entrar
+
+- Chev presenta ChocolateBars. El anuncio te muestra cómo usar dos hechizos con la misma tecla. También puedes ver cómo se desenvuelven los 24 sabores y copiar el enlace de CurseForge para probar el addon.
+- Verás el anuncio una vez por cuenta. Si desactivas las notas y los anuncios automáticos en la configuración, aún podrás consultar las notas con /qt notes.
+
 ## 10.6.2
 
 Más datos para investigar el error reportado en el mapa del mundo.

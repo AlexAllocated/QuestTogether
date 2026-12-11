@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.0
+
+Une petite annonce vous attend à votre première connexion après la mise à jour.
+
+### Un mot de Chev
+
+- Chev présente ChocolateBars. Découvrez comment placer deux sorts sur une même touche, regardez les 24 tablettes se déballer et retrouvez le lien CurseForge pour essayer l’addon.
+- Cette annonce ne s’ouvre qu’une fois par compte. Vous pouvez désactiver les notes et annonces automatiques dans les réglages et lire les notes avec /qt notes.
+
 ## 10.6.2
 
 Des diagnostics plus précis pour le problème signalé sur la carte du monde.

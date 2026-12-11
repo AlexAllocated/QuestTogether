@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.0
+
+Beim ersten Einloggen nach diesem Update gibt es eine Nachricht von Chev.
+
+### Neuigkeiten beim Einloggen
+
+- Chev stellt ChocolateBars vor. Du siehst, wie zwei Zauber auf dieselbe Taste passen, kannst beim Auspacken aller 24 Schokosorten zusehen und findest den Link zu CurseForge.
+- Die Nachricht erscheint einmal pro Account. In den Einstellungen kannst du automatische Patchnotes und Ankündigungen ausschalten. Mit /qt notes bleiben die Patchnotes jederzeit erreichbar.
+
 ## 10.6.2
 
 Mehr Diagnoseinformationen zum gemeldeten Weltkartenfehler.

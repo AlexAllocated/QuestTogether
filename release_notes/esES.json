@@ -1,14 +1,14 @@
 {
-  "source_sha256": "c031c3f88355774b462c8e2e7c6c306dbca791bd4ab512efd29ff29866cc954d",
+  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
   "notes": {
-    "version": "10.6.2",
-    "welcome": "Más información de diagnóstico sobre el error del mapa del mundo.",
+    "version": "10.7.0",
+    "welcome": "Esta vez te espera un mensaje de Chev al entrar tras la actualización.",
     "sections": [
       {
-        "title": "Investigación del mapa",
+        "title": "Un anuncio al iniciar sesión",
         "items": [
-          "/qt diagnostics ahora indica si los datos del mapa y de los detalles de misión de Blizzard están contaminados por un addon y a cuál se atribuye. Si WoW bloquea una operación de marcador atribuida a QT, también se guarda un registro limitado en el historial de depuración, sin mensajes en el chat.",
-          "Estos datos ayudarán a investigar el error al cerrar el mapa del mundo durante el combate. La causa aún no se ha confirmado ni corregido."
+          "Chev presenta ChocolateBars. Descubre cómo asignar dos hechizos a la misma tecla, mira cómo se abren las 24 tabletas y copia el enlace a CurseForge si te apetece probarlo.",
+          "El anuncio aparece una vez por cuenta. Puedes desactivar los avisos automáticos en los ajustes y seguir leyendo las notas con /qt notes."
         ]
       }
     ]

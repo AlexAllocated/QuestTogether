@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.0
+
+這次更新後首次登入，會看到 Chev 捎來的一則消息。
+
+### 登入時的公告
+
+- Chev 帶來了新插件 ChocolateBars！公告會示範怎麼在同一個按鍵放兩個法術，還能看 24 種巧克力一一拆開包裝。想試用的話，可以直接複製 CurseForge 連結。
+- 這則公告每個帳號只會自動顯示一次。在設定中關閉自動顯示後，仍可輸入 /qt notes 查看更新說明。
+
 ## 10.6.2
 
 為已回報的世界地圖錯誤補充診斷資訊。

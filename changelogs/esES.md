@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.0
+
+Esta vez te espera un mensaje de Chev al entrar tras la actualización.
+
+### Un anuncio al iniciar sesión
+
+- Chev presenta ChocolateBars. Descubre cómo asignar dos hechizos a la misma tecla, mira cómo se abren las 24 tabletas y copia el enlace a CurseForge si te apetece probarlo.
+- El anuncio aparece una vez por cuenta. Puedes desactivar los avisos automáticos en los ajustes y seguir leyendo las notas con /qt notes.
+
 ## 10.6.2
 
 Más información de diagnóstico sobre el error del mapa del mundo.

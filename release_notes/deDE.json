@@ -1,14 +1,14 @@
 {
-  "source_sha256": "c031c3f88355774b462c8e2e7c6c306dbca791bd4ab512efd29ff29866cc954d",
+  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
   "notes": {
-    "version": "10.6.2",
-    "welcome": "Mehr Diagnoseinformationen zum gemeldeten Weltkartenfehler.",
+    "version": "10.7.0",
+    "welcome": "Beim ersten Einloggen nach diesem Update gibt es eine Nachricht von Chev.",
     "sections": [
       {
-        "title": "Untersuchung des Weltkartenfehlers",
+        "title": "Neuigkeiten beim Einloggen",
         "items": [
-          "/qt diagnostics zeigt jetzt an, ob Blizzards Karten- und Questdetaildaten durch ein Addon verunreinigt wurden und welchem Addon dies zugeordnet wird. Blockiert WoW einen QT zugeschriebenen Zugriff auf einen Kartenmarker, hält QT zusätzlich eine begrenzte Momentaufnahme im Debugprotokoll fest. Im Chat erscheint nichts.",
-          "Diese Informationen helfen bei der Untersuchung des Fehlers beim Schließen der Weltkarte im Kampf. Die eigentliche Ursache ist noch nicht bestätigt oder behoben."
+          "Chev stellt ChocolateBars vor. Du siehst, wie zwei Zauber auf dieselbe Taste passen, kannst beim Auspacken aller 24 Schokosorten zusehen und findest den Link zu CurseForge.",
+          "Die Nachricht erscheint einmal pro Account. In den Einstellungen kannst du automatische Patchnotes und Ankündigungen ausschalten. Mit /qt notes bleiben die Patchnotes jederzeit erreichbar."
         ]
       }
     ]

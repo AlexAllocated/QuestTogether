@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.0
+
+Al primo accesso dopo questo aggiornamento ti aspetta un messaggio di Chev.
+
+### Un annuncio all’accesso
+
+- Chev presenta ChocolateBars. Scopri come assegnare due magie allo stesso tasto, guarda scartare tutte e 24 le tavolette e copia il link a CurseForge se vuoi provarlo.
+- L’annuncio compare una volta per account. Puoi disattivare le note e gli annunci automatici nelle impostazioni e continuare a leggere le note con /qt notes.
+
 ## 10.6.2
 
 Più informazioni diagnostiche per l'errore segnalato sulla mappa del mondo.

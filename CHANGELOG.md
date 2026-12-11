@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.7.0
+
+This time the note you’ll see when you log in is a little different.
+
+### A note from Chev
+
+- I made a new addon called ChocolateBars. The announcement shows how to put two spells on one key, lets you watch all 24 chocolate flavors unwrap, and has a CurseForge link if you want to try it.
+- The announcement opens once per account. You can turn off automatic notes and announcements in Settings and still read the patch notes with /qt notes.
+
 ## 10.6.2
 
 Better diagnostics for the reported world-map error.
