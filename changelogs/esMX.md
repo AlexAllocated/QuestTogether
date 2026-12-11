@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.6.1
+## 10.6.2
 
 Más datos para investigar el error reportado en el mapa del mundo.
 
@@ -10,6 +10,14 @@ Más datos para investigar el error reportado en el mapa del mundo.
 
 - /qt diagnostics ahora muestra si los datos del mapa y de los detalles de misión de Blizzard están contaminados por un addon y a cuál se atribuye. Cuando WoW bloquea una operación de marcador atribuida a QT, se guarda además un registro limitado en el historial de depuración, sin mensajes en el chat.
 - Esto ayuda a investigar el error al cerrar el mapa durante el combate. Todavía no se ha confirmado ni corregido la causa.
+
+## 10.6.1
+
+Ya puedes leer las notas de actualización correctamente en todos los idiomas disponibles.
+
+### Notas sin caracteres dañados
+
+- Las notas de la versión menor anterior mostraban signos de interrogación en lugar de apóstrofos, acentos y texto traducido. Restauramos esos caracteres en los once idiomas del juego y conservaremos las notas corregidas en el historial de versiones.
 
 ## 10.6.0
 

@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.6.1
+## 10.6.2
 
 Des diagnostics plus précis pour le problème signalé sur la carte du monde.
 
@@ -10,6 +10,14 @@ Des diagnostics plus précis pour le problème signalé sur la carte du monde.
 
 - /qt diagnostics indique désormais si les données de la carte et des détails de quête de Blizzard portent la marque d'un addon, et lequel. Lorsqu'une opération sur un marqueur est bloquée et attribuée à QT, un relevé limité est aussi conservé dans le journal de débogage, sans message dans la discussion.
 - Ces informations serviront à rechercher la cause de l'erreur signalée à la fermeture de la carte en combat. Cette cause n'est pas encore confirmée ni corrigée.
+
+## 10.6.1
+
+Les notes de mise à jour sont de nouveau lisibles dans toutes les langues prises en charge.
+
+### Texte des notes corrigé
+
+- Les apostrophes, accents et textes traduits remplacés par des points d’interrogation dans les notes de la dernière version mineure ont été rétablis. Les notes en jeu sont corrigées dans les onze langues, et l’historique conservera ces corrections.
 
 ## 10.6.0
 

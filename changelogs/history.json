@@ -3,6 +3,140 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.6.1",
+        "welcome": "Release notes are readable again in every supported language.",
+        "sections": [
+          {
+            "title": "Release-note text repaired",
+            "items": [
+              "Restored apostrophes, accents, and translated text that appeared as question marks in the previous minor release notes. The corrected in-game notes are included in all eleven languages and will remain intact in release history."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.6.1",
+        "welcome": "Die Versionshinweise sind wieder in allen unterstützten Sprachen lesbar.",
+        "sections": [
+          {
+            "title": "Korrigierte Versionshinweise",
+            "items": [
+              "In den Hinweisen zum letzten kleineren Versionssprung wurden Apostrophe, Umlaute und übersetzte Texte teilweise durch Fragezeichen ersetzt. Diese Zeichen sind in allen elf Sprachen wiederhergestellt. Die korrigierten Hinweise bleiben auch im Versionsverlauf im Spiel erhalten."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.6.1",
+        "welcome": "Les notes de mise à jour sont de nouveau lisibles dans toutes les langues prises en charge.",
+        "sections": [
+          {
+            "title": "Texte des notes corrigé",
+            "items": [
+              "Les apostrophes, accents et textes traduits remplacés par des points d’interrogation dans les notes de la dernière version mineure ont été rétablis. Les notes en jeu sont corrigées dans les onze langues, et l’historique conservera ces corrections."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.6.1",
+        "welcome": "Las notas de actualización vuelven a leerse correctamente en todos los idiomas compatibles.",
+        "sections": [
+          {
+            "title": "Texto de las notas corregido",
+            "items": [
+              "Hemos recuperado los apóstrofos, las tildes y los textos traducidos que aparecían como signos de interrogación en las notas de la última versión menor. La corrección está incluida en los once idiomas dentro del juego y se conservará en el historial."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.6.1",
+        "welcome": "Ya puedes leer las notas de actualización correctamente en todos los idiomas disponibles.",
+        "sections": [
+          {
+            "title": "Notas sin caracteres dañados",
+            "items": [
+              "Las notas de la versión menor anterior mostraban signos de interrogación en lugar de apóstrofos, acentos y texto traducido. Restauramos esos caracteres en los once idiomas del juego y conservaremos las notas corregidas en el historial de versiones."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.6.1",
+        "welcome": "As notas de atualização voltaram a ficar legíveis em todos os idiomas disponíveis.",
+        "sections": [
+          {
+            "title": "Correção no texto das notas",
+            "items": [
+              "Restauramos os apóstrofos, acentos e textos traduzidos que apareciam como pontos de interrogação nas notas da versão menor anterior. As notas no jogo foram corrigidas nos onze idiomas, e essas correções serão mantidas no histórico de versões."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.6.1",
+        "welcome": "Заметки об обновлении снова можно прочитать на всех поддерживаемых языках.",
+        "sections": [
+          {
+            "title": "Исправлен текст заметок",
+            "items": [
+              "В заметках к предыдущему малому обновлению некоторые знаки и переведённый текст заменились вопросительными знаками. Исходные символы восстановлены во всех одиннадцати языках. Исправленные заметки доступны в игре и сохранятся в истории обновлений."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.6.1",
+        "welcome": "Le note di aggiornamento tornano leggibili in tutte le lingue supportate.",
+        "sections": [
+          {
+            "title": "Testo delle note ripristinato",
+            "items": [
+              "Nelle note della precedente versione minore, alcuni apostrofi, accenti e testi tradotti erano stati sostituiti da punti interrogativi. Li abbiamo ripristinati in tutte le undici lingue del gioco. Le note corrette verranno conservate anche nella cronologia delle versioni."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.6.1",
+        "welcome": "모든 지원 언어에서 업데이트 안내를 다시 정상적으로 읽을 수 있습니다.",
+        "sections": [
+          {
+            "title": "업데이트 안내 문자 복구",
+            "items": [
+              "이전 마이너 업데이트 안내에서 물음표로 바뀌었던 아포스트로피, 악센트 문자와 번역문을 복구했습니다. 게임 내 안내는 지원하는 열한 개 언어 모두에서 수정되었으며, 이후 업데이트 기록에도 올바른 텍스트가 유지됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.6.1",
+        "welcome": "所有支持语言的更新说明现已恢复正常显示。",
+        "sections": [
+          {
+            "title": "修复更新说明文字",
+            "items": [
+              "修复了上一个次要版本说明中撇号、重音字母和翻译文字被替换成问号的问题。游戏内说明已在全部十一种语言中恢复，后续更新的版本历史也会保留修正后的文字。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.6.1",
+        "welcome": "所有支援語言的更新說明都已恢復正常顯示。",
+        "sections": [
+          {
+            "title": "修復更新說明文字",
+            "items": [
+              "上一個次要版本的說明中，部分撇號、重音字母與翻譯文字變成了問號。遊戲內的十一種語言說明現已全部修復，往後的版本紀錄也會保留正確文字。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.6.0",
         "welcome": "Bring your party’s quest progress into FlareUI, with QT hover details and focus controls alongside its quest tracker. The Party Quest Log also gets a clearer map shortcut.",
         "sections": [

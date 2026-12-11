@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.6.1
+## 10.6.2
 
 Più informazioni diagnostiche per l'errore segnalato sulla mappa del mondo.
 
@@ -10,6 +10,14 @@ Più informazioni diagnostiche per l'errore segnalato sulla mappa del mondo.
 
 - /qt diagnostics ora indica se i dati della mappa e dei dettagli missione di Blizzard risultano contaminati da un addon e a quale addon viene attribuita la modifica. Se WoW blocca un'operazione su un indicatore attribuita a QT, viene salvata anche un'istantanea limitata nel registro di debug, senza messaggi in chat.
 - Questi dati aiutano a indagare sull'errore alla chiusura della mappa durante il combattimento. La causa non è ancora stata confermata né corretta.
+
+## 10.6.1
+
+Le note di aggiornamento tornano leggibili in tutte le lingue supportate.
+
+### Testo delle note ripristinato
+
+- Nelle note della precedente versione minore, alcuni apostrofi, accenti e testi tradotti erano stati sostituiti da punti interrogativi. Li abbiamo ripristinati in tutte le undici lingue del gioco. Le note corrette verranno conservate anche nella cronologia delle versioni.
 
 ## 10.6.0
 

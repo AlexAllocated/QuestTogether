@@ -1,7 +1,7 @@
 {
   "source_sha256": "c031c3f88355774b462c8e2e7c6c306dbca791bd4ab512efd29ff29866cc954d",
   "notes": {
-    "version": "10.6.1",
+    "version": "10.6.2",
     "welcome": "Des diagnostics plus précis pour le problème signalé sur la carte du monde.",
     "sections": [
       {

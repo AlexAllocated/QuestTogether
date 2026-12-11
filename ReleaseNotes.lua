@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.6.1",
+	version = "10.6.2",
 	welcome = "Better diagnostics for the reported world-map error.",
 	sections = {
 		{
