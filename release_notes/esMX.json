@@ -1,14 +1,14 @@
 {
-  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
+  "source_sha256": "a4871b9cc1ef880306deaa477f6490b9227f230cd71aa4ecf09f5b6f788b463b",
   "notes": {
-    "version": "10.7.0",
-    "welcome": "Chev tiene algo que contarte la primera vez que entres después de actualizar.",
+    "version": "10.7.1",
+    "welcome": "El anuncio de ChocolateBars ahora comienza con una barra de chocolate con leche.",
     "sections": [
       {
-        "title": "Un mensaje al entrar",
+        "title": "Del chocolate al teclado",
         "items": [
-          "Chev presenta ChocolateBars. El anuncio te muestra cómo usar dos hechizos con la misma tecla. También puedes ver cómo se desenvuelven los 24 sabores y copiar el enlace de CurseForge para probar el addon.",
-          "Verás el anuncio una vez por cuenta. Si desactivas las notas y los anuncios automáticos en la configuración, aún podrás consultar las notas con /qt notes."
+          "Mira cómo se abre la envoltura y se desprenden los bordes de chocolate hasta que queda solo el teclado. Desplázate hasta el final del texto para ver los 24 sabores.",
+          "Para abrir el anuncio de nuevo, escribe /qt preview news."
         ]
       }
     ]

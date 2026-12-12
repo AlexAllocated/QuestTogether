@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.1
+
+ChocolateBars 的介绍页换上了新的开场动画。
+
+### 拆开巧克力键盘
+
+- 先看看牛奶巧克力的包装如何剥开。边缘的巧克力随之断开，露出完整的键盘。向下滚动到正文之后，就能欣赏全部 24 种口味。
+- 输入 /qt preview news 可再次打开介绍页。
+
 ## 10.7.0
 
 更新后第一次登录时，Chev 想跟你分享一件事。

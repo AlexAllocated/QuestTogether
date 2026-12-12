@@ -3,14 +3,14 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.7.0",
-	welcome = "This time the note you’ll see when you log in is a little different.",
+	version = "10.7.1",
+	welcome = "The ChocolateBars announcement has a new opening shot.",
 	sections = {
 		{
-			title = "A note from Chev",
+			title = "ChocolateBars in action",
 			items = {
-				"I made a new addon called ChocolateBars. The announcement shows how to put two spells on one key, lets you watch all 24 chocolate flavors unwrap, and has a CurseForge link if you want to try it.",
-				"The announcement opens once per account. You can turn off automatic notes and announcements in Settings and still read the patch notes with /qt notes.",
+				"Watch the Milk Chocolate wrapper peel and the chocolate edges break away to reveal the bare keyboard. Scroll past the text to see all 24 flavors.",
+				"Want another look? Type /qt preview news.",
 			},
 		},
 	},

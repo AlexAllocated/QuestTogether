@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.1
+
+O anúncio do ChocolateBars ganhou uma nova animação de abertura.
+
+### Desembrulhando o teclado
+
+- A embalagem da barra de chocolate ao leite se abre e as bordas de chocolate se soltam, revelando o teclado. Role a página até depois do texto para ver os 24 sabores.
+- Use /qt preview news para rever o anúncio.
+
 ## 10.7.0
 
 Ao entrar depois desta atualização, você vai encontrar um recado do Chev.

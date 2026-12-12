@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.1
+
+ChocolateBars 的介紹頁面換了新的開場動畫。
+
+### 拆開巧克力外包裝
+
+- 牛奶巧克力的包裝紙慢慢剝開，邊緣的巧克力也跟著斷開，最後只留下鍵盤。往下捲動到內文下方，就能看到全部 24 種口味。
+- 想再看一次，可以輸入 /qt preview news 開啟介紹頁面。
+
 ## 10.7.0
 
 這次更新後首次登入，會看到 Chev 捎來的一則消息。

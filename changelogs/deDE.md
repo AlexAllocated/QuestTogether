@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.1
+
+Die ChocolateBars-Ankündigung beginnt jetzt mit einer neuen Animation.
+
+### ChocolateBars auspacken
+
+- Zuerst siehst du die Vollmilchtafel: Die Hülle löst sich, die Schokoränder brechen ab und die Tastatur kommt zum Vorschein. Unter dem Text kannst du dir alle 24 Sorten ansehen.
+- Mit /qt preview news kannst du die Ankündigung erneut öffnen.
+
 ## 10.7.0
 
 Beim ersten Einloggen nach diesem Update gibt es eine Nachricht von Chev.

@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.1
+
+El anuncio de ChocolateBars ahora comienza con una barra de chocolate con leche.
+
+### Del chocolate al teclado
+
+- Mira cómo se abre la envoltura y se desprenden los bordes de chocolate hasta que queda solo el teclado. Desplázate hasta el final del texto para ver los 24 sabores.
+- Para abrir el anuncio de nuevo, escribe /qt preview news.
+
 ## 10.7.0
 
 Chev tiene algo que contarte la primera vez que entres después de actualizar.

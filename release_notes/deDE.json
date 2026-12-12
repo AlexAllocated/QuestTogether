@@ -1,14 +1,14 @@
 {
-  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
+  "source_sha256": "a4871b9cc1ef880306deaa477f6490b9227f230cd71aa4ecf09f5b6f788b463b",
   "notes": {
-    "version": "10.7.0",
-    "welcome": "Beim ersten Einloggen nach diesem Update gibt es eine Nachricht von Chev.",
+    "version": "10.7.1",
+    "welcome": "Die ChocolateBars-Ankündigung beginnt jetzt mit einer neuen Animation.",
     "sections": [
       {
-        "title": "Neuigkeiten beim Einloggen",
+        "title": "ChocolateBars auspacken",
         "items": [
-          "Chev stellt ChocolateBars vor. Du siehst, wie zwei Zauber auf dieselbe Taste passen, kannst beim Auspacken aller 24 Schokosorten zusehen und findest den Link zu CurseForge.",
-          "Die Nachricht erscheint einmal pro Account. In den Einstellungen kannst du automatische Patchnotes und Ankündigungen ausschalten. Mit /qt notes bleiben die Patchnotes jederzeit erreichbar."
+          "Zuerst siehst du die Vollmilchtafel: Die Hülle löst sich, die Schokoränder brechen ab und die Tastatur kommt zum Vorschein. Unter dem Text kannst du dir alle 24 Sorten ansehen.",
+          "Mit /qt preview news kannst du die Ankündigung erneut öffnen."
         ]
       }
     ]

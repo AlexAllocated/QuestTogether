@@ -1,14 +1,14 @@
 {
-  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
+  "source_sha256": "a4871b9cc1ef880306deaa477f6490b9227f230cd71aa4ecf09f5b6f788b463b",
   "notes": {
-    "version": "10.7.0",
-    "welcome": "Une petite annonce vous attend à votre première connexion après la mise à jour.",
+    "version": "10.7.1",
+    "welcome": "La présentation de ChocolateBars s’ouvre sur une tablette de chocolat au lait.",
     "sections": [
       {
-        "title": "Un mot de Chev",
+        "title": "Une tablette à déballer",
         "items": [
-          "Chev présente ChocolateBars. Découvrez comment placer deux sorts sur une même touche, regardez les 24 tablettes se déballer et retrouvez le lien CurseForge pour essayer l’addon.",
-          "Cette annonce ne s’ouvre qu’une fois par compte. Vous pouvez désactiver les notes et annonces automatiques dans les réglages et lire les notes avec /qt notes."
+          "L’emballage se déroule, puis les bords en chocolat se détachent pour laisser le clavier à nu. Fais défiler la page au-delà du texte pour découvrir les 24 saveurs.",
+          "Pour revoir la présentation, saisis /qt preview news."
         ]
       }
     ]

@@ -1,14 +1,14 @@
 {
-  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
+  "source_sha256": "a4871b9cc1ef880306deaa477f6490b9227f230cd71aa4ecf09f5b6f788b463b",
   "notes": {
-    "version": "10.7.0",
-    "welcome": "Ao entrar depois desta atualização, você vai encontrar um recado do Chev.",
+    "version": "10.7.1",
+    "welcome": "O anúncio do ChocolateBars ganhou uma nova animação de abertura.",
     "sections": [
       {
-        "title": "Novidades ao entrar",
+        "title": "Desembrulhando o teclado",
         "items": [
-          "Chev apresenta o ChocolateBars. O anúncio mostra como usar dois feitiços na mesma tecla, tem uma prévia dos 24 sabores sendo desembrulhados e traz o link do CurseForge pra quem quiser experimentar.",
-          "O recado aparece uma vez por conta. Dá para desligar as notas e os anúncios automáticos nas configurações e continuar lendo as notas com /qt notes."
+          "A embalagem da barra de chocolate ao leite se abre e as bordas de chocolate se soltam, revelando o teclado. Role a página até depois do texto para ver os 24 sabores.",
+          "Use /qt preview news para rever o anúncio."
         ]
       }
     ]

@@ -1,14 +1,14 @@
 {
-  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
+  "source_sha256": "a4871b9cc1ef880306deaa477f6490b9227f230cd71aa4ecf09f5b6f788b463b",
   "notes": {
-    "version": "10.7.0",
-    "welcome": "Al primo accesso dopo questo aggiornamento ti aspetta un messaggio di Chev.",
+    "version": "10.7.1",
+    "welcome": "L’annuncio di ChocolateBars si apre con una nuova animazione.",
     "sections": [
       {
-        "title": "Un annuncio all’accesso",
+        "title": "Scarta la tavoletta",
         "items": [
-          "Chev presenta ChocolateBars. Scopri come assegnare due magie allo stesso tasto, guarda scartare tutte e 24 le tavolette e copia il link a CurseForge se vuoi provarlo.",
-          "L’annuncio compare una volta per account. Puoi disattivare le note e gli annunci automatici nelle impostazioni e continuare a leggere le note con /qt notes."
+          "La tavoletta al cioccolato al latte perde l’involucro, poi i bordi si spezzano e resta solo la tastiera. Scorri oltre il testo per vedere tutti e 24 i gusti.",
+          "Puoi rivedere l’annuncio digitando /qt preview news."
         ]
       }
     ]

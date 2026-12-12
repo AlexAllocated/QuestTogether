@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.1
+
+L’annuncio di ChocolateBars si apre con una nuova animazione.
+
+### Scarta la tavoletta
+
+- La tavoletta al cioccolato al latte perde l’involucro, poi i bordi si spezzano e resta solo la tastiera. Scorri oltre il testo per vedere tutti e 24 i gusti.
+- Puoi rivedere l’annuncio digitando /qt preview news.
+
 ## 10.7.0
 
 Al primo accesso dopo questo aggiornamento ti aspetta un messaggio di Chev.

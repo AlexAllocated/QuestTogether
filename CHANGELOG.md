@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.7.1
+
+The ChocolateBars announcement has a new opening shot.
+
+### ChocolateBars in action
+
+- Watch the Milk Chocolate wrapper peel and the chocolate edges break away to reveal the bare keyboard. Scroll past the text to see all 24 flavors.
+- Want another look? Type /qt preview news.
+
 ## 10.7.0
 
 This time the note you’ll see when you log in is a little different.

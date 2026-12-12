@@ -1,14 +1,14 @@
 {
-  "source_sha256": "31e34e15f313cad5dc0363a4c19b193c72ee0da71c6a7949415174caea294ef3",
+  "source_sha256": "a4871b9cc1ef880306deaa477f6490b9227f230cd71aa4ecf09f5b6f788b463b",
   "notes": {
-    "version": "10.7.0",
-    "welcome": "更新后第一次登录时，Chev 想跟你分享一件事。",
+    "version": "10.7.1",
+    "welcome": "ChocolateBars 的介绍页换上了新的开场动画。",
     "sections": [
       {
-        "title": "登录公告",
+        "title": "拆开巧克力键盘",
         "items": [
-          "Chev 带来了新插件 ChocolateBars。公告里介绍了怎么把两个法术放在同一个键上，还能看 24 种巧克力依次拆包装。想试试的话，可以直接复制 CurseForge 链接。",
-          "每个账号只会自动看到一次这条公告。你可以在设置中关闭自动显示，之后仍可用 /qt notes 打开更新说明。"
+          "先看看牛奶巧克力的包装如何剥开。边缘的巧克力随之断开，露出完整的键盘。向下滚动到正文之后，就能欣赏全部 24 种口味。",
+          "输入 /qt preview news 可再次打开介绍页。"
         ]
       }
     ]

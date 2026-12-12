@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.1
+
+La présentation de ChocolateBars s’ouvre sur une tablette de chocolat au lait.
+
+### Une tablette à déballer
+
+- L’emballage se déroule, puis les bords en chocolat se détachent pour laisser le clavier à nu. Fais défiler la page au-delà du texte pour découvrir les 24 saveurs.
+- Pour revoir la présentation, saisis /qt preview news.
+
 ## 10.7.0
 
 Une petite annonce vous attend à votre première connexion après la mise à jour.

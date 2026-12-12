@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.7.0",
+        "welcome": "This time the note you’ll see when you log in is a little different.",
+        "sections": [
+          {
+            "title": "A note from Chev",
+            "items": [
+              "I made a new addon called ChocolateBars. The announcement shows how to put two spells on one key, lets you watch all 24 chocolate flavors unwrap, and has a CurseForge link if you want to try it.",
+              "The announcement opens once per account. You can turn off automatic notes and announcements in Settings and still read the patch notes with /qt notes."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.7.0",
+        "welcome": "Beim ersten Einloggen nach diesem Update gibt es eine Nachricht von Chev.",
+        "sections": [
+          {
+            "title": "Neuigkeiten beim Einloggen",
+            "items": [
+              "Chev stellt ChocolateBars vor. Du siehst, wie zwei Zauber auf dieselbe Taste passen, kannst beim Auspacken aller 24 Schokosorten zusehen und findest den Link zu CurseForge.",
+              "Die Nachricht erscheint einmal pro Account. In den Einstellungen kannst du automatische Patchnotes und Ankündigungen ausschalten. Mit /qt notes bleiben die Patchnotes jederzeit erreichbar."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.7.0",
+        "welcome": "Une petite annonce vous attend à votre première connexion après la mise à jour.",
+        "sections": [
+          {
+            "title": "Un mot de Chev",
+            "items": [
+              "Chev présente ChocolateBars. Découvrez comment placer deux sorts sur une même touche, regardez les 24 tablettes se déballer et retrouvez le lien CurseForge pour essayer l’addon.",
+              "Cette annonce ne s’ouvre qu’une fois par compte. Vous pouvez désactiver les notes et annonces automatiques dans les réglages et lire les notes avec /qt notes."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.7.0",
+        "welcome": "Esta vez te espera un mensaje de Chev al entrar tras la actualización.",
+        "sections": [
+          {
+            "title": "Un anuncio al iniciar sesión",
+            "items": [
+              "Chev presenta ChocolateBars. Descubre cómo asignar dos hechizos a la misma tecla, mira cómo se abren las 24 tabletas y copia el enlace a CurseForge si te apetece probarlo.",
+              "El anuncio aparece una vez por cuenta. Puedes desactivar los avisos automáticos en los ajustes y seguir leyendo las notas con /qt notes."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.7.0",
+        "welcome": "Chev tiene algo que contarte la primera vez que entres después de actualizar.",
+        "sections": [
+          {
+            "title": "Un mensaje al entrar",
+            "items": [
+              "Chev presenta ChocolateBars. El anuncio te muestra cómo usar dos hechizos con la misma tecla. También puedes ver cómo se desenvuelven los 24 sabores y copiar el enlace de CurseForge para probar el addon.",
+              "Verás el anuncio una vez por cuenta. Si desactivas las notas y los anuncios automáticos en la configuración, aún podrás consultar las notas con /qt notes."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.7.0",
+        "welcome": "Ao entrar depois desta atualização, você vai encontrar um recado do Chev.",
+        "sections": [
+          {
+            "title": "Novidades ao entrar",
+            "items": [
+              "Chev apresenta o ChocolateBars. O anúncio mostra como usar dois feitiços na mesma tecla, tem uma prévia dos 24 sabores sendo desembrulhados e traz o link do CurseForge pra quem quiser experimentar.",
+              "O recado aparece uma vez por conta. Dá para desligar as notas e os anúncios automáticos nas configurações e continuar lendo as notas com /qt notes."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.7.0",
+        "welcome": "При первом входе после обновления вас ждёт небольшое объявление от Chev.",
+        "sections": [
+          {
+            "title": "Объявление при входе",
+            "items": [
+              "Chev представляет ChocolateBars. В объявлении вы узнаете, как назначить два заклинания на одну клавишу, сможете посмотреть, как разворачиваются все 24 шоколадки, и скопировать ссылку на CurseForge.",
+              "Объявление показывается один раз на учётную запись. Автоматический показ можно отключить в настройках, а заметки об обновлении по-прежнему открываются командой /qt notes."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.7.0",
+        "welcome": "Al primo accesso dopo questo aggiornamento ti aspetta un messaggio di Chev.",
+        "sections": [
+          {
+            "title": "Un annuncio all’accesso",
+            "items": [
+              "Chev presenta ChocolateBars. Scopri come assegnare due magie allo stesso tasto, guarda scartare tutte e 24 le tavolette e copia il link a CurseForge se vuoi provarlo.",
+              "L’annuncio compare una volta per account. Puoi disattivare le note e gli annunci automatici nelle impostazioni e continuare a leggere le note con /qt notes."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.7.0",
+        "welcome": "업데이트 후 처음 로그인하면 Chev가 전하는 짧은 소식을 볼 수 있습니다.",
+        "sections": [
+          {
+            "title": "로그인 공지",
+            "items": [
+              "Chev의 새 애드온 ChocolateBars를 소개합니다. 한 키에 주문 두 개를 배치하는 방법과 24가지 초콜릿의 포장이 벗겨지는 모습을 확인하세요. 직접 써 보고 싶다면 공지에서 CurseForge 주소를 복사할 수 있습니다.",
+              "공지는 계정당 한 번 표시됩니다. 설정에서 패치 노트와 공지 자동 표시를 꺼도 /qt notes 명령으로 패치 노트를 열 수 있습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.7.0",
+        "welcome": "更新后第一次登录时，Chev 想跟你分享一件事。",
+        "sections": [
+          {
+            "title": "登录公告",
+            "items": [
+              "Chev 带来了新插件 ChocolateBars。公告里介绍了怎么把两个法术放在同一个键上，还能看 24 种巧克力依次拆包装。想试试的话，可以直接复制 CurseForge 链接。",
+              "每个账号只会自动看到一次这条公告。你可以在设置中关闭自动显示，之后仍可用 /qt notes 打开更新说明。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.7.0",
+        "welcome": "這次更新後首次登入，會看到 Chev 捎來的一則消息。",
+        "sections": [
+          {
+            "title": "登入時的公告",
+            "items": [
+              "Chev 帶來了新插件 ChocolateBars！公告會示範怎麼在同一個按鍵放兩個法術，還能看 24 種巧克力一一拆開包裝。想試用的話，可以直接複製 CurseForge 連結。",
+              "這則公告每個帳號只會自動顯示一次。在設定中關閉自動顯示後，仍可輸入 /qt notes 查看更新說明。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.6.2",
         "welcome": "Better diagnostics for the reported world-map error.",
         "sections": [

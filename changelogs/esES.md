@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.7.1
+
+Hemos cambiado la animación que abre el anuncio de ChocolateBars.
+
+### Así se desenvuelve la tableta
+
+- Primero se abre la tableta de chocolate con leche. El envoltorio se retira y los bordes de chocolate se parten hasta dejar el teclado al descubierto. Debajo del texto puedes ver los 24 sabores.
+- Escribe /qt preview news para volver a ver el anuncio.
+
 ## 10.7.0
 
 Esta vez te espera un mensaje de Chev al entrar tras la actualización.
