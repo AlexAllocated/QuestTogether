@@ -1,4 +1,5 @@
 local _, namespace = ...
+local unwrapArt, flavorArt = namespace.loginUnwrapArt, namespace.loginFlavorArt
 local function PromoAnimation(art, texturePrefix)
 	return { source = art, texturePrefix = texturePrefix, left = 0, top = 0, width = art.width, height = art.height,
 		pages = #art.flavors, poses = art.tourPoses, durations = art.tourDelays }
@@ -98,8 +99,8 @@ local loginAnnouncements = {
 				signoff = L("Druids, give F a different spell in Bear Form and your heal comes right back when you shift out. Pick a chocolate flavor, peel the wrapper, and give it a try on Retail or WoW Forever!"),
 				url = "https://www.curseforge.com/wow/addons/chocolatebars",
 				linkLabel = L("Find ChocolateBars on CurseForge"),
-				hero = PromoAnimation(namespace.loginUnwrapArt, "MilkUnwrap"),
-				tour = PromoAnimation(namespace.loginFlavorArt, "FlavorTour"),
+				hero = PromoAnimation(unwrapArt, "MilkUnwrap"),
+				tour = PromoAnimation(flavorArt, "FlavorTour"),
 			}
 		end,
 	},
