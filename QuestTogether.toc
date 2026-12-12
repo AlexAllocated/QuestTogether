@@ -85,6 +85,7 @@ ReleaseNotes.lua
 LocalizedReleaseNotes.lua
 ReleaseNotesHistory.lua
 LoginAnnouncementArt.lua
+LoginUnwrapArt.lua
 Welcome.lua
 ReleaseNotesWindow.lua
 PresetWindow.lua

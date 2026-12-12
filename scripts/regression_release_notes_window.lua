@@ -900,17 +900,17 @@ Register("login announcement animates on owned UI, offers the project link and r
 	assert(frame.title:GetText():find("QuestTogether",1,true))
 	assert(frame.announcementLink:IsVisible() and frame.announcementNotes:IsVisible())
 	assert(not frame.discord:IsShown() and not frame.navigation[3]:IsShown())
-	local panel = frame.announcementTour
+	local panel = frame.announcementHero
 	assert(panel.page == 1 and panel.pose == 1 and panel.scripts.OnUpdate)
-	panel.scripts.OnUpdate(panel, 1.23)
+	panel.scripts.OnUpdate(panel, news.hero.durations[1] + 0.001)
 	local advanced = panel.pose
 	assert(advanced > 1)
 	assert(a:RenderReleaseNotesWindow(news, version, false, true))
 	Equal(panel.pose, advanced)
-	Equal(panel.width, math.min(frame.width - 76, news.tour.width))
+	Equal(panel.width, math.min(frame.width - 76, news.hero.width))
 	frame.userWidth = 1100
 	frame.LayoutManagedWindow()
-	Equal(panel.width, news.tour.width)
+	Equal(panel.width, math.min(frame.width - 76, news.hero.width))
 	Equal(panel.pose, advanced)
 
 	function a:ShowCopyLinkDialog(url,title) self.copiedURL,self.copiedTitle=url,title end
@@ -922,24 +922,40 @@ Register("login announcement animates on owned UI, offers the project link and r
 	assert(not frame.announcementLink:IsShown() and not frame.announcementNotes:IsShown())
 end)
 
-Register("login announcement opens with a single autoplaying flavor tour above the text", function()
+Register("login announcement shows the full Milk Chocolate unwrap over the text and the flavor tour below", function()
 	local a = Fixture()
 	a.hasLoggedIn = true
 	function a:GetAddonVersion() return "10.7.0" end
 	assert(a:PreviewLoginAnnouncement())
 	local frame = a.releaseNotesWindow
 	local panel, news = frame.announcementTour, frame.notes
-	local tour = news.tour
+	local tour, hero = news.tour, frame.announcementHero
 	Equal(#frame.labels, 4)
 	Equal(frame.labels[1]:GetText(), news.title)
 	Equal(frame.labels[2]:GetText(), news.intro)
 	Equal(frame.labels[4]:GetText(), news.signoff)
 	local introAnchor = {frame.labels[2]:GetPoint(1)}
-	assert(-introAnchor[#introAnchor] >= panel.contentTop + panel.contentHeight)
-	assert(not frame.announcementArt and not panel.scripts.OnClick)
+	assert(-introAnchor[#introAnchor] >= hero.contentTop + hero.contentHeight)
+	local signoff = frame.labels[4]
+	local signoffAnchor = {signoff:GetPoint(1)}
+	assert(panel.contentTop >= -signoffAnchor[#signoffAnchor] + signoff:GetStringHeight())
+	assert(not hero.scripts.OnClick and not panel.scripts.OnClick)
 	frame.userHeight = 320
 	frame.LayoutManagedWindow()
-	assert(panel.scripts.OnUpdate and panel.page == 1)
+	assert(hero.scripts.OnUpdate and not panel.scripts.OnUpdate)
+	local unwrap = news.hero
+	for pose, delay in ipairs(unwrap.durations) do
+		Equal(hero.pose, pose)
+		local map = unwrap.source.flavors[1][pose]
+		for index, tile in pairs(hero.tiles) do
+			Equal(tile.slot, map[index])
+			Equal(tile.region.texture, "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\MilkUnwrap01_" .. tile.sheet .. ".blp")
+		end
+		hero.scripts.OnUpdate(hero, delay + 0.000001)
+	end
+	Equal(hero.pose, 1)
+	frame.scroll.scripts.OnVerticalScroll(frame.scroll, frame.maximumScroll)
+	assert(not hero.scripts.OnUpdate and panel.scripts.OnUpdate and panel.page == 1)
 	for page = 1, 24 do
 		for pose, delay in ipairs(tour.durations) do
 			Equal(panel.pose, tour.poses[pose])
@@ -956,11 +972,11 @@ Register("login announcement opens with a single autoplaying flavor tour above t
 			panel.scripts.OnUpdate(panel, delay + 0.000001)
 		end
 		if page == 1 then
-			frame.scroll.scripts.OnVerticalScroll(frame.scroll, frame.maximumScroll)
-			assert(not panel.scripts.OnUpdate)
+			frame.scroll.scripts.OnVerticalScroll(frame.scroll, 0)
+			assert(hero.scripts.OnUpdate and not panel.scripts.OnUpdate)
 			frame.LayoutManagedWindow()
 			Equal(panel.page, 2)
-			frame.scroll.scripts.OnVerticalScroll(frame.scroll, 0)
+			frame.scroll.scripts.OnVerticalScroll(frame.scroll, frame.maximumScroll)
 			assert(panel.scripts.OnUpdate and panel.page == 2)
 		end
 	end
@@ -968,11 +984,12 @@ Register("login announcement opens with a single autoplaying flavor tour above t
 	function a:GetCurrentReleaseNotes() return Notes(), "5.9.2" end
 	frame.announcementNotes.scripts.OnClick(frame.announcementNotes)
 	assert(not panel:IsShown() and not panel.scripts.OnUpdate and not panel.advance)
+	assert(not hero:IsShown() and not hero.scripts.OnUpdate and not hero.advance)
 	assert(a:PreviewLoginAnnouncement())
 	Equal(frame.announcementTour, panel)
 	Equal(panel.pose, 1)
 	Equal(frame.scrollOffset, 0)
-	assert(panel.scripts.OnUpdate)
+	assert(hero.scripts.OnUpdate and not panel.scripts.OnUpdate)
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes_window.lua")

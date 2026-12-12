@@ -1,5 +1,8 @@
 local _, namespace = ...
-local flavorArt = namespace.loginFlavorArt
+local function PromoAnimation(art, texturePrefix)
+	return { source = art, texturePrefix = texturePrefix, left = 0, top = 0, width = art.width, height = art.height,
+		pages = #art.flavors, poses = art.tourPoses, durations = art.tourDelays }
+end
 local L = _G.QuestTogether.Translate
 -- Welcome and release notes use account-wide version state, separate from the
 -- enabled runtime lifetime so disabled announcements do not suppress the UI.
@@ -95,9 +98,8 @@ local loginAnnouncements = {
 				signoff = L("Druids, give F a different spell in Bear Form and your heal comes right back when you shift out. Pick a chocolate flavor, peel the wrapper, and give it a try on Retail or WoW Forever!"),
 				url = "https://www.curseforge.com/wow/addons/chocolatebars",
 				linkLabel = L("Find ChocolateBars on CurseForge"),
-				tour = { source = flavorArt, left = 0, top = 0, width = flavorArt.width, height = flavorArt.height,
-					pages = #flavorArt.flavors, poses = flavorArt.tourPoses,
-					durations = flavorArt.tourDelays },
+				hero = PromoAnimation(namespace.loginUnwrapArt, "MilkUnwrap"),
+				tour = PromoAnimation(namespace.loginFlavorArt, "FlavorTour"),
 			}
 		end,
 	},

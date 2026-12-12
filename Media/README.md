@@ -90,10 +90,11 @@ magick Media/ReleaseNotes/VIPCosmetics.png -background none -gravity northwest -
 
 ## ChocolateBars login announcement
 
-The announcement uses the original 768×408 master of the [ChocolateBars flavor tour](https://github.com/AlexAllocated/chocolatebars/blob/46258ea387df2906ec41aef4acb448817c0484c3/docs/gallery/ChocolateBars%20-%20all%20flavor%20peels%20-%20gallery.gif). The tour opens above the announcement text and uses the gallery timing for every flavor. Repeated regions share atlas tiles, and each tile includes its neighbors' edge pixels for smooth filtering at UI scale.
+The announcement uses the original 768×408 master of the [ChocolateBars flavor tour](https://github.com/AlexAllocated/chocolatebars/blob/46258ea387df2906ec41aef4acb448817c0484c3/docs/gallery/ChocolateBars%20-%20all%20flavor%20peels%20-%20gallery.gif). The announcement opens with the [Milk Chocolate full unwrap](https://github.com/AlexAllocated/chocolatebars/blob/v1.3.0/docs/gallery/Milk%20Chocolate%20full%20unwrap.gif), including the breakaway edges and the pause on the bare keyboard. The 24-flavor tour plays below the promo text. Both animations retain their source timings and play while in view. Repeated regions share atlas tiles, and each tile includes its neighbors' edge pixels for smooth filtering at UI scale.
 
-To rebuild the WoW textures and their Lua index, run the following with the 1,176-frame master included in the source archive, Pillow, and the NVIDIA Texture Tools command-line encoder (Ubuntu package `libnvtt-bin`).
+To rebuild the WoW textures and their Lua index, run the following with the GIF masters included in the source archive, Pillow, and the NVIDIA Texture Tools command-line encoder (Ubuntu package `libnvtt-bin`).
 
 ```sh
 python3 scripts/build_login_flavor_tour.py Media/LoginAnnouncements/Source/ChocolateBarsFlavorTour.gif
+python3 scripts/build_login_flavor_tour.py --milk-unwrap Media/LoginAnnouncements/Source/MilkChocolateUnwrap.gif
 ```

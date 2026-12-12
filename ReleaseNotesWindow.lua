@@ -134,8 +134,7 @@ local function Button(addon, frame, parent, text, callback, arrow, jump)
 	return button
 end
 
-local function UpdateTourPlayback(addon, frame)
-	local tour = frame.announcementTour
+local function UpdateAnimationPlayback(addon, frame, tour)
 	if not tour or not tour.advance then return end
 	local top, height = frame.scrollOffset or 0, frame.viewportHeight or 0
 	local visibleHeight = math.min(top + height, tour.contentTop + tour.contentHeight) - math.max(top, tour.contentTop)
@@ -157,7 +156,8 @@ local function SyncScroll(addon, frame, value)
 	end
 	value = math.max(0, math.min(frame.maximumScroll or 0, value))
 	frame.scrollOffset = value
-	UpdateTourPlayback(addon, frame)
+	UpdateAnimationPlayback(addon, frame, frame.announcementHero)
+	UpdateAnimationPlayback(addon, frame, frame.announcementTour)
 	addon:UpdateOwnedScrollBar(frame.scrollBar, value, frame.maximumScroll, frame.viewportHeight, 36)
 	return value
 end
@@ -541,7 +541,7 @@ local function ShowPageControl(addon, frame, control, shown)
 	Call(addon, control, shown and "Show" or "Hide")
 end
 
-local NEWS_TEXTURE = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\FlavorTour"
+local NEWS_TEXTURE = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\"
 
 local function LayoutAnnouncementTiles(addon, panel, clip, scale)
 	local source = clip.source
@@ -585,7 +585,7 @@ local function DrawAnnouncementPose(addon, panel, page, pose, force)
 		if tile.left and (force or tile.page ~= page or tile.slot ~= slot) then
 			local sheet = math.floor(slot / source.tilesPerSheet) + 1
 			if tile.sheet ~= sheet or tile.page ~= page then
-				local path = NEWS_TEXTURE .. string.format("%02d_%d.blp", page, sheet)
+				local path = NEWS_TEXTURE .. panel.art.texturePrefix .. string.format("%02d_%d.blp", page, sheet)
 				Call(addon, tile.region, "SetTexture", path)
 				tile.sheet, tile.page = sheet, page
 			end
@@ -600,8 +600,8 @@ local function DrawAnnouncementPose(addon, panel, page, pose, force)
 	panel.page, panel.pose = page, pose
 end
 
-local function RenderFlavorTour(addon, frame, art, width, offset, preserve)
-	local panel = frame.announcementTour
+local function RenderPromoAnimation(addon, frame, panelKey, art, width, offset, preserve)
+	local panel = frame[panelKey]
 	if not art then
 		if panel then
 			panel.art, panel.advance, panel.playing = nil, nil, nil
@@ -613,7 +613,7 @@ local function RenderFlavorTour(addon, frame, art, width, offset, preserve)
 	if not panel then
 		panel = New(addon, "Frame", frame.content)
 		panel.tiles = {}
-		frame.announcementTour = panel
+		frame[panelKey] = panel
 	end
 	local effectiveScale = ParentDimension(addon, panel, "GetEffectiveScale") or 1
 	local displayWidth = math.min(width, art.width / math.max(1, effectiveScale))
@@ -811,14 +811,18 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	for _, screenshot in pairs(frame.releaseScreenshots or {}) do
 		Call(addon, screenshot, "Hide")
 	end
-	if not announcement then RenderFlavorTour(addon, frame, nil) end
+	if not announcement then
+		RenderPromoAnimation(addon, frame, "announcementHero", nil)
+		RenderPromoAnimation(addon, frame, "announcementTour", nil)
+	end
 	if announcement then
 		Call(addon, frame.title, "SetText", "QuestTogether — " .. notes.byline)
 		Add(notes.title, "GameFontNormalLarge", 10)
-		offset = RenderFlavorTour(addon, frame, notes.tour, contentWidth, offset, preserveScroll)
+		offset = RenderPromoAnimation(addon, frame, "announcementHero", notes.hero, contentWidth, offset, preserveScroll)
 		Add(notes.intro, "GameFontHighlight", 12)
 		Add(notes.body, "GameFontHighlight", 12)
 		Add(notes.signoff, "GameFontHighlight", 16)
+		offset = RenderPromoAnimation(addon, frame, "announcementTour", notes.tour, contentWidth, offset, preserveScroll)
 	elseif history then
 		offset = 0
 		Call(addon, frame.title, "SetText", "QuestTogether — " .. L("Release history"))
