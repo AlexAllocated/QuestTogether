@@ -85,7 +85,7 @@ def bake_page(gif, page, output, prefix, first_frame, frame_count, poses, left, 
                 row.append(index)
         maps.append(f"\t\t\t[{pose + 1}] = {array(row)},")
     for index, sheet in enumerate(sheets, 1):
-        write_blp(sheet, output / f"{prefix}{page:02}_{index}.blp", bc3=(page == 1))
+        write_blp(sheet, output / f"{prefix}{page:02}_{index}.blp", bc3=(prefix == "FlavorTour" and page == 1))
     return maps, delays
 
 

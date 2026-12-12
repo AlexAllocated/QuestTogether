@@ -20,8 +20,8 @@ SOURCE_TEST_TOC = TEST_ADDON + "/" + TEST_ADDON + ".toc"
 TEST_UNMARKED = {"scripts/test_bootstrap.lua", "scripts/test_complete.lua", "Libs/libchev/SelfTests.lua"}
 MANIFEST = "package-manifest.json"
 FLAVORS = ("forever", "retail-classic")
-# Runtime screenshot textures plus editable sources and both sets of notices.
-MAX_BYTES = 96 * 1024 * 1024
+# Runtime screenshots, both login animation atlases, editable sources and notices.
+MAX_BYTES = 104 * 1024 * 1024
 ASSETS = ("Media/**/*.tga", "Media/LoginAnnouncements/*.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
