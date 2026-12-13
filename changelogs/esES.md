@@ -2,13 +2,23 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.9.0
+## 10.9.1
 
 El nuevo anuncio de ChocolateBars enseña cuánto partido puedes sacarle a una sola tecla.
 
 ### Anuncio de ChocolateBars
 
 - Mira cómo F lanza otro hechizo al mantener pulsada Mayús y cambia de facultad al adoptar la forma de oso. Escribe /qt promo para volver a verlo.
+
+## 10.9.0
+
+Ahora puedes vestir las ventanas de misiones con el mismo envoltorio que tus barras de acción de ChocolateBars.
+
+### Temas de ChocolateBars
+
+- Elige ChocolateBars en Apariencia y accesibilidad → Tema. Cada uno de los 24 sabores tiene su propio envoltorio, logotipo e ilustración en una esquina del registro de misiones del grupo y de otras ventanas de misiones.
+- Al cambiar el sabor global en ChocolateBars, las ventanas abiertas se actualizan al momento. Si usas la selección aleatoria al cargar, ambos addons muestran el sabor que haya salido para esa sesión.
+- Si ChocolateBars no está instalado o está desactivado, pulsa su nombre en gris para ver el enlace de CurseForge.
 
 ## 10.8.1
 

@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.9.0",
+	version = "10.9.1",
 	welcome = "The ChocolateBars commercial now shows what you can do with a single key.",
 	sections = {
 		{

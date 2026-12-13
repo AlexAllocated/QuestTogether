@@ -3,6 +3,162 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.9.0",
+        "welcome": "Your quest windows can now wear the same wrapper as your ChocolateBars action bars.",
+        "sections": [
+          {
+            "title": "ChocolateBars themes",
+            "items": [
+              "Choose ChocolateBars under Appearance & Accessibility → Theme. All 24 flavors have their own wrapper, candy logo, and illustration in the corner of the Party Quest Log and other quest windows.",
+              "Change your global flavor in ChocolateBars and open windows change with it. If you use Random on load, both addons share the flavor picked for that session.",
+              "If ChocolateBars is missing or disabled, click its grayed-out theme to get the CurseForge link."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.9.0",
+        "welcome": "Deine Questfenster können jetzt die gleiche Verpackung tragen wie deine Aktionsleisten in ChocolateBars.",
+        "sections": [
+          {
+            "title": "Designs von ChocolateBars",
+            "items": [
+              "Unter „Darstellung & Barrierefreiheit“ kannst du als Design „ChocolateBars“ wählen. Für jede der 24 Sorten bekommen das Gruppenquestlog und weitere Questfenster ein eigenes Papier, ein kleines Logo und eine Illustration in der Ecke.",
+              "Wechselst du die globale Sorte in ChocolateBars, ändern sich auch bereits geöffnete Fenster. Bei zufälliger Auswahl zum Spielstart verwenden beide Addons dieselbe Sorte.",
+              "Fehlt ChocolateBars oder ist es deaktiviert, kannst du auf den ausgegrauten Eintrag klicken, um den CurseForge-Link zu erhalten."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.9.0",
+        "welcome": "Vos fenêtres de quêtes peuvent désormais reprendre l’emballage de vos barres d’action ChocolateBars.",
+        "sections": [
+          {
+            "title": "Thèmes ChocolateBars",
+            "items": [
+              "Dans « Apparence et accessibilité », choisissez ChocolateBars dans le menu « Thème ». Chacune des 24 saveurs a son papier, son logo et une illustration dans un coin du journal de quêtes de groupe et des autres fenêtres de quêtes.",
+              "Changer la saveur globale dans ChocolateBars habille aussitôt les fenêtres ouvertes. Si vous laissez ChocolateBars tirer une saveur au hasard au chargement, QuestTogether reprend celle de la session.",
+              "Si ChocolateBars est absent ou désactivé, cliquez sur son nom grisé pour obtenir le lien CurseForge."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.9.0",
+        "welcome": "Ahora puedes vestir las ventanas de misiones con el mismo envoltorio que tus barras de acción de ChocolateBars.",
+        "sections": [
+          {
+            "title": "Temas de ChocolateBars",
+            "items": [
+              "Elige ChocolateBars en Apariencia y accesibilidad → Tema. Cada uno de los 24 sabores tiene su propio envoltorio, logotipo e ilustración en una esquina del registro de misiones del grupo y de otras ventanas de misiones.",
+              "Al cambiar el sabor global en ChocolateBars, las ventanas abiertas se actualizan al momento. Si usas la selección aleatoria al cargar, ambos addons muestran el sabor que haya salido para esa sesión.",
+              "Si ChocolateBars no está instalado o está desactivado, pulsa su nombre en gris para ver el enlace de CurseForge."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.9.0",
+        "welcome": "Las ventanas de misiones ya pueden llevar la misma envoltura que tus barras de acción de ChocolateBars.",
+        "sections": [
+          {
+            "title": "Temas de ChocolateBars",
+            "items": [
+              "Ve a Apariencia y accesibilidad → Tema y selecciona ChocolateBars. Los 24 sabores tienen envolturas y logotipos propios, con una ilustración en la esquina del registro de misiones del grupo y de otras ventanas de misiones.",
+              "Cuando cambias el sabor global en ChocolateBars, el cambio se ve también en las ventanas que tienes abiertas. Si dejas que el addon elija un sabor al azar al cargar, QuestTogether usa el mismo durante esa sesión.",
+              "¿ChocolateBars aparece en gris? Si te falta el addon o está desactivado, haz clic en el nombre para obtener su enlace de CurseForge."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.9.0",
+        "welcome": "Agora as janelas de missões podem usar a mesma embalagem das suas barras de ação do ChocolateBars.",
+        "sections": [
+          {
+            "title": "Temas do ChocolateBars",
+            "items": [
+              "Em Aparência e acessibilidade → Tema, escolha ChocolateBars. Cada um dos 24 sabores tem embalagem, logotipo e ilustração próprios no canto do registro de missões do grupo e de outras janelas de missões.",
+              "Ao trocar o sabor global no ChocolateBars, você vê a mudança até nas janelas que já estão abertas. Com a seleção aleatória ao carregar, os dois addons usam o sabor sorteado para aquela sessão.",
+              "Se o ChocolateBars estiver desativado ou não estiver instalado, clique no nome em cinza para ver o link do CurseForge."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.9.0",
+        "welcome": "Теперь окна заданий можно оформить в ту же обёртку, что и панели команд ChocolateBars.",
+        "sections": [
+          {
+            "title": "Темы ChocolateBars",
+            "items": [
+              "Откройте раздел «Оформление и доступность» и выберите ChocolateBars в списке «Тема». У каждого из 24 вкусов своя обёртка, логотип и рисунок в углу группового журнала заданий и других окон заданий.",
+              "Смените общий вкус в ChocolateBars — оформление обновится даже в открытых окнах. При случайном выборе во время загрузки оба аддона используют вкус, выпавший для этого сеанса.",
+              "Если ChocolateBars не установлен или отключён, нажмите на его название в сером цвете, чтобы получить ссылку на CurseForge."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.9.0",
+        "welcome": "Ora le finestre delle missioni possono avere lo stesso incarto delle tue barre delle azioni di ChocolateBars.",
+        "sections": [
+          {
+            "title": "Temi di ChocolateBars",
+            "items": [
+              "In Aspetto e accessibilità → Tema, scegli ChocolateBars. Ognuno dei 24 gusti ha un incarto, un logo e un’illustrazione che compare in un angolo del registro missioni del gruppo e delle altre finestre delle missioni.",
+              "Quando cambi il gusto globale in ChocolateBars, anche le finestre già aperte cambiano aspetto. Se preferisci un gusto casuale all’avvio, QuestTogether usa quello estratto da ChocolateBars per la sessione.",
+              "Se ChocolateBars manca o è disattivato, fai clic sulla voce in grigio per ottenere il link a CurseForge."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.9.0",
+        "welcome": "이제 퀘스트 창에도 ChocolateBars 행동 단축바와 같은 포장지를 씌울 수 있습니다.",
+        "sections": [
+          {
+            "title": "ChocolateBars 테마",
+            "items": [
+              "화면 및 접근성 → 테마에서 ChocolateBars를 선택하세요. 24가지 맛마다 포장지와 로고가 다르고, 파티 퀘스트 목록을 비롯한 퀘스트 창 한쪽에는 그 맛을 나타내는 그림이 들어갑니다.",
+              "ChocolateBars에서 전체에 적용할 맛을 바꾸면 열어 둔 창에도 바로 반영됩니다. 불러올 때 무작위로 맛을 고르도록 설정했다면 QuestTogether도 이번 접속에서 뽑힌 맛을 사용합니다.",
+              "ChocolateBars가 설치되어 있지 않거나 꺼져 있다면 회색으로 표시된 테마를 눌러 CurseForge 링크를 확인할 수 있습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.9.0",
+        "welcome": "现在，任务窗口也能用上和 ChocolateBars 动作条一样的糖纸了。",
+        "sections": [
+          {
+            "title": "ChocolateBars 主题",
+            "items": [
+              "在「外观与无障碍 → 主题」中选择 ChocolateBars。24 种口味各有自己的糖纸、徽标和插画，小队任务日志等任务窗口的角落也能看到对应的图案。",
+              "在 ChocolateBars 中切换全局口味，已经打开的窗口就会跟着换装。如果设置为加载时随机选择，两款插件会使用本次抽到的同一种口味。",
+              "尚未安装或启用 ChocolateBars 时，点击灰色的主题名称，即可获取 CurseForge 链接。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.9.0",
+        "welcome": "現在任務視窗也能換上與 ChocolateBars 快捷列相同的糖果包裝。",
+        "sections": [
+          {
+            "title": "ChocolateBars 主題",
+            "items": [
+              "在「外觀與無障礙 → 主題」選擇 ChocolateBars。24 種口味都有專屬糖紙、標誌與插畫，隊伍任務日誌等任務視窗的角落也會顯示對應的圖案。",
+              "在 ChocolateBars 更換全域口味，已開啟的視窗也會立即換裝。若設定為載入時隨機選擇口味，QuestTogether 會沿用這次抽到的結果。",
+              "如果尚未安裝 ChocolateBars，或是已將它停用，點選灰色的主題名稱就能取得 CurseForge 連結。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.8.1",
         "welcome": "ChocolateBars is back with a commercial straight out of the ’90s.",
         "sections": [
