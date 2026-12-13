@@ -1296,4 +1296,34 @@ Register("commercial seeks restore every picture tile on the score clock", funct
 		end
 	end
 end)
+Register("commercial holds a complete picture while a new texture sheet loads", function()
+	local a = Fixture()
+	local stage = a:CreateNewsCommercial(a.parent)
+	local loaded = false
+	local previous = {}
+	for i, tile in ipairs(stage.tiles) do
+		previous[i] = {region = tile.region, index = tile.index}
+		tile.back.IsObjectLoaded = function() return loaded end
+	end
+	a:SeekNewsCommercial(stage, 15)
+	Equal(stage.filmFrame, 0)
+	assert(stage.canvas.scripts.OnUpdate and stage.waitingForPicture)
+	for i, tile in ipairs(stage.tiles) do
+		Equal(tile.index, previous[i].index)
+		Equal(tile.region, previous[i].region)
+		assert(tile.region:IsShown() and not tile.back:IsShown())
+	end
+	-- A paused scrub can change its destination while the first request is in flight.
+	a:SeekNewsCommercial(stage, 22)
+	Equal(stage.filmFrame, 0)
+	loaded = true
+	stage.canvas.scripts.OnUpdate()
+	Equal(stage.filmFrame, 22 * commercialFilm.fps)
+	assert(not stage.canvas.scripts.OnUpdate)
+	for i, track in ipairs(commercialFilm.tracks) do
+		local tile = stage.tiles[i]
+		assert(track[tile.index-1] <= stage.filmFrame and (not track[tile.index+1] or stage.filmFrame < track[tile.index+1]))
+		assert(tile.region:IsShown() and not tile.back:IsShown())
+	end
+end)
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes_window.lua")
