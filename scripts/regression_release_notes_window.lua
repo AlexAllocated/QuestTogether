@@ -1302,7 +1302,9 @@ Register("commercial seeks restore every picture tile on the score clock", funct
 end)
 Register("commercial keeps each screen tile on its original sheet throughout the film", function()
 	local a = Fixture()
+	a.API = setmetatable({GetPreciseTime = function() return 100 end}, {__index = a.API})
 	local stage = a:CreateNewsCommercial(a.parent)
+	stage.muted = true
 	for i, track in ipairs(commercialFilm.tracks) do
 		local tile = stage.tiles[i]
 		for n = 2, #track, 2 do
@@ -1319,7 +1321,6 @@ Register("commercial keeps each screen tile on its original sheet throughout the
 	stage.advance()
 	assert(stage.poster:IsShown() and stage.position == 0 and not stage.startedAt)
 	probe.IsObjectLoaded = function() return true end
-	a:ToggleNewsCommercialMute(stage)
 	stage.advance()
 	assert(stage.pictureReady and not stage.poster:IsShown())
 	for frame = 0, commercialFilm.frames-1, 3 do
