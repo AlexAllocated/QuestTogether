@@ -609,15 +609,17 @@ def verify_archive(release, repository, tag, notes, *, download=download_archive
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             # New packages attest their complete install payload, not just the
             # notes. Older releases remain readable for historical reposting.
-            if "QuestTogether/package-manifest.json" in archive.namelist():
+            entries = archive.infolist()
+            has_manifest = "QuestTogether/package-manifest.json" in archive.namelist()
+            # The commercial adds hundreds of individually verified media tiles.
+            if len(entries) > (4096 if has_manifest else 1000):
+                raise ChangelogError("release ZIP has too many entries")
+            if has_manifest:
                 from package import verify_archive as verify_package, PackageError
                 try:
                     verify_package(data)
                 except PackageError as error:
                     raise ChangelogError(str(error)) from error
-            entries = archive.infolist()
-            if len(entries) > 1000:
-                raise ChangelogError("release ZIP has too many entries")
             # No extraction: reject duplicate/ambiguous paths before reading only
             # these bounded files, including Windows case/backslash aliases.
             seen = set()
