@@ -56,8 +56,8 @@ local function hint(addon, shell, control, title)
 	control.refreshHint = show
 end
 
-local function button(addon, frame, shell, cell, molded, width, height, action, dismiss)
-	local control = addon:CreateOwnedUIFrame(addon.CreateReleaseNotesUIFrame, "Button", dismiss and shell or shell.transport)
+local function button(addon, frame, shell, cell, molded, width, height, action, dismiss, parent)
+	local control = addon:CreateOwnedUIFrame(addon.CreateReleaseNotesUIFrame, "Button", parent or shell.transport)
 	addon:CallOwnedUI(control, "SetSize", width, height)
 	if molded then
 		for _, face in ipairs({{"SetNormalTexture", 168}, {"SetPushedTexture", 208}}) do
@@ -82,6 +82,18 @@ local function button(addon, frame, shell, cell, molded, width, height, action, 
 		end
 	end)
 	addon:GuardGamepadWindowActions(frame, {control})
+	return control
+end
+
+local function footerButton(addon, frame, shell, text, action, dismiss)
+	local control = button(addon, frame, shell, nil, true, 90, 28, action, dismiss, shell)
+	control.label = addon:CallOwnedUI(control, "CreateFontString", nil, "OVERLAY", "GameFontHighlight")
+	addon:CallOwnedUI(control.label, "SetPoint", "CENTER", control, "CENTER", 0, 1)
+	addon:CallOwnedUI(control.label, "SetTextColor", 1, .92, .77)
+	addon:CallOwnedUI(control.label, "SetWordWrap", false)
+	addon:CallOwnedUI(control.label, "SetText", text)
+	local textWidth = addon:SafeToNumber(addon:CallOwnedUI(control.label, "GetStringWidth")) or 60
+	addon:CallOwnedUI(control, "SetWidth", math.max(90, textWidth + 32))
 	return control
 end
 
@@ -139,16 +151,15 @@ function Addon:CreateCommercialPlayer(frame)
 	end)
 	self:GuardGamepadWindowActions(frame, {shell.launch})
 	local function dismiss() self:DismissManagedWindow(frame) end
-	shell.close = button(self, frame, shell, 125, true, 29, 25, dismiss, true)
+	shell.close = button(self, frame, shell, 125, true, 29, 25, dismiss, true, shell)
 	self:CallOwnedUI(shell.close, "SetPoint", "TOPRIGHT", shell, "TOPRIGHT", -6, -2)
-	shell.okay = button(self, frame, shell, nil, true, 90, 28, dismiss, true)
+	shell.okay = footerButton(self, frame, shell, L("Okay"), dismiss, true)
 	self:CallOwnedUI(shell.okay, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -25, 15)
-	local okayText = self:CallOwnedUI(shell.okay, "CreateFontString", nil, "OVERLAY", "GameFontHighlight")
-	self:CallOwnedUI(okayText, "SetPoint", "CENTER", shell.okay, "CENTER", 0, 1)
-	self:CallOwnedUI(okayText, "SetTextColor", 1, .92, .77)
-	self:CallOwnedUI(okayText, "SetText", L("Okay"))
-	local okayWidth = self:SafeToNumber(self:CallOwnedUI(okayText, "GetStringWidth")) or 60
-	self:CallOwnedUI(shell.okay, "SetWidth", math.max(90, okayWidth + 32))
+	shell.projectLink = footerButton(self, frame, shell, "", function()
+		local page = frame.notes
+		if page and page.commercial and page.url then self:ShowCopyLinkDialog(page.url, page.title) end
+	end)
+	self:CallOwnedUI(shell.projectLink, "SetPoint", "RIGHT", shell.okay, "LEFT", -10, 0)
 	local checkbox = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "CheckButton", shell, "MinimalCheckboxTemplate")
 	shell.optOut = checkbox
 	self:CallOwnedUI(checkbox, "SetSize", 21, 21)
@@ -157,8 +168,7 @@ function Addon:CreateCommercialPlayer(frame)
 	self:CallOwnedUI(checkbox.Label, "SetPoint", "LEFT", checkbox, "RIGHT", 7, 0)
 	self:CallOwnedUI(checkbox.Label, "SetText", L("Do not show self-promotions"))
 	self:CallOwnedUI(checkbox.Label, "SetTextColor", .98, .88, .74)
-	local labelWidth = self:SafeToNumber(self:CallOwnedUI(checkbox.Label, "GetStringWidth")) or 200
-	self:CallOwnedUI(checkbox, "SetHitRectInsets", -2, -labelWidth - 8, -3, -3)
+	shell.optOutLabelWidth = self:SafeToNumber(self:CallOwnedUI(checkbox.Label, "GetStringWidth")) or 200
 	self:CallOwnedUI(checkbox, "SetScript", "OnClick", function()
 		if self:CanMutateOwnedUI(checkbox) then self:SetSelfPromotionsHidden(self:CallOwnedUI(checkbox, "GetChecked")) end
 	end)
@@ -268,8 +278,27 @@ end
 
 function Addon:FitCommercialPlayer(frame, width, height)
 	local shell, stage = frame.commercialChrome, frame.commercialStage
-	if shell.widthFit == width and shell.heightFit == height and shell.fittedPoster == shell.showPoster then return end
+	if shell.widthFit == width and shell.heightFit == height and shell.fittedPoster == shell.showPoster and shell.fittedPage == frame.notes then return end
 	shell.widthFit, shell.heightFit, shell.fittedPoster = width, height, shell.showPoster
+	shell.fittedPage = frame.notes
+	local page = frame.notes
+	local footerSpace = width - 16 - 21 - 7 - 25 - self:CallOwnedUI(shell.okay, "GetWidth") - 10
+	if page and page.url and page.linkLabel then
+		self:CallOwnedUI(shell.projectLink.label, "SetText", page.linkLabel)
+		local linkWidth = self:CallOwnedUI(shell.projectLink.label, "GetStringWidth") + 32
+		if page.compactLinkLabel and linkWidth + shell.optOutLabelWidth + 12 > footerSpace then
+			self:CallOwnedUI(shell.projectLink.label, "SetText", page.compactLinkLabel)
+			linkWidth = self:CallOwnedUI(shell.projectLink.label, "GetStringWidth") + 32
+		end
+		self:CallOwnedUI(shell.projectLink, "SetWidth", linkWidth)
+		self:CallOwnedUI(shell.projectLink, "Show")
+		footerSpace = footerSpace - linkWidth - 12
+	else
+		self:CallOwnedUI(shell.projectLink, "Hide")
+	end
+	local labelWidth = math.min(shell.optOutLabelWidth + 1, math.max(1, footerSpace))
+	self:CallOwnedUI(shell.optOut.Label, "SetWidth", labelWidth)
+	self:CallOwnedUI(shell.optOut, "SetHitRectInsets", -2, -labelWidth - 8, -3, -3)
 	local lowerRim = actionRow + (shell.showPoster and rim or footer)
 	local x = {0, rim, width - rim, width}
 	local y = {0, header, height - lowerRim, height}

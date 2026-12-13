@@ -1286,6 +1286,17 @@ Register("commercial preview opens on the playable QT credit and honors the acco
 	local shell, stage = frame.commercialChrome, frame.commercialStage
 	assert(stage.intro:IsVisible() and shell.launch:IsVisible() and not stage.playing and starts == 0)
 	assert(shell.okay:IsVisible() and shell.optOut:IsVisible() and not shell.optOut:GetChecked())
+	function a:ShowCopyLinkDialog(url, title) self.copiedURL, self.copiedTitle = url, title end
+	assert(shell.projectLink:IsVisible())
+	a:FitCommercialPlayer(frame, frame.minimumWidth, 320)
+	local available = frame.minimumWidth - 16 - 21 - 7 - 12 - 10 - 25
+	assert(shell.optOut.Label:GetWidth() + shell.projectLink:GetWidth() + shell.okay:GetWidth() <= available)
+	a:FitCommercialPlayer(frame, 960, a:GetCommercialDefaultHeight(960))
+	Equal(shell.projectLink.label:GetText(), frame.notes.linkLabel)
+	shell.projectLink:Click()
+	Equal(a.copiedURL, "https://www.curseforge.com/wow/addons/chocolatebars")
+	Equal(a.copiedTitle, "ChocolateBars")
+	assert(frame:IsShown() and not stage.playing and starts == 0)
 	shell.optOut:SetChecked(true)
 	shell.optOut:Click()
 	assert(a:AreSelfPromotionsHidden() and a:GetLoginReleaseContent() == regular and frame:IsShown())
@@ -1298,6 +1309,7 @@ Register("commercial preview opens on the playable QT credit and honors the acco
 	shell.launch:Click()
 	stage.scripts.OnUpdate(stage)
 	assert(stage.intro:IsVisible() and not shell.launch:IsVisible() and starts == 1)
+	assert(shell.projectLink:IsVisible())
 	local previousAlpha = stage.intro:GetAlpha()
 	Equal(previousAlpha, 1)
 	for frameIndex = 1, 5 do

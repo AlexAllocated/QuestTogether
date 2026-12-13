@@ -85,8 +85,13 @@ function Addon:GetCurrentReleaseNotes()
 	return notes, version
 end
 
+local chocolateBarsURL = "https://www.curseforge.com/wow/addons/chocolatebars"
+
 local function ChocolateBarsCommercial()
-	return {announcement = true, selfPromotion = true, commercial = true}
+	return {
+		announcement = true, selfPromotion = true, commercial = true, title = "ChocolateBars",
+		url = chocolateBarsURL, linkLabel = L("Find ChocolateBars on CurseForge"), compactLinkLabel = "CurseForge",
+	}
 end
 
 -- Newest first. Scheduling is by release series, exactly like startup notes.
@@ -102,7 +107,7 @@ local loginAnnouncements = {
 				intro = L("I made a new addon! ChocolateBars lays out your action bars like your keyboard. Drag a heal onto F and press F to cast it. Hold Shift, drop your interrupt onto F, and now the same finger does both jobs."),
 				body = L("Keep one bar that changes when you hold Shift, Ctrl, or Alt, or snap a second bar alongside it. I like seeing my interrupt cooldown even when I'm not holding Shift."),
 				signoff = L("Druids, give F a different spell in Bear Form and your heal comes right back when you shift out. Pick a chocolate flavor, peel the wrapper, and give it a try on Retail or WoW Forever!"),
-				url = "https://www.curseforge.com/wow/addons/chocolatebars",
+				url = chocolateBarsURL,
 				linkLabel = L("Find ChocolateBars on CurseForge"),
 				hero = PromoAnimation(unwrapArt, "MilkUnwrap"),
 				tour = PromoAnimation(flavorArt, "FlavorTour"),
