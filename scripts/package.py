@@ -22,8 +22,8 @@ MANIFEST = "package-manifest.json"
 FLAVORS = ("forever", "retail-classic")
 # Runtime screenshots, both login animation atlases, editable sources and notices.
 # Includes the 4:3 commercial tile sheets and quarter-second audio seek entries.
-MAX_BYTES = 180 * 1024 * 1024
-MAX_FILES = 1216
+MAX_BYTES = 186 * 1024 * 1024
+MAX_FILES = 1280
 ASSETS = ("Media/**/*.tga", "Media/ChocolateBarsWindows.blp", "Media/LoginAnnouncements/Cable*.blp", "Media/LoginAnnouncements/PlayerChrome.blp", "Media/LoginAnnouncements/FlavorTour*.blp", "Media/LoginAnnouncements/MilkUnwrap*.blp", "Media/LoginAnnouncements/*.ogg", "Media/LoginAnnouncements/CommercialAudio/*.ogg", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
