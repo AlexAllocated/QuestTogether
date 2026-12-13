@@ -1,13 +1,15 @@
 {
-  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
+  "source_sha256": "40021ccea08becfd40b36832f80eb1ec778d8ffe8ba84fe01d8297a1d7e92dd9",
   "notes": {
-    "version": "10.8.1",
-    "welcome": "ChocolateBars torna con uno spot in stile TV anni Novanta.",
+    "version": "10.9.0",
+    "welcome": "Ora le finestre delle missioni possono avere lo stesso incarto delle tue barre delle azioni di ChocolateBars.",
     "sections": [
       {
-        "title": "Lo spot di ChocolateBars",
+        "title": "Temi di ChocolateBars",
         "items": [
-          "La nuova colonna sonora segue lo strappo della carta e lo scatto delle barre quando si uniscono. Per rivedere lo spot, digita /qt promo."
+          "In Aspetto e accessibilità → Tema, scegli ChocolateBars. Ognuno dei 24 gusti ha un incarto, un logo e un’illustrazione che compare in un angolo del registro missioni del gruppo e delle altre finestre delle missioni.",
+          "Quando cambi il gusto globale in ChocolateBars, anche le finestre già aperte cambiano aspetto. Se preferisci un gusto casuale all’avvio, QuestTogether usa quello estratto da ChocolateBars per la sessione.",
+          "Se ChocolateBars manca o è disattivato, fai clic sulla voce in grigio per ottenere il link a CurseForge."
         ]
       }
     ]

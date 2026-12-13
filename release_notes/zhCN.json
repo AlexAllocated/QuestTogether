@@ -1,13 +1,15 @@
 {
-  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
+  "source_sha256": "40021ccea08becfd40b36832f80eb1ec778d8ffe8ba84fe01d8297a1d7e92dd9",
   "notes": {
-    "version": "10.8.1",
-    "welcome": "ChocolateBars 换上了一支九十年代电视广告风格的新短片。",
+    "version": "10.9.0",
+    "welcome": "现在，任务窗口也能用上和 ChocolateBars 动作条一样的糖纸了。",
     "sections": [
       {
-        "title": "ChocolateBars 广告",
+        "title": "ChocolateBars 主题",
         "items": [
-          "新的配乐配合撕开包装和拼接动作条的画面，动作条扣上的瞬间还能听到清脆的响声。输入 /qt promo 即可重播。"
+          "在「外观与无障碍 → 主题」中选择 ChocolateBars。24 种口味各有自己的糖纸、徽标和插画，小队任务日志等任务窗口的角落也能看到对应的图案。",
+          "在 ChocolateBars 中切换全局口味，已经打开的窗口就会跟着换装。如果设置为加载时随机选择，两款插件会使用本次抽到的同一种口味。",
+          "尚未安装或启用 ChocolateBars 时，点击灰色的主题名称，即可获取 CurseForge 链接。"
         ]
       }
     ]

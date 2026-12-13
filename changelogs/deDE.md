@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.0
+
+Deine Questfenster können jetzt die gleiche Verpackung tragen wie deine Aktionsleisten in ChocolateBars.
+
+### Designs von ChocolateBars
+
+- Unter „Darstellung & Barrierefreiheit“ kannst du als Design „ChocolateBars“ wählen. Für jede der 24 Sorten bekommen das Gruppenquestlog und weitere Questfenster ein eigenes Papier, ein kleines Logo und eine Illustration in der Ecke.
+- Wechselst du die globale Sorte in ChocolateBars, ändern sich auch bereits geöffnete Fenster. Bei zufälliger Auswahl zum Spielstart verwenden beide Addons dieselbe Sorte.
+- Fehlt ChocolateBars oder ist es deaktiviert, kannst du auf den ausgegrauten Eintrag klicken, um den CurseForge-Link zu erhalten.
+
 ## 10.8.1
 
 Der Werbespot für ChocolateBars hat jetzt den Charme eines Fernsehspots aus den 90ern.

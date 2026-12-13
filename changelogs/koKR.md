@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.0
+
+이제 퀘스트 창에도 ChocolateBars 행동 단축바와 같은 포장지를 씌울 수 있습니다.
+
+### ChocolateBars 테마
+
+- 화면 및 접근성 → 테마에서 ChocolateBars를 선택하세요. 24가지 맛마다 포장지와 로고가 다르고, 파티 퀘스트 목록을 비롯한 퀘스트 창 한쪽에는 그 맛을 나타내는 그림이 들어갑니다.
+- ChocolateBars에서 전체에 적용할 맛을 바꾸면 열어 둔 창에도 바로 반영됩니다. 불러올 때 무작위로 맛을 고르도록 설정했다면 QuestTogether도 이번 접속에서 뽑힌 맛을 사용합니다.
+- ChocolateBars가 설치되어 있지 않거나 꺼져 있다면 회색으로 표시된 테마를 눌러 CurseForge 링크를 확인할 수 있습니다.
+
 ## 10.8.1
 
 ChocolateBars 광고가 90년대 TV 광고 분위기로 새롭게 바뀌었습니다.

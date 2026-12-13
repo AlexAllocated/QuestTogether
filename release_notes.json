@@ -1,11 +1,13 @@
 {
-  "version": "10.8.1",
-  "welcome": "ChocolateBars is back with a commercial straight out of the ’90s.",
+  "version": "10.9.0",
+  "welcome": "Your quest windows can now wear the same wrapper as your ChocolateBars action bars.",
   "sections": [
     {
-      "title": "ChocolateBars commercial",
+      "title": "ChocolateBars themes",
       "items": [
-        "Watch the wrappers peel and the bars snap together to the new soundtrack. Type /qt promo to replay the spot."
+        "Choose ChocolateBars under Appearance & Accessibility → Theme. All 24 flavors have their own wrapper, candy logo, and illustration in the corner of the Party Quest Log and other quest windows.",
+        "Change your global flavor in ChocolateBars and open windows change with it. If you use Random on load, both addons share the flavor picked for that session.",
+        "If ChocolateBars is missing or disabled, click its grayed-out theme to get the CurseForge link."
       ]
     }
   ]

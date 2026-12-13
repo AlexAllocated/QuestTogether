@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.0
+
+Ora le finestre delle missioni possono avere lo stesso incarto delle tue barre delle azioni di ChocolateBars.
+
+### Temi di ChocolateBars
+
+- In Aspetto e accessibilità → Tema, scegli ChocolateBars. Ognuno dei 24 gusti ha un incarto, un logo e un’illustrazione che compare in un angolo del registro missioni del gruppo e delle altre finestre delle missioni.
+- Quando cambi il gusto globale in ChocolateBars, anche le finestre già aperte cambiano aspetto. Se preferisci un gusto casuale all’avvio, QuestTogether usa quello estratto da ChocolateBars per la sessione.
+- Se ChocolateBars manca o è disattivato, fai clic sulla voce in grigio per ottenere il link a CurseForge.
+
 ## 10.8.1
 
 ChocolateBars torna con uno spot in stile TV anni Novanta.

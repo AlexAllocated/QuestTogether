@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.0
+
+現在任務視窗也能換上與 ChocolateBars 快捷列相同的糖果包裝。
+
+### ChocolateBars 主題
+
+- 在「外觀與無障礙 → 主題」選擇 ChocolateBars。24 種口味都有專屬糖紙、標誌與插畫，隊伍任務日誌等任務視窗的角落也會顯示對應的圖案。
+- 在 ChocolateBars 更換全域口味，已開啟的視窗也會立即換裝。若設定為載入時隨機選擇口味，QuestTogether 會沿用這次抽到的結果。
+- 如果尚未安裝 ChocolateBars，或是已將它停用，點選灰色的主題名稱就能取得 CurseForge 連結。
+
 ## 10.8.1
 
 ChocolateBars 的新廣告帶來九〇年代電視廣告的懷舊風味。

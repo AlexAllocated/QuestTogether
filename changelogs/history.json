@@ -3,6 +3,140 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars is back with a commercial straight out of the ’90s.",
+        "sections": [
+          {
+            "title": "ChocolateBars commercial",
+            "items": [
+              "Watch the wrappers peel and the bars snap together to the new soundtrack. Type /qt promo to replay the spot."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.8.1",
+        "welcome": "Der Werbespot für ChocolateBars hat jetzt den Charme eines Fernsehspots aus den 90ern.",
+        "sections": [
+          {
+            "title": "ChocolateBars im Fernsehen",
+            "items": [
+              "Die Musik und das Knacken der Schokoladenstücke sind auf die Bilder abgestimmt. Mit /qt promo kannst du den Spot noch einmal ansehen."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars revient dans une pub télé façon années 90.",
+        "sections": [
+          {
+            "title": "La pub ChocolateBars",
+            "items": [
+              "Le papier se déchire et les barres s’emboîtent au rythme de la nouvelle bande-son. Tapez /qt promo pour revoir la pub."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars estrena un anuncio al estilo de la tele de los noventa.",
+        "sections": [
+          {
+            "title": "Anuncio de ChocolateBars",
+            "items": [
+              "El crujido de las barras al encajar y el sonido de los envoltorios siguen la nueva banda sonora. Escribe /qt promo para volver a verlo."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars tiene un nuevo comercial inspirado en la televisión de los noventa.",
+        "sections": [
+          {
+            "title": "Comercial de ChocolateBars",
+            "items": [
+              "La música y los efectos acompañan el momento en que se abren las envolturas y se unen las barras. Puedes verlo de nuevo con /qt promo."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars ganhou um comercial com cara de TV dos anos 90.",
+        "sections": [
+          {
+            "title": "Comercial de ChocolateBars",
+            "items": [
+              "A nova trilha acompanha as embalagens se abrindo e o estalo das barras ao se encaixarem. Digite /qt promo para assistir de novo."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.8.1",
+        "welcome": "У ChocolateBars новый ролик в духе телерекламы девяностых.",
+        "sections": [
+          {
+            "title": "Ролик ChocolateBars",
+            "items": [
+              "Шорох обёртки и щелчки соединяющихся панелей звучат в такт новой музыке. Чтобы посмотреть ролик ещё раз, введите /qt promo."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars torna con uno spot in stile TV anni Novanta.",
+        "sections": [
+          {
+            "title": "Lo spot di ChocolateBars",
+            "items": [
+              "La nuova colonna sonora segue lo strappo della carta e lo scatto delle barre quando si uniscono. Per rivedere lo spot, digita /qt promo."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars 광고가 90년대 TV 광고 분위기로 새롭게 바뀌었습니다.",
+        "sections": [
+          {
+            "title": "ChocolateBars 광고",
+            "items": [
+              "포장지가 뜯기고 행동 단축바가 맞물리는 장면에 맞춰 음악과 효과음이 재생됩니다. /qt promo 명령어로 다시 볼 수 있습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars 换上了一支九十年代电视广告风格的新短片。",
+        "sections": [
+          {
+            "title": "ChocolateBars 广告",
+            "items": [
+              "新的配乐配合撕开包装和拼接动作条的画面，动作条扣上的瞬间还能听到清脆的响声。输入 /qt promo 即可重播。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.8.1",
+        "welcome": "ChocolateBars 的新廣告帶來九〇年代電視廣告的懷舊風味。",
+        "sections": [
+          {
+            "title": "ChocolateBars 廣告",
+            "items": [
+              "撕開包裝和拼接快捷列的動作都配上了新的音樂與音效。輸入 /qt promo 就能再看一次。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.8.0",
         "welcome": "ChocolateBars gets a 37-second spot in QuestTogether. Press Play to see how a keyboard-shaped action bar works.",
         "sections": [

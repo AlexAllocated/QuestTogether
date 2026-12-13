@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.0
+
+Las ventanas de misiones ya pueden llevar la misma envoltura que tus barras de acción de ChocolateBars.
+
+### Temas de ChocolateBars
+
+- Ve a Apariencia y accesibilidad → Tema y selecciona ChocolateBars. Los 24 sabores tienen envolturas y logotipos propios, con una ilustración en la esquina del registro de misiones del grupo y de otras ventanas de misiones.
+- Cuando cambias el sabor global en ChocolateBars, el cambio se ve también en las ventanas que tienes abiertas. Si dejas que el addon elija un sabor al azar al cargar, QuestTogether usa el mismo durante esa sesión.
+- ¿ChocolateBars aparece en gris? Si te falta el addon o está desactivado, haz clic en el nombre para obtener su enlace de CurseForge.
+
 ## 10.8.1
 
 ChocolateBars tiene un nuevo comercial inspirado en la televisión de los noventa.

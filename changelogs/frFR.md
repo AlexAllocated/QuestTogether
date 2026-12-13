@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.0
+
+Vos fenêtres de quêtes peuvent désormais reprendre l’emballage de vos barres d’action ChocolateBars.
+
+### Thèmes ChocolateBars
+
+- Dans « Apparence et accessibilité », choisissez ChocolateBars dans le menu « Thème ». Chacune des 24 saveurs a son papier, son logo et une illustration dans un coin du journal de quêtes de groupe et des autres fenêtres de quêtes.
+- Changer la saveur globale dans ChocolateBars habille aussitôt les fenêtres ouvertes. Si vous laissez ChocolateBars tirer une saveur au hasard au chargement, QuestTogether reprend celle de la session.
+- Si ChocolateBars est absent ou désactivé, cliquez sur son nom grisé pour obtenir le lien CurseForge.
+
 ## 10.8.1
 
 ChocolateBars revient dans une pub télé façon années 90.

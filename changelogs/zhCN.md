@@ -2,6 +2,16 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.0
+
+现在，任务窗口也能用上和 ChocolateBars 动作条一样的糖纸了。
+
+### ChocolateBars 主题
+
+- 在「外观与无障碍 → 主题」中选择 ChocolateBars。24 种口味各有自己的糖纸、徽标和插画，小队任务日志等任务窗口的角落也能看到对应的图案。
+- 在 ChocolateBars 中切换全局口味，已经打开的窗口就会跟着换装。如果设置为加载时随机选择，两款插件会使用本次抽到的同一种口味。
+- 尚未安装或启用 ChocolateBars 时，点击灰色的主题名称，即可获取 CurseForge 链接。
+
 ## 10.8.1
 
 ChocolateBars 换上了一支九十年代电视广告风格的新短片。

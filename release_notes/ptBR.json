@@ -1,13 +1,15 @@
 {
-  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
+  "source_sha256": "40021ccea08becfd40b36832f80eb1ec778d8ffe8ba84fe01d8297a1d7e92dd9",
   "notes": {
-    "version": "10.8.1",
-    "welcome": "ChocolateBars ganhou um comercial com cara de TV dos anos 90.",
+    "version": "10.9.0",
+    "welcome": "Agora as janelas de missões podem usar a mesma embalagem das suas barras de ação do ChocolateBars.",
     "sections": [
       {
-        "title": "Comercial de ChocolateBars",
+        "title": "Temas do ChocolateBars",
         "items": [
-          "A nova trilha acompanha as embalagens se abrindo e o estalo das barras ao se encaixarem. Digite /qt promo para assistir de novo."
+          "Em Aparência e acessibilidade → Tema, escolha ChocolateBars. Cada um dos 24 sabores tem embalagem, logotipo e ilustração próprios no canto do registro de missões do grupo e de outras janelas de missões.",
+          "Ao trocar o sabor global no ChocolateBars, você vê a mudança até nas janelas que já estão abertas. Com a seleção aleatória ao carregar, os dois addons usam o sabor sorteado para aquela sessão.",
+          "Se o ChocolateBars estiver desativado ou não estiver instalado, clique no nome em cinza para ver o link do CurseForge."
         ]
       }
     ]

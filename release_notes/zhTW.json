@@ -1,13 +1,15 @@
 {
-  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
+  "source_sha256": "40021ccea08becfd40b36832f80eb1ec778d8ffe8ba84fe01d8297a1d7e92dd9",
   "notes": {
-    "version": "10.8.1",
-    "welcome": "ChocolateBars 的新廣告帶來九〇年代電視廣告的懷舊風味。",
+    "version": "10.9.0",
+    "welcome": "現在任務視窗也能換上與 ChocolateBars 快捷列相同的糖果包裝。",
     "sections": [
       {
-        "title": "ChocolateBars 廣告",
+        "title": "ChocolateBars 主題",
         "items": [
-          "撕開包裝和拼接快捷列的動作都配上了新的音樂與音效。輸入 /qt promo 就能再看一次。"
+          "在「外觀與無障礙 → 主題」選擇 ChocolateBars。24 種口味都有專屬糖紙、標誌與插畫，隊伍任務日誌等任務視窗的角落也會顯示對應的圖案。",
+          "在 ChocolateBars 更換全域口味，已開啟的視窗也會立即換裝。若設定為載入時隨機選擇口味，QuestTogether 會沿用這次抽到的結果。",
+          "如果尚未安裝 ChocolateBars，或是已將它停用，點選灰色的主題名稱就能取得 CurseForge 連結。"
         ]
       }
     ]
