@@ -1,15 +1,13 @@
 {
-  "source_sha256": "40021ccea08becfd40b36832f80eb1ec778d8ffe8ba84fe01d8297a1d7e92dd9",
+  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
   "notes": {
     "version": "10.9.0",
-    "welcome": "Ahora puedes vestir las ventanas de misiones con el mismo envoltorio que tus barras de acción de ChocolateBars.",
+    "welcome": "El nuevo anuncio de ChocolateBars enseña cuánto partido puedes sacarle a una sola tecla.",
     "sections": [
       {
-        "title": "Temas de ChocolateBars",
+        "title": "Anuncio de ChocolateBars",
         "items": [
-          "Elige ChocolateBars en Apariencia y accesibilidad → Tema. Cada uno de los 24 sabores tiene su propio envoltorio, logotipo e ilustración en una esquina del registro de misiones del grupo y de otras ventanas de misiones.",
-          "Al cambiar el sabor global en ChocolateBars, las ventanas abiertas se actualizan al momento. Si usas la selección aleatoria al cargar, ambos addons muestran el sabor que haya salido para esa sesión.",
-          "Si ChocolateBars no está instalado o está desactivado, pulsa su nombre en gris para ver el enlace de CurseForge."
+          "Mira cómo F lanza otro hechizo al mantener pulsada Mayús y cambia de facultad al adoptar la forma de oso. Escribe /qt promo para volver a verlo."
         ]
       }
     ]

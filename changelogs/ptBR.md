@@ -4,13 +4,11 @@
 
 ## 10.9.0
 
-Agora as janelas de missões podem usar a mesma embalagem das suas barras de ação do ChocolateBars.
+O novo comercial de ChocolateBars mostra quantas funções cabem em uma tecla.
 
-### Temas do ChocolateBars
+### Comercial de ChocolateBars
 
-- Em Aparência e acessibilidade → Tema, escolha ChocolateBars. Cada um dos 24 sabores tem embalagem, logotipo e ilustração próprios no canto do registro de missões do grupo e de outras janelas de missões.
-- Ao trocar o sabor global no ChocolateBars, você vê a mudança até nas janelas que já estão abertas. Com a seleção aleatória ao carregar, os dois addons usam o sabor sorteado para aquela sessão.
-- Se o ChocolateBars estiver desativado ou não estiver instalado, clique no nome em cinza para ver o link do CurseForge.
+- Veja a tecla F lançar outro feitiço com Shift e ganhar uma habilidade própria na Forma de Urso. Digite /qt promo para assistir de novo.
 
 ## 10.8.1
 

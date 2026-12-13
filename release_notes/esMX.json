@@ -1,15 +1,13 @@
 {
-  "source_sha256": "40021ccea08becfd40b36832f80eb1ec778d8ffe8ba84fe01d8297a1d7e92dd9",
+  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
   "notes": {
     "version": "10.9.0",
-    "welcome": "Las ventanas de misiones ya pueden llevar la misma envoltura que tus barras de acción de ChocolateBars.",
+    "welcome": "El nuevo comercial de ChocolateBars muestra todo lo que puedes hacer con una tecla.",
     "sections": [
       {
-        "title": "Temas de ChocolateBars",
+        "title": "Comercial de ChocolateBars",
         "items": [
-          "Ve a Apariencia y accesibilidad → Tema y selecciona ChocolateBars. Los 24 sabores tienen envolturas y logotipos propios, con una ilustración en la esquina del registro de misiones del grupo y de otras ventanas de misiones.",
-          "Cuando cambias el sabor global en ChocolateBars, el cambio se ve también en las ventanas que tienes abiertas. Si dejas que el addon elija un sabor al azar al cargar, QuestTogether usa el mismo durante esa sesión.",
-          "¿ChocolateBars aparece en gris? Si te falta el addon o está desactivado, haz clic en el nombre para obtener su enlace de CurseForge."
+          "F activa otro hechizo al presionar Mayús y una habilidad distinta en forma de oso. Escribe /qt promo para ver el comercial otra vez."
         ]
       }
     ]

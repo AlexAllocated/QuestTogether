@@ -1,15 +1,13 @@
 {
-  "source_sha256": "40021ccea08becfd40b36832f80eb1ec778d8ffe8ba84fe01d8297a1d7e92dd9",
+  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
   "notes": {
     "version": "10.9.0",
-    "welcome": "Ora le finestre delle missioni possono avere lo stesso incarto delle tue barre delle azioni di ChocolateBars.",
+    "welcome": "Il nuovo spot di ChocolateBars mostra quante cose puoi fare con un solo tasto.",
     "sections": [
       {
-        "title": "Temi di ChocolateBars",
+        "title": "Spot di ChocolateBars",
         "items": [
-          "In Aspetto e accessibilità → Tema, scegli ChocolateBars. Ognuno dei 24 gusti ha un incarto, un logo e un’illustrazione che compare in un angolo del registro missioni del gruppo e delle altre finestre delle missioni.",
-          "Quando cambi il gusto globale in ChocolateBars, anche le finestre già aperte cambiano aspetto. Se preferisci un gusto casuale all’avvio, QuestTogether usa quello estratto da ChocolateBars per la sessione.",
-          "Se ChocolateBars manca o è disattivato, fai clic sulla voce in grigio per ottenere il link a CurseForge."
+          "Guarda come il tasto F attiva un altro incantesimo con Maiusc e cambia abilità in Forma d’Orso. Digita /qt promo per rivedere lo spot."
         ]
       }
     ]

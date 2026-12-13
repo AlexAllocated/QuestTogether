@@ -4,13 +4,11 @@
 
 ## 10.9.0
 
-Deine Questfenster können jetzt die gleiche Verpackung tragen wie deine Aktionsleisten in ChocolateBars.
+Im neuen ChocolateBars-Spot siehst du, was mit einer einzigen Taste alles geht.
 
-### Designs von ChocolateBars
+### ChocolateBars-Werbespot
 
-- Unter „Darstellung & Barrierefreiheit“ kannst du als Design „ChocolateBars“ wählen. Für jede der 24 Sorten bekommen das Gruppenquestlog und weitere Questfenster ein eigenes Papier, ein kleines Logo und eine Illustration in der Ecke.
-- Wechselst du die globale Sorte in ChocolateBars, ändern sich auch bereits geöffnete Fenster. Bei zufälliger Auswahl zum Spielstart verwenden beide Addons dieselbe Sorte.
-- Fehlt ChocolateBars oder ist es deaktiviert, kannst du auf den ausgegrauten Eintrag klicken, um den CurseForge-Link zu erhalten.
+- Mit Umschalt löst F einen anderen Zauber aus. In Bärengestalt bekommt dieselbe Taste eine eigene Fähigkeit. Mit /qt promo kannst du den Spot noch einmal ansehen.
 
 ## 10.8.1
 

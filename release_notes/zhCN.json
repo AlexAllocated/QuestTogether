@@ -1,15 +1,13 @@
 {
-  "source_sha256": "40021ccea08becfd40b36832f80eb1ec778d8ffe8ba84fe01d8297a1d7e92dd9",
+  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
   "notes": {
     "version": "10.9.0",
-    "welcome": "现在，任务窗口也能用上和 ChocolateBars 动作条一样的糖纸了。",
+    "welcome": "新版 ChocolateBars 广告展示了一个按键的多种用法。",
     "sections": [
       {
-        "title": "ChocolateBars 主题",
+        "title": "ChocolateBars 广告",
         "items": [
-          "在「外观与无障碍 → 主题」中选择 ChocolateBars。24 种口味各有自己的糖纸、徽标和插画，小队任务日志等任务窗口的角落也能看到对应的图案。",
-          "在 ChocolateBars 中切换全局口味，已经打开的窗口就会跟着换装。如果设置为加载时随机选择，两款插件会使用本次抽到的同一种口味。",
-          "尚未安装或启用 ChocolateBars 时，点击灰色的主题名称，即可获取 CurseForge 链接。"
+          "按住 Shift，F 键就能施放另一个法术；切换到熊形态，同一个键又能使用专属技能。输入 /qt promo 即可重看广告。"
         ]
       }
     ]
