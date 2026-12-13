@@ -93,19 +93,22 @@ function QuestTogether:ShowDiscordLinkDialog(url)
 	return self:ShowCopyLinkDialog(url, L("QuestTogether Discord — Feedback & Support"))
 end
 
-function QuestTogether:ShowDialogueUIThemeNotice()
+local function ShowThemeNotice(self, chocolate)
 	if self:IsWorkBlocked("foreign_frame_mutation") then return false end
-	local frame = rawget(self, "dialogueUIThemeNotice")
+	local key = chocolate and "chocolateBarsThemeNotice" or "dialogueUIThemeNotice"
+	local title = chocolate and L("ChocolateBars theme") or L("DialogueUI theme")
+	local url = chocolate and "https://www.curseforge.com/wow/addons/chocolatebars" or "https://www.curseforge.com/wow/addons/dialogueui"
+	local frame = rawget(self, key)
 	if not frame then
-		frame = self:CreateScrollDialog(660, 310, L("DialogueUI theme"))
+		frame = self:CreateScrollDialog(660, 310, title)
 		if not frame then return false end
-		self.dialogueUIThemeNotice = frame
+		self[key] = frame
 		local body = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 		body:SetPoint("TOPLEFT", frame.contentInset, -frame.contentTop)
 		body:SetWidth(frame.contentWidth)
 		body:SetJustifyH("LEFT")
 		body:SetWordWrap(true)
-		body:SetText(L("Install and enable DialogueUI, then reload to use this theme. Your current theme has not changed. DialogueUI controls whether the linked theme is light or dark."))
+		body:SetText(chocolate and L("Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.") or L("Install and enable DialogueUI, then reload to use this theme. Your current theme has not changed. DialogueUI controls whether the linked theme is light or dark."))
 		self:AddScrollDialogLabel(frame, body)
 		frame.copy = self:CreateOwnedWindowFrame("Button", nil, frame, "UIPanelButtonTemplate")
 		frame.copy:SetPoint("BOTTOMLEFT", frame.contentInset, frame.contentBottom)
@@ -113,7 +116,7 @@ function QuestTogether:ShowDialogueUIThemeNotice()
 		frame.copy:SetText(L("Copy CurseForge URL"))
 		frame.copy:SetScript("OnClick", function()
 			self:DismissManagedWindow(frame)
-			self:ShowCopyLinkDialog("https://www.curseforge.com/wow/addons/dialogueui", L("DialogueUI theme"))
+			self:ShowCopyLinkDialog(url, title)
 		end)
 		frame.close = self:CreateOwnedWindowFrame("Button", nil, frame, "UIPanelButtonTemplate")
 		frame.close:SetPoint("BOTTOMRIGHT", -frame.contentInset, frame.contentBottom)
@@ -129,8 +132,16 @@ function QuestTogether:ShowDialogueUIThemeNotice()
 	if not self:ApplyScrollDialogTheme(frame) then return false end
 	frame:Show()
 	frame:Raise()
-	self:PresentStandardGamepadWindow(frame, "dialogueui_theme", nil, frame.copy)
+	self:PresentStandardGamepadWindow(frame, chocolate and "chocolatebars_theme" or "dialogueui_theme", nil, frame.copy)
 	return true
+end
+
+function QuestTogether:ShowDialogueUIThemeNotice()
+	return ShowThemeNotice(self, false)
+end
+
+function QuestTogether:ShowChocolateBarsThemeNotice()
+	return ShowThemeNotice(self, true)
 end
 
 function QuestTogether:ShowDialogPreview(kind)

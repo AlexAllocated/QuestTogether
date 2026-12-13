@@ -1,3 +1,4 @@
+local _, namespace = ...
 local QuestTogether = _G.QuestTogether
 local L = QuestTogether.Translate
 QuestTogether.SCROLL_DIALOG_INSET = 48
@@ -68,7 +69,7 @@ local function Palette(dark)
 	return source
 end
 local lightStatus, darkStatus = Palette(false), Palette(true)
-for _, theme in ipairs({ LIGHT, DARK, DIALOGUE_LIGHT, DIALOGUE_DARK }) do
+local function FinishTheme(theme)
 	for _, role in ipairs({ "heading", "body", "muted" }) do
 		local rgb = theme[role]
 		theme[role] = { TextColor(rgb[1], rgb[2], rgb[3], theme.dark) }
@@ -76,6 +77,30 @@ for _, theme in ipairs({ LIGHT, DARK, DIALOGUE_LIGHT, DIALOGUE_DARK }) do
 	theme.status = theme.dark and darkStatus or lightStatus
 	theme.unreached = { TextColor(.5, .5, .5, theme.dark) }
 	theme.connector = theme.dark and { .78, .66, .43 } or { .32, .21, .08 }
+end
+
+for _, theme in ipairs({ LIGHT, DARK, DIALOGUE_LIGHT, DIALOGUE_DARK }) do FinishTheme(theme) end
+
+local chocolateThemes = namespace.chocolateBarsThemes
+for _, theme in pairs(chocolateThemes) do
+	local base = theme.dark and DARK or LIGHT
+	theme.body, theme.muted = base.body, base.muted
+	theme.texture, theme.tint = TEXTURE, base.tint
+	theme.artwork = "Interface\\AddOns\\QuestTogether\\Media\\ChocolateBarsWindows.blp"
+	local x, y = (theme.cell % 8) * 256, math.floor(theme.cell / 8) * 256
+	theme.xs = {(x+.5)/2048, (x+80)/2048, (x+176)/2048, (x+255.5)/2048}
+	theme.ys = {(y+.5)/2048, (y+72)/2048, (y+176)/2048, (y+255.5)/2048}
+	-- The lower half of the sheet holds the ink separately so it keeps its
+	-- proportions when the window is resized or used on the compact tracker.
+	local printY = y + 1024
+	theme.etchingCoords = {theme.xs[1], theme.xs[4], (printY+.5)/2048, (printY+159.5)/2048}
+	FinishTheme(theme)
+	theme.connector = theme.heading
+end
+
+local function ChocolateTheme(self)
+	local id = self.API.GetChocolateBarsFlavor()
+	if id then return chocolateThemes[id] or chocolateThemes.chocolate end
 end
 
 function QuestTogether:GetWindowTextColor(r, g, b, dark)
@@ -89,7 +114,10 @@ function QuestTogether:GetWindowClassTextColor(classFile, dark)
 end
 
 function QuestTogether:GetScrollWindowTheme()
-	if self:GetOption("useDialogueUITheme") then
+	if self:GetOption("useChocolateBarsTheme") then
+		local theme = ChocolateTheme(self)
+		if theme then return theme end
+	elseif self:GetOption("useDialogueUITheme") then
 		local id = self.API.GetDialogueUITheme()
 		if id == 1 then return DIALOGUE_LIGHT end
 		if id == 2 then return DIALOGUE_DARK end
@@ -98,6 +126,7 @@ function QuestTogether:GetScrollWindowTheme()
 end
 
 function QuestTogether:GetWindowThemeChoice()
+	if self:GetOption("useChocolateBarsTheme") then return "chocolatebars" end
 	if self:GetOption("useDialogueUITheme") then return "dialogueui" end
 	return self:GetOption("lightMode") and "qt_light" or "qt_dark"
 end
@@ -105,44 +134,66 @@ end
 function QuestTogether:GetWindowThemeLabel(choice)
 	if choice == "qt_light" then return L("QT Light") end
 	if choice == "qt_dark" then return L("QT Dark") end
+	if choice == "chocolatebars" then
+		return ChocolateTheme(self) and "ChocolateBars" or "|cff888888ChocolateBars|r"
+	end
 	return self.API.GetDialogueUITheme() and "DialogueUI" or "|cff888888DialogueUI|r"
 end
 
 function QuestTogether:SelectWindowTheme(choice)
-	if choice == "dialogueui" then
+	if choice == "chocolatebars" then
+		if not ChocolateTheme(self) then
+			self:ShowChocolateBarsThemeNotice()
+			return false
+		end
+		return self:SetOptions({useChocolateBarsTheme = true, useDialogueUITheme = false})
+	elseif choice == "dialogueui" then
 		if not self.API.GetDialogueUITheme() then
 			self:ShowDialogueUIThemeNotice()
 			return false
 		end
-		return self:SetOption("useDialogueUITheme", true)
+		return self:SetOptions({useDialogueUITheme = true, useChocolateBarsTheme = false})
 	end
 	if choice ~= "qt_light" and choice ~= "qt_dark" then return false end
-	return self:SetOptions({ useDialogueUITheme = false, lightMode = choice == "qt_light" })
+	return self:SetOptions({ useDialogueUITheme = false, useChocolateBarsTheme = false, lightMode = choice == "qt_light" })
 end
 
--- DialogueUI exposes its saved theme but no public theme-change subscription.
+local function LinkedAppearance(self)
+	if self:GetOption("useChocolateBarsTheme") then return self.API.GetChocolateBarsFlavor() end
+	return self.API.GetDialogueUITheme()
+end
+
+-- Both addons expose the selected appearance without a change subscription.
 -- Watch only while linked; never alter its options, callbacks or font objects.
-function QuestTogether:RefreshDialogueUIThemeTracking()
-	local frame = rawget(self, "dialogueUIThemeWatcher")
-	if not self:GetOption("useDialogueUITheme") then
+function QuestTogether:RefreshLinkedWindowThemeTracking()
+	local frame = rawget(self, "linkedWindowThemeWatcher")
+	if not self:GetOption("useDialogueUITheme") and not self:GetOption("useChocolateBarsTheme") then
 		if frame then frame:Hide() end
 		return
 	end
 	if not frame then
 		frame = self:CreateOwnedWindowFrame("Frame", nil, self:GetOwnedUIParent())
-		self.dialogueUIThemeWatcher = frame
+		self.linkedWindowThemeWatcher = frame
 		frame:SetScript("OnUpdate", function(watcher, elapsed)
 			watcher.elapsed = watcher.elapsed + elapsed
-			if watcher.elapsed < 1 then return end
+			if watcher.elapsed < watcher.pollInterval then return end
 			watcher.elapsed = 0
-			local id, scale = self.API.GetDialogueUITheme()
+			local id, scale = LinkedAppearance(self)
 			if watcher.themeID == id and watcher.artScale == scale then return end
 			watcher.themeID, watcher.artScale = id, scale
 			self:RefreshWindowThemes()
+			if rawget(self, "accessibilityFrame") then
+				self:ScheduleRuntimeWork("foreign_frame_mutation", "linked_theme_settings", function()
+					if self:CanMutateOwnedUI(self.accessibilityFrame) and self.accessibilityFrame:IsShown() then
+						self:RefreshAccessibilityWindow()
+					end
+				end, { lifetime = "ui", delay = 0, reason = "linked theme settings" })
+			end
 		end)
 	end
+	frame.pollInterval = self:GetOption("useChocolateBarsTheme") and .2 or 1
 	frame.elapsed = 0
-	frame.themeID, frame.artScale = self.API.GetDialogueUITheme()
+	frame.themeID, frame.artScale = LinkedAppearance(self)
 	frame:Show()
 end
 
@@ -157,18 +208,31 @@ function QuestTogether:CreateWindowThemeBackground(frame)
 		for col = 1, 3 do
 			local piece = frame:CreateTexture(nil, "BACKGROUND", nil, -7)
 			pieces[#pieces + 1] = piece
-			piece:SetTexCoord(xs[col], xs[col + 1], ys[row], ys[row + 1])
 			piece:Hide()
 		end
 	end
 	local function Layout()
-		if not self.LibChev.CanMutateOwnedRegion(frame) then return end
-		local _, scale
-		if self:GetOption("useDialogueUITheme") then _, scale = self.API.GetDialogueUITheme() end
-		scale = scale or 546.13 / 1024 * 1.1
-		local sideInset, topInset, bottomInset = 48 * scale, 48 * scale, 24 * scale
-		local edgeX = math.min(160 * scale, (frame:GetWidth() + 2 * sideInset) / 2)
-		local edgeY = math.min(160 * scale, (frame:GetHeight() + topInset + bottomInset) / 2)
+		if not QuestTogether.LibChev.CanMutateOwnedRegion(frame) then return end
+		local theme = pieces.theme
+		if not theme then return end
+		local sideInset, topInset, bottomInset, cornerX, cornerY
+		if theme.cell then
+			sideInset, topInset, bottomInset, cornerX, cornerY = 8, 9, 35, 70, 62
+		else
+			local _, scale = self.API.GetDialogueUITheme()
+			scale = scale or 546.13 / 1024 * 1.1
+			sideInset, topInset, bottomInset, cornerX, cornerY = 48*scale, 48*scale, 24*scale, 160*scale, 160*scale
+		end
+		if theme.cell and pieces.etching then
+			local width, height = frame:GetWidth(), frame:GetHeight()
+			local printWidth = math.max(0, math.min(360, width * .52, (height - 65) * 256/160))
+			pieces.etching:ClearAllPoints()
+			pieces.etching:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, 22)
+			pieces.etching:SetSize(printWidth, printWidth * 160/256)
+			pieces.etching:SetShown(printWidth >= 72)
+		end
+		local edgeX = math.min(cornerX, (frame:GetWidth() + 2 * sideInset) / 2)
+		local edgeY = math.min(cornerY, (frame:GetHeight() + topInset + bottomInset) / 2)
 		for row = 1, 3 do
 			for col = 1, 3 do
 				local piece = pieces[(row - 1) * 3 + col]
@@ -192,21 +256,36 @@ function QuestTogether:CreateWindowThemeBackground(frame)
 			end
 		end
 	end
+	pieces.xs, pieces.ys = xs, ys
 	pieces.Layout = Layout
 	frame:HookScript("OnSizeChanged", Layout)
 	Layout()
-	frame.dialogueUIBackground = pieces
+	frame.windowThemeBackground = pieces
 	return pieces
 end
 
 function QuestTogether:ApplyWindowThemeBackground(frame, originals, theme, opacity)
-	local pieces = frame.dialogueUIBackground
+	local pieces = frame.windowThemeBackground
 	if not pieces and not theme.artwork then return end
 	if not pieces and theme.artwork then pieces = self:CreateWindowThemeBackground(frame) end
+	if pieces then pieces.theme = theme.artwork and theme or nil end
+	if pieces and theme.cell then
+		if not pieces.etching then
+			pieces.etching = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
+		end
+		pieces.etching:SetTexture(theme.artwork)
+		pieces.etching:SetTexCoord(unpack(theme.etchingCoords))
+		pieces.etching:SetAlpha(opacity or 1)
+	elseif pieces and pieces.etching then
+		pieces.etching:Hide()
+	end
 	if pieces and theme.artwork then pieces.Layout() end
-	for _, piece in ipairs(pieces or {}) do
+	for i, piece in ipairs(pieces or {}) do
 		if theme.artwork then
 			piece:SetTexture(theme.artwork)
+			local col, row = (i-1)%3+1, math.floor((i-1)/3)+1
+			local x, y = theme.xs or pieces.xs, theme.ys or pieces.ys
+			piece:SetTexCoord(x[col], x[col+1], y[row], y[row+1])
 			piece:SetVertexColor(1, 1, 1, opacity or 1)
 			piece:Show()
 		else piece:Hide() end
@@ -405,13 +484,13 @@ function QuestTogether:RefreshWindowThemes()
 	self:QueueScrollDialogThemeRefresh()
 	self:QueueReleaseNotesThemeRefresh()
 	self:QueuePartyQuestCompareRender()
-	local preview = self.partyQuestComparePreview
+	local preview = rawget(self, "partyQuestComparePreview")
 	if preview and preview.partyQuestCompareSession then
-		self:ScheduleDeferredWork("foreign_frame_mutation", "party_compare_preview_theme", function()
+		self:ScheduleRuntimeWork("foreign_frame_mutation", "party_compare_preview_theme", function()
 			if self.partyQuestComparePreview == preview then
 				preview:QueuePartyQuestCompareRender()
 			end
-		end, 0, "party compare preview theme")
+		end, { lifetime = "ui", delay = 0, reason = "party compare preview theme" })
 	end
 end
 

@@ -1347,7 +1347,7 @@ QT:RegisterTest("chain profile replacement retires work before effects and resum
 			"RefreshProfilesWindow",
 			"RefreshQuestTogetherMapControl",
 			"RefreshWindowThemes",
-			"RefreshDialogueUIThemeTracking",
+			"RefreshLinkedWindowThemeTracking",
 			"ResetObjectiveAnnouncements",
 			"ResetQuestStarterItems",
 			"ResetPlayerPhases",

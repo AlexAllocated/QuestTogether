@@ -902,15 +902,15 @@ QT:RegisterTest("DialogueUI theme follows external light and dark without changi
 	assert(a:SelectWindowTheme("dialogueui") and writes == 1 and a.options.lightMode)
 	assert(a:GetWindowThemeChoice() == "dialogueui" and a:GetScrollWindowTheme().dark)
 	local dialog = a:CreateScrollDialog(660, 310, "Sample")
-	assert(not dialog.scrollPieces[1]:IsShown() and dialog.dialogueUIBackground[1]:IsShown())
-	assert(dialog.dialogueUIBackground[1].texture:find("Theme_Dark", 1, true))
+	assert(not dialog.scrollPieces[1]:IsShown() and dialog.windowThemeBackground[1]:IsShown())
+	assert(dialog.windowThemeBackground[1].texture:find("Theme_Dark", 1, true))
 	id = 1
 	a:ApplyScrollDialogTheme(dialog)
-	assert(dialog.dialogueUIBackground[1].texture:find("Theme_Brown", 1, true))
+	assert(dialog.windowThemeBackground[1].texture:find("Theme_Brown", 1, true))
 	assert(dialog.title.textColor[1] == a:GetScrollWindowTheme().heading[1])
 	id = nil
 	a:ApplyScrollDialogTheme(dialog)
-	assert(dialog.scrollPieces[1]:IsShown() and not dialog.dialogueUIBackground[1]:IsShown())
+	assert(dialog.scrollPieces[1]:IsShown() and not dialog.windowThemeBackground[1]:IsShown())
 	assert(dialog.scrollPieces[1].vertexColor[1] == 1 and a.options.useDialogueUITheme)
 	assert(a:SelectWindowTheme("qt_dark") and writes == 2)
 	assert(not a.options.useDialogueUITheme and not a.options.lightMode)
@@ -923,11 +923,11 @@ QT:RegisterTest("DialogueUI theme watcher retires with preference and observes l
 	a.API.GetDialogueUITheme = function() return id, scale end
 	function a:RefreshWindowThemes() refreshes = refreshes + 1 end
 	function a:RefreshAccessibilityWindow() end
-	a:RefreshDialogueUIThemeTracking()
-	assert(rawget(a, "dialogueUIThemeWatcher") == nil)
+	a:RefreshLinkedWindowThemeTracking()
+	assert(rawget(a, "linkedWindowThemeWatcher") == nil)
 	a.options.useDialogueUITheme = true
-	a:RefreshDialogueUIThemeTracking()
-	local frame = a.dialogueUIThemeWatcher
+	a:RefreshLinkedWindowThemeTracking()
+	local frame = a.linkedWindowThemeWatcher
 	local tick = frame:GetScript("OnUpdate")
 	tick(frame, 1); assert(refreshes == 0)
 	id = 1; tick(frame, 0.5); assert(refreshes == 0)
@@ -936,11 +936,115 @@ QT:RegisterTest("DialogueUI theme watcher retires with preference and observes l
 	id = 2; tick(frame, 1); assert(refreshes == 2 and a:GetScrollWindowTheme().dark)
 	scale = 0.75; tick(frame, 1); assert(refreshes == 3, "size-only changes must repaint the skin")
 	a.options = { lightMode = true }
-	a:RefreshDialogueUIThemeTracking()
+	a:RefreshLinkedWindowThemeTracking()
 	assert(not frame:IsShown() and not a:GetScrollWindowTheme().dark)
 	a.options.useDialogueUITheme = true
-	a:RefreshDialogueUIThemeTracking()
-	assert(frame == a.dialogueUIThemeWatcher and frame:IsShown())
+	a:RefreshLinkedWindowThemeTracking()
+	assert(frame == a.linkedWindowThemeWatcher and frame:IsShown())
+end)
+
+QT:RegisterTest("saved ChocolateBars theme repaints open windows after startup without reselecting it", function()
+	local a = Fixture()
+	local saved = { profiles = { Candy = { useChocolateBarsTheme = true } }, profileKeys = { Tester = "Candy" } }
+	local flavor = "espresso"
+	a.GetOption = QT.GetOption
+	function a:GetCurrentCharacterKey() return "Tester" end
+	function a:InitializeDatabase() QT.InitializeDatabase(self, saved) end
+	a.API.GetChocolateBarsFlavor = function() return flavor end
+	-- Exercise the real startup and window presenter with isolated saved data.
+	for _, name in ipairs({ "InitializeGamepadIntegration", "InitializeGamepadTracker", "InitializeGamepadMap",
+		"TryInstallNameplateHooks", "TryInstallPersonalBubbleEditModeHooks", "TryInstallChatLogLinkHandler",
+		"TryInstallChatWindowHooks", "InitializeSlashCommands", "InitializeOptionsWindow" }) do
+		a[name] = function() end
+	end
+	a:OnInitialize()
+	local watcher = assert(rawget(a, "linkedWindowThemeWatcher"), "saved theme must start watching at addon initialization")
+	local first = a:CreateScrollDialog(620, 410, "First")
+	local second = a:CreateScrollDialog(410, 320, "Second")
+	first:Show()
+	second:Show()
+	local initial = first.windowThemeBackground.theme
+	assert(initial.name == "Espresso Truffle" and second.windowThemeBackground.theme == initial)
+
+	-- Support windows and previews remain available with gameplay features disabled.
+	a.isEnabled = false
+	a.partyQuestCompareSession = false
+	local previewPaints = 0
+	a.partyQuestComparePreview = { partyQuestCompareSession = {}, QueuePartyQuestCompareRender = function()
+		previewPaints = previewPaints + 1
+	end }
+	flavor = "mint"
+	watcher:GetScript("OnUpdate")(watcher, .2)
+	local mint = a:GetScrollWindowTheme()
+	assert(mint.name == "Mint Chocolate" and first.windowThemeBackground.theme == mint)
+	assert(second.windowThemeBackground.theme == mint and first:IsShown() and second:IsShown())
+	assert(previewPaints == 1 and a:GetOption("useChocolateBarsTheme"))
+	watcher:GetScript("OnUpdate")(watcher, .2)
+	assert(previewPaints == 1, "the same flavor must not repaint the preview")
+
+	a.blocked = true
+	flavor = "dark"
+	watcher:GetScript("OnUpdate")(watcher, .2)
+	flavor = "white"
+	watcher:GetScript("OnUpdate")(watcher, .2)
+	assert(first.windowThemeBackground.theme == mint and previewPaints == 1)
+	a.blocked = false
+	a:FlushRuntimeUIWork()
+	assert(first.windowThemeBackground.theme.name == "White Chocolate" and previewPaints == 2)
+	assert(second.windowThemeBackground.theme == first.windowThemeBackground.theme)
+end)
+
+QT:RegisterTest("ChocolateBars window theme tracks flavor changes and preserves the QT fallback", function()
+	local a = Fixture()
+	local flavor, renders
+	a.options.lightMode = true
+	a.API.GetChocolateBarsFlavor = function() return flavor end
+	a.API.GetDialogueUITheme = function() return 2 end
+	function a:SetOptions(values) for k,v in pairs(values) do self.options[k] = v end; return true end
+	assert(not a:SelectWindowTheme("chocolatebars"))
+	local notice = a.chocolateBarsThemeNotice
+	assert(notice:IsShown() and a:GetWindowThemeChoice() == "qt_light")
+	notice.copy.scripts.OnClick(notice.copy)
+	assert(a.copyLinkDialog.url == "https://www.curseforge.com/wow/addons/chocolatebars")
+	flavor = "espresso"
+	assert(a:SelectWindowTheme("chocolatebars") and a:GetWindowThemeChoice() == "chocolatebars")
+	local dialog = a:CreateScrollDialog(660, 310, "Sample")
+	local art = dialog.windowThemeBackground
+	local espresso = a:GetScrollWindowTheme()
+	assert(espresso.name == "Espresso Truffle" and art[1]:IsShown() and not dialog.scrollPieces[1]:IsShown())
+	local etching = art.etching
+	assert(etching:IsShown())
+	local fullWidth = etching:GetWidth()
+	assert(etching:GetWidth() * 160 == etching:GetHeight() * 256)
+	dialog:SetSize(160, 110)
+	art.Layout()
+	assert(etching:IsShown() and etching:GetWidth() < fullWidth)
+	dialog:SetSize(660, 310)
+	art.Layout()
+	assert(etching:IsShown() and etching:GetWidth() == fullWidth)
+	a:ApplyWindowThemeBackground(dialog, dialog.scrollPieces, espresso, .45)
+	assert(etching:GetAlpha() == .45)
+	function a:RefreshWindowThemes() renders = (renders or 0)+1; self:ApplyScrollDialogTheme(dialog) end
+	a:RefreshLinkedWindowThemeTracking()
+	local watcher = a.linkedWindowThemeWatcher
+	flavor = "white"
+	watcher.scripts.OnUpdate(watcher, 1)
+	local white = a:GetScrollWindowTheme()
+	assert(renders == 1 and white.name == "White Chocolate" and white.cell ~= espresso.cell and not white.dark)
+	assert(dialog.windowThemeBackground == art and art.theme == white and dialog.title.textColor[1] == white.heading[1])
+	watcher.scripts.OnUpdate(watcher, 1)
+	assert(renders == 1)
+	flavor = nil
+	watcher.scripts.OnUpdate(watcher, 1)
+	assert(renders == 2 and a:GetWindowThemeChoice() == "chocolatebars" and not a:GetScrollWindowTheme().dark)
+	assert(not art[1]:IsShown() and dialog.scrollPieces[1]:IsShown())
+	assert(art.etching == etching and not etching:IsShown())
+	assert(a:SelectWindowTheme("dialogueui") and not a.options.useChocolateBarsTheme and a.options.lightMode)
+	a:ApplyScrollDialogTheme(dialog)
+	assert(art[1].texture:find("Theme_Dark", 1, true) and art[1]:IsShown())
+	assert(a:SelectWindowTheme("qt_light"))
+	a:RefreshLinkedWindowThemeTracking()
+	assert(not watcher:IsShown())
 end)
 
 QT:RegisterTest("DialogueUI missing notice preserves theme and opens selectable CurseForge address", function()
@@ -973,7 +1077,7 @@ QT:RegisterTest("DialogueUI dialogue parchment preserves atlas sections and fits
 	frame:SetSize(1280, 720)
 	local original = QT:CreateTestUIRegion(a, frame)
 	a:ApplyWindowThemeBackground(frame, {original}, a:GetScrollWindowTheme(), 0.75)
-	local pieces = frame.dialogueUIBackground
+	local pieces = frame.windowThemeBackground
 	assert(#pieces == 9 and not original:IsShown() and pieces[1]:IsShown())
 	assert(pieces[1].texture:find("Theme_Brown\\Parchment.png", 1, true))
 	assert(pieces[1]:GetWidth() == 120 and pieces[1]:GetHeight() == 120)
@@ -992,7 +1096,7 @@ QT:RegisterTest("DialogueUI dialogue parchment preserves atlas sections and fits
 	assert(pieces[1].texture:find("Theme_Dark\\Parchment.png", 1, true))
 	a.options.useDialogueUITheme = false
 	a:ApplyWindowThemeBackground(frame, {original}, a:GetScrollWindowTheme())
-	assert(original:IsShown() and not pieces[1]:IsShown() and pieces == frame.dialogueUIBackground)
+	assert(original:IsShown() and not pieces[1]:IsShown() and pieces == frame.windowThemeBackground)
 end)
 
 

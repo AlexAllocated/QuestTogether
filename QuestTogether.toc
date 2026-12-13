@@ -22,7 +22,7 @@
 ## SavedVariables: QuestTogetherDB, QuestTogetherVIP
 ## Author: Chev
 ## RequiredDeps:
-## OptionalDeps: QuestieDB, DialogueUI
+## OptionalDeps: QuestieDB, DialogueUI, chocolatebars
 ## X-Website: https://www.chevtek.io
 ## X-License: GPL-3.0-only
 
@@ -73,6 +73,7 @@ GamepadIntegration.lua
 GamepadLauncher.lua
 GamepadActions.lua
 GamepadWindows.lua
+ChocolateBarsThemes.lua
 WindowTheme.lua
 HUDEditDialog.lua
 WindowLayout.lua

@@ -222,7 +222,6 @@
   "Choose Global in QT Chat Scope to see all QT conversations your client receives.": "QT 대화 범위를 전체로 선택하면 클라이언트가 수신한 모든 QT 대화를 볼 수 있습니다.",
   "Choose None under Players shown on maps to hide QT's player dots while keeping WoW's own party markers.": "지도에 표시할 플레이어를 없음으로 설정하면 WoW의 파티 표시는 유지하면서 QT 플레이어 점만 숨깁니다.",
   "Choose Party & Nearby Players to include quest updates from other QT players around you.": "파티 및 주변 플레이어를 선택하면 주변 QT 플레이어의 퀘스트 업데이트도 포함됩니다.",
-  "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "QT 어둡게, QT 밝게 또는 DialogueUI 테마를 선택하세요. 연동 테마는 설치된 DialogueUI의 그래픽을 사용하며 밝게/어둡게 설정을 따릅니다.",
   "Choose QT's theme, text size and motion, or restore your window layouts.": "QT의 테마, 글자 크기, 애니메이션을 선택하거나 창 배치를 초기화합니다.",
   "Choose Zone Only in QT Chat Scope to show conversations from players whose recent shared location is in your zone.": "QT 대화 범위를 지역만으로 선택하면 최근 공유 위치가 내 지역에 있는 플레이어의 대화를 표시합니다.",
   "Choose a version to read its patch notes. Dates are in UTC.": "패치 노트를 읽을 버전을 선택하세요. 날짜는 UTC 기준입니다.",
@@ -1265,5 +1264,10 @@
   "v%s loaded! Now supports %s. Type %s for settings. If you run into any issues, please leave feedback on %s or %s.": "v%s 로드 완료! 이제 %s|을(를) 지원합니다. 설정을 보려면 %s|을(를) 입력하세요. 문제가 발생하면 %s 또는 %s에 피드백을 남겨 주세요.",
   "|cff33ff99QuestTogether|r: Pong: ": "|cff33ff99QuestTogether|r: 퐁: ",
   "|cff33ff99QuestTogether|r: Pong: <invalid payload>": "|cff33ff99QuestTogether|r: 퐁: <invalid payload>",
-  "…and %d more": "…외 %d명"
+  "…and %d more": "…외 %d명",
+  "ChocolateBars theme": "ChocolateBars 테마",
+  "Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars.": "QuestTogether 테마를 선택하거나 DialogueUI 또는 ChocolateBars의 디자인을 사용하세요.",
+  "Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme.": "ChocolateBars를 활성화하면 전체 맛 설정을 따릅니다. 현재 QuestTogether는 마지막으로 선택한 QT 테마를 사용합니다.",
+  "Following %s. Change the global flavor in ChocolateBars to update these windows.": "현재 맛: %s. ChocolateBars에서 전체 맛을 변경하면 이 창에도 적용됩니다.",
+  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "ChocolateBars를 설치하고 활성화한 뒤 인터페이스를 새로고침하고 이 테마를 선택하세요. ChocolateBars에서 지정한 전체 맛에 따라 창 모양이 바뀝니다."
 }

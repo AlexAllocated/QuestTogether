@@ -147,6 +147,7 @@ function QuestTogether:CreatePartyQuestComparePreview()
 	local preview = self:NewPartyQuestPresenter({
 		API = {
 			GetDialogueUITheme = function() return owner.API.GetDialogueUITheme() end,
+			GetChocolateBarsFlavor = function() return owner.API.GetChocolateBarsFlavor() end,
 			GetTime = function() return owner:GetPartyQuestCompareTime() end,
 			IsPartyQuestKeyboardInputBlocked = function(frame)
 				return not owner.API.IsPartyQuestKeyboardInputBlocked or owner.API.IsPartyQuestKeyboardInputBlocked(frame)
@@ -526,7 +527,7 @@ function QuestTogether:CreatePartyQuestComparePreview()
 		return owner:IsWorkBlocked(kind)
 	end
 	function preview:GetOption(key)
-		if key == "lightMode" or key == "useDialogueUITheme" or key == "reduceMotion" or key == "windowScale" then
+		if key == "lightMode" or key == "useDialogueUITheme" or key == "useChocolateBarsTheme" or key == "reduceMotion" or key == "windowScale" then
 			return owner:GetOption(key)
 		end
 		return self.options[key]

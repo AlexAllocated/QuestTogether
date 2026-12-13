@@ -735,17 +735,36 @@ assert(readTheme() == nil)
 C_AddOns.IsAddOnLoaded = function() error("unavailable addon status") end
 assert(readTheme() == nil)
 C_AddOns, DialogueUI_DB = savedAddons, savedDB
+local savedChocolateDb = HandCasterDB
+local readFlavor = QuestTogether.NativeAdapters.ui.GetChocolateBarsFlavor
+C_AddOns = {IsAddOnLoaded = function(name) return name == "chocolatebars" end}
+HandCasterDB = {theme = "random", lastRandomFlavor = "pistachio", layerThemes = {shift = "dark"}}
+assert(readFlavor() == "pistachio")
+HandCasterDB.theme = "white"
+assert(readFlavor() == "white")
+HandCasterDB = setmetatable({}, {__index = function() error("unreadable flavor") end})
+assert(readFlavor() == nil)
+C_AddOns.IsAddOnLoaded = function() return false end
+HandCasterDB = {theme = "white"}
+assert(readFlavor() == nil, "a saved flavor cannot enable a missing addon")
+C_AddOns, HandCasterDB = savedAddons, savedChocolateDb
 local theme = assert(appearance.themeDropdown)
 assert(home.lightMode == nil, "the old Light mode checkbox must not remain beside the dropdown")
 assert(theme.template == "SettingsDropdownWithButtonsTemplate" and theme.title.text == "Theme")
 assert(theme.Dropdown.menuAnchor[1] == "TOPRIGHT" and theme.Dropdown.menuAnchor[3] == "BOTTOMRIGHT")
-assert(#theme.Dropdown.menu == 3 and theme.Dropdown.menu[1].text == "QT Dark" and theme.Dropdown.menu[2].text == "QT Light")
+assert(#theme.Dropdown.menu == 4 and theme.Dropdown.menu[1].text == "QT Dark" and theme.Dropdown.menu[2].text == "QT Light")
 local noticeCount, showNotice = 0, QuestTogether.ShowDialogueUIThemeNotice
 QuestTogether.ShowDialogueUIThemeNotice = function() noticeCount = noticeCount + 1 end
 theme.Dropdown.menu[3].func()
 assert(noticeCount == 1 and QuestTogether:GetWindowThemeChoice() == "qt_dark")
 assert(theme.Dropdown.text == "QT Dark" and not appearance.dialogueUIHint:IsShown())
 QuestTogether.ShowDialogueUIThemeNotice = showNotice
+local missingChocolate, showChocolateNotice = 0, QuestTogether.ShowChocolateBarsThemeNotice
+QuestTogether.ShowChocolateBarsThemeNotice = function() missingChocolate = missingChocolate + 1 end
+assert(theme.Dropdown.menu[4].text == "|cff888888ChocolateBars|r")
+theme.Dropdown.menu[4].func()
+assert(missingChocolate == 1 and QuestTogether:GetWindowThemeChoice() == "qt_dark")
+QuestTogether.ShowChocolateBarsThemeNotice = showChocolateNotice
 local themesRefreshed, refreshThemes = 0, QuestTogether.RefreshWindowThemes
 QuestTogether.RefreshWindowThemes = function() themesRefreshed = themesRefreshed + 1 end
 assert(QuestTogether:SetOption("lightMode", "true") == false, "theme preference requires a boolean")
@@ -1417,6 +1436,8 @@ for _, control in ipairs(checkboxes) do
 		assert(QuestTogether:GetOption(control.qtOptionKey) == value and control:GetChecked() == value)
 	end
 end
+local savedChocolateAdapter = QuestTogether.API.GetChocolateBarsFlavor
+QuestTogether.API.GetChocolateBarsFlavor = function() return "chocolate" end
 local savedThemeAdapter = QuestTogether.API.GetDialogueUITheme
 QuestTogether.API.GetDialogueUITheme = function() return 1 end
 QuestTogether:RefreshAccessibilityWindow()
@@ -1429,6 +1450,19 @@ for _, control in ipairs(menus) do
 	end
 end
 QuestTogether.API.GetDialogueUITheme = savedThemeAdapter
+local cells, count, flavor = {}, 0
+QuestTogether.API.GetChocolateBarsFlavor = function() return flavor end
+for id, skin in pairs(namespace.chocolateBarsThemes) do
+	flavor = id
+	QuestTogether:RefreshAccessibilityWindow()
+	local current = QuestTogether:GetScrollWindowTheme()
+	assert(current.name == skin.name and current.artwork:find("ChocolateBarsWindows.blp", 1, true))
+	assert(appearance.chocolateBarsHint:IsShown() and appearance.chocolateBarsHint.text:find(skin.name, 1, true))
+	assert(not cells[skin.cell] and current.xs[1] < current.xs[4] and current.ys[1] < current.ys[4])
+	cells[skin.cell], count = true, count+1
+end
+assert(count == 24)
+QuestTogether.API.GetChocolateBarsFlavor = savedChocolateAdapter
 for _, control in ipairs(sliders) do
 	local inner = control.Slider
 	for _, value in ipairs({ inner.minimum, inner.maximum }) do

@@ -682,7 +682,9 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	-- Transparent HUD text sits over the world, even with the light theme.
 	local opacity = self:GetQuestFocusOpacity() / 100
 	local brightText = theme.dark or opacity < 0.65
-	frame.heading:SetTextColor(unpack(brightText and { 1, 0.85, 0.55 } or theme.heading))
+	local titleColor = theme.heading
+	if brightText and (not theme.cell or not theme.dark) then titleColor = { 1, 0.85, 0.55 } end
+	frame.heading:SetTextColor(unpack(titleColor))
 	frame.heading:SetShadowColor(0, 0, 0, brightText and 1 or 0)
 	frame.heading:SetShadowOffset(1, -1)
 	local top = math.max(18, math.min(36, frame.heading:GetStringHeight())) + 22

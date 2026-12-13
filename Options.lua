@@ -1130,6 +1130,13 @@ function QuestTogether:RefreshAccessibilityWindow()
 	ui.scale:RefreshValue()
 	RefreshDropdownControl(ui.themeDropdown, self:GetWindowThemeLabel(self:GetWindowThemeChoice()))
 	ui.dialogueUIHint:SetShown(self:GetOption("useDialogueUITheme") == true)
+	local linked = self:GetOption("useChocolateBarsTheme") == true
+	ui.chocolateBarsHint:SetShown(linked)
+	if linked then
+		local theme = self:GetScrollWindowTheme()
+		ui.chocolateBarsHint:SetText(theme.name and string.format(L("Following %s. Change the global flavor in ChocolateBars to update these windows."), theme.name)
+			or L("Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme."))
+	end
 	ui:Layout()
 end
 
@@ -2523,10 +2530,11 @@ function QuestTogether:InitializeAccessibilityWindow(parentCategory)
 		L("Choose QT's theme, text size and motion, or restore your window layouts."))
 	local content = ui.content
 	ui.themeDropdown = ui:Add(CreateOptionDropdown(content, L("Theme"),
-		L("Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting."),
-		16, 0, 200, { "qt_dark", "qt_light", "dialogueui" }, function(value) return self:GetWindowThemeLabel(value) end,
+		L("Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars."),
+		16, 0, 200, { "qt_dark", "qt_light", "dialogueui", "chocolatebars" }, function(value) return self:GetWindowThemeLabel(value) end,
 		"windowTheme", function() return self:GetWindowThemeChoice() end), "dropdown")
 	ui.dialogueUIHint = ui:Text(L("Light or dark is controlled in DialogueUI’s settings. If DialogueUI is disabled or unavailable, QT uses your last QT theme."))
+	ui.chocolateBarsHint = ui:Text("")
 	ui.scale = ui:Add(CreateSettingsSlider(content, L("Window scale"),
 		L("Increase text and control size together. The scale is capped when needed to keep the entire window on screen."),
 		16, 0, 80, 150, 5), "slider", 24)

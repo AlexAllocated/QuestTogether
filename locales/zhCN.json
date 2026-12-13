@@ -222,7 +222,6 @@
   "Choose Global in QT Chat Scope to see all QT conversations your client receives.": "将 QT 聊天范围设为全局，可查看客户端收到的所有 QT 对话。",
   "Choose None under Players shown on maps to hide QT's player dots while keeping WoW's own party markers.": "在地图上显示的玩家中选择无，可隐藏 QT 玩家圆点，同时保留 WoW 自带的队伍标记。",
   "Choose Party & Nearby Players to include quest updates from other QT players around you.": "选择队伍和附近玩家，也会显示周围 QT 玩家的任务更新。",
-  "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "选择 QT 深色、QT 浅色或跟随 DialogueUI。联动主题使用已安装的 DialogueUI 美术资源，并跟随其深色/浅色设置。",
   "Choose QT's theme, text size and motion, or restore your window layouts.": "选择 QT 的主题、文字大小和动画，或重置窗口布局。",
   "Choose Zone Only in QT Chat Scope to show conversations from players whose recent shared location is in your zone.": "将 QT 聊天范围设为仅当前区域，只显示最近共享位置位于你所在区域的玩家对话。",
   "Choose a version to read its patch notes. Dates are in UTC.": "选择一个版本以阅读其补丁说明。日期采用 UTC。",
@@ -1265,5 +1264,10 @@
   "v%s loaded! Now supports %s. Type %s for settings. If you run into any issues, please leave feedback on %s or %s.": "v%s 已加载！现已支持 %s。输入 %s 打开设置。如果你遇到任何问题，请在 %s 或 %s 留下反馈。",
   "|cff33ff99QuestTogether|r: Pong: ": "|cff33ff99QuestTogether|r: Pong： ",
   "|cff33ff99QuestTogether|r: Pong: <invalid payload>": "|cff33ff99QuestTogether|r: Pong：<无效载荷>",
-  "…and %d more": "…还有%d名"
+  "…and %d more": "…还有%d名",
+  "ChocolateBars theme": "ChocolateBars 主题",
+  "Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars.": "选择 QuestTogether 主题，或跟随 DialogueUI 或 ChocolateBars 的外观。",
+  "Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme.": "启用 ChocolateBars 即可跟随其全局口味。QuestTogether 目前使用你上次选择的 QT 主题。",
+  "Following %s. Change the global flavor in ChocolateBars to update these windows.": "当前口味：%s。在 ChocolateBars 中更改全局口味即可更新这些窗口。",
+  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "安装并启用 ChocolateBars，然后重载界面并选择此主题。窗口将跟随你在 ChocolateBars 中选择的全局口味。"
 }

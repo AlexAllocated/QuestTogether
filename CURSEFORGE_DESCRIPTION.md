@@ -323,7 +323,9 @@ Nameplate features depend on available game information and can be limited in in
 
 ### Choose a theme
 
-Under **Appearance & Accessibility → Theme**, choose **Dark** or **Light** parchment. Dark is the default.
+Under **Appearance & Accessibility → Theme**, choose **QT Dark** or **QT Light** parchment, follow **DialogueUI**’s light or dark setting, or link **ChocolateBars**. With ChocolateBars selected, your quest windows use the color, wrapper, and candy logo of its global flavor. Switching flavors updates open windows. **Random on load** follows the flavor ChocolateBars rolled for that session.
+
+If a linked addon is missing, select its grayed-out entry to get its CurseForge install link.
 
 [![Light theme](https://media.forgecdn.net/attachments/2055/230/party-quest-log-light-objectives-png.png)](https://media.forgecdn.net/attachments/2055/230/party-quest-log-light-objectives-png.png)
 

@@ -214,6 +214,7 @@ function QuestTogether:OnInitialize()
 	self:TryInstallChatWindowHooks()
 	self:InitializeSlashCommands()
 	self:InitializeOptionsWindow()
+	self:RefreshLinkedWindowThemeTracking()
 	self.isInitialized = true
 end
 

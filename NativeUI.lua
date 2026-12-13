@@ -466,6 +466,21 @@ QuestTogether:RegisterNativeAPI("ui", {
 		end
 		return true
 	end,
+	GetChocolateBarsFlavor = function()
+		local loader = C_AddOns and C_AddOns.IsAddOnLoaded or IsAddOnLoaded
+		if type(loader) ~= "function" then return nil end
+		local ok, loaded = pcall(loader, "chocolatebars")
+		if not ok or not CanAccessForeignValue(loaded) or not loaded then return nil end
+		local db = _G.HandCasterDB
+		if not CanAccessForeignTable(db) then return nil end
+		local read, selected, rolled = pcall(function() return db.theme, db.lastRandomFlavor end)
+		if not read or not CanAccessForeignValue(selected) then return nil end
+		if selected == "random" then
+			if not CanAccessForeignValue(rolled) then return nil end
+			selected = rolled
+		end
+		return type(selected) == "string" and selected or "chocolate"
+	end,
 	GetDialogueUITheme = function()
 		local loader = C_AddOns and C_AddOns.IsAddOnLoaded or IsAddOnLoaded
 		if type(loader) ~= "function" then return nil end

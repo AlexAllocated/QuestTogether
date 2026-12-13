@@ -114,6 +114,31 @@
       "Tab",
       "|cff33ff99QuestTogether|r: "
     ],
+    "ChocolateBarsThemes.lua": [
+      "Birthday Cake",
+      "Brownie",
+      "Caramel Chocolate",
+      "Chocolate Cherry Float",
+      "Chocolate Orange",
+      "Chocolate Wafer",
+      "Chocolate-Dipped Pretzel",
+      "Cookies & Cream",
+      "Dark Chocolate",
+      "Espresso Truffle",
+      "Honeycomb Crunch",
+      "Macadamia",
+      "Milk Chocolate",
+      "Mint Chocolate",
+      "Neapolitan",
+      "Peanut Butter Chocolate",
+      "Peppermint Bark",
+      "Pistachio Praline",
+      "Red Velvet",
+      "Ruby Chocolate",
+      "Toasted Coconut",
+      "Ube White Chocolate",
+      "White Chocolate"
+    ],
     "Commands.lua": [
       "/qt resetlayout - ",
       "announcement ",
@@ -1306,8 +1331,10 @@
       "TOP",
       "TOPLEFT",
       "TOPRIGHT",
+      "linked theme settings",
       "party compare preview theme",
       "scroll dialog themes",
+      "|cff888888ChocolateBars|r",
       "|cff888888DialogueUI|r"
     ]
   },

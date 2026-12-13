@@ -44,6 +44,7 @@ QuestTogether.DEFAULTS = {
 		compareHideOtherQuests = false,
 		lightMode = false,
 		useDialogueUITheme = false,
+		useChocolateBarsTheme = false,
 		windowScale = 100,
 		nativeGamepadNavigation = true,
 		questTrackerMode = "hover",

@@ -222,7 +222,6 @@
   "Choose Global in QT Chat Scope to see all QT conversations your client receives.": "Scegli «Globale» in «Ambito della chat QT» per vedere tutte le conversazioni QT ricevute dal client.",
   "Choose None under Players shown on maps to hide QT's player dots while keeping WoW's own party markers.": "Scegli «Nessuno» in «Giocatori mostrati sulle mappe» per nascondere i punti QT e mantenere gli indicatori di gruppo di WoW.",
   "Choose Party & Nearby Players to include quest updates from other QT players around you.": "Scegli «Gruppo e giocatori vicini» per includere gli aggiornamenti delle missioni di altri giocatori QT intorno a te.",
-  "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "Scegli QT scuro, QT chiaro o il tema di DialogueUI. Il tema collegato usa la grafica installata di DialogueUI e segue la sua impostazione chiara o scura.",
   "Choose QT's theme, text size and motion, or restore your window layouts.": "Scegli tema, dimensione del testo e animazioni di QT, oppure ripristina la disposizione delle finestre.",
   "Choose Zone Only in QT Chat Scope to show conversations from players whose recent shared location is in your zone.": "Scegli «Solo la zona» in «Ambito della chat QT» per mostrare le conversazioni dei giocatori la cui posizione condivisa di recente si trova nella tua zona.",
   "Choose a version to read its patch notes. Dates are in UTC.": "Scegli una versione per leggere le relative note della patch. Le date sono in UTC.",
@@ -1265,5 +1264,10 @@
   "v%s loaded! Now supports %s. Type %s for settings. If you run into any issues, please leave feedback on %s or %s.": "v%s caricato! Ora supporta %s. Digita %s per le impostazioni. Se riscontri problemi, lascia un feedback su %s o %s.",
   "|cff33ff99QuestTogether|r: Pong: ": "|cff33ff99QuestTogether|r: Pong: ",
   "|cff33ff99QuestTogether|r: Pong: <invalid payload>": "|cff33ff99QuestTogether|r: Pong: <payload non valido>",
-  "…and %d more": "…e altri %d"
+  "…and %d more": "…e altri %d",
+  "ChocolateBars theme": "Tema ChocolateBars",
+  "Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars.": "Scegli un tema di QuestTogether o usa l’aspetto di DialogueUI o ChocolateBars.",
+  "Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme.": "Attiva ChocolateBars per usare il gusto globale. QuestTogether usa il tuo ultimo tema QT.",
+  "Following %s. Change the global flavor in ChocolateBars to update these windows.": "Gusto attuale: %s. Cambia il gusto globale in ChocolateBars per aggiornare queste finestre.",
+  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "Installa e attiva ChocolateBars, poi ricarica l’interfaccia e scegli questo tema. Le finestre useranno il gusto globale scelto in ChocolateBars."
 }

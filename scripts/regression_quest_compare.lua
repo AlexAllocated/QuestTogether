@@ -783,8 +783,8 @@ QuestTogether:RegisterTest("PQL paints the selected theme before its first visib
 				Equal(frame.title.textColor[1], expected.heading[1])
 				if expected.artwork then
 					assert(not frame.parchment:IsShown())
-					Equal(frame.dialogueUIBackground[1].texture, expected.artwork)
-					assert(frame.dialogueUIBackground[1]:IsShown())
+					Equal(frame.windowThemeBackground[1].texture, expected.artwork)
+					assert(frame.windowThemeBackground[1]:IsShown())
 				else
 					Equal(frame.parchment.vertexColor[1], expected.tint[1])
 				end
@@ -1416,6 +1416,28 @@ local function PreviewFixture()
 	addon.API.PushQuestToParty = RejectLiveAccess
 	return addon
 end
+
+QuestTogether:RegisterTest("open Party Quest Log preview follows ChocolateBars with its search and session intact", function()
+	local a = PreviewFixture()
+	a.isEnabled = false
+	a.options.useChocolateBarsTheme = true
+	local flavor = "espresso"
+	a.API.GetChocolateBarsFlavor = function() return flavor end
+	assert(a:OpenPartyQuestComparePreview())
+	local preview = a.partyQuestComparePreview
+	local log, session = preview.partyQuestCompareWindow, preview.partyQuestCompareSession
+	local artwork = log.windowThemeBackground
+	Equal(artwork.theme.name, "Espresso Truffle")
+	preview:SetPartyQuestCompareFilter("search", "Defias")
+	a:RefreshLinkedWindowThemeTracking()
+	flavor = "peanutbutter"
+	local watcher = a.linkedWindowThemeWatcher
+	watcher:GetScript("OnUpdate")(watcher, .2)
+	Equal(artwork.theme.name, "Peanut Butter Chocolate")
+	Equal(preview.partyQuestCompareSession, session)
+	Equal(log.search:GetText(), "Defias")
+	assert(log:IsShown() and log.windowThemeBackground == artwork)
+end)
 
 QuestTogether:RegisterTest("compare debug command opens private UI without live state or settings", function()
 	local a = PreviewFixture()

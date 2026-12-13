@@ -222,7 +222,6 @@
   "Choose Global in QT Chat Scope to see all QT conversations your client receives.": "將 QT 聊天範圍設為全域，可查看客戶端收到的所有 QT 對話。",
   "Choose None under Players shown on maps to hide QT's player dots while keeping WoW's own party markers.": "在地圖上顯示的玩家中選擇無，可隱藏 QT 玩家圓點，同時保留 WoW 內建的隊伍標記。",
   "Choose Party & Nearby Players to include quest updates from other QT players around you.": "選擇隊伍與附近玩家，也會顯示周圍 QT 玩家的任務更新。",
-  "Choose QT Dark, QT Light, or match DialogueUI. The linked theme uses DialogueUI’s installed artwork and follows its light/dark setting.": "選擇 QT 深色、QT 淺色或跟隨 DialogueUI。連動主題使用已安裝的 DialogueUI 美術資源，並跟隨其深色／淺色設定。",
   "Choose QT's theme, text size and motion, or restore your window layouts.": "選擇 QT 的主題、文字大小與動畫，或重設視窗配置。",
   "Choose Zone Only in QT Chat Scope to show conversations from players whose recent shared location is in your zone.": "將 QT 聊天範圍設為僅目前區域，只顯示最近分享位置位於你所在區域的玩家對話。",
   "Choose a version to read its patch notes. Dates are in UTC.": "選擇一個版本以閱讀其更新說明。日期為 UTC。",
@@ -1265,5 +1264,10 @@
   "v%s loaded! Now supports %s. Type %s for settings. If you run into any issues, please leave feedback on %s or %s.": "v%s 已載入！現在支援 %s。輸入 %s 開啟設定。如果遇到任何問題，請在 %s 或 %s 留下回饋。",
   "|cff33ff99QuestTogether|r: Pong: ": "|cff33ff99QuestTogether|r：Pong： ",
   "|cff33ff99QuestTogether|r: Pong: <invalid payload>": "|cff33ff99QuestTogether|r：Pong：<invalid payload>",
-  "…and %d more": "…還有%d名"
+  "…and %d more": "…還有%d名",
+  "ChocolateBars theme": "ChocolateBars 主題",
+  "Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars.": "選擇 QuestTogether 主題，或套用 DialogueUI 或 ChocolateBars 的外觀。",
+  "Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme.": "啟用 ChocolateBars 即可套用其全域口味。QuestTogether 目前使用你上次選擇的 QT 主題。",
+  "Following %s. Change the global flavor in ChocolateBars to update these windows.": "目前口味：%s。在 ChocolateBars 中變更全域口味，即可更新這些視窗。",
+  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "安裝並啟用 ChocolateBars，重新載入介面後選擇此主題。視窗會套用你在 ChocolateBars 中選擇的全域口味。"
 }

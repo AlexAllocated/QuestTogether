@@ -60,6 +60,7 @@ cannot provide that published mapping.
 | Party markers, follower chevrons and quest-chain icon | Matching `Media/*.svg`, `scripts/build_party_icons.py` |
 | Panel corners | `Media/PanelCornerFill.svg`, `Media/PanelCornerBorder.svg`, `scripts/build_panel_corners.py` |
 | Party Quest Log scroll | `Media/QuestCompareScroll.svg`, `scripts/build_compare_scroll.py` |
+| ChocolateBars window skins | `scripts/build_chocolatebars_themes.py` takes a [ChocolateBars source checkout](https://github.com/AlexAllocated/chocolatebars/tree/934aa34578d35430b5bce49434c7508cb754d73a) as its argument. It combines the original wrapper plates, key molds and flavor illustrations into the window atlas using Lua 5.1, Pillow and rsvg-convert. |
 | Focus and minimap rings | `scripts/build_focus_ring.py`, `scripts/build_minimap_ring.py` |
 | Minimap button variants | Base logo textures and `scripts/build_minimap_buttons.py` |
 | Party waypoint | `Media/PartyWaypoint.svg`; conversion commands in `Media/README.md` |
