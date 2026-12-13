@@ -166,6 +166,16 @@ class PackagingTests(unittest.TestCase):
             with self.subTest(metadata=metadata), self.assertRaises(package.PackageError):
                 package.verify_archive(self.archive_with_manifest(files, metadata=metadata))
 
+    def test_news_media_is_limited_to_the_current_player(self):
+        _, contents = package.payloads(ROOT)
+        base = "Media/LoginAnnouncements/"
+        expected = package.current_commercial_assets(lambda path: (ROOT / path).read_bytes())
+        expected.add(base + "PlayerChrome.blp")
+        media = {path.removeprefix(package.ADDON + "/") for path in contents
+                 if path.startswith(package.ADDON + "/" + base) and path.endswith((".ogg", ".blp"))}
+        self.assertEqual(expected, media)
+        self.assertFalse(any("FlavorTour" in path or "MilkUnwrap" in path for path in contents))
+
     def test_unpacked_size_limit_remains_enforced(self):
         _, files = package.payloads(ROOT)
         data = self.archive_with_manifest(files)

@@ -891,10 +891,29 @@ Register("release notes controller history parks disappearing selections and ref
 	assert(not frame:IsShown())
 end)
 
-Register("login announcement animates on owned UI, offers the project link and returns to notes", function()
+-- A two-pose atlas exercises the announcement viewer without shipping retired tour textures.
+local function AnimatedNewsFixture()
 	local a = Fixture()
-	a.hasLoggedIn = true
 	function a:GetAddonVersion() return "10.7.0" end
+	local news = a:GetScheduledLoginAnnouncement(a:GetAddonVersion()).build()
+	local function clip(prefix, width, height, pages)
+		local source = { width = width, height = height, tileWidth = width / 2, tileHeight = height,
+			gutter = 2, sheetWidth = 2048, sheetHeight = 1024, tilesAcross = 2, tilesPerSheet = 2, flavors = {} }
+		for page = 1, pages do
+			source.flavors[page] = {{0, 1}, {2, 3}}
+		end
+		return { texturePrefix = prefix, source = source, width = width, height = height, top = 0, left = 0,
+			pages = pages, poses = {1, 2}, durations = {.3, .5} }
+	end
+	news.hero = clip("HeroFixture", 1190, 482, 1)
+	news.tour = clip("TourFixture", 756, 408, 3)
+	function a:GetScheduledLoginAnnouncement() return {build = function() return news end} end
+	a.hasLoggedIn = true
+	return a
+end
+
+Register("login announcement animates on owned UI, offers the project link and returns to notes", function()
+	local a = AnimatedNewsFixture()
 	local news, version = a:GetLoginReleaseContent()
 	assert(a:RenderReleaseNotesWindow(news, version, false))
 	local frame = a.releaseNotesWindow
@@ -923,10 +942,8 @@ Register("login announcement animates on owned UI, offers the project link and r
 	assert(not frame.announcementLink:IsShown() and not frame.announcementNotes:IsShown())
 end)
 
-Register("login announcement shows the full Milk Chocolate unwrap over the text and the flavor tour below", function()
-	local a = Fixture()
-	a.hasLoggedIn = true
-	function a:GetAddonVersion() return "10.7.0" end
+Register("login announcement plays the hero above the text and the tour below when visible", function()
+	local a = AnimatedNewsFixture()
 	assert(a:PreviewLoginAnnouncement())
 	local frame = a.releaseNotesWindow
 	local panel, news = frame.announcementTour, frame.notes
@@ -950,14 +967,14 @@ Register("login announcement shows the full Milk Chocolate unwrap over the text 
 		local map = unwrap.source.flavors[1][pose]
 		for index, tile in pairs(hero.tiles) do
 			Equal(tile.slot, map[index])
-			Equal(tile.region.texture, "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\MilkUnwrap01_" .. tile.sheet .. ".blp")
+			Equal(tile.region.texture, "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\HeroFixture01_" .. tile.sheet .. ".blp")
 		end
 		hero.scripts.OnUpdate(hero, delay + 0.000001)
 	end
 	Equal(hero.pose, 1)
 	frame.scroll.scripts.OnVerticalScroll(frame.scroll, frame.maximumScroll)
 	assert(not hero.scripts.OnUpdate and panel.scripts.OnUpdate and panel.page == 1)
-	for page = 1, 24 do
+	for page = 1, tour.pages do
 		for pose, delay in ipairs(tour.durations) do
 			Equal(panel.pose, tour.poses[pose])
 			Equal(panel.page, page)
@@ -965,7 +982,7 @@ Register("login announcement shows the full Milk Chocolate unwrap over the text 
 			for index, tile in pairs(panel.tiles) do
 				Equal(tile.slot, expected[index])
 				local expectedPath = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\" ..
-					string.format("FlavorTour%02d_%d.blp", page, tile.sheet)
+					string.format("TourFixture%02d_%d.blp", page, tile.sheet)
 				Equal(tile.region.texture, expectedPath)
 				local uv = tile.region.texCoords
 				assert(uv[1] >= 0 and uv[2] <= 1 and uv[1] < uv[2] and uv[3] >= 0 and uv[4] <= 1 and uv[3] < uv[4])

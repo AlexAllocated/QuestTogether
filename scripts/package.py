@@ -4,6 +4,7 @@
 """Build and verify a deterministic installation from the live TOC and asset rules."""
 from __future__ import annotations
 import argparse
+import math
 import fnmatch
 import hashlib
 import io
@@ -20,11 +21,11 @@ SOURCE_TEST_TOC = TEST_ADDON + "/" + TEST_ADDON + ".toc"
 TEST_UNMARKED = {"scripts/test_bootstrap.lua", "scripts/test_complete.lua", "Libs/libchev/SelfTests.lua"}
 MANIFEST = "package-manifest.json"
 FLAVORS = ("forever", "retail-classic")
-# Runtime screenshots, both login animation atlases, editable sources and notices.
+# Runtime screenshots, current commercial media, editable sources and notices.
 # Includes the 4:3 commercial tile sheets and quarter-second audio seek entries.
-MAX_BYTES = 186 * 1024 * 1024
-MAX_FILES = 1280
-ASSETS = ("Media/**/*.tga", "Media/ChocolateBarsWindows.blp", "Media/LoginAnnouncements/Cable*.blp", "Media/LoginAnnouncements/PlayerChrome.blp", "Media/LoginAnnouncements/FlavorTour*.blp", "Media/LoginAnnouncements/MilkUnwrap*.blp", "Media/LoginAnnouncements/*.ogg", "Media/LoginAnnouncements/CommercialAudio/*.ogg", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
+MAX_BYTES = 180 * 1024 * 1024
+MAX_FILES = 1216
+ASSETS = ("Media/**/*.tga", "Media/ChocolateBarsWindows.blp", "Media/LoginAnnouncements/PlayerChrome.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
              "CLIENT_COMPATIBILITY.md", "GAMEPAD.md", "logo.png")
@@ -37,9 +38,9 @@ LEGAL_DOCUMENTS = ("LICENSE", "LICENSES/MIT.txt", "LICENSING.md", "NOTICE",
                    "Libs/Ed25519/README.md", "Media/Audio/NOTICE.txt")
 EDITABLE_ASSETS = ("logo.svg", "Media/README.md", "scripts/build_audio.py",
                    "scripts/build_chat_icon.py", "scripts/build_chocolatebars_themes.py", "scripts/build_compare_scroll.py",
-                   "scripts/build_focus_ring.py", "scripts/build_login_flavor_tour.py", "scripts/build_news_commercial.py", "scripts/build_commercial_art.py", "scripts/build_commercial_controls.py", "scripts/build_commercial_film.py", "scripts/commercial_choreography.py", "scripts/commercial_mapping.py", "scripts/capture_commercial_mapping.lua",
-                   "scripts/commercial_flavors.py", "scripts/commercial_unwrap.py", "scripts/commercial_tartarus.py", "scripts/build_minimap_buttons.py",
-                   "scripts/build_minimap_icon.py", "scripts/build_minimap_ring.py",
+                   "scripts/build_focus_ring.py", "scripts/build_news_commercial.py", "scripts/build_commercial_art.py", "scripts/build_commercial_controls.py", "scripts/build_commercial_film.py",
+                   "scripts/build_minimap_buttons.py",
+                   "scripts/build_minimap_icon.py",
                    "scripts/build_panel_corners.py", "scripts/build_party_icons.py",
                    "Media/ChatBubbleIcon.svg", "Media/DeveloperGear.svg",
                    "Media/FocusFollower.svg", "Media/QuestChain.svg", "Media/PanelCornerBorder.svg",
@@ -130,6 +131,28 @@ def flavor_toc(text, flavor):
                   lambda match: match[0] if match[1] in chosen else "", text, flags=re.M)
 
 
+def current_commercial_assets(read):
+    """Resolve just the sheets and seek files used by the installed player."""
+    media = "Media/LoginAnnouncements/"
+    film = read("NewsCommercialFilm.lua").decode()
+    audio = read("NewsCommercialAudio.lua").decode()
+    prefix = re.search(r'prefix="(Cable[0-9a-f]+)"', film)[1]
+    cell, sheet = map(int, re.search(r'cell=(\d+),sheet=(\d+)', film).groups())
+    per_page = (sheet // cell) ** 2
+    pages = set()
+    for row in re.findall(r'^  \{([\d,]+)\},', film, re.M):
+        pages.update(int(slot) // per_page for slot in row.split(",")[1::2])
+    if not pages:
+        raise PackageError("commercial manifest has no picture tiles")
+    names = {media + prefix + f"{page:03}.blp" for page in pages}
+    names.update((media + prefix + "Poster.blp", media + "CableScanlines.blp"))
+    score = media + "CommercialAudio/" + re.search(r'prefix = "([0-9a-f]+-)"', audio)[1]
+    ticks = math.ceil(float(re.search(r'duration = ([\d.]+)', audio)[1]) * 4)
+    names.add(score + "CommercialScore.ogg")
+    names.update(score + f"{tick:03}.ogg" for tick in range(1, ticks))
+    return names
+
+
 def payloads(root, ref=None, flavor=None):
     root = Path(root).resolve()
     commit = None
@@ -160,6 +183,16 @@ def payloads(root, ref=None, flavor=None):
     # the main TOC. The optional companion reuses its private library instance.
     selected.update("Libs/libchev/" + safe_path(name) for name in dependency["files"])
     selected.update(safe_path(name) for name in names if any(fnmatch.fnmatchcase(name, pattern) for pattern in ASSETS + SOURCE_PATTERNS))
+    if "LoginAnnouncementArt.lua" in selected:
+        # Past releases used the original flavor tour, with different generations
+        # of film atlases and audio. Keep their original package selection.
+        for pattern in ("FlavorTour*.blp", "MilkUnwrap*.blp", "Cable*.blp", "*.ogg", "CommercialAudio/*.ogg"):
+            pattern = "Media/LoginAnnouncements/" + pattern
+            candidates = names if ref else (str(path.relative_to(root)) for path in root.glob(pattern))
+            selected.update(safe_path(name) for name in candidates if fnmatch.fnmatchcase(name, pattern))
+    elif "NewsCommercialFilm.lua" in selected:
+        selected.update(current_commercial_assets(read))
+
     data = {ADDON + "/" + name: read(name) for name in sorted(selected)}
     validate_license_text(data[ADDON + "/LICENSE"])
     test_toc_name = TEST_ADDON + ".toc"

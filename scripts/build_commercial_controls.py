@@ -4,13 +4,11 @@ from hashlib import sha256
 from io import BytesIO
 from math import ceil
 from pathlib import Path
-from random import Random
 import re
 import subprocess
 from tempfile import TemporaryDirectory
-import xml.etree.ElementTree as ET
 
-from PIL import Image, ImageChops
+from PIL import Image
 from build_commercial_art import blp
 import json
 
@@ -24,24 +22,6 @@ def build_chrome():
     png = subprocess.check_output(["rsvg-convert", "-w", "1024", "-h", "1024", str(MEDIA / "PlayerChrome.svg")])
     with Image.open(BytesIO(png)) as image:
         blp(MEDIA / "PlayerChrome.blp", image.convert("RGBA"), False)
-
-
-def build_intro():
-    card = ET.parse(MEDIA / "CommercialIntro.svg").getroot()
-    logo = ET.parse(ROOT / "logo.svg")
-    waypoint = ET.parse(ROOT / "Media/PartyWaypoint.svg").getroot()
-    assets = {"waypoint": list(waypoint), "scrolls": [logo.find(".//*[@id='quest-scrolls']")],
-              "wordmark": [logo.find(".//*[@id='wordmark']")]}
-    for group in card.findall(".//*[@data-asset]"):
-        group.extend(assets[group.attrib.pop("data-asset")])
-    svg = ET.tostring(card)
-    png = subprocess.check_output(["rsvg-convert", "-w", "2048", "-h", "1152"], input=svg)
-    with Image.open(BytesIO(png)) as image:
-        paper = image.convert("RGB").resize((2048, 1024), Image.Resampling.LANCZOS)
-        # A fine paper grain keeps the pale vignette smooth in WoW's RGB565 texture.
-        grain = Image.frombytes("L", paper.size, Random(17).randbytes(paper.width * paper.height))
-        grain = grain.point(lambda v: 121 + v * 15 // 256).convert("RGB")
-        blp(MEDIA / "CommercialIntro.blp", ImageChops.add(paper, grain, offset=-128), True)
 
 
 def encode_soundtrack(master):

@@ -7,7 +7,6 @@ Release ZIPs must include all addon-owned runtime textures:
 - `Media/QuestTogetherPartnerIcon.tga` — static gold-glow scroll for LFQP announcements; build with `python3 scripts/build_minimap_icon.py --glow`.
 - `Media/QuestTogetherDeveloperIcon.tga` — rear scroll and gold gear for verified developer chat prefixes. Build with `python3 scripts/build_minimap_icon.py --developer`; `--developer-glow` builds `QuestTogetherDeveloperPartnerIcon.tga` for LFQP. Both commands also produce PNG and SVG previews.
 - `Media/ChatBubbleIcon.tga` — transparent speech bubble used by QT chat logs and overhead bubbles.
-- `Media/MinimapPartnerRing.tga` — animated gold halo around the minimap button while LFQP.
 - `Media/PanelCornerFill.tga` and `Media/PanelCornerBorder.tga` — 64×64 white corner artwork for scalable, class-tinted rounded panels. Build from the matching SVGs with `python3 scripts/build_panel_corners.py`.
 - `Media/DeveloperGear.tga` — white, class-tinted gear for signature-verified developer map and minimap dots. Regenerate with `python3 scripts/build_party_icons.py`.
 - `Media/VIPStar.tga` — class-tinted VIP marker, built with `python3 scripts/build_party_icons.py`.
@@ -22,7 +21,6 @@ Release ZIPs must include all addon-owned runtime textures:
 The icon `.tga` files are uncompressed 128×128 textures with 8-bit alpha. Regenerate
 them with `python3 scripts/build_minimap_icon.py`,
 `python3 scripts/build_chat_icon.py`, and
-`python3 scripts/build_minimap_ring.py`, respectively. The SVG sources and build
 scripts are development assets; screenshot files in this directory are not
 runtime textures.
 
@@ -90,15 +88,6 @@ magick Media/ReleaseNotes/VIPCosmetics.png -background none -gravity northwest -
 
 ## ChocolateBars login announcement
 
-The announcement uses the original 768×408 master of the [ChocolateBars flavor tour](https://github.com/AlexAllocated/chocolatebars/blob/46258ea387df2906ec41aef4acb448817c0484c3/docs/gallery/ChocolateBars%20-%20all%20flavor%20peels%20-%20gallery.gif). The announcement opens with the [Milk Chocolate full unwrap](https://github.com/AlexAllocated/chocolatebars/blob/v1.3.0/docs/gallery/Milk%20Chocolate%20full%20unwrap.gif), including the breakaway edges and the pause on the bare keyboard. The 24-flavor tour plays below the promo text. Both animations retain their source timings and play while in view. Repeated regions share atlas tiles, and each tile includes its neighbors' edge pixels for smooth filtering at UI scale.
-
-To rebuild the WoW textures and their Lua index, run the following with the GIF masters included in the source archive, Pillow, and the NVIDIA Texture Tools command-line encoder (Ubuntu package `libnvtt-bin`).
-
-```sh
-python3 scripts/build_login_flavor_tour.py Media/LoginAnnouncements/Source/ChocolateBarsFlavorTour.gif
-python3 scripts/build_login_flavor_tour.py --milk-unwrap Media/LoginAnnouncements/Source/MilkChocolateUnwrap.gif
-```
-
-The ChocolateBars commercial plays a 4:3 television spot inside the login news player. The 960 × 720 picture uses BC1 tile atlases synchronized to the score. The source clock runs at 60 Hz and preserves the first keyboard snap at frame 767. The author credit doubles as the paused poster. Rebuild the picture and seekable soundtrack with `python3 scripts/build_news_commercial.py approved.mp4 --audio-master master.wav` (NumPy, Pillow with DDS encoding, FFmpeg and ffprobe).
+The current ChocolateBars commercial plays in the login news player at 4:3. Its 960 × 720 picture uses BC1 tile atlases synchronized to a 53-second score. The opening QuestTogether credit is also the paused poster. Rebuild the picture and seekable soundtrack with `python3 scripts/build_news_commercial.py approved.mp4 --audio-master master.wav` (NumPy, Pillow with DDS encoding, FFmpeg and ffprobe).
 
 The snap reveal uses ChocolateBars’ edits of two CC0 recordings. The paper tear is by colorsCrimsonTears and the chocolate break is by Finnssound. [Paper rip](https://freesound.org/people/colorsCrimsonTears/sounds/566199/) · [Dark chocolate snap](https://freesound.org/people/Finnssound/sounds/660866/)
