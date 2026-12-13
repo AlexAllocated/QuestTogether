@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.0
+
+ChocolateBars tiene un vídeo de 37 segundos donde puedes ver cómo se juega con unas barras de acción que imitan el teclado. Tú decides cuándo darle al play.
+
+### Controles del vídeo
+
+- Puedes ponerlo en pausa, saltar a otro momento o silenciarlo. Si cierras la ventana, escribe /qt promo para volver a verla.
+- Marca «No mostrar promociones del autor» para que ningún personaje de tu cuenta reciba más ventanas promocionales. Seguirás viendo las novedades y las notas de parche de QuestTogether.
+
 ## 10.7.1
 
 Hemos cambiado la animación que abre el anuncio de ChocolateBars.

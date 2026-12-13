@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.0
+
+Au premier lancement de cette version, découvrez en 37 secondes comment ChocolateBars transforme votre clavier en barres d’action. La lecture démarre à votre demande.
+
+### À vous de lancer la vidéo
+
+- Vous pouvez mettre en pause, avancer dans la vidéo ou couper le son. Pour la revoir, tapez /qt promo.
+- Cochez « Masquer les promotions de l’auteur » pour désactiver les prochaines fenêtres promotionnelles sur tous vos personnages. Les actualités et les notes de mise à jour restent disponibles.
+
 ## 10.7.1
 
 La présentation de ChocolateBars s’ouvre sur une tablette de chocolat au lait.

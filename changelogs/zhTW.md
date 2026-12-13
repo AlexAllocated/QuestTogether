@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.0
+
+更新後第一次登入時，可以觀看 ChocolateBars 的 37 秒短片，看看鍵盤形狀的快捷列怎麼用。按下播放鍵才會開始。
+
+### 播放與通知
+
+- 可以暫停、拖曳進度列或關閉聲音。想改天再看，只要輸入 /qt promo 就能重新開啟。
+- 勾選「隱藏作者的宣傳內容」後，這個帳號的所有角色都不會再自動跳出宣傳視窗。QuestTogether 的消息與更新說明仍會照常顯示。
+
 ## 10.7.1
 
 ChocolateBars 的介紹頁面換了新的開場動畫。

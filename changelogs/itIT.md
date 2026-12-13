@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.0
+
+Al primo accesso puoi guardare uno spot di 37 secondi su ChocolateBars e le sue barre delle azioni a forma di tastiera. Il video parte quando premi il pulsante di riproduzione.
+
+### Comandi del lettore
+
+- Puoi mettere in pausa, saltare a un altro punto o disattivare l’audio. Per riaprire il video usa /qt promo.
+- Seleziona «Non mostrare promozioni dell’autore» per nascondere i prossimi annunci promozionali su tutti i personaggi dell’account. Continuerai a ricevere le novità e le note di aggiornamento di QuestTogether.
+
 ## 10.7.1
 
 L’annuncio di ChocolateBars si apre con una nuova animazione.

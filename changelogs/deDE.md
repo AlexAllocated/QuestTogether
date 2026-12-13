@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.0
+
+Beim ersten Anmelden mit dieser Version könnt ihr euch ChocolateBars ansehen. In 37 Sekunden zeigt der Spot, wie eine Aktionsleiste in Tastaturform funktioniert.
+
+### Video und Einstellungen
+
+- Mit dem Player könnt ihr pausieren, zu einer Stelle springen oder den Ton ausschalten. Mit /qt promo lässt sich der Spot später erneut öffnen.
+- „Keine Eigenwerbung anzeigen“ blendet künftige Werbung für alle eure Charaktere aus. Neuigkeiten und Patchnotes von QuestTogether bleiben verfügbar.
+
 ## 10.7.1
 
 Die ChocolateBars-Ankündigung beginnt jetzt mit einer neuen Animation.

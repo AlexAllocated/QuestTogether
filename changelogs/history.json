@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.7.1",
+        "welcome": "The ChocolateBars announcement has a new opening shot.",
+        "sections": [
+          {
+            "title": "ChocolateBars in action",
+            "items": [
+              "Watch the Milk Chocolate wrapper peel and the chocolate edges break away to reveal the bare keyboard. Scroll past the text to see all 24 flavors.",
+              "Want another look? Type /qt preview news."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.7.1",
+        "welcome": "Die ChocolateBars-Ankündigung beginnt jetzt mit einer neuen Animation.",
+        "sections": [
+          {
+            "title": "ChocolateBars auspacken",
+            "items": [
+              "Zuerst siehst du die Vollmilchtafel: Die Hülle löst sich, die Schokoränder brechen ab und die Tastatur kommt zum Vorschein. Unter dem Text kannst du dir alle 24 Sorten ansehen.",
+              "Mit /qt preview news kannst du die Ankündigung erneut öffnen."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.7.1",
+        "welcome": "La présentation de ChocolateBars s’ouvre sur une tablette de chocolat au lait.",
+        "sections": [
+          {
+            "title": "Une tablette à déballer",
+            "items": [
+              "L’emballage se déroule, puis les bords en chocolat se détachent pour laisser le clavier à nu. Fais défiler la page au-delà du texte pour découvrir les 24 saveurs.",
+              "Pour revoir la présentation, saisis /qt preview news."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.7.1",
+        "welcome": "Hemos cambiado la animación que abre el anuncio de ChocolateBars.",
+        "sections": [
+          {
+            "title": "Así se desenvuelve la tableta",
+            "items": [
+              "Primero se abre la tableta de chocolate con leche. El envoltorio se retira y los bordes de chocolate se parten hasta dejar el teclado al descubierto. Debajo del texto puedes ver los 24 sabores.",
+              "Escribe /qt preview news para volver a ver el anuncio."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.7.1",
+        "welcome": "El anuncio de ChocolateBars ahora comienza con una barra de chocolate con leche.",
+        "sections": [
+          {
+            "title": "Del chocolate al teclado",
+            "items": [
+              "Mira cómo se abre la envoltura y se desprenden los bordes de chocolate hasta que queda solo el teclado. Desplázate hasta el final del texto para ver los 24 sabores.",
+              "Para abrir el anuncio de nuevo, escribe /qt preview news."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.7.1",
+        "welcome": "O anúncio do ChocolateBars ganhou uma nova animação de abertura.",
+        "sections": [
+          {
+            "title": "Desembrulhando o teclado",
+            "items": [
+              "A embalagem da barra de chocolate ao leite se abre e as bordas de chocolate se soltam, revelando o teclado. Role a página até depois do texto para ver os 24 sabores.",
+              "Use /qt preview news para rever o anúncio."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.7.1",
+        "welcome": "У объявления о ChocolateBars новая вступительная анимация.",
+        "sections": [
+          {
+            "title": "Клавиатура под обёрткой",
+            "items": [
+              "Сначала разворачивается плитка молочного шоколада. Шоколадные края отламываются, и остаётся только клавиатура. Прокрутите страницу ниже текста, чтобы увидеть все 24 вкуса.",
+              "Чтобы снова открыть объявление, введите /qt preview news."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.7.1",
+        "welcome": "L’annuncio di ChocolateBars si apre con una nuova animazione.",
+        "sections": [
+          {
+            "title": "Scarta la tavoletta",
+            "items": [
+              "La tavoletta al cioccolato al latte perde l’involucro, poi i bordi si spezzano e resta solo la tastiera. Scorri oltre il testo per vedere tutti e 24 i gusti.",
+              "Puoi rivedere l’annuncio digitando /qt preview news."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.7.1",
+        "welcome": "ChocolateBars 소개 화면의 첫 장면이 바뀌었습니다.",
+        "sections": [
+          {
+            "title": "포장지 속 키보드",
+            "items": [
+              "밀크 초콜릿 포장지가 벗겨지고 초콜릿 가장자리가 떨어져 나가면 키보드만 남습니다. 소개 글 아래로 스크롤하면 24가지 맛을 차례로 볼 수 있습니다.",
+              "소개 화면을 다시 보려면 /qt preview news 명령어를 입력하세요."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.7.1",
+        "welcome": "ChocolateBars 的介绍页换上了新的开场动画。",
+        "sections": [
+          {
+            "title": "拆开巧克力键盘",
+            "items": [
+              "先看看牛奶巧克力的包装如何剥开。边缘的巧克力随之断开，露出完整的键盘。向下滚动到正文之后，就能欣赏全部 24 种口味。",
+              "输入 /qt preview news 可再次打开介绍页。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.7.1",
+        "welcome": "ChocolateBars 的介紹頁面換了新的開場動畫。",
+        "sections": [
+          {
+            "title": "拆開巧克力外包裝",
+            "items": [
+              "牛奶巧克力的包裝紙慢慢剝開，邊緣的巧克力也跟著斷開，最後只留下鍵盤。往下捲動到內文下方，就能看到全部 24 種口味。",
+              "想再看一次，可以輸入 /qt preview news 開啟介紹頁面。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.7.0",
         "welcome": "This time the note you’ll see when you log in is a little different.",
         "sections": [

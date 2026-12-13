@@ -1,14 +1,14 @@
 {
-  "source_sha256": "a4871b9cc1ef880306deaa477f6490b9227f230cd71aa4ecf09f5b6f788b463b",
+  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
   "notes": {
-    "version": "10.7.1",
-    "welcome": "L’annuncio di ChocolateBars si apre con una nuova animazione.",
+    "version": "10.8.0",
+    "welcome": "Al primo accesso puoi guardare uno spot di 37 secondi su ChocolateBars e le sue barre delle azioni a forma di tastiera. Il video parte quando premi il pulsante di riproduzione.",
     "sections": [
       {
-        "title": "Scarta la tavoletta",
+        "title": "Comandi del lettore",
         "items": [
-          "La tavoletta al cioccolato al latte perde l’involucro, poi i bordi si spezzano e resta solo la tastiera. Scorri oltre il testo per vedere tutti e 24 i gusti.",
-          "Puoi rivedere l’annuncio digitando /qt preview news."
+          "Puoi mettere in pausa, saltare a un altro punto o disattivare l’audio. Per riaprire il video usa /qt promo.",
+          "Seleziona «Non mostrare promozioni dell’autore» per nascondere i prossimi annunci promozionali su tutti i personaggi dell’account. Continuerai a ricevere le novità e le note di aggiornamento di QuestTogether."
         ]
       }
     ]

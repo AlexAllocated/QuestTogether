@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.0
+
+Ao entrar no jogo após atualizar, você pode assistir a um vídeo de 37 segundos sobre as barras de ação em formato de teclado do ChocolateBars. A reprodução só começa quando você quiser.
+
+### Você controla o vídeo
+
+- Pause, pule para outro trecho ou desative o som. Para assistir depois, digite /qt promo.
+- Marque “Ocultar promoções do autor” para dispensar os próximos avisos promocionais em todos os seus personagens. As novidades e notas de atualização do QuestTogether continuam disponíveis.
+
 ## 10.7.1
 
 O anúncio do ChocolateBars ganhou uma nova animação de abertura.

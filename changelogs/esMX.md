@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.0
+
+Al iniciar sesión con esta versión, podrás ver un video de 37 segundos sobre ChocolateBars y sus barras de acción con forma de teclado. Pulsa reproducir cuando quieras verlo.
+
+### Reproducción y avisos
+
+- Puedes pausar, adelantar o silenciar el video. Si prefieres verlo después, ábrelo con /qt promo.
+- Activa «No mostrar promociones del autor» para ocultar futuros avisos promocionales en todos tus personajes. Las noticias y las notas del parche de QuestTogether seguirán disponibles.
+
 ## 10.7.1
 
 El anuncio de ChocolateBars ahora comienza con una barra de chocolate con leche.

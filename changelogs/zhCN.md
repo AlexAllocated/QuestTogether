@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.0
+
+更新后首次登录时，可以观看一段 37 秒的 ChocolateBars 演示，看看键盘形状的动作条如何使用。点击播放才会开始。
+
+### 播放与提醒
+
+- 支持暂停、拖动进度条和静音。现在关闭也没关系，输入 /qt promo 即可重新打开。
+- 勾选“不显示作者的推广内容”后，此账号下的所有角色都不会再自动弹出推广窗口。QuestTogether 的消息和更新说明仍会照常显示。
+
 ## 10.7.1
 
 ChocolateBars 的介绍页换上了新的开场动画。
