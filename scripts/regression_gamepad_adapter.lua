@@ -24,6 +24,7 @@ local function newHarness(options)
 		navHideEvents = 0,
 		apiCounts = { registrations = 0, footers = 0, menus = 0, dropdowns = 0 },
 	}
+	local namespace = {}
 	local env = setmetatable({}, { __index = _G })
 	env._G = env
 	local function noop() end
@@ -693,7 +694,7 @@ local function newHarness(options)
 			chunk, message = loadfile(path, "t", env)
 			assert(chunk, message)
 		end
-		chunk()
+		chunk("QuestTogether", namespace)
 	end
 	h.env = env
 	h:load("NativeAccess.lua")
@@ -1171,6 +1172,7 @@ do
 		end
 		return frame
 	end
+	h:load("ChocolateBarsThemes.lua")
 	h:load("WindowTheme.lua")
 	h:load("WindowLayout.lua")
 	h:load("GamepadActions.lua")
