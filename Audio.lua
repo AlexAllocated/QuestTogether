@@ -89,6 +89,11 @@ QT.API.PlayAudioFile = function(path)
 	if QT.isRunningTests or type(PlaySoundFile) ~= "function" then return false end
 	return PlaySoundFile(path, "SFX")
 end
+QT.API.IsAudioFilePlaying = function(handle)
+	if QT.isRunningTests or not C_Sound or type(C_Sound.IsPlaying) ~= "function" then return nil end
+	local ok, playing = pcall(C_Sound.IsPlaying, handle)
+	if ok and QT:CanAccessValue(playing) and type(playing) == "boolean" then return playing end
+end
 QT.API.PlayFocusClick = function()
 	if QT.isRunningTests or type(PlaySound) ~= "function" or type(SOUNDKIT) ~= "table" then return false end
 	local kit = SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON

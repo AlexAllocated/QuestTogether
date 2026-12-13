@@ -66,9 +66,12 @@ local function Script(addon, frame, region, event, callback)
 	end
 end
 
-local function PrepareControlChange(addon, frame, control)
-	if addon.IsGamepadWindowRegistered and addon:IsGamepadWindowRegistered(frame)
-		and not addon:PrepareGamepadControlHide(control, frame.notes and frame.notes.announcement and frame.close or frame.navigation[3] or frame.close) then
+local function PrepareControlChange(addon, frame, control, fallback)
+	if not addon.IsGamepadWindowRegistered or not addon:IsGamepadWindowRegistered(frame) then return end
+	if not fallback and frame.notes and frame.notes.announcement then
+		fallback = frame.notes.commercial and frame.commercialChrome.close or frame.close
+	end
+	if not addon:PrepareGamepadControlHide(control, fallback or frame.navigation[3] or frame.close) then
 		error("release_notes_control_change_unavailable", 0)
 	end
 end
@@ -653,6 +656,70 @@ local function RenderPromoAnimation(addon, frame, panelKey, art, width, offset, 
 	return offset + height + 16
 end
 
+local function FinishPage(addon, frame, layoutOnly)
+	frame.rendering = nil
+	addon:ApplyWindowLayout(frame)
+	if not layoutOnly then
+		Call(addon, frame, "Show")
+	end
+	if addon.IsGamepadWindowRegistered and addon:IsGamepadWindowRegistered(frame) then
+		addon:RefreshGamepadNavigation(frame)
+	end
+	if layoutOnly then return true end
+	local visible = Call(addon, frame, "IsVisible")
+	return addon:CanAccessValue(visible) and visible == true
+end
+
+local function SetCinemaChrome(addon, frame, cinema)
+	Call(addon, frame, "SetFlattensRenderLayers", not cinema)
+	ShowPageControl(addon, frame, frame.close, not cinema)
+	Call(addon, frame.resizeGrip, "SetPoint", "BOTTOMRIGHT", cinema and -2 or -9, cinema and 2 or 6)
+	Call(addon, frame.resizeGrip, "SetAlpha", cinema and 0 or 1)
+	Call(addon, frame.dragHandle, "SetHeight", cinema and 28 or HEADER_HEIGHT)
+	for _, control in ipairs({frame.resizeGrip, frame.dragHandle}) do
+		if not control.newsLevel then control.newsLevel = Call(addon, control, "GetFrameLevel") end
+		Call(addon, control, "SetFrameLevel", cinema and Call(addon, frame.commercialStage.wipe, "GetFrameLevel") + 1 or control.newsLevel)
+	end
+end
+
+local function RenderCommercial(addon, frame, width, maxHeight, scale, preserve, layoutOnly)
+	if not frame.commercialStage then
+		addon:CreateCommercialPlayer(frame)
+		Call(addon, frame, "HookScript", "OnSizeChanged", function(_, w, h)
+			if frame.notes and frame.notes.commercial and Guard(addon, frame) then
+				w, h = addon:SafeToNumber(w), addon:SafeToNumber(h)
+				if w and h then addon:FitCommercialPlayer(frame, w, h) end
+			end
+		end)
+	end
+	if not preserve or not frame.inCinema then
+		Call(addon, frame.commercialChrome, "Show")
+		Call(addon, frame.commercialStage, "Show")
+		if not addon:SetCommercialPoster(frame, true) then frame.rendering = nil; return false end
+		SetCinemaChrome(addon, frame, true)
+		RenderPromoAnimation(addon, frame, "announcementHero", nil)
+		RenderPromoAnimation(addon, frame, "announcementTour", nil)
+		for _, control in ipairs({frame.settings, frame.presets, frame.discord, frame.scrollBar, frame.scroll}) do
+			ShowPageControl(addon, frame, control, false)
+		end
+		for _, control in ipairs(frame.navigation) do ShowPageControl(addon, frame, control, false) end
+		if frame.announcementLink then
+			ShowPageControl(addon, frame, frame.announcementLink, false)
+			ShowPageControl(addon, frame, frame.announcementNotes, false)
+		end
+		Call(addon, frame.title, "Hide")
+		Call(addon, frame.headerLogo, "Hide")
+		addon:CueNewsCommercial(frame.commercialStage)
+	end
+	frame.inCinema = true
+	local fittedHeight = addon:GetCommercialDefaultHeight(width)
+	local height = math.max(320, math.min(frame.userHeight or fittedHeight, maxHeight))
+	Call(addon, frame, "SetScale", scale)
+	Call(addon, frame, "SetSize", width, height)
+	addon:FitCommercialPlayer(frame, width, height)
+	return FinishPage(addon, frame, layoutOnly)
+end
+
 local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutOnly)
 	if addon:IsRuntimeRestricted() or not addon:CanAccessTable(notes) then
 		return false
@@ -681,10 +748,25 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	local oldScroll = preserveScroll and frame.scrollOffset or 0
 	local minimumWidth = frame.minimumWidth
 	local scale = math.min(addon:GetWindowScale(), parentWidth * 0.92 / minimumWidth, parentHeight * 0.92 / 320)
-	local maximumWidth = math.max(minimumWidth, math.min(1100, parentWidth * 0.92 / scale))
-	local maximumHeight = math.max(320, math.min(1000, parentHeight * 0.92 / scale))
-	local width = math.max(minimumWidth, math.min(frame.userWidth or 700, maximumWidth))
+	local screenWidth, screenHeight = parentWidth * .92 / scale, parentHeight * .92 / scale
+	local maximumWidth = math.max(minimumWidth, notes.commercial and screenWidth or math.min(1100, screenWidth))
+	local maximumHeight = math.max(320, notes.commercial and screenHeight or math.min(1000, screenHeight))
+	local defaultWidth = notes.commercial and addon:GetCommercialDefaultWidth(maximumHeight) or 700
+	local width = math.max(minimumWidth, math.min(frame.userWidth or defaultWidth, maximumWidth))
 	Call(addon, frame, "SetResizeBounds", minimumWidth, 320, maximumWidth, maximumHeight)
+	if notes.commercial then
+		return RenderCommercial(addon, frame, width, maximumHeight, scale, preserveScroll, layoutOnly)
+	end
+	if frame.inCinema then
+		SetCinemaChrome(addon, frame, false)
+		PrepareControlChange(addon, frame, frame.commercialChrome, frame.close)
+		frame.inCinema = false
+		Call(addon, frame.commercialStage, "Hide")
+		Call(addon, frame.commercialChrome, "Hide")
+		Call(addon, frame.title, "Show")
+		Call(addon, frame.headerLogo, "Show")
+		Call(addon, frame.scroll, "Show")
+	end
 	local contentWidth, offset, count, tipCount = width - 76, 0, 0, 0
 	local browser = rawget(addon, "releaseNotesBrowser")
 	local history = browser and browser.history
@@ -975,17 +1057,7 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	Call(addon, frame.scrollBar, frame.maximumScroll > 0 and "Show" or "Hide")
 	SetScroll(addon, frame, oldScroll or 0)
 	ApplyTheme(addon, frame)
-	frame.rendering = nil
-	addon:ApplyWindowLayout(frame)
-	if not layoutOnly then
-		Call(addon, frame, "Show")
-	end
-	if addon.IsGamepadWindowRegistered and addon:IsGamepadWindowRegistered(frame) then
-		addon:RefreshGamepadNavigation(frame)
-	end
-	if layoutOnly then return true end
-	local visible = Call(addon, frame, "IsVisible")
-	return addon:CanAccessValue(visible) and visible == true
+	return FinishPage(addon, frame, layoutOnly)
 end
 
 function QuestTogether:RenderReleaseNotesWindow(notes, version, isFirstUse, preserveScroll, layoutOnly)

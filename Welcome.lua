@@ -85,14 +85,19 @@ function Addon:GetCurrentReleaseNotes()
 	return notes, version
 end
 
+local function ChocolateBarsCommercial()
+	return {announcement = true, selfPromotion = true, commercial = true}
+end
+
 -- Newest first. Scheduling is by release series, exactly like startup notes.
 -- Build the copy on demand so previews use the currently selected UI language.
 local loginAnnouncements = {
+	{series = "10.8", build = ChocolateBarsCommercial},
 	{
 		series = "10.7",
 		build = function()
 			return {
-				announcement = true, title = "ChocolateBars",
+				announcement = true, selfPromotion = true, title = "ChocolateBars",
 				byline = L("A shameless plug from Chev"),
 				intro = L("I made a new addon! ChocolateBars lays out your action bars like your keyboard. Drag a heal onto F and press F to cast it. Hold Shift, drop your interrupt onto F, and now the same finger does both jobs."),
 				body = L("Keep one bar that changes when you hold Shift, Ctrl, or Alt, or snap a second bar alongside it. I like seeing my interrupt cooldown even when I'm not holding Shift."),
@@ -116,10 +121,25 @@ function Addon:GetScheduledLoginAnnouncement(version)
 	end
 end
 
+function Addon:AreSelfPromotionsHidden()
+	local global = self.db and self.db.global
+	return type(global) == "table" and global.hideSelfPromotions == true
+end
+
+function Addon:SetSelfPromotionsHidden(hidden)
+	local global = self.db and self.db.global
+	if type(global) == "table" then global.hideSelfPromotions = hidden == true end
+end
+
 function Addon:GetLoginReleaseContent()
 	local version = self:GetAddonVersion()
 	local announcement = self:GetScheduledLoginAnnouncement(version)
-	if announcement then return announcement.build(), version end
+	if announcement then
+		local news = announcement.build()
+		if not ((news.selfPromotion or news.commercial) and self:AreSelfPromotionsHidden()) then
+			return news, version
+		end
+	end
 	return self:GetCurrentReleaseNotes()
 end
 
@@ -252,7 +272,8 @@ local function PresentLoginPage(self, notes, version, automatic, preview)
 	if self.PresentStandardGamepadWindow then
 		local frame = rawget(self, "releaseNotesWindow")
 		if frame then
-			self:PresentStandardGamepadWindow(frame, "release_notes", nil, frame.close, frame.scroll,
+			local initial = notes.commercial and frame.commercialChrome and frame.commercialChrome.launch or frame.close
+			self:PresentStandardGamepadWindow(frame, "release_notes", nil, initial, (not notes.commercial) and frame.scroll or nil,
 				automatic and "automatic" or "user")
 		end
 	end
@@ -266,8 +287,11 @@ function Addon:OpenReleaseNotes(automatic)
 	return PresentLoginPage(self, notes, version, automatic, false)
 end
 
-function Addon:PreviewLoginAnnouncement()
-	return PresentLoginPage(self, loginAnnouncements[1].build(), self:GetAddonVersion(), false, true)
+function Addon:PreviewLoginAnnouncement(which)
+	local version = self:GetAddonVersion()
+	local entry = self:GetScheduledLoginAnnouncement(version) or loginAnnouncements[1]
+	local news = which == "commercial" and ChocolateBarsCommercial() or entry.build()
+	return PresentLoginPage(self, news, version, false, true)
 end
 
 function Addon:TryPendingReleaseNotes()

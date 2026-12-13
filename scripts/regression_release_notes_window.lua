@@ -992,4 +992,554 @@ Register("login announcement shows the full Milk Chocolate unwrap over the text 
 	assert(hero.scripts.OnUpdate and not panel.scripts.OnUpdate)
 end)
 
+Register("commercial preview runs the whole spot in a video-only responsive news window", function()
+	local a = Fixture()
+	a.hasLoggedIn = true
+	a.db = { global = { releaseNotesSeenVersion = "10.6.2" } }
+	function a:GetAddonVersion() return "10.7.1" end
+	local time, starts, stops, muted = 2, 0, 0, false
+	a.API = setmetatable({
+		GetPreciseTime = false, IsAudioFilePlaying = false,
+		GetTime = function() return time end,
+		PlayAudioFile = function(path)
+			assert(path:find("QuestTogether", 1, true) and path:find("CommercialScore.ogg", 1, true))
+			starts = starts + 1
+			if not muted then return true, starts end
+			return false
+		end,
+		StopAudioFile = function(handle) stops = stops + 1; Equal(handle, starts) end,
+	}, { __index = QuestTogether.API })
+	assert(a:HandleSlashCommand("preview news"))
+	assert(a:HandleSlashCommand("promo"))
+	local frame, origin = a.releaseNotesWindow, time
+	local stage = frame.commercialStage
+	local function AtBeat(beat)
+		time = origin + 6 / 30 + beat * 60 / 128 + (beat >= 24 and 112 / 30 or 0) + (beat >= 50 and 56 / 30 or 0)
+		stage.scripts.OnUpdate(stage)
+	end
+	assert(not frame.title:IsShown() and not frame.scroll:IsVisible() and not frame.scrollBar:IsShown())
+	assert(not frame.announcementLink:IsShown() and not frame.announcementNotes:IsShown())
+	assert(not frame.navigation[3]:IsShown() and not frame.settings:IsShown())
+	Equal(starts, 0)
+	assert(not stage.scripts.OnUpdate and frame.commercialChrome.launch:IsVisible())
+	frame.commercialChrome.launch:Click()
+	stage.scripts.OnUpdate(stage)
+	AtBeat(0)
+	Equal(starts, 1)
+	Equal(stage.shot, 1)
+	local seal = {}
+	for i,tile in ipairs(stage.peelTiles) do seal[i] = tile.cell end
+	AtBeat(5)
+	local changed = false
+	for i,tile in ipairs(stage.peelTiles) do changed = changed or tile.cell ~= seal[i] end
+	assert(changed)
+	AtBeat(12.12)
+	assert(stage.shot == 2 and stage.wipe:IsShown())
+	AtBeat(16)
+	assert(stage.cursor:IsVisible() and stage.dragIcon:IsVisible() and not stage.wipe:IsShown())
+	AtBeat(17.5)
+	local baseF, baseLabel = stage.product.cell, stage.backdrop.cell
+	AtBeat(18.5)
+	assert(not stage.dragIcon:IsVisible() and stage.product:IsVisible())
+	local shiftF, shiftLabel = stage.product.cell, stage.backdrop.cell
+	assert(shiftF ~= baseF and shiftLabel ~= baseLabel)
+	-- Sample both sides of each handoff, with a little room for the 30 fps clock.
+	for _, cue in ipairs({{20.30,true}, {20.50,false}, {22.09,false}, {22.29,true}, {23.09,true}, {23.29,false}}) do
+		AtBeat(cue[1])
+		Equal(stage.product.cell, cue[2] and shiftF or baseF)
+		Equal(stage.backdrop.cell, cue[2] and shiftLabel or baseLabel)
+		assert(not stage.cursor:IsVisible() and not stage.dragIcon:IsVisible())
+	end
+	local function revealAt(index)
+		time = origin + (6 + 338 + index + .01) / 30
+		stage.scripts.OnUpdate(stage)
+	end
+	revealAt(8)
+	assert(stage.unwrapPose == 0 and not stage.bars[1]:IsVisible() and not stage.tab:IsVisible() and not stage.badges[1]:IsVisible())
+	assert(stage.unwrapTiles[1][1]:IsVisible() and stage.unwrapTiles[2][1]:IsVisible())
+	revealAt(58)
+	assert(stage.unwrapPose > 0 and not stage.bars[1]:IsVisible() and not stage.glow:IsVisible())
+	revealAt(107)
+	assert(stage.bars[2]:IsVisible() and not stage.tab:IsVisible())
+	AtBeat(24.1)
+	assert(stage.shot == 3 and stage.bars[2]:IsVisible() and not stage.bars[3]:IsVisible())
+	assert(not stage.unwrapTiles[1][1]:IsVisible() and stage.tab:IsVisible() and stage.glow:IsVisible())
+	AtBeat(27.77)
+	local tabStart, glowStart = stage.tab.sceneX, stage.glow.sceneX
+	local basePlate, shiftPlate = stage.bars[1].plate, stage.bars[2].plate
+	AtBeat(27.97)
+	local tabMid, glowMid = stage.tab.sceneX, stage.glow.sceneX
+	AtBeat(28.4)
+	assert(stage.badges[1].held and tabStart < tabMid and tabMid < stage.tab.sceneX)
+	assert(stage.glow:IsVisible() and glowStart < glowMid and glowMid < stage.glow.sceneX)
+	local foilProgress = (tabMid - tabStart) / (stage.tab.sceneX - tabStart)
+	local glowProgress = (glowMid - glowStart) / (stage.glow.sceneX - glowStart)
+	assert(math.abs(foilProgress - glowProgress) < .00001)
+	Equal(stage.bars[1].plate, basePlate)
+	Equal(stage.bars[2].plate, shiftPlate)
+	local xInset = (stage.glow.sceneX - stage.xs[2]) / stage.glow.sceneWidth
+	local yInset = (stage.glow.sceneY - stage.ys[2]) / stage.glow.sceneHeight
+	local function assertGlowOn(index)
+		assert(math.abs(stage.glow.sceneX - stage.xs[index] - xInset * stage.glow.sceneWidth) < .00001)
+		assert(math.abs(stage.glow.sceneY - stage.ys[index] - yInset * stage.glow.sceneHeight) < .00001)
+		assert(stage.glow.alpha >= .84 and stage.glow.alpha <= .95)
+	end
+	assertGlowOn(2)
+	for _, size in ipairs({ {1050,320}, {650,690}, {960,540} }) do
+		frame.userWidth, frame.userHeight = unpack(size)
+		frame.LayoutManagedWindow()
+		local fit = math.min((frame.width - 20) / 1280, (frame.height - 119) / 720)
+		Equal(stage.width, 1280 * fit)
+		Equal(stage.height, 720 * fit)
+		Equal(stage.canvas.scale, fit)
+		Equal(stage.startedAt, origin)
+		assert(not frame.scroll:IsShown())
+	end
+	-- A native resize can also arrive outside the grip's managed layout callback.
+	frame:SetSize(760, 360)
+	assert(math.abs(stage.height - 241) < .001)
+	Equal(stage.width, 1280 * (241 / 720))
+	Equal(stage.canvas.scale, 241 / 720)
+	Equal(stage.startedAt, origin)
+	AtBeat(30.3)
+	assert(not stage.badges[1].held)
+	AtBeat(32.2)
+	assert(stage.badges[1].held)
+	AtBeat(41.6)
+	assertGlowOn(3)
+	assert(stage.bars[3]:IsVisible() and stage.bars[4]:IsVisible() and stage.badges[2].held)
+	AtBeat(42.5)
+	assert(stage.badges[3].held)
+	AtBeat(42.8)
+	assertGlowOn(4)
+	AtBeat(43.8)
+	assertGlowOn(1)
+	AtBeat(44.5)
+	assert(stage.shot == 4 and stage.padPose == 0 and stage.padTiles[1]:IsVisible() and not stage.thumbCaption:IsVisible())
+	AtBeat(46)
+	assert(stage.padPose > 0 and stage.padTiles[1]:IsVisible() and not stage.product:IsVisible())
+	AtBeat(47.6)
+	assert(stage.padPose and stage.product:IsVisible() and not stage.padTiles[1]:IsVisible())
+	time = origin + (6 + 112 + 619 + 124) / 30
+	stage.scripts.OnUpdate(stage)
+	assert(stage.shot == 4 and stage.thumbCaption:IsVisible() and not stage.snapCanvas:IsShown() and not stage.glow:IsVisible())
+	for i, at in ipairs({50,52.54,54.86,56.95}) do
+		AtBeat(at + .6)
+		Equal(stage.shot, 4+i)
+		assert(stage.product:IsVisible())
+	end
+	AtBeat(63)
+	Equal(stage.shot, 9)
+	assert(stage.scripts.OnUpdate and not stage.ended)
+	stage.scripts.OnClick(stage) -- During playback a click must not restart the soundtrack.
+	Equal(stage.startedAt, origin)
+	AtBeat(70) -- After a stalled frame the end card stays up and audio is retired.
+	assert(stage.ended and not stage.scripts.OnUpdate and stage.product:IsVisible())
+	Equal(stops, 1)
+	stage.scripts.OnClick(stage)
+	stage.scripts.OnUpdate(stage)
+	Equal(stage.shot, 1)
+	Equal(starts, 2)
+	frame:Hide()
+	assert(not stage.scripts.OnUpdate and not stage.soundHandle)
+	Equal(stops, 2)
+	assert(a:HandleSlashCommand("preview news snap"))
+	assert(not stage.scripts.OnUpdate)
+	frame.commercialChrome.launch:Click()
+	stage.scripts.OnUpdate(stage)
+	assert(a:HandleSlashCommand("preview news"))
+	assert(frame.announcementHero:IsVisible() and frame.title:IsShown() and frame.scroll:IsShown() and not stage:IsShown())
+	assert(frame.close:IsShown() and not frame.commercialChrome:IsShown())
+	Equal(stops, 3)
+	Equal(a.db.global.releaseNotesSeenVersion, "10.6.2")
+	assert(not a:GetLoginReleaseContent().commercial)
+	muted = true
+	assert(a:HandleSlashCommand("preview news commercial"))
+	origin = time
+	frame.commercialChrome.launch:Click()
+	stage.scripts.OnUpdate(stage)
+	AtBeat(0)
+	AtBeat(70)
+	assert(stage.ended and not stage.scripts.OnUpdate)
+	Equal(stops, 3)
+end)
+
+Register("commercial preview transport keeps the picture and soundtrack together", function()
+	local a = Fixture()
+	a.hasLoggedIn, a.db = true, {global = {}}
+	function a:GetAddonVersion() return "10.7.1" end
+	local paths, handles, time = {}, {}, 30
+	a.API = setmetatable({
+		GetPreciseTime = false, IsAudioFilePlaying = false,
+		GetTime = function() return time end,
+		PlayAudioFile = function(path)
+			assert(next(handles) == nil, "two copies of the score playing")
+			paths[#paths+1] = path
+			handles[#paths] = true
+			return true, #paths
+		end,
+		StopAudioFile = function(handle)
+			assert(handles[handle], "stopped the wrong sound")
+			handles[handle] = nil
+		end,
+	}, {__index = QuestTogether.API})
+	assert(a:HandleSlashCommand("preview news commercial"))
+	local frame = a.releaseNotesWindow
+	local stage, player = frame.commercialStage, frame.commercialChrome
+	local function click(control) control.scripts.OnClick(control) end
+	local function step(elapsed)
+		time = time + elapsed
+		stage.scripts.OnUpdate(stage)
+	end
+	assert(player.close:IsVisible() and not frame.close:IsShown())
+	Equal(player.caption:GetText(), a.Translate("From the author of QuestTogether"))
+	assert(not stage.playing and not stage.scripts.OnUpdate and player.launch:IsVisible())
+	for _, control in ipairs({player.play, player.replay, player.mute, player.slider, player.time}) do
+		assert(not control:IsVisible())
+	end
+	time = time + 120
+	frame.userWidth, frame.userHeight = 760, 360
+	frame.LayoutManagedWindow()
+	Equal(stage.height, 360 - 28 - 10 - 52)
+	assert(#paths == 0 and not stage.scripts.OnUpdate and stage.position == 0)
+	click(player.close)
+	assert(not frame:IsShown() and #paths == 0 and not next(handles))
+	assert(a:HandleSlashCommand("preview news commercial"))
+	click(player.launch)
+	assert(stage.playing and not player.launch:IsVisible() and player.slider:IsVisible() and player.mute:IsVisible())
+	assert(math.abs(stage.height - (360 - 28 - 39 - 52)) < .001)
+	click(player.play) -- Pause before the first visible frame.
+	assert(not stage.playing and not stage.scripts.OnUpdate and #paths == 0)
+	click(player.play)
+	step(0)
+	assert(paths[1]:find("CommercialScore.ogg", 1, true))
+	step(1.125)
+	click(player.play)
+	Equal(stage.position, 1.125)
+	assert(not stage.scripts.OnUpdate and next(handles) == nil)
+	time = time + 8
+	click(player.play)
+	step(0)
+	Equal(stage.position, 1.125)
+	step(.125)
+	assert(paths[2]:find("005.ogg", 1, true))
+	step(2.75)
+	assert(paths[3]:find("016.ogg", 1, true))
+	click(player.mute)
+	assert(stage.muted and not next(handles) and stage.playing)
+	step(1)
+	click(player.mute)
+	step(0)
+	assert(paths[4]:find("020.ogg", 1, true))
+
+	local slider = player.slider
+	slider.scripts.OnMouseDown(slider, "LeftButton")
+	slider:SetValue(19.5)
+	assert(not stage.playing and not next(handles) and stage.scrubbing)
+	Equal(stage.position, 19.5)
+	Equal(player.time:GetText(), "0:19  /  0:37")
+	local before = #paths
+	slider:SetValue(5.5)
+	slider:SetValue(6.5)
+	Equal(#paths, before)
+	slider.scripts.OnMouseUp(slider, "LeftButton")
+	step(0)
+	assert(stage.playing and paths[#paths]:find("026.ogg", 1, true))
+	click(player.play)
+	slider.scripts.OnMouseDown(slider, "LeftButton")
+	slider:SetValue(stage.duration)
+	slider.scripts.OnMouseUp(slider, "LeftButton")
+	assert(stage.ended and not stage.playing and not stage.scripts.OnUpdate)
+	Equal(player.time:GetText(), "0:37  /  0:37")
+	click(player.play)
+	step(0)
+	Equal(stage.position, 0)
+	assert(paths[#paths]:find("CommercialScore.ogg", 1, true))
+	step(5)
+	click(player.replay)
+	step(0)
+	Equal(stage.position, 0)
+	step(3.25)
+	click(player.close)
+	assert(not frame:IsShown() and not next(handles) and not stage.scripts.OnUpdate)
+	assert(a:HandleSlashCommand("preview news commercial"))
+	assert(player.close:IsVisible() and player.launch:IsVisible() and not player.transport:IsVisible())
+	assert(not stage.playing and not stage.scripts.OnUpdate and stage.position == 0)
+end)
+
+Register("commercial preview opens on the playable QT credit and honors the account promotion preference", function()
+	local a = Fixture()
+	a.hasLoggedIn, a.db = true, {global = {releaseNotesSeenVersion = "10.7.1"}}
+	function a:GetAddonVersion() return "10.8.0" end
+	local regular = Notes()
+	function a:GetCurrentReleaseNotes() return regular, self:GetAddonVersion() end
+	local now, starts, stops = 0, 0, 0
+	a.API = setmetatable({
+		GetPreciseTime = false, IsAudioFilePlaying = false,
+		GetTime = function() return now end,
+		PlayAudioFile = function() starts = starts + 1; return true, starts end,
+		StopAudioFile = function(handle) Equal(handle, starts); stops = stops + 1 end,
+	}, {__index = QuestTogether.API})
+	assert(a:GetLoginReleaseContent().commercial and a:GetLoginReleaseContent().selfPromotion)
+	assert(a:OpenReleaseNotes(true))
+	local frame = a.releaseNotesWindow
+	local shell, stage = frame.commercialChrome, frame.commercialStage
+	assert(stage.intro:IsVisible() and shell.launch:IsVisible() and not stage.playing and starts == 0)
+	assert(shell.okay:IsVisible() and shell.optOut:IsVisible() and not shell.optOut:GetChecked())
+	shell.optOut:SetChecked(true)
+	shell.optOut:Click()
+	assert(a:AreSelfPromotionsHidden() and a:GetLoginReleaseContent() == regular and frame:IsShown())
+	shell.okay:Click()
+	assert(not frame:IsShown() and stops == 0)
+	Equal(a.db.global.releaseNotesSeenVersion, "10.8.0")
+	assert(not a:ShouldShowReleaseNotes("10.8.0"))
+	assert(a:HandleSlashCommand("preview news commercial"))
+	assert(shell.optOut:GetChecked() and stage.intro:IsVisible())
+	shell.launch:Click()
+	stage.scripts.OnUpdate(stage)
+	assert(stage.intro:IsVisible() and not shell.launch:IsVisible() and starts == 1)
+	local previousAlpha = stage.intro:GetAlpha()
+	Equal(previousAlpha, 1)
+	for frameIndex = 1, 5 do
+		now = frameIndex / 30
+		stage.scripts.OnUpdate(stage)
+		local alpha = stage.intro:GetAlpha()
+		assert(stage.intro:IsVisible() and alpha > 0 and alpha < previousAlpha)
+		previousAlpha = alpha
+	end
+	now = 6 / 30
+	stage.scripts.OnUpdate(stage)
+	assert(not stage.intro:IsShown() and stage.shot == 1)
+	shell.slider:SetValue(0)
+	assert(stage.intro:IsVisible() and stage.intro:GetAlpha() == 1)
+	stage.scripts.OnUpdate(stage)
+	shell.okay:Click()
+	assert(not frame:IsShown() and stops == starts and not stage.scripts.OnUpdate)
+	assert(a:HandleSlashCommand("preview news commercial"))
+	shell.optOut:SetChecked(false)
+	shell.optOut:Click()
+	assert(not a:AreSelfPromotionsHidden() and a:GetLoginReleaseContent().selfPromotion)
+	shell.close:Click()
+	assert(not frame:IsShown() and not stage.scripts.OnUpdate)
+	-- A future informational announcement is still eligible after opting out.
+	a:SetSelfPromotionsHidden(true)
+	function a:GetScheduledLoginAnnouncement() return {build = function() return {announcement = true} end} end
+	assert(a:GetLoginReleaseContent().announcement)
+end)
+
+Register("commercial preview aligns late audio starts and seek clips to the presentation clock", function()
+	local a = Fixture()
+	a.hasLoggedIn, a.db = true, {global = {}}
+	function a:GetAddonVersion() return "10.7.1" end
+	local now, playing, handles, stops = 10, false, 0, 0
+	local paths = {}
+	a.API = setmetatable({
+		GetTime = function() error("film used the cached frame clock") end,
+		GetPreciseTime = function() return now end,
+		IsAudioFilePlaying = function(handle) Equal(handle, handles); return playing end,
+		PlayAudioFile = function(path)
+			handles = handles + 1
+			paths[handles] = path
+			now = now + .0625 -- The native call took time to return.
+			return true, handles
+		end,
+		StopAudioFile = function(handle) Equal(handle, handles); stops = stops + 1 end,
+	}, {__index = QuestTogether.API})
+	assert(a:HandleSlashCommand("preview news commercial"))
+	local stage, player = a.releaseNotesWindow.commercialStage, a.releaseNotesWindow.commercialChrome
+	local function update() stage.scripts.OnUpdate(stage) end
+	player.launch:Click()
+	update()
+	local mixID = assert(paths[1]:match("([0-9a-f]+%-)CommercialScore%.ogg$"))
+	now = now + .125
+	update()
+	Equal(stage.position, 0)
+	playing = true
+	-- A busy UI frame did not poll the sound handle until half a second later.
+	now = now + .5
+	update()
+	Equal(stage.position, .5)
+	assert(not stage.intro:IsVisible())
+	player.slider:SetValue(6.125)
+	update()
+	now = now + .4375
+	update()
+	assert(paths[2]:find(mixID .. "026.ogg", 1, true))
+	Equal(stage.position, 6.5)
+	now = now + .125
+	update()
+	Equal(stage.position, 6.625)
+	player.slider.scripts.OnValueChanged(player.slider, 3, false)
+	Equal(stage.position, 6.625)
+	Equal(stops, 1)
+	player.close:Click()
+	Equal(stops, 2)
+	assert(not stage.soundHandle and not stage.scripts.OnUpdate)
+end)
+
+Register("commercial preview finishes the left-wrap peel before picking up the F mapping", function()
+	local a = Fixture()
+	local stage = a:CreateNewsCommercial(a.parent)
+	local function seek(frame)
+		a:SeekNewsCommercial(stage, (6 + frame + .01) / 30)
+	end
+	seek(169)
+	local sealed = stage.mapPose
+	assert(sealed and stage.wipe:IsVisible() and not stage.product:IsVisible())
+	seek(176)
+	Equal(stage.mapPose, sealed)
+	seek(177)
+	assert(stage.mapPose and stage.mapPose ~= sealed)
+	for frame = 169, 206 do
+		seek(frame)
+		assert(stage.mapPose and not stage.product:IsVisible())
+		assert(not stage.cursor:IsVisible() and not stage.dragIcon:IsVisible() and not stage.rays:IsVisible())
+	end
+	seek(207)
+	local empty = stage.product.cell
+	for frame = 207, 212 do
+		seek(frame)
+		assert(stage.product:IsVisible() and not stage.mapPose and stage.product.cell == empty)
+		assert(not stage.cursor:IsVisible() and not stage.dragIcon:IsVisible())
+	end
+	for frame = 213, 238 do
+		seek(frame)
+		assert(stage.cursor:IsVisible() and stage.dragIcon:IsVisible() and not stage.rays:IsVisible())
+		assert(stage.product.cell == empty and not stage.mapPose)
+	end
+	seek(239)
+	assert(stage.product.cell ~= empty and stage.rays:IsVisible() and not stage.dragIcon:IsVisible())
+	seek(251)
+	assert(not stage.cursor:IsVisible())
+	seek(195)
+	assert(stage.mapPose and not stage.product:IsVisible() and not stage.dragIcon:IsVisible() and not stage.cursor:IsVisible())
+	seek(340)
+	for _, tile in ipairs(stage.mapTiles) do assert(not tile:IsVisible()) end
+	seek(169)
+	Equal(stage.mapPose, sealed)
+end)
+
+Register("commercial preview keeps the intact print over the keys and underneath the moving foil", function()
+	local a = Fixture()
+	local stage = a:CreateNewsCommercial(a.parent)
+	a:CueNewsCommercial(stage)
+	local sheets = {}
+	for _, tiles in ipairs(stage.unwrapTiles) do
+		for _, tile in ipairs(tiles) do
+			assert(tile.texture and not tile:IsVisible())
+			sheets[tile] = tile.texture
+		end
+	end
+	local function inspect(tick)
+		a:SeekNewsCommercial(stage, (6 + 338 + tick + .01) / 30)
+		for _, tiles in ipairs(stage.unwrapTiles) do
+			local groups = {}
+			for _, tile in ipairs(tiles) do
+				Equal(tile.texture, sheets[tile])
+				if tile:IsVisible() and tile.drawLayer == "ARTWORK" then
+					local order = tile.drawSubLevel
+					groups[order] = (groups[order] or 0) + 1
+				end
+			end
+			if tick <= 75 then
+				assert(tiles[1]:IsVisible() and tiles[1].drawSubLevel == 2)
+				assert(groups[6] and groups[6] > 1, "unpeeled paper must cover the keys")
+				if tick >= 53 then assert(groups[7] == 1, "foil must draw above the paper") end
+				Equal(tiles[#tiles].drawLayer, "OVERLAY")
+			end
+		end
+	end
+	for tick = 0, 111 do inspect(tick) end
+	inspect(62) -- Scrub back from the breakaway to a partly opened wrapper.
+	inspect(0)
+end)
+
+Register("commercial preview peels one Pistachio wrapper over the keypad and thumb pack", function()
+	local a = Fixture()
+	local stage = a:CreateNewsCommercial(a.parent)
+	local function seek(tick)
+		a:SeekNewsCommercial(stage, (6 + 112 + 619 + tick + .01) / 30)
+	end
+	seek(11)
+	local cover = stage.padTiles[1]
+	assert(cover:IsVisible() and not stage.product:IsVisible())
+	local sheets = {}
+	for _, tile in ipairs(stage.padTiles) do sheets[tile] = tile.texture end
+	for tick = 14, 59 do
+		seek(tick)
+		for _, tile in ipairs(stage.padTiles) do Equal(tile.texture, sheets[tile]) end
+		Equal(cover:IsVisible(), tick < 44)
+		Equal(stage.product:IsVisible(), tick >= 44)
+		assert(not stage.thumbCaption:IsVisible())
+	end
+	seek(60)
+	local base, shift, ctrl, thumb = unpack(stage.padMembers)
+	assert(base:IsVisible() and thumb:IsVisible() and not shift:IsVisible() and not ctrl:IsVisible())
+	seek(72)
+	assert(shift:IsVisible() and shift.sceneY > base.sceneY and not ctrl:IsVisible())
+	assert(shift.sceneX + shift.sceneWidth <= thumb.sceneX + .0001)
+	seek(84)
+	Equal(shift.sceneY, base.sceneY)
+	assert(math.abs(thumb.sceneX - shift.sceneX - shift.sceneWidth) < .0001)
+	seek(98)
+	assert(ctrl:IsVisible() and ctrl.sceneY < base.sceneY and not stage.thumbCaption:IsVisible())
+	assert(ctrl.sceneX + ctrl.sceneWidth <= thumb.sceneX + .0001)
+	seek(123)
+	assert(stage.thumbCaption:IsVisible() and stage.pointerStem:IsVisible())
+	Equal(ctrl.sceneY, base.sceneY)
+	assert(base.sceneX < shift.sceneX and shift.sceneX < ctrl.sceneX and ctrl.sceneX < thumb.sceneX)
+	assert(math.abs(thumb.sceneX - ctrl.sceneX - ctrl.sceneWidth) < .0001)
+	for _, tile in ipairs(stage.padTiles) do assert(not tile:IsVisible()) end
+	seek(22)
+	assert(cover:IsVisible() and not stage.thumbCaption:IsVisible())
+	seek(146)
+	assert(stage.shot == 5 and stage.product:IsVisible() and not thumb:IsVisible())
+	for _, tile in ipairs(stage.padTiles) do assert(not tile:IsVisible()) end
+end)
+
+Register("commercial preview sweeps a solid outgoing picture across all eight cuts", function()
+	local a = Fixture()
+	local stage = a:CreateNewsCommercial(a.parent)
+	a:CueNewsCommercial(stage)
+	local function seek(frame)
+		a:SeekNewsCommercial(stage, (6 + frame + .01) / 30)
+	end
+	for _, first in ipairs({169, 338, 619, 704, 739, 772, 801, 834}) do
+		if first >= 704 then first = first + 56 end
+		if first > 338 then first = first + 112 end
+		seek(first - 1)
+		assert(not stage.wipe:IsVisible())
+		local lastEdge, count = 0, 0
+		for frame = first, first + 8 do
+			seek(frame)
+			if not stage.wipe:IsVisible() then break end
+			count = count + 1
+			local hasTear = stage.tear:IsVisible()
+			local edge = hasTear and stage.tear.sceneX + stage.tear.sceneWidth or stage.outgoing:IsVisible() and 0 or 1280
+			assert(edge >= lastEdge and edge <= 1280)
+			if hasTear then
+				assert(stage.tear.sceneX >= 0 and stage.tear.sceneWidth > 0)
+				Equal(stage.tear.sceneY, 0)
+				Equal(stage.tear.sceneHeight, 720)
+			end
+			Equal(stage.outgoing:IsVisible(), edge < 1280)
+			if stage.outgoing:IsVisible() then
+				local solid = stage.outgoing
+				Equal(solid.sceneX, math.max(0, edge - (hasTear and 1 or 0)))
+				Equal(solid.sceneX + solid.sceneWidth, 1280)
+				Equal(solid.sceneHeight, 720)
+				local uv = solid.cell
+				Equal(solid.texCoords[1], uv[2] + (uv[3] - uv[2]) * solid.sceneX / 1280)
+				Equal(solid.texCoords[2], uv[3])
+			end
+			lastEdge = edge
+		end
+		assert(count >= 7 and count <= 8 and lastEdge == 1280)
+		-- Scrubbing backwards must restore both sides of the same tear.
+		seek(first + 3)
+		assert(stage.tear:IsVisible() and stage.outgoing:IsVisible())
+		assert(stage.tear.sceneX > 0 and stage.outgoing.sceneX > stage.tear.sceneX)
+	end
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes_window.lua")

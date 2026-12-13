@@ -86,6 +86,10 @@ LocalizedReleaseNotes.lua
 ReleaseNotesHistory.lua
 LoginAnnouncementArt.lua
 LoginUnwrapArt.lua
+NewsCommercialArt.lua
+NewsCommercialAudio.lua
+NewsCommercial.lua
+CommercialPlayer.lua
 Welcome.lua
 ReleaseNotesWindow.lua
 PresetWindow.lua

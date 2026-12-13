@@ -313,14 +313,14 @@ function QT:CreateTestUIRegion(owner, parent, kind)
 		end
 		return self:GetStringWidth() > self:GetWidth()
 	end
-	function frame:CreateTexture(_, _, template)
+	function frame:CreateTexture(_, drawLayer, template, subLevel)
 		self:Check()
 		if owner.failTextureCreate then
 			owner.failTextureCreate = false
 			error("fixture texture creation interrupted")
 		end
 		local child = QT:CreateTestUIRegion(owner, self, "Texture")
-		child.template = template
+		child.template, child.drawLayer, child.drawSubLevel = template, drawLayer, subLevel
 		if owner.regions then
 			owner.regions[#owner.regions + 1] = child
 		end
@@ -499,6 +499,10 @@ function QT:CreateTestUIRegion(owner, parent, kind)
 			self.buttonTextures = self.buttonTextures or {}
 			self.buttonTextures[method] = texture
 		end
+	end
+	function frame:SetRotation(angle)
+		self:Check()
+		self.rotation = angle
 	end
 	function frame:GetAlpha()
 		self:CheckRead()

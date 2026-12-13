@@ -98,6 +98,7 @@ QuestTogether.DEFAULTS = {
 	},
 	global = {
 		releaseNotesSeenVersion = "",
+		hideSelfPromotions = false,
 		availableAddonVersion = "",
 		addonUpdateAvailable = false,
 		questTrackers = {},

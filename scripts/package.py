@@ -21,8 +21,10 @@ TEST_UNMARKED = {"scripts/test_bootstrap.lua", "scripts/test_complete.lua", "Lib
 MANIFEST = "package-manifest.json"
 FLAVORS = ("forever", "retail-classic")
 # Runtime screenshots, both login animation atlases, editable sources and notices.
-MAX_BYTES = 104 * 1024 * 1024
-ASSETS = ("Media/**/*.tga", "Media/LoginAnnouncements/*.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
+# Includes the commercial sets, transparent product poses and music.
+MAX_BYTES = 162 * 1024 * 1024
+MAX_FILES = 1176
+ASSETS = ("Media/**/*.tga", "Media/LoginAnnouncements/*.blp", "Media/LoginAnnouncements/*.ogg", "Media/LoginAnnouncements/CommercialAudio/*.ogg", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
              "CLIENT_COMPATIBILITY.md", "GAMEPAD.md", "logo.png")
@@ -35,7 +37,8 @@ LEGAL_DOCUMENTS = ("LICENSE", "LICENSES/MIT.txt", "LICENSING.md", "NOTICE",
                    "Libs/Ed25519/README.md", "Media/Audio/NOTICE.txt")
 EDITABLE_ASSETS = ("logo.svg", "Media/README.md", "scripts/build_audio.py",
                    "scripts/build_chat_icon.py", "scripts/build_compare_scroll.py",
-                   "scripts/build_focus_ring.py", "scripts/build_login_flavor_tour.py", "scripts/build_minimap_buttons.py",
+                   "scripts/build_focus_ring.py", "scripts/build_login_flavor_tour.py", "scripts/build_news_commercial.py", "scripts/build_commercial_art.py", "scripts/build_commercial_controls.py", "scripts/commercial_choreography.py", "scripts/commercial_mapping.py", "scripts/capture_commercial_mapping.lua",
+                   "scripts/commercial_flavors.py", "scripts/commercial_unwrap.py", "scripts/commercial_tartarus.py", "scripts/build_minimap_buttons.py",
                    "scripts/build_minimap_icon.py", "scripts/build_minimap_ring.py",
                    "scripts/build_panel_corners.py", "scripts/build_party_icons.py",
                    "Media/ChatBubbleIcon.svg", "Media/DeveloperGear.svg",
@@ -235,7 +238,7 @@ def verify_archive(data, expected=None):
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             entries = archive.infolist()
-            if len(entries) > 1000 or sum(p.file_size for p in entries) > MAX_BYTES:
+            if len(entries) > MAX_FILES or sum(p.file_size for p in entries) > MAX_BYTES:
                 raise PackageError("archive exceeds package limits")
             names = set()
             for entry in entries:

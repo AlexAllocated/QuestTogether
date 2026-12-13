@@ -120,6 +120,27 @@
       "devLogAllAnnouncements = ",
       "dump "
     ],
+    "CommercialPlayer.lua": [
+      "ADD",
+      "ARTWORK",
+      "BACKGROUND",
+      "BORDER",
+      "BOTTOMLEFT",
+      "BOTTOMRIGHT",
+      "Button",
+      "CENTER",
+      "Frame",
+      "HORIZONTAL",
+      "Hide",
+      "LEFT",
+      "OVERLAY",
+      "RIGHT",
+      "Show",
+      "Slider",
+      "TOP",
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
     "Comms.lua": [
       " event=",
       " notice=NOT_ALLOWED_IN_CHANNEL",
@@ -578,6 +599,29 @@
       "QTSR",
       "QTSX",
       "WHISPER"
+    ],
+    "NewsCommercial.lua": [
+      "ARTWORK",
+      "Alt",
+      "BACKGROUND",
+      "Base",
+      "Button",
+      "CENTER",
+      "Ctrl",
+      "Down",
+      "Frame",
+      "Hide",
+      "Layers",
+      "OVERLAY",
+      "Props",
+      "Set",
+      "Shift",
+      "Show",
+      "Swipe",
+      "TOPLEFT"
+    ],
+    "NewsCommercialArt.lua": [
+      "Unwrap"
     ],
     "Options.lua": [
       "ADD",

@@ -1,0 +1,321 @@
+local Addon = _G.QuestTogether
+local L = Addon.Translate
+local atlas = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\PlayerChrome.blp"
+local rim, header, footer, actionRow = 10, 28, 39, 52
+local trackLeft, trackRight = 88, 153
+
+local function crop(addon, texture, left, top, right, bottom)
+	addon:CallOwnedUI(texture, "SetTexCoord", left / 256, right / 256, top / 256, bottom / 256)
+end
+
+local function art(addon, parent, layer, left, top, right, bottom)
+	local texture = addon:CallOwnedUI(parent, "CreateTexture", nil, layer)
+	addon:CallOwnedUI(texture, "SetTexture", atlas)
+	crop(addon, texture, left, top, right, bottom)
+	return texture
+end
+
+local function solid(addon, parent, layer, r, g, b, a)
+	local texture = addon:CallOwnedUI(parent, "CreateTexture", nil, layer)
+	addon:CallOwnedUI(texture, "SetColorTexture", r, g, b, a)
+	return texture
+end
+
+local function glyph(addon, button, cell)
+	if button.cell ~= cell then
+		button.cell = cell
+		crop(addon, button.glyph, cell, 117, cell + 24, 141)
+	end
+end
+
+local function hint(addon, shell, control, title)
+	local function show()
+		if not addon:CanMutateOwnedUI(shell) then return end
+		local label = title()
+		addon:CallOwnedUI(shell.hintText, "SetText", label)
+		local width = addon:SafeToNumber(addon:CallOwnedUI(shell.hintText, "GetStringWidth")) or 48
+		addon:CallOwnedUI(shell.hint, "SetSize", width + 16, 22)
+		addon:CallOwnedUI(shell.hint, "ClearAllPoints")
+		if control == shell.close then
+			addon:CallOwnedUI(shell.hint, "SetPoint", "TOPRIGHT", control, "BOTTOMRIGHT", 0, -2)
+		elseif control == shell.mute then
+			addon:CallOwnedUI(shell.hint, "SetPoint", "BOTTOMRIGHT", control, "TOPRIGHT", 0, 3)
+		else
+			addon:CallOwnedUI(shell.hint, "SetPoint", "BOTTOMLEFT", control, "TOPLEFT", 0, 3)
+		end
+		shell.hintOwner = control
+		addon:CallOwnedUI(shell.hint, "Show")
+	end
+	addon:CallOwnedUI(control, "SetScript", "OnEnter", show)
+	addon:CallOwnedUI(control, "SetScript", "OnLeave", function()
+		if shell.hintOwner == control and addon:CanMutateOwnedUI(shell.hint, true) then
+			shell.hintOwner = nil
+			shell.hint:Hide()
+		end
+	end)
+	control.refreshHint = show
+end
+
+local function button(addon, frame, shell, cell, molded, width, height, action, dismiss)
+	local control = addon:CreateOwnedUIFrame(addon.CreateReleaseNotesUIFrame, "Button", dismiss and shell or shell.transport)
+	addon:CallOwnedUI(control, "SetSize", width, height)
+	if molded then
+		for _, face in ipairs({{"SetNormalTexture", 168}, {"SetPushedTexture", 208}}) do
+			local texture = art(addon, control, "BACKGROUND", face[2], 2, face[2] + 33, 32)
+			addon:CallOwnedUI(texture, "SetAllPoints", control)
+			addon:CallOwnedUI(control, face[1], texture)
+		end
+	end
+	local hover = art(addon, control, "ARTWORK", 168, 2, 201, 32)
+	addon:CallOwnedUI(hover, "SetAllPoints", control)
+	addon:CallOwnedUI(hover, "SetAlpha", .33)
+	addon:CallOwnedUI(control, "SetHighlightTexture", hover, "ADD")
+	if cell then
+		control.glyph = art(addon, control, "OVERLAY", cell, 117, cell + 24, 141)
+		addon:CallOwnedUI(control.glyph, "SetSize", 20, 20)
+		addon:CallOwnedUI(control.glyph, "SetPoint", "CENTER", control, "CENTER", 0, 0)
+	end
+	addon:CallOwnedUI(control, "SetScript", "OnClick", function()
+		if addon:CanMutateOwnedUI(frame, dismiss) and addon:CanMutateOwnedUI(control, dismiss) then
+			action()
+			if shell.hintOwner == control then control.refreshHint() end
+		end
+	end)
+	addon:GuardGamepadWindowActions(frame, {control})
+	return control
+end
+
+function Addon:CreateCommercialPlayer(frame)
+	local shell = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", frame)
+	self:CallOwnedUI(shell, "SetAllPoints", frame)
+	shell.slices, shell.scores = {}, {}
+	local x, y = {0, 10, 150, 160}, {0, 28, 65, 104}
+	for row = 1, 3 do
+		for col = 1, 3 do
+			shell.slices[#shell.slices + 1] = art(self, shell, "BACKGROUND", x[col], y[row], x[col+1], y[row+1])
+		end
+	end
+	local cuff = art(self, shell, "BORDER", 0, 158, 60, 183)
+	self:CallOwnedUI(cuff, "SetSize", 60, 25)
+	self:CallOwnedUI(cuff, "SetPoint", "TOPLEFT", shell, "TOPLEFT", 2, -2)
+	shell.caption = self:CallOwnedUI(shell, "CreateFontString", nil, "OVERLAY", "GameFontNormal")
+	self:CallOwnedUI(shell.caption, "SetText", L("From the author of QuestTogether"))
+	self:CallOwnedUI(shell.caption, "SetTextColor", 1, .89, .73)
+	self:CallOwnedUI(shell.caption, "SetWordWrap", false)
+	self:CallOwnedUI(shell.caption, "SetPoint", "TOP", shell, "TOP", 0, -7)
+	shell.captionWidth = self:SafeToNumber(self:CallOwnedUI(shell.caption, "GetStringWidth")) or 220
+	local grip = art(self, shell, "OVERLAY", 150, 117, 174, 141)
+	shell.gripArt = grip
+	self:CallOwnedUI(grip, "SetSize", 20, 20)
+	self:CallOwnedUI(grip, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -4, 4)
+
+	local stage = self:CreateNewsCommercial(shell)
+	self:CallOwnedUI(stage, "SetPoint", "CENTER", shell, "CENTER", 0, (footer - header) / 2)
+	frame.commercialChrome, frame.commercialStage = shell, stage
+	shell.transport = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", shell)
+	self:CallOwnedUI(shell.transport, "SetAllPoints", shell)
+	self:CallOwnedUI(shell.transport, "Hide")
+	shell.poster = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", shell)
+	self:CallOwnedUI(shell.poster, "SetAllPoints", stage)
+	self:CallOwnedUI(shell.poster, "SetFrameLevel", self:CallOwnedUI(stage.intro, "GetFrameLevel") + 2)
+	local shade = solid(self, shell.poster, "BACKGROUND", .095, .044, .044, .08)
+	self:CallOwnedUI(shade, "SetAllPoints", shell.poster)
+	shell.launch = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Button", shell.poster)
+	self:CallOwnedUI(shell.launch, "SetPoint", "CENTER", shell.poster, "CENTER", 0, 0)
+	for _, face in ipairs({{"SetNormalTexture", 0}, {"SetPushedTexture", 72}, {"SetHighlightTexture", 0}}) do
+		local texture = art(self, shell.launch, "ARTWORK", face[2], 186, face[2] + 68, 254)
+		self:CallOwnedUI(texture, "SetAllPoints", shell.launch)
+		if face[1] == "SetHighlightTexture" then
+			self:CallOwnedUI(texture, "SetAlpha", .23)
+			self:CallOwnedUI(shell.launch, face[1], texture, "ADD")
+		else
+			self:CallOwnedUI(shell.launch, face[1], texture)
+		end
+	end
+	self:CallOwnedUI(shell.launch, "SetScript", "OnClick", function()
+		if self:CanMutateOwnedUI(shell.launch) and shell.showPoster and self:SetCommercialPoster(frame, false) then
+			self:PlayNewsCommercial(stage)
+		end
+	end)
+	self:GuardGamepadWindowActions(frame, {shell.launch})
+	local function dismiss() self:DismissManagedWindow(frame) end
+	shell.close = button(self, frame, shell, 125, true, 29, 25, dismiss, true)
+	self:CallOwnedUI(shell.close, "SetPoint", "TOPRIGHT", shell, "TOPRIGHT", -6, -2)
+	shell.okay = button(self, frame, shell, nil, true, 90, 28, dismiss, true)
+	self:CallOwnedUI(shell.okay, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -25, 15)
+	local okayText = self:CallOwnedUI(shell.okay, "CreateFontString", nil, "OVERLAY", "GameFontHighlight")
+	self:CallOwnedUI(okayText, "SetPoint", "CENTER", shell.okay, "CENTER", 0, 1)
+	self:CallOwnedUI(okayText, "SetTextColor", 1, .92, .77)
+	self:CallOwnedUI(okayText, "SetText", L("Okay"))
+	local okayWidth = self:SafeToNumber(self:CallOwnedUI(okayText, "GetStringWidth")) or 60
+	self:CallOwnedUI(shell.okay, "SetWidth", math.max(90, okayWidth + 32))
+	local checkbox = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "CheckButton", shell, "MinimalCheckboxTemplate")
+	shell.optOut = checkbox
+	self:CallOwnedUI(checkbox, "SetSize", 21, 21)
+	self:CallOwnedUI(checkbox, "SetPoint", "BOTTOMLEFT", shell, "BOTTOMLEFT", 16, 19)
+	checkbox.Label = self:CallOwnedUI(checkbox, "CreateFontString", nil, "OVERLAY", "GameFontHighlight")
+	self:CallOwnedUI(checkbox.Label, "SetPoint", "LEFT", checkbox, "RIGHT", 7, 0)
+	self:CallOwnedUI(checkbox.Label, "SetText", L("Do not show self-promotions"))
+	self:CallOwnedUI(checkbox.Label, "SetTextColor", .98, .88, .74)
+	local labelWidth = self:SafeToNumber(self:CallOwnedUI(checkbox.Label, "GetStringWidth")) or 200
+	self:CallOwnedUI(checkbox, "SetHitRectInsets", -2, -labelWidth - 8, -3, -3)
+	self:CallOwnedUI(checkbox, "SetScript", "OnClick", function()
+		if self:CanMutateOwnedUI(checkbox) then self:SetSelfPromotionsHidden(self:CallOwnedUI(checkbox, "GetChecked")) end
+	end)
+	self:GuardGamepadWindowActions(frame, {checkbox})
+	local rule = solid(self, shell.transport, "BORDER", .70, .45, .27, .48)
+	self:CallOwnedUI(rule, "SetPoint", "BOTTOMLEFT", shell, "BOTTOMLEFT", 13, actionRow + 2)
+	self:CallOwnedUI(rule, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -13, actionRow + 2)
+	self:CallOwnedUI(rule, "SetHeight", 1)
+	shell.play = button(self, frame, shell, 0, true, 35, 30, function() self:ToggleNewsCommercialPlayback(stage) end)
+	self:CallOwnedUI(shell.play, "SetPoint", "BOTTOMLEFT", shell, "BOTTOMLEFT", 12, actionRow + 5)
+	shell.replay = button(self, frame, shell, 50, false, 30, 28, function() self:PlayNewsCommercial(stage) end)
+	self:CallOwnedUI(shell.replay, "SetPoint", "BOTTOMLEFT", shell, "BOTTOMLEFT", 51, actionRow + 6)
+	shell.mute = button(self, frame, shell, 75, false, 30, 28, function() self:ToggleNewsCommercialMute(stage) end)
+	self:CallOwnedUI(shell.mute, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -24, actionRow + 6)
+	shell.time = self:CallOwnedUI(shell.transport, "CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
+	self:CallOwnedUI(shell.time, "SetPoint", "RIGHT", shell.mute, "LEFT", -8, 0)
+	self:CallOwnedUI(shell.time, "SetTextColor", .99, .88, .70)
+
+	local slider = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Slider", shell.transport)
+	shell.slider = slider
+	self:CallOwnedUI(slider, "EnableMouse", true)
+	self:CallOwnedUI(slider, "SetOrientation", "HORIZONTAL")
+	self:CallOwnedUI(slider, "SetPoint", "BOTTOMLEFT", shell, "BOTTOMLEFT", trackLeft, actionRow + 8)
+	self:CallOwnedUI(slider, "SetHeight", 24)
+	self:CallOwnedUI(slider, "SetMinMaxValues", 0, stage.duration)
+	self:CallOwnedUI(slider, "SetValueStep", .05)
+	local track = solid(self, slider, "BACKGROUND", .12, .06, .047, 1)
+	self:CallOwnedUI(track, "SetPoint", "LEFT", slider, "LEFT", 7, 0)
+	self:CallOwnedUI(track, "SetPoint", "RIGHT", slider, "RIGHT", -7, 0)
+	self:CallOwnedUI(track, "SetHeight", 5)
+	shell.progress = solid(self, slider, "BORDER", .88, .61, .32, 1)
+	self:CallOwnedUI(shell.progress, "SetPoint", "LEFT", track, "LEFT", 0, 0)
+	self:CallOwnedUI(shell.progress, "SetHeight", 3)
+	local thumb = art(self, slider, "OVERLAY", 98, 157, 114, 173)
+	self:CallOwnedUI(thumb, "SetSize", 16, 16)
+	self:CallOwnedUI(slider, "SetThumbTexture", thumb)
+	self:CallOwnedUI(slider, "SetScript", "OnValueChanged", function(_, value, userInput)
+		if userInput == false or shell.syncing or not self:CanMutateOwnedUI(stage) then return end
+		local seconds = self:SafeToNumber(value)
+		if seconds then self:SeekNewsCommercial(stage, seconds) end
+	end)
+	for event, active in pairs({OnMouseDown = true, OnMouseUp = false}) do
+		self:CallOwnedUI(slider, "SetScript", event, function(_, mouse)
+			if mouse == "LeftButton" and self:CanMutateOwnedUI(stage) then
+				self:SetNewsCommercialScrubbing(stage, active)
+			end
+		end)
+	end
+	shell.hint = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", shell)
+	self:CallOwnedUI(shell.hint, "SetFrameLevel", self:CallOwnedUI(stage.intro, "GetFrameLevel") + 4)
+	local paper = solid(self, shell.hint, "BACKGROUND", .17, .09, .075, .98)
+	self:CallOwnedUI(paper, "SetAllPoints", shell.hint)
+	shell.hintText = self:CallOwnedUI(shell.hint, "CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
+	self:CallOwnedUI(shell.hintText, "SetPoint", "CENTER", shell.hint)
+	self:CallOwnedUI(shell.hint, "Hide")
+	hint(self, shell, shell.play, function() return stage.playing and L("Pause") or L("Play") end)
+	hint(self, shell, shell.replay, function() return L("Replay") end)
+	hint(self, shell, shell.mute, function() return stage.muted and L("Unmute") or L("Mute") end)
+	hint(self, shell, shell.close, function() return L("Close") end)
+	hint(self, shell, slider, function() return L("Seek") end)
+	self:CallOwnedUI(shell, "SetScript", "OnHide", function()
+		shell.hintOwner = nil
+		if self:CanMutateOwnedUI(shell.hint, true) then shell.hint:Hide() end
+	end)
+	stage.syncControls = function()
+		glyph(self, shell.play, stage.playing and 25 or 0)
+		glyph(self, shell.mute, stage.muted and 100 or 75)
+		if shell.lastPosition == stage.position then return end
+		shell.lastPosition = stage.position
+		shell.syncing = true
+		self:CallOwnedUI(slider, "SetValue", stage.position)
+		shell.syncing = false
+		local fraction = stage.position / stage.duration
+		self:CallOwnedUI(shell.progress, "SetWidth", math.max(.01, (shell.trackWidth or 1) * fraction))
+		local second = math.floor(stage.position)
+		if shell.lastSecond ~= second then
+			shell.lastSecond = second
+			self:CallOwnedUI(shell.time, "SetText", string.format("0:%02d  /  0:%02d", second, math.floor(stage.duration)))
+		end
+	end
+end
+
+function Addon:SetCommercialPoster(frame, visible)
+	local shell = frame.commercialChrome
+	if visible then
+		self:CallOwnedUI(shell.optOut, "SetChecked", self:AreSelfPromotionsHidden())
+		self:CallOwnedUI(shell.optOut, "SetEnabled", self.db ~= nil and type(self.db.global) == "table")
+	end
+	if shell.showPoster == visible then return true end
+	local show = visible and shell.poster or shell.transport
+	local hide = visible and shell.transport or shell.poster
+	self:CallOwnedUI(show, "Show")
+	if self:IsGamepadWindowRegistered(frame) and not self:PrepareGamepadControlHide(hide, visible and shell.launch or shell.play) then
+		self:CallOwnedUI(show, "Hide")
+		return false
+	end
+	shell.showPoster, shell.hintOwner = visible, nil
+	self:CallOwnedUI(shell.hint, "Hide")
+	self:CallOwnedUI(hide, "Hide")
+	if shell.widthFit and shell.heightFit then self:FitCommercialPlayer(frame, shell.widthFit, shell.heightFit) end
+	if self:IsGamepadWindowRegistered(frame) then
+		self:ConfigureStandardGamepadWindow(frame, "release_notes", nil, visible and shell.launch or shell.play, nil)
+		self:RefreshGamepadNavigation(frame)
+	end
+	return true
+end
+
+function Addon:FitCommercialPlayer(frame, width, height)
+	local shell, stage = frame.commercialChrome, frame.commercialStage
+	if shell.widthFit == width and shell.heightFit == height and shell.fittedPoster == shell.showPoster then return end
+	shell.widthFit, shell.heightFit, shell.fittedPoster = width, height, shell.showPoster
+	local lowerRim = actionRow + (shell.showPoster and rim or footer)
+	local x = {0, rim, width - rim, width}
+	local y = {0, header, height - lowerRim, height}
+	for row = 1, 3 do
+		for col = 1, 3 do
+			local texture = shell.slices[(row - 1) * 3 + col]
+			self:CallOwnedUI(texture, "SetPoint", "TOPLEFT", shell, "TOPLEFT", x[col], -y[row])
+			self:CallOwnedUI(texture, "SetSize", math.max(1, x[col+1] - x[col]), math.max(1, y[row+1] - y[row]))
+		end
+	end
+	local scores = math.max(0, math.floor((width - 105) / 56))
+	for i = 1, scores do
+		local score = shell.scores[i]
+		if not score then
+			score = art(self, shell, "BORDER", 75, 158, 83, 182)
+			shell.scores[i] = score
+			self:CallOwnedUI(score, "SetSize", 8, 24)
+		end
+		local seamX = 51 + i * (width - 94) / (scores + 1)
+		self:CallOwnedUI(score, "SetPoint", "TOPLEFT", shell, "TOPLEFT", seamX, -2)
+		local clearsTitle = math.abs(seamX + 4 - width / 2) > shell.captionWidth / 2 + 12
+		self:CallOwnedUI(score, clearsTitle and "Show" or "Hide")
+	end
+	for i = scores + 1, #shell.scores do self:CallOwnedUI(shell.scores[i], "Hide") end
+	local sliderWidth = math.max(16, width - trackLeft - trackRight)
+	self:CallOwnedUI(shell.slider, "SetWidth", sliderWidth)
+	shell.trackWidth, shell.lastPosition = sliderWidth - 14, nil
+	stage.syncControls()
+	local scale = math.min((width - rim * 2) / 1280, (height - header - lowerRim) / 720)
+	local gripSize = shell.showPoster and 11 or 20
+	local gripInset = shell.showPoster and 2 or 4
+	self:CallOwnedUI(shell.gripArt, "SetSize", gripSize, gripSize)
+	self:CallOwnedUI(shell.gripArt, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -gripInset, gripInset)
+	self:CallOwnedUI(stage, "SetPoint", "CENTER", shell, "CENTER", 0, (lowerRim - header) / 2)
+	local medallion = math.min(118, math.max(72, 720 * scale * .21))
+	self:CallOwnedUI(shell.launch, "SetSize", medallion, medallion)
+	if scale > 0 then
+		self:CallOwnedUI(stage, "SetSize", 1280 * scale, 720 * scale)
+		self:CallOwnedUI(stage.canvas, "SetScale", scale)
+	end
+end
+
+function Addon:GetCommercialDefaultWidth(maxHeight)
+	return math.min(960, (maxHeight - header - footer - actionRow) * 16 / 9 + 2 * rim)
+end
+
+function Addon:GetCommercialDefaultHeight(width)
+	return (width - 2 * rim) * 9 / 16 + header + footer + actionRow
+end

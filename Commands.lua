@@ -124,6 +124,7 @@ function QuestTogether:PrintPreviewHelp()
 	self:Print(L("/qt pqlpreview chains - Preview real quest chains with simulated teammates"))
 	self:Print(L("/qt preview notes - Preview the welcome and patch-notes window"))
 	self:Print(L("/qt preview news - Preview the login announcement"))
+	self:Print(L("/qt promo - Watch the ChocolateBars commercial"))
 	self:Print(L("/qt preview announcement <text> - Run a local bubble preview for your current target"))
 	self:Print(
 		L(
@@ -142,6 +143,10 @@ function QuestTogether:HandlePreviewCommand(input)
 	end
 	if kind == "compare" and string.lower(arguments or "") == "chains" then
 		return self:OpenPartyQuestComparePreview("chains")
+	end
+	if kind == "news" then
+		local promo = string.lower(arguments or "")
+		if promo == "commercial" or promo == "snap" then return self:PreviewLoginAnnouncement("commercial") end
 	end
 	if arguments and arguments ~= "" then
 		self:PrintPreviewHelp()
@@ -220,7 +225,9 @@ end
 
 function QuestTogether:HandleSlashCommand(input)
 	local compareCommand = string.lower(self:SafeTrimString(input, ""))
-	if compareCommand == "partychatpreview" then
+	if compareCommand == "promo" then
+		return self:PreviewLoginAnnouncement("commercial")
+	elseif compareCommand == "partychatpreview" then
 		return self:HandlePreviewCommand("partychat")
 	elseif compareCommand:match("^pqlpreview%s+chains$") then
 		return self:OpenPartyQuestComparePreview("chains")

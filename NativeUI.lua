@@ -167,6 +167,10 @@ QuestTogether:RegisterNativeAPI("ui", {
 	GetTime = function()
 		return GetTime()
 	end,
+	GetPreciseTime = function()
+		if type(GetTimePreciseSec) == "function" then return GetTimePreciseSec() end
+		return GetTime()
+	end,
 	ProfileMilliseconds = function()
 		if type(debugprofilestop) ~= "function" then
 			return nil
