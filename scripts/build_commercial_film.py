@@ -63,6 +63,13 @@ def write_manifest(root, prefix, frame_count, tracks):
         f.write("}}\n")
 
 
+def write_scanlines(media):
+    # One period every four source rows, with a softened edge to survive UI scaling.
+    stripe = np.zeros((1024, 4, 4), dtype=np.uint8)
+    stripe[:, :, 3] = np.resize([0, 0, 13, 32], 1024)[:, None]
+    blp(media / "CableScanlines.blp", Image.fromarray(stripe), False)
+
+
 def write_poster(video, media, prefix):
     data = subprocess.check_output(["ffmpeg", "-nostdin", "-v", "error", "-i", str(video), "-frames:v", "1",
                                     "-vf", f"scale={WIDTH}:{HEIGHT}:flags=lanczos", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
@@ -125,6 +132,7 @@ def build_from_frames(video, root, intermediate):
     prefix = pack_fixed_sheets(tracks, intermediate, media, prefix)
     write_manifest(root, prefix, frame_index, tracks)
     write_poster(video, media, prefix)
+    write_scanlines(media)
     print(f"{frame_index} frames, {cells} tiles, {(cells+PER_ROW**2-1)//PER_ROW**2} sheets", flush=True)
 
 

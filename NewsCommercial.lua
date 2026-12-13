@@ -150,6 +150,10 @@ function Addon:CreateNewsCommercial(parent)
 	if stage.poster.SetBlockingLoadsRequested then self:CallOwnedUI(stage.poster, "SetBlockingLoadsRequested", true) end
 	self:CallOwnedUI(stage.poster, "SetTexture", media .. film.prefix .. "Poster.blp")
 	self:CallOwnedUI(stage.poster, "SetTexCoord", 0, film.width / 1024, 0, film.height / 1024)
+	local scanlines = self:CallOwnedUI(canvas, "CreateTexture", nil, "OVERLAY", nil, 1)
+	self:CallOwnedUI(scanlines, "SetAllPoints", canvas)
+	self:CallOwnedUI(scanlines, "SetTexture", media .. "CableScanlines.blp")
+	self:CallOwnedUI(scanlines, "SetTexCoord", 0, 1, 0, film.height / 1024)
 	if not sheetsReady(self, stage) then
 		self:CallOwnedUI(canvas, "SetScript", "OnUpdate", function()
 			if self:CanMutateOwnedUI(canvas) then sheetsReady(self, stage) end
