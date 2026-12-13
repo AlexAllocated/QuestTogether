@@ -86,7 +86,7 @@ LocalizedReleaseNotes.lua
 ReleaseNotesHistory.lua
 LoginAnnouncementArt.lua
 LoginUnwrapArt.lua
-NewsCommercialArt.lua
+NewsCommercialFilm.lua
 NewsCommercialAudio.lua
 NewsCommercial.lua
 CommercialPlayer.lua

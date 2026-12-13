@@ -678,7 +678,7 @@ local function SetCinemaChrome(addon, frame, cinema)
 	Call(addon, frame.dragHandle, "SetHeight", cinema and 28 or HEADER_HEIGHT)
 	for _, control in ipairs({frame.resizeGrip, frame.dragHandle}) do
 		if not control.newsLevel then control.newsLevel = Call(addon, control, "GetFrameLevel") end
-		Call(addon, control, "SetFrameLevel", cinema and Call(addon, frame.commercialStage.wipe, "GetFrameLevel") + 1 or control.newsLevel)
+		Call(addon, control, "SetFrameLevel", cinema and Call(addon, frame.commercialStage.canvas, "GetFrameLevel") + 1 or control.newsLevel)
 	end
 end
 

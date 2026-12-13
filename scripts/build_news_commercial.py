@@ -1,145 +1,23 @@
-"""Build QT's full ChocolateBars news commercial from the ChocolateBars commercial's editable v3 master."""
+"""Build the in-game picture and synchronized audio from the approved commercial."""
 import argparse
-import hashlib
-from commercial_mapping import build_mapping_peel, sealed_mapping_entrance
-from commercial_tartarus import PAD_EXTRA, build_docks, tartarus_shot
-from commercial_unwrap import INSERT_FRAMES, capture_reveal, sealed_entrance
-import importlib.util
-import os
 from pathlib import Path
-from unittest.mock import patch
+import subprocess
+from tempfile import TemporaryDirectory
 
-from PIL import Image
-from build_commercial_art import compile_art
-from build_commercial_controls import build as build_controls
-from commercial_flavors import SNAP_FLAVOR, apply_flavors
-from commercial_choreography import capture_glow, mapping_focus, mapping_with_handoffs, snap_with_glow
-
-ROOT = Path(__file__).resolve().parents[1]
-RESAMPLE = Image.Resampling.LANCZOS
-CELL = 512
-SHEET = CELL * 2
-
-
-def load_module(name, path):
-    spec = importlib.util.spec_from_file_location(name, path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def lua_array(numbers):
-    return "{" + ", ".join(format(value, ".10g") for value in numbers) + "}"
-
-
-def build(checkout):
-    media = ROOT / "Media/LoginAnnouncements"
-    os.chdir(checkout)  # The approved commercial resolves its source art relative to this directory.
-    spot = Path(".local/tv-spot-v3")
-    film = load_module("commercial", spot / "film.py")
-    encode = load_module("blp", checkout / "scripts/blp.py").blp
-
-    apply_flavors(film, checkout)
-    glow, geometry = capture_glow(checkout, spot, SNAP_FLAVOR)
-    encode(media / "SnapGlow.blp", glow.resize((512, 512), RESAMPLE))
-    stage = film.backdrop(2).copy()
-    ink = "#523042"
-    film.txt(stage, 640, 105, "Snap your bars together.", "display", 69, ink, "mm", 900, 1110)
-    film.txt(stage, 640, 176, "Follow the foil tab to the active layer.", "sans", 28, ink, "mm", 570)
-    encode(media / "SnapStage.blp", stage.resize((1024, 512), RESAMPLE))
-
-    # Pack only the poses this cut uses. Several dock sizes share identical artwork.
-    names = set()
-    for tick in range(2001):
-        beat = tick / 100
-        _, _, dock, visible = film.dock_layout(beat)
-        for j in range(visible):
-            names.add(f"dock-{dock}-{film.LAYERS[j]}-1")
-    atlas, seen, sprites, poses = [], {}, [], {}
-    small = Image.new("RGBA", (512, 256))
-    props = {}
-    # Original modifier badges have baked type and independent up/down poses.
-    for index, label in enumerate(film.LAYERS[1:]):
-        for held in (False, True):
-            badge = Image.new("RGBA", (film.px(77), film.px(46)))
-            if not held:
-                film.rr(badge, 1, 5, 75, 39, 11, "#b8925e")
-            film.rr(badge, 1, 1, 75, 39, 11, "#673747" if held else "#ffedc2", "#8b664c", 1)
-            film.txt(badge, 38.5, 20, label, "sans", 19, "#fff1d9" if held else "#684739", "mm", 700)
-            x, y = (121 if held else 2), 41 + 71 * index
-            small.paste(badge, (x, y))
-            props[label + ("Down" if held else "Up")] = (x, y, x + badge.width, y + badge.height)
-    # Give the tab its own free corner above the badge art.
-    tab = film.art("foil-tab")
-    small.paste(tab, (244, 2))
-    props["tab"] = (244, 2, 244 + tab.width, 2 + tab.height)
-    flashes = Image.new("RGBA", (film.px(50), film.px(50)))
-    film.raymarks(flashes, 25, 25, .1, "#a65345", 13)
-    flash = flashes.resize((36, 36), RESAMPLE)
-    small.paste(flash, (36, 2))
-    props["flash"] = (36, 2, 72, 38)
-    star = Image.new("RGBA", (film.px(28), film.px(28)))
-    film.star(star, 14, 14, 12, "#c28b50")
-    small.paste(star.resize((34, 34), RESAMPLE), (78, 2))
-    props["glint"] = (78, 2, 112, 36)
-    encode(media / "SnapProps.blp", small)
-
-    for name in sorted(names):
-        source = film.art(name)
-        digest = (source.size, hashlib.sha256(source.tobytes()).digest())
-        if digest not in seen:
-            idx = len(sprites)
-            seen[digest] = idx + 1
-            if idx % 4 == 0:
-                atlas.append(Image.new("RGBA", (SHEET, SHEET)))
-            w, h = source.size
-            im = source.resize((round(w * .46), round(h * .46)), RESAMPLE)
-            assert im.width <= CELL - 4 and im.height <= CELL - 4
-            x, y = idx % 2 * CELL + 2, idx % 4 // 2 * CELL + 2
-            atlas[-1].paste(im, (x, y))
-            sprites.append((len(atlas), x / SHEET, (x + im.width) / SHEET, y / SHEET,
-                            (y + im.height) / SHEET, w, h))
-        _, dock, layer, _ = name.split("-")
-        info = film.DOCK[name]
-        poses.setdefault(int(dock), {})[layer] = (
-            seen[digest], *info["origin"], *info["tab"])
-    for index, image in enumerate(atlas, 1):
-        encode(media / f"SnapLayers{index}.blp", image)
-    lines = ["-- Generated by scripts/build_news_commercial.py.", "_G.QuestTogether.newsCommercialArt = {", "\tsprites = {"]
-    lines.extend("\t\t" + lua_array(sprite) + "," for sprite in sprites)
-    lines.extend(["\t},", "\tprops = {"])
-    for name, (left, top, right, bottom) in props.items():
-        lines.append(f"\t\t{name} = " + lua_array([left / small.width, right / small.width, top / small.height, bottom / small.height]) + ",")
-    lines.extend(["\t},", "\tglow = " + lua_array(geometry) + ",", "\tposes = {"])
-    for dock, layer_table in sorted(poses.items()):
-        lines.append(f"\t\t[{dock}] = {{")
-        for layer, pose in layer_table.items():
-            lines.append(f"\t\t\t{layer} = " + lua_array(pose) + ",")
-        lines.append("\t\t},")
-    lines.append("\t},")
-    lines.append("\tsnapFocus = {" + ", ".join(lua_array((at, layer + 1)) for at, layer in film.FOCUS) + "},")
-    mapping_seal, mapping_lines = build_mapping_peel(checkout, media, film)
-    lines.extend(mapping_lines)
-    cues = mapping_focus(film)
-    lines.append("\tmappingFocus = {" + ", ".join(lua_array((at, layer + 1)) for at, layer in cues) + "},")
-    reveal = capture_reveal(checkout, media, "left")
-    pad = capture_reveal(checkout, media, "tartarus")
-    lines.extend(reveal.lines)
-    lines.extend(pad.lines)
-    docks = build_docks(checkout, pad)
-    lines.extend(docks[3])
-    snap = sealed_entrance(film, snap_with_glow(film, glow, geometry), reveal.sealed)
-    with (patch.object(film, "snap", snap), patch.object(film, "pad", tartarus_shot(film, pad, docks)),
-          patch.object(film, "mapdemo", sealed_mapping_entrance(film, mapping_with_handoffs(film, cues), mapping_seal))):
-        lines.extend(compile_art(film, media, INSERT_FRAMES, PAD_EXTRA, docks[0]))
-    lines.append("}")
-    (ROOT / "NewsCommercialArt.lua").write_text("\n".join(lines) + "\n")
-    for old_sheet in media.glob("SnapBars[0-9]*.blp"):
-        old_sheet.unlink()
-    build_controls((spot / "master.m4a").resolve(), reveal.break_frame, film.JOINS)
+from build_commercial_controls import encode_soundtrack
+from build_commercial_film import build, ROOT
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("chocolatebars", type=Path, help="Checkout containing .local/tv-spot-v3")
-    build(parser.parse_args().chocolatebars.resolve())
+    parser.add_argument("video", type=Path)
+    parser.add_argument("--audio-master", type=Path, help="Use the original lossless mix for this cut")
+    args = parser.parse_args()
+    build(args.video, ROOT)
+    with TemporaryDirectory() as work:
+        master = args.audio_master
+        if master is None:
+            master = Path(work) / "master.wav"
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(args.video), "-vn",
+                            "-ar", "48000", "-c:a", "pcm_s24le", str(master)], check=True)
+        encode_soundtrack(master)

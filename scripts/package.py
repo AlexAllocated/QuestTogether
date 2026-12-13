@@ -21,10 +21,10 @@ TEST_UNMARKED = {"scripts/test_bootstrap.lua", "scripts/test_complete.lua", "Lib
 MANIFEST = "package-manifest.json"
 FLAVORS = ("forever", "retail-classic")
 # Runtime screenshots, both login animation atlases, editable sources and notices.
-# Includes the commercial sets, transparent product poses and music.
-MAX_BYTES = 162 * 1024 * 1024
-MAX_FILES = 1176
-ASSETS = ("Media/**/*.tga", "Media/LoginAnnouncements/*.blp", "Media/LoginAnnouncements/*.ogg", "Media/LoginAnnouncements/CommercialAudio/*.ogg", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
+# Includes the 4:3 commercial tile sheets and quarter-second audio seek entries.
+MAX_BYTES = 180 * 1024 * 1024
+MAX_FILES = 1216
+ASSETS = ("Media/**/*.tga", "Media/LoginAnnouncements/Cable*.blp", "Media/LoginAnnouncements/PlayerChrome.blp", "Media/LoginAnnouncements/FlavorTour*.blp", "Media/LoginAnnouncements/MilkUnwrap*.blp", "Media/LoginAnnouncements/*.ogg", "Media/LoginAnnouncements/CommercialAudio/*.ogg", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
              "CLIENT_COMPATIBILITY.md", "GAMEPAD.md", "logo.png")
@@ -37,7 +37,7 @@ LEGAL_DOCUMENTS = ("LICENSE", "LICENSES/MIT.txt", "LICENSING.md", "NOTICE",
                    "Libs/Ed25519/README.md", "Media/Audio/NOTICE.txt")
 EDITABLE_ASSETS = ("logo.svg", "Media/README.md", "scripts/build_audio.py",
                    "scripts/build_chat_icon.py", "scripts/build_compare_scroll.py",
-                   "scripts/build_focus_ring.py", "scripts/build_login_flavor_tour.py", "scripts/build_news_commercial.py", "scripts/build_commercial_art.py", "scripts/build_commercial_controls.py", "scripts/commercial_choreography.py", "scripts/commercial_mapping.py", "scripts/capture_commercial_mapping.lua",
+                   "scripts/build_focus_ring.py", "scripts/build_login_flavor_tour.py", "scripts/build_news_commercial.py", "scripts/build_commercial_art.py", "scripts/build_commercial_controls.py", "scripts/build_commercial_film.py", "scripts/commercial_choreography.py", "scripts/commercial_mapping.py", "scripts/capture_commercial_mapping.lua",
                    "scripts/commercial_flavors.py", "scripts/commercial_unwrap.py", "scripts/commercial_tartarus.py", "scripts/build_minimap_buttons.py",
                    "scripts/build_minimap_icon.py", "scripts/build_minimap_ring.py",
                    "scripts/build_panel_corners.py", "scripts/build_party_icons.py",

@@ -1,5 +1,6 @@
 local Addon = _G.QuestTogether
 local L = Addon.Translate
+local film = Addon.newsCommercialFilm
 local atlas = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\PlayerChrome.blp"
 local rim, header, footer, actionRow = 10, 28, 39, 52
 local trackLeft, trackRight = 88, 153
@@ -129,7 +130,7 @@ function Addon:CreateCommercialPlayer(frame)
 	self:CallOwnedUI(shell.transport, "Hide")
 	shell.poster = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", shell)
 	self:CallOwnedUI(shell.poster, "SetAllPoints", stage)
-	self:CallOwnedUI(shell.poster, "SetFrameLevel", self:CallOwnedUI(stage.intro, "GetFrameLevel") + 2)
+	self:CallOwnedUI(shell.poster, "SetFrameLevel", self:CallOwnedUI(stage.canvas, "GetFrameLevel") + 2)
 	local shade = solid(self, shell.poster, "BACKGROUND", .095, .044, .044, .08)
 	self:CallOwnedUI(shade, "SetAllPoints", shell.poster)
 	shell.launch = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Button", shell.poster)
@@ -218,7 +219,7 @@ function Addon:CreateCommercialPlayer(frame)
 		end)
 	end
 	shell.hint = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", shell)
-	self:CallOwnedUI(shell.hint, "SetFrameLevel", self:CallOwnedUI(stage.intro, "GetFrameLevel") + 4)
+	self:CallOwnedUI(shell.hint, "SetFrameLevel", self:CallOwnedUI(stage.canvas, "GetFrameLevel") + 4)
 	local paper = solid(self, shell.hint, "BACKGROUND", .17, .09, .075, .98)
 	self:CallOwnedUI(paper, "SetAllPoints", shell.hint)
 	shell.hintText = self:CallOwnedUI(shell.hint, "CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
@@ -327,24 +328,24 @@ function Addon:FitCommercialPlayer(frame, width, height)
 	self:CallOwnedUI(shell.slider, "SetWidth", sliderWidth)
 	shell.trackWidth, shell.lastPosition = sliderWidth - 14, nil
 	stage.syncControls()
-	local scale = math.min((width - rim * 2) / 1280, (height - header - lowerRim) / 720)
+	local scale = math.min((width - rim * 2) / film.width, (height - header - lowerRim) / film.height)
 	local gripSize = shell.showPoster and 11 or 20
 	local gripInset = shell.showPoster and 2 or 4
 	self:CallOwnedUI(shell.gripArt, "SetSize", gripSize, gripSize)
 	self:CallOwnedUI(shell.gripArt, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -gripInset, gripInset)
 	self:CallOwnedUI(stage, "SetPoint", "CENTER", shell, "CENTER", 0, (lowerRim - header) / 2)
-	local medallion = math.min(118, math.max(72, 720 * scale * .21))
+	local medallion = math.min(118, math.max(72, film.height * scale * .21))
 	self:CallOwnedUI(shell.launch, "SetSize", medallion, medallion)
 	if scale > 0 then
-		self:CallOwnedUI(stage, "SetSize", 1280 * scale, 720 * scale)
+		self:CallOwnedUI(stage, "SetSize", film.width * scale, film.height * scale)
 		self:CallOwnedUI(stage.canvas, "SetScale", scale)
 	end
 end
 
 function Addon:GetCommercialDefaultWidth(maxHeight)
-	return math.min(960, (maxHeight - header - footer - actionRow) * 16 / 9 + 2 * rim)
+	return math.min(960, (maxHeight - header - footer - actionRow) * film.width / film.height + 2 * rim)
 end
 
 function Addon:GetCommercialDefaultHeight(width)
-	return (width - 2 * rim) * 9 / 16 + header + footer + actionRow
+	return (width - 2 * rim) * film.height / film.width + header + footer + actionRow
 end
