@@ -1,5 +1,6 @@
 -- This module runs in /qt test too: all regions and adapters are private.
 local QuestTogether = _G.QuestTogether
+local commercialFilm = QuestTogether.newsCommercialFilm
 local activeFixtures
 local function Register(name, callback, options)
 	QuestTogether:RegisterTest(name, function()
@@ -1025,7 +1026,7 @@ Register("commercial preview runs the whole spot in a video-only responsive news
 	stage.scripts.OnUpdate(stage)
 	Equal(starts, 1)
 	Equal(stage.filmFrame, 0)
-	local film = QuestTogether.newsCommercialFilm
+	local film = commercialFilm
 	Equal(#stage.tiles, film.width / film.tile * film.height / film.tile)
 	assert(math.abs(stage:GetWidth() / stage:GetHeight() - 4 / 3) < .001)
 	time = origin + stage.duration
@@ -1284,7 +1285,7 @@ end)
 Register("commercial seeks restore every picture tile on the score clock", function()
 	local a = Fixture()
 	local stage = a:CreateNewsCommercial(a.parent)
-	local film = QuestTogether.newsCommercialFilm
+	local film = commercialFilm
 	for _, frame in ipairs({0, 45, 337, 766, 767, 768, 1500, 1823, 2309, 12, 1400, 0}) do
 		a:SeekNewsCommercial(stage, frame / film.fps)
 		Equal(stage.filmFrame, frame)
