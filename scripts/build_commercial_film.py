@@ -100,7 +100,7 @@ def build_from_frames(video, root, intermediate):
                 raise ValueError("Incomplete video frame")
             # Preserve the exact 60 Hz impact and author-credit cut. Elsewhere the
             # original product poses run at 30 Hz and the television grain need not animate.
-            if frame_index % 2 and frame_index not in (45, 1823) and not 12.65 <= frame_index/FPS <= 13.60:
+            if frame_index % 2 and frame_index not in (181, 1095, 1719, 2691, 2709) and not 21.35 <= frame_index/FPS <= 22.30:
                 frame_index += 1
                 continue
             frame = np.frombuffer(data, np.uint8).reshape(HEIGHT, WIDTH, 3)

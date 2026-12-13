@@ -1290,7 +1290,7 @@ Register("commercial seeks restore every picture tile on the score clock", funct
 	local a = Fixture()
 	local stage = a:CreateNewsCommercial(a.parent)
 	local film = commercialFilm
-	for _, frame in ipairs({0, 45, 337, 766, 767, 768, 1500, 1823, 2309, 12, 1400, 0}) do
+	for _, frame in ipairs({0, 45, 337, 766, 767, 768, 1500, math.floor(film.frames * .85), film.frames - 1, 12, 1400, 0}) do
 		a:SeekNewsCommercial(stage, frame / film.fps)
 		Equal(stage.filmFrame, frame)
 		for i, track in ipairs(film.tracks) do
