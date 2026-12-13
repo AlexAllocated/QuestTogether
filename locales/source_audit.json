@@ -602,22 +602,8 @@
     ],
     "NewsCommercial.lua": [
       "ARTWORK",
-      "Alt",
-      "BACKGROUND",
-      "Base",
       "Button",
-      "CENTER",
-      "Ctrl",
-      "Down",
       "Frame",
-      "Hide",
-      "Layers",
-      "OVERLAY",
-      "Props",
-      "Set",
-      "Shift",
-      "Show",
-      "Swipe",
       "TOPLEFT"
     ],
     "NewsCommercialArt.lua": [
