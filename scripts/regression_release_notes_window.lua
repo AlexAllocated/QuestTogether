@@ -1013,8 +1013,7 @@ end)
 -- Translate a pose from the original artwork into its playback time, so
 -- visual regression checks can inspect individual tear and foil positions.
 Register("commercial preview runs the whole spot in a video-only responsive news window", function()
-	local a = Fixture()
-	a.hasLoggedIn = true
+	local a = AnimatedNewsFixture()
 	a.db = { global = { releaseNotesSeenVersion = "10.6.2" } }
 	function a:GetAddonVersion() return "10.7.1" end
 	local time, starts, stops, muted = 2, 0, 0, false
