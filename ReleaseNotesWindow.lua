@@ -712,8 +712,11 @@ local function RenderCommercial(addon, frame, width, maxHeight, scale, preserve,
 		addon:CueNewsCommercial(frame.commercialStage)
 	end
 	frame.inCinema = true
-	local fittedHeight = addon:GetCommercialDefaultHeight(width)
-	local height = math.max(320, math.min(frame.userHeight or fittedHeight, maxHeight))
+	local poster = frame.commercialChrome.showPoster
+	-- Older news windows may have saved a widescreen rectangle. Keep its
+	-- usable footprint while fitting the film aperture to the current picture.
+	width = math.max(frame.minimumWidth, addon:GetCommercialDefaultWidth(math.min(frame.userHeight or maxHeight, maxHeight), poster, width))
+	local height = math.min(maxHeight, addon:GetCommercialDefaultHeight(width, poster))
 	Call(addon, frame, "SetScale", scale)
 	Call(addon, frame, "SetSize", width, height)
 	addon:FitCommercialPlayer(frame, width, height)
@@ -747,7 +750,8 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	frame.notes, frame.version, frame.isFirstUse = notes, version, isFirstUse
 	local oldScroll = preserveScroll and frame.scrollOffset or 0
 	local minimumWidth = frame.minimumWidth
-	local scale = math.min(addon:GetWindowScale(), parentWidth * 0.92 / minimumWidth, parentHeight * 0.92 / 320)
+	local minimumHeight = notes.commercial and addon:GetCommercialDefaultHeight(minimumWidth) or 320
+	local scale = math.min(addon:GetWindowScale(), parentWidth * 0.92 / minimumWidth, parentHeight * 0.92 / minimumHeight)
 	local screenWidth, screenHeight = parentWidth * .92 / scale, parentHeight * .92 / scale
 	local maximumWidth = math.max(minimumWidth, notes.commercial and screenWidth or math.min(1100, screenWidth))
 	local maximumHeight = math.max(320, notes.commercial and screenHeight or math.min(1000, screenHeight))

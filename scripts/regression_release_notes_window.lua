@@ -1097,14 +1097,18 @@ Register("commercial preview transport keeps the picture and soundtrack together
 	time = time + 120
 	frame.userWidth, frame.userHeight = 760, 360
 	frame.LayoutManagedWindow()
-	Equal(stage.height, 360 - 28 - 10 - 52)
+	assert(math.abs(stage.width - (frame.width - 20)) < .001)
+	assert(math.abs(stage.height - (frame.height - 28 - 10 - 52)) < .001)
+	assert(math.abs(stage.width / stage.height - 4/3) < .001)
 	assert(#paths == 0 and not stage.scripts.OnUpdate and stage.position == 0)
 	click(player.close)
 	assert(not frame:IsShown() and #paths == 0 and not next(handles))
 	assert(a:HandleSlashCommand("preview news commercial"))
 	click(player.launch)
 	assert(stage.playing and not player.launch:IsVisible() and player.slider:IsVisible() and player.mute:IsVisible())
-	assert(math.abs(stage.height - (360 - 28 - 39 - 52)) < .001)
+	assert(math.abs(stage.width - (frame.width - 20)) < .001)
+	assert(math.abs(stage.height - (frame.height - 28 - 39 - 52)) < .001)
+	assert(math.abs(stage.width / stage.height - 4/3) < .001)
 	click(player.play) -- Pause before the first visible frame.
 	assert(not stage.playing and not stage.scripts.OnUpdate and #paths == 0)
 	click(player.play)
@@ -1296,34 +1300,31 @@ Register("commercial seeks restore every picture tile on the score clock", funct
 		end
 	end
 end)
-Register("commercial holds a complete picture while a new texture sheet loads", function()
+Register("commercial keeps each screen tile on its original sheet throughout the film", function()
 	local a = Fixture()
 	local stage = a:CreateNewsCommercial(a.parent)
-	local loaded = false
-	local previous = {}
-	for i, tile in ipairs(stage.tiles) do
-		previous[i] = {region = tile.region, index = tile.index}
-		tile.back.IsObjectLoaded = function() return loaded end
-	end
-	a:SeekNewsCommercial(stage, 15)
-	Equal(stage.filmFrame, 0)
-	assert(stage.canvas.scripts.OnUpdate and stage.waitingForPicture)
-	for i, tile in ipairs(stage.tiles) do
-		Equal(tile.index, previous[i].index)
-		Equal(tile.region, previous[i].region)
-		assert(tile.region:IsShown() and not tile.back:IsShown())
-	end
-	-- A paused scrub can change its destination while the first request is in flight.
-	a:SeekNewsCommercial(stage, 22)
-	Equal(stage.filmFrame, 0)
-	loaded = true
-	stage.canvas.scripts.OnUpdate()
-	Equal(stage.filmFrame, 22 * commercialFilm.fps)
-	assert(not stage.canvas.scripts.OnUpdate)
 	for i, track in ipairs(commercialFilm.tracks) do
 		local tile = stage.tiles[i]
-		assert(track[tile.index-1] <= stage.filmFrame and (not track[tile.index+1] or stage.filmFrame < track[tile.index+1]))
-		assert(tile.region:IsShown() and not tile.back:IsShown())
+		for n = 2, #track, 2 do
+			Equal(math.floor(track[n] / (commercialFilm.sheet / commercialFilm.cell)^2), tile.page)
+		end
+		tile.region.SetTexture = function() error("playback swapped a visible texture sheet") end
+	end
+	local probe = stage.tiles[1].region
+	stage.sheetRegions[stage.tiles[1].page] = probe
+	stage.pictureReady = false
+	stage.poster:Show()
+	probe.IsObjectLoaded = function() return false end
+	a:PlayNewsCommercial(stage)
+	stage.advance()
+	assert(stage.poster:IsShown() and stage.position == 0 and not stage.startedAt)
+	probe.IsObjectLoaded = function() return true end
+	a:ToggleNewsCommercialMute(stage)
+	stage.advance()
+	assert(stage.pictureReady and not stage.poster:IsShown())
+	for frame = 0, commercialFilm.frames-1, 3 do
+		a:SeekNewsCommercial(stage, frame / commercialFilm.fps)
+		Equal(stage.filmFrame, frame)
 	end
 end)
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes_window.lua")

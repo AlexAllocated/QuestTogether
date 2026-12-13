@@ -605,7 +605,7 @@
       "Button",
       "Frame",
       "Hide",
-      "Show",
+      "OVERLAY",
       "TOPLEFT"
     ],
     "Options.lua": [

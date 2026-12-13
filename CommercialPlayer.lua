@@ -269,7 +269,11 @@ function Addon:SetCommercialPoster(frame, visible)
 	shell.showPoster, shell.hintOwner = visible, nil
 	self:CallOwnedUI(shell.hint, "Hide")
 	self:CallOwnedUI(hide, "Hide")
-	if shell.widthFit and shell.heightFit then self:FitCommercialPlayer(frame, shell.widthFit, shell.heightFit) end
+	if frame.LayoutManagedWindow and not frame.rendering then
+		frame.LayoutManagedWindow()
+	elseif shell.widthFit and shell.heightFit then
+		self:FitCommercialPlayer(frame, shell.widthFit, shell.heightFit)
+	end
 	if self:IsGamepadWindowRegistered(frame) then
 		self:ConfigureStandardGamepadWindow(frame, "release_notes", nil, visible and shell.launch or shell.play, nil)
 		self:RefreshGamepadNavigation(frame)
@@ -342,10 +346,11 @@ function Addon:FitCommercialPlayer(frame, width, height)
 	end
 end
 
-function Addon:GetCommercialDefaultWidth(maxHeight)
-	return math.min(960, (maxHeight - header - footer - actionRow) * film.width / film.height + 2 * rim)
+function Addon:GetCommercialDefaultWidth(maxHeight, poster, preferredWidth)
+	local trim = header + (poster and rim or footer) + actionRow
+	return math.min(preferredWidth or 960, (maxHeight - trim) * film.width / film.height + 2 * rim)
 end
 
-function Addon:GetCommercialDefaultHeight(width)
-	return (width - 2 * rim) * film.height / film.width + header + footer + actionRow
+function Addon:GetCommercialDefaultHeight(width, poster)
+	return (width - 2 * rim) * film.height / film.width + header + (poster and rim or footer) + actionRow
 end

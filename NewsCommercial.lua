@@ -17,82 +17,40 @@ local function selectTile(track, frame)
 	return lo * 2
 end
 
-local lastPage = 0
-for _, track in ipairs(film.tracks) do
-	lastPage = math.max(lastPage, math.floor(track[#track] / (perRow * perRow)))
-end
-
-local function sheetPath(page)
-	files[page] = files[page] or (media .. film.prefix .. string.format("%03d.blp", page))
-	return files[page]
+local function sheetsReady(addon, stage)
+	if stage.pictureReady then return true end
+	for _, region in pairs(stage.sheetRegions) do
+		if region.IsObjectLoaded and not addon:CallOwnedUI(region, "IsObjectLoaded") then return false end
+	end
+	stage.pictureReady = true
+	addon:CallOwnedUI(stage.poster, "Hide")
+	addon:CallOwnedUI(stage.canvas, "SetScript", "OnUpdate", nil)
+	return true
 end
 
 local function setPosition(addon, stage, seconds)
 	stage.position = math.min(duration, math.max(0, seconds))
 	stage.ended = stage.position >= duration
 	local frame = math.min(film.frames - 1, math.floor(stage.position * film.fps + 0.000001))
-	if frame == stage.filmFrame and not stage.waitingForPicture then return end
+	if frame == stage.filmFrame then return end
 	local forward = stage.filmFrame and frame > stage.filmFrame
-	local dirty, ready, newest = stage.dirty, true, 0
-	local count = 0
+	local inset = (film.cell - film.tile) / 2
 	for i, track in ipairs(film.tracks) do
 		local tile = stage.tiles[i]
 		local index = tile.index
 		if not forward or not index or (track[index + 1] and frame >= track[index + 1]) then
 			index = selectTile(track, frame)
 			if index ~= tile.index then
+				tile.index = index
 				local cell = track[index]
-				local page = math.floor(cell / (perRow * perRow))
-				newest = math.max(newest, page)
-				if page ~= tile.page then
-					if page ~= tile.backPage then
-						addon:CallOwnedUI(tile.back, "SetTexture", sheetPath(page))
-						tile.backPage = page
-					end
-					if tile.back.IsObjectLoaded and not addon:CallOwnedUI(tile.back, "IsObjectLoaded") then
-						ready = false
-					end
-				end
-				count = count + 1
-				dirty[count], tile.nextIndex, tile.nextPage, tile.nextCell = tile, index, page, cell
+				local x = (cell % perRow) * film.cell + inset
+				local y = (math.floor(cell / perRow) % perRow) * film.cell + inset
+				addon:CallOwnedUI(tile.region, "SetTexCoord", x / film.sheet, (x + film.tile) / film.sheet,
+					y / film.sheet, (y + film.tile) / film.sheet)
 			end
 		end
 	end
-	if count > 0 and newest < lastPage and stage.preloadedPage ~= newest + 1 then
-		stage.preloadedPage = newest + 1
-		addon:CallOwnedUI(stage.preload, "SetTexture", sheetPath(newest + 1))
-	end
-	if not ready then
-		if not stage.waitingForPicture then
-			stage.waitingForPicture = true
-			addon:CallOwnedUI(stage.canvas, "SetScript", "OnUpdate", stage.retryPicture)
-		end
-		return
-	end
-	-- WoW can stream a sheet over multiple render frames. Commit the entire
-	-- picture together so no visible region ever points at an unloaded sheet.
-	local inset = (film.cell - film.tile) / 2
-	for n = 1, count do
-		local tile = dirty[n]
-		local region = tile.nextPage == tile.page and tile.region or tile.back
-		local cell = tile.nextCell
-		local x = (cell % perRow) * film.cell + inset
-		local y = (math.floor(cell / perRow) % perRow) * film.cell + inset
-		addon:CallOwnedUI(region, "SetTexCoord", x / film.sheet, (x + film.tile) / film.sheet,
-			y / film.sheet, (y + film.tile) / film.sheet)
-		if region ~= tile.region then
-			addon:CallOwnedUI(region, "Show")
-			addon:CallOwnedUI(tile.region, "Hide")
-			tile.region, tile.back = region, tile.region
-			tile.page, tile.backPage = tile.nextPage, tile.page
-		end
-		tile.index = tile.nextIndex
-	end
 	stage.filmFrame = frame
-	if stage.waitingForPicture then
-		stage.waitingForPicture = nil
-		addon:CallOwnedUI(stage.canvas, "SetScript", "OnUpdate", nil)
-	end
 end
 
 local function silence(addon, stage)
@@ -166,12 +124,7 @@ function Addon:CreateNewsCommercial(parent)
 	local canvas = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", stage)
 	self:CallOwnedUI(canvas, "SetPoint", "TOPLEFT", stage, "TOPLEFT", 0, 0)
 	self:CallOwnedUI(canvas, "SetSize", film.width, film.height)
-	stage.canvas, stage.tiles, stage.dirty = canvas, {}, {}
-	stage.preload = self:CallOwnedUI(canvas, "CreateTexture", nil, "ARTWORK")
-	self:CallOwnedUI(stage.preload, "Hide")
-	stage.retryPicture = function()
-		if self:CanMutateOwnedUI(canvas) then setPosition(self, stage, stage.position) end
-	end
+	stage.canvas, stage.tiles, stage.sheetRegions = canvas, {}, {}
 	stage.duration, stage.position = duration, 0
 	local columns = film.width / film.tile
 	for i = 1, #film.tracks do
@@ -181,21 +134,29 @@ function Addon:CreateNewsCommercial(parent)
 		self:CallOwnedUI(region, "SetSize", film.tile, film.tile)
 		if region.SetSnapToPixelGrid then self:CallOwnedUI(region, "SetSnapToPixelGrid", false) end
 		if region.SetTexelSnappingBias then self:CallOwnedUI(region, "SetTexelSnappingBias", 0) end
-		local back = self:CallOwnedUI(canvas, "CreateTexture", nil, "ARTWORK")
-		self:CallOwnedUI(back, "SetAllPoints", region)
-		if back.SetSnapToPixelGrid then self:CallOwnedUI(back, "SetSnapToPixelGrid", false) end
-		if back.SetTexelSnappingBias then self:CallOwnedUI(back, "SetTexelSnappingBias", 0) end
-		if not back.IsObjectLoaded and back.SetBlockingLoadsRequested then
-			self:CallOwnedUI(back, "SetBlockingLoadsRequested", true)
+		local page = math.floor(film.tracks[i][2] / (perRow * perRow))
+		files[page] = files[page] or (media .. film.prefix .. string.format("%03d.blp", page))
+		if not region.IsObjectLoaded and region.SetBlockingLoadsRequested then
 			self:CallOwnedUI(region, "SetBlockingLoadsRequested", true)
 		end
-		self:CallOwnedUI(back, "Hide")
-		stage.tiles[i] = {region = region, back = back}
+		self:CallOwnedUI(region, "SetTexture", files[page])
+		stage.tiles[i] = {region = region, page = page}
+		stage.sheetRegions[page] = region
+	end
+	-- Keep a single complete credit picture over the visible loading regions.
+	-- During playback each region only changes its UVs on its permanent sheet.
+	stage.poster = self:CallOwnedUI(canvas, "CreateTexture", nil, "OVERLAY")
+	self:CallOwnedUI(stage.poster, "SetAllPoints", canvas)
+	if stage.poster.SetBlockingLoadsRequested then self:CallOwnedUI(stage.poster, "SetBlockingLoadsRequested", true) end
+	self:CallOwnedUI(stage.poster, "SetTexture", media .. film.prefix .. "Poster.blp")
+	self:CallOwnedUI(stage.poster, "SetTexCoord", 0, film.width / 1024, 0, film.height / 1024)
+	if not sheetsReady(self, stage) then
+		self:CallOwnedUI(canvas, "SetScript", "OnUpdate", function()
+			if self:CanMutateOwnedUI(canvas) then sheetsReady(self, stage) end
+		end)
 	end
 	self:CallOwnedUI(stage, "SetScript", "OnHide", function()
 		stop(self, stage)
-		stage.waitingForPicture = nil
-		if self:CanMutateOwnedUI(canvas, true) then canvas:SetScript("OnUpdate", nil) end
 		stage.scrubbing, stage.resumeAfterScrub = false, false
 	end)
 	setPosition(self, stage, 0)
@@ -204,6 +165,7 @@ function Addon:CreateNewsCommercial(parent)
 	end)
 	stage.advance = function()
 		if not self:CanMutateOwnedUI(canvas) then stop(self, stage); return end
+		if not sheetsReady(self, stage) then return end
 		setPosition(self, stage, playbackPosition(self, stage))
 		if stage.ended then stop(self, stage) end
 		sync(stage)
