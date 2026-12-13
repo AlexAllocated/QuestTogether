@@ -1,14 +1,13 @@
 {
-  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
+  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
   "notes": {
-    "version": "10.8.0",
-    "welcome": "ChocolateBars tiene un vídeo de 37 segundos donde puedes ver cómo se juega con unas barras de acción que imitan el teclado. Tú decides cuándo darle al play.",
+    "version": "10.8.1",
+    "welcome": "ChocolateBars estrena un anuncio al estilo de la tele de los noventa.",
     "sections": [
       {
-        "title": "Controles del vídeo",
+        "title": "Anuncio de ChocolateBars",
         "items": [
-          "Puedes ponerlo en pausa, saltar a otro momento o silenciarlo. Si cierras la ventana, escribe /qt promo para volver a verla.",
-          "Marca «No mostrar promociones del autor» para que ningún personaje de tu cuenta reciba más ventanas promocionales. Seguirás viendo las novedades y las notas de parche de QuestTogether."
+          "El crujido de las barras al encajar y el sonido de los envoltorios siguen la nueva banda sonora. Escribe /qt promo para volver a verlo."
         ]
       }
     ]

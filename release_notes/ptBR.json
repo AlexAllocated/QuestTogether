@@ -1,14 +1,13 @@
 {
-  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
+  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
   "notes": {
-    "version": "10.8.0",
-    "welcome": "Ao entrar no jogo após atualizar, você pode assistir a um vídeo de 37 segundos sobre as barras de ação em formato de teclado do ChocolateBars. A reprodução só começa quando você quiser.",
+    "version": "10.8.1",
+    "welcome": "ChocolateBars ganhou um comercial com cara de TV dos anos 90.",
     "sections": [
       {
-        "title": "Você controla o vídeo",
+        "title": "Comercial de ChocolateBars",
         "items": [
-          "Pause, pule para outro trecho ou desative o som. Para assistir depois, digite /qt promo.",
-          "Marque “Ocultar promoções do autor” para dispensar os próximos avisos promocionais em todos os seus personagens. As novidades e notas de atualização do QuestTogether continuam disponíveis."
+          "A nova trilha acompanha as embalagens se abrindo e o estalo das barras ao se encaixarem. Digite /qt promo para assistir de novo."
         ]
       }
     ]

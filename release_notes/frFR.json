@@ -1,14 +1,13 @@
 {
-  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
+  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
   "notes": {
-    "version": "10.8.0",
-    "welcome": "Au premier lancement de cette version, découvrez en 37 secondes comment ChocolateBars transforme votre clavier en barres d’action. La lecture démarre à votre demande.",
+    "version": "10.8.1",
+    "welcome": "ChocolateBars revient dans une pub télé façon années 90.",
     "sections": [
       {
-        "title": "À vous de lancer la vidéo",
+        "title": "La pub ChocolateBars",
         "items": [
-          "Vous pouvez mettre en pause, avancer dans la vidéo ou couper le son. Pour la revoir, tapez /qt promo.",
-          "Cochez « Masquer les promotions de l’auteur » pour désactiver les prochaines fenêtres promotionnelles sur tous vos personnages. Les actualités et les notes de mise à jour restent disponibles."
+          "Le papier se déchire et les barres s’emboîtent au rythme de la nouvelle bande-son. Tapez /qt promo pour revoir la pub."
         ]
       }
     ]

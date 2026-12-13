@@ -1,14 +1,13 @@
 {
-  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
+  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
   "notes": {
-    "version": "10.8.0",
-    "welcome": "更新后首次登录时，可以观看一段 37 秒的 ChocolateBars 演示，看看键盘形状的动作条如何使用。点击播放才会开始。",
+    "version": "10.8.1",
+    "welcome": "ChocolateBars 换上了一支九十年代电视广告风格的新短片。",
     "sections": [
       {
-        "title": "播放与提醒",
+        "title": "ChocolateBars 广告",
         "items": [
-          "支持暂停、拖动进度条和静音。现在关闭也没关系，输入 /qt promo 即可重新打开。",
-          "勾选“不显示作者的推广内容”后，此账号下的所有角色都不会再自动弹出推广窗口。QuestTogether 的消息和更新说明仍会照常显示。"
+          "新的配乐配合撕开包装和拼接动作条的画面，动作条扣上的瞬间还能听到清脆的响声。输入 /qt promo 即可重播。"
         ]
       }
     ]

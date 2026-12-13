@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+ChocolateBars torna con uno spot in stile TV anni Novanta.
+
+### Lo spot di ChocolateBars
+
+- La nuova colonna sonora segue lo strappo della carta e lo scatto delle barre quando si uniscono. Per rivedere lo spot, digita /qt promo.
+
 ## 10.8.0
 
 Al primo accesso puoi guardare uno spot di 37 secondi su ChocolateBars e le sue barre delle azioni a forma di tastiera. Il video parte quando premi il pulsante di riproduzione.

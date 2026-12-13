@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+ChocolateBars 광고가 90년대 TV 광고 분위기로 새롭게 바뀌었습니다.
+
+### ChocolateBars 광고
+
+- 포장지가 뜯기고 행동 단축바가 맞물리는 장면에 맞춰 음악과 효과음이 재생됩니다. /qt promo 명령어로 다시 볼 수 있습니다.
+
 ## 10.8.0
 
 업데이트 후 처음 접속하면 키보드 모양의 행동 단축바 애드온 ChocolateBars를 소개하는 37초 영상이 열립니다. 재생 버튼을 누르면 시작합니다.

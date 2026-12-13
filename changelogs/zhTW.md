@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+ChocolateBars 的新廣告帶來九〇年代電視廣告的懷舊風味。
+
+### ChocolateBars 廣告
+
+- 撕開包裝和拼接快捷列的動作都配上了新的音樂與音效。輸入 /qt promo 就能再看一次。
+
 ## 10.8.0
 
 更新後第一次登入時，可以觀看 ChocolateBars 的 37 秒短片，看看鍵盤形狀的快捷列怎麼用。按下播放鍵才會開始。

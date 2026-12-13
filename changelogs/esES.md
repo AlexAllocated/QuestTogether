@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+ChocolateBars estrena un anuncio al estilo de la tele de los noventa.
+
+### Anuncio de ChocolateBars
+
+- El crujido de las barras al encajar y el sonido de los envoltorios siguen la nueva banda sonora. Escribe /qt promo para volver a verlo.
+
 ## 10.8.0
 
 ChocolateBars tiene un vídeo de 37 segundos donde puedes ver cómo se juega con unas barras de acción que imitan el teclado. Tú decides cuándo darle al play.

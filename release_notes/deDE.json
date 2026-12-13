@@ -1,14 +1,13 @@
 {
-  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
+  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
   "notes": {
-    "version": "10.8.0",
-    "welcome": "Beim ersten Anmelden mit dieser Version könnt ihr euch ChocolateBars ansehen. In 37 Sekunden zeigt der Spot, wie eine Aktionsleiste in Tastaturform funktioniert.",
+    "version": "10.8.1",
+    "welcome": "Der Werbespot für ChocolateBars hat jetzt den Charme eines Fernsehspots aus den 90ern.",
     "sections": [
       {
-        "title": "Video und Einstellungen",
+        "title": "ChocolateBars im Fernsehen",
         "items": [
-          "Mit dem Player könnt ihr pausieren, zu einer Stelle springen oder den Ton ausschalten. Mit /qt promo lässt sich der Spot später erneut öffnen.",
-          "„Keine Eigenwerbung anzeigen“ blendet künftige Werbung für alle eure Charaktere aus. Neuigkeiten und Patchnotes von QuestTogether bleiben verfügbar."
+          "Die Musik und das Knacken der Schokoladenstücke sind auf die Bilder abgestimmt. Mit /qt promo kannst du den Spot noch einmal ansehen."
         ]
       }
     ]

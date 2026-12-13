@@ -1,14 +1,13 @@
 {
-  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
+  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
   "notes": {
-    "version": "10.8.0",
-    "welcome": "更新後第一次登入時，可以觀看 ChocolateBars 的 37 秒短片，看看鍵盤形狀的快捷列怎麼用。按下播放鍵才會開始。",
+    "version": "10.8.1",
+    "welcome": "ChocolateBars 的新廣告帶來九〇年代電視廣告的懷舊風味。",
     "sections": [
       {
-        "title": "播放與通知",
+        "title": "ChocolateBars 廣告",
         "items": [
-          "可以暫停、拖曳進度列或關閉聲音。想改天再看，只要輸入 /qt promo 就能重新開啟。",
-          "勾選「隱藏作者的宣傳內容」後，這個帳號的所有角色都不會再自動跳出宣傳視窗。QuestTogether 的消息與更新說明仍會照常顯示。"
+          "撕開包裝和拼接快捷列的動作都配上了新的音樂與音效。輸入 /qt promo 就能再看一次。"
         ]
       }
     ]

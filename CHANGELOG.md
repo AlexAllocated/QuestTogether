@@ -4,6 +4,14 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.8.1
+
+ChocolateBars is back with a commercial straight out of the ’90s.
+
+### ChocolateBars commercial
+
+- Watch the wrappers peel and the bars snap together to the new soundtrack. Type /qt promo to replay the spot.
+
 ## 10.8.0
 
 ChocolateBars gets a 37-second spot in QuestTogether. Press Play to see how a keyboard-shaped action bar works.

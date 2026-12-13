@@ -1,14 +1,13 @@
 {
-  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
+  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
   "notes": {
-    "version": "10.8.0",
-    "welcome": "Al primo accesso puoi guardare uno spot di 37 secondi su ChocolateBars e le sue barre delle azioni a forma di tastiera. Il video parte quando premi il pulsante di riproduzione.",
+    "version": "10.8.1",
+    "welcome": "ChocolateBars torna con uno spot in stile TV anni Novanta.",
     "sections": [
       {
-        "title": "Comandi del lettore",
+        "title": "Lo spot di ChocolateBars",
         "items": [
-          "Puoi mettere in pausa, saltare a un altro punto o disattivare l’audio. Per riaprire il video usa /qt promo.",
-          "Seleziona «Non mostrare promozioni dell’autore» per nascondere i prossimi annunci promozionali su tutti i personaggi dell’account. Continuerai a ricevere le novità e le note di aggiornamento di QuestTogether."
+          "La nuova colonna sonora segue lo strappo della carta e lo scatto delle barre quando si uniscono. Per rivedere lo spot, digita /qt promo."
         ]
       }
     ]

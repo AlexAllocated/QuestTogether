@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+ChocolateBars revient dans une pub télé façon années 90.
+
+### La pub ChocolateBars
+
+- Le papier se déchire et les barres s’emboîtent au rythme de la nouvelle bande-son. Tapez /qt promo pour revoir la pub.
+
 ## 10.8.0
 
 Au premier lancement de cette version, découvrez en 37 secondes comment ChocolateBars transforme votre clavier en barres d’action. La lecture démarre à votre demande.

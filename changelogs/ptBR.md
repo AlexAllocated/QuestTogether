@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+ChocolateBars ganhou um comercial com cara de TV dos anos 90.
+
+### Comercial de ChocolateBars
+
+- A nova trilha acompanha as embalagens se abrindo e o estalo das barras ao se encaixarem. Digite /qt promo para assistir de novo.
+
 ## 10.8.0
 
 Ao entrar no jogo após atualizar, você pode assistir a um vídeo de 37 segundos sobre as barras de ação em formato de teclado do ChocolateBars. A reprodução só começa quando você quiser.

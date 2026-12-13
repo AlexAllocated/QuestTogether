@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+ChocolateBars 换上了一支九十年代电视广告风格的新短片。
+
+### ChocolateBars 广告
+
+- 新的配乐配合撕开包装和拼接动作条的画面，动作条扣上的瞬间还能听到清脆的响声。输入 /qt promo 即可重播。
+
 ## 10.8.0
 
 更新后首次登录时，可以观看一段 37 秒的 ChocolateBars 演示，看看键盘形状的动作条如何使用。点击播放才会开始。

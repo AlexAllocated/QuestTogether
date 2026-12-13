@@ -1,14 +1,13 @@
 {
-  "source_sha256": "d5d51aced1708f786af4c8e500ead592cbcc8e34095892101e2ae99b20f50545",
+  "source_sha256": "faeb44e4cbcafda99eb8f18ffa31d0130210b08ad2fa31a22d434a41b176b59d",
   "notes": {
-    "version": "10.8.0",
-    "welcome": "Al iniciar sesión con esta versión, podrás ver un video de 37 segundos sobre ChocolateBars y sus barras de acción con forma de teclado. Pulsa reproducir cuando quieras verlo.",
+    "version": "10.8.1",
+    "welcome": "ChocolateBars tiene un nuevo comercial inspirado en la televisión de los noventa.",
     "sections": [
       {
-        "title": "Reproducción y avisos",
+        "title": "Comercial de ChocolateBars",
         "items": [
-          "Puedes pausar, adelantar o silenciar el video. Si prefieres verlo después, ábrelo con /qt promo.",
-          "Activa «No mostrar promociones del autor» para ocultar futuros avisos promocionales en todos tus personajes. Las noticias y las notas del parche de QuestTogether seguirán disponibles."
+          "La música y los efectos acompañan el momento en que se abren las envolturas y se unen las barras. Puedes verlo de nuevo con /qt promo."
         ]
       }
     ]

@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.8.0",
+        "welcome": "ChocolateBars gets a 37-second spot in QuestTogether. Press Play to see how a keyboard-shaped action bar works.",
+        "sections": [
+          {
+            "title": "Watch it your way",
+            "items": [
+              "Pause, scrub or mute the video, or close it and come back later with /qt promo.",
+              "Check “Do not show self-promotions” to skip future promo pop-ups on all your characters. You’ll still get QuestTogether news and patch notes."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.8.0",
+        "welcome": "Beim ersten Anmelden mit dieser Version könnt ihr euch ChocolateBars ansehen. In 37 Sekunden zeigt der Spot, wie eine Aktionsleiste in Tastaturform funktioniert.",
+        "sections": [
+          {
+            "title": "Video und Einstellungen",
+            "items": [
+              "Mit dem Player könnt ihr pausieren, zu einer Stelle springen oder den Ton ausschalten. Mit /qt promo lässt sich der Spot später erneut öffnen.",
+              "„Keine Eigenwerbung anzeigen“ blendet künftige Werbung für alle eure Charaktere aus. Neuigkeiten und Patchnotes von QuestTogether bleiben verfügbar."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.8.0",
+        "welcome": "Au premier lancement de cette version, découvrez en 37 secondes comment ChocolateBars transforme votre clavier en barres d’action. La lecture démarre à votre demande.",
+        "sections": [
+          {
+            "title": "À vous de lancer la vidéo",
+            "items": [
+              "Vous pouvez mettre en pause, avancer dans la vidéo ou couper le son. Pour la revoir, tapez /qt promo.",
+              "Cochez « Masquer les promotions de l’auteur » pour désactiver les prochaines fenêtres promotionnelles sur tous vos personnages. Les actualités et les notes de mise à jour restent disponibles."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.8.0",
+        "welcome": "ChocolateBars tiene un vídeo de 37 segundos donde puedes ver cómo se juega con unas barras de acción que imitan el teclado. Tú decides cuándo darle al play.",
+        "sections": [
+          {
+            "title": "Controles del vídeo",
+            "items": [
+              "Puedes ponerlo en pausa, saltar a otro momento o silenciarlo. Si cierras la ventana, escribe /qt promo para volver a verla.",
+              "Marca «No mostrar promociones del autor» para que ningún personaje de tu cuenta reciba más ventanas promocionales. Seguirás viendo las novedades y las notas de parche de QuestTogether."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.8.0",
+        "welcome": "Al iniciar sesión con esta versión, podrás ver un video de 37 segundos sobre ChocolateBars y sus barras de acción con forma de teclado. Pulsa reproducir cuando quieras verlo.",
+        "sections": [
+          {
+            "title": "Reproducción y avisos",
+            "items": [
+              "Puedes pausar, adelantar o silenciar el video. Si prefieres verlo después, ábrelo con /qt promo.",
+              "Activa «No mostrar promociones del autor» para ocultar futuros avisos promocionales en todos tus personajes. Las noticias y las notas del parche de QuestTogether seguirán disponibles."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.8.0",
+        "welcome": "Ao entrar no jogo após atualizar, você pode assistir a um vídeo de 37 segundos sobre as barras de ação em formato de teclado do ChocolateBars. A reprodução só começa quando você quiser.",
+        "sections": [
+          {
+            "title": "Você controla o vídeo",
+            "items": [
+              "Pause, pule para outro trecho ou desative o som. Para assistir depois, digite /qt promo.",
+              "Marque “Ocultar promoções do autor” para dispensar os próximos avisos promocionais em todos os seus personagens. As novidades e notas de atualização do QuestTogether continuam disponíveis."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.8.0",
+        "welcome": "При первом входе после обновления можно посмотреть 37-секундный ролик о ChocolateBars. В нём показано, как пользоваться панелями команд в форме клавиатуры.",
+        "sections": [
+          {
+            "title": "Просмотр ролика",
+            "items": [
+              "Нажмите кнопку воспроизведения. Ролик можно поставить на паузу, перемотать или посмотреть без звука. Команда /qt promo открывает его снова.",
+              "Отметьте «Не показывать рекламу других аддонов автора», чтобы отключить будущие рекламные окна для всех персонажей учётной записи. Новости и заметки об обновлениях QuestTogether останутся доступны."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.8.0",
+        "welcome": "Al primo accesso puoi guardare uno spot di 37 secondi su ChocolateBars e le sue barre delle azioni a forma di tastiera. Il video parte quando premi il pulsante di riproduzione.",
+        "sections": [
+          {
+            "title": "Comandi del lettore",
+            "items": [
+              "Puoi mettere in pausa, saltare a un altro punto o disattivare l’audio. Per riaprire il video usa /qt promo.",
+              "Seleziona «Non mostrare promozioni dell’autore» per nascondere i prossimi annunci promozionali su tutti i personaggi dell’account. Continuerai a ricevere le novità e le note di aggiornamento di QuestTogether."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.8.0",
+        "welcome": "업데이트 후 처음 접속하면 키보드 모양의 행동 단축바 애드온 ChocolateBars를 소개하는 37초 영상이 열립니다. 재생 버튼을 누르면 시작합니다.",
+        "sections": [
+          {
+            "title": "재생 및 알림 설정",
+            "items": [
+              "영상을 일시 정지하거나 원하는 장면으로 이동할 수 있고 소리도 끌 수 있습니다. 나중에 보려면 /qt promo를 입력하세요.",
+              "“제작자의 다른 애드온 홍보 숨기기”를 선택하면 계정의 모든 캐릭터에서 앞으로 홍보 창이 자동으로 열리지 않습니다. QuestTogether 소식과 패치 노트는 계속 볼 수 있습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.8.0",
+        "welcome": "更新后首次登录时，可以观看一段 37 秒的 ChocolateBars 演示，看看键盘形状的动作条如何使用。点击播放才会开始。",
+        "sections": [
+          {
+            "title": "播放与提醒",
+            "items": [
+              "支持暂停、拖动进度条和静音。现在关闭也没关系，输入 /qt promo 即可重新打开。",
+              "勾选“不显示作者的推广内容”后，此账号下的所有角色都不会再自动弹出推广窗口。QuestTogether 的消息和更新说明仍会照常显示。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.8.0",
+        "welcome": "更新後第一次登入時，可以觀看 ChocolateBars 的 37 秒短片，看看鍵盤形狀的快捷列怎麼用。按下播放鍵才會開始。",
+        "sections": [
+          {
+            "title": "播放與通知",
+            "items": [
+              "可以暫停、拖曳進度列或關閉聲音。想改天再看，只要輸入 /qt promo 就能重新開啟。",
+              "勾選「隱藏作者的宣傳內容」後，這個帳號的所有角色都不會再自動跳出宣傳視窗。QuestTogether 的消息與更新說明仍會照常顯示。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.7.1",
         "welcome": "The ChocolateBars announcement has a new opening shot.",
         "sections": [

@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+ChocolateBars tiene un nuevo comercial inspirado en la televisión de los noventa.
+
+### Comercial de ChocolateBars
+
+- La música y los efectos acompañan el momento en que se abren las envolturas y se unen las barras. Puedes verlo de nuevo con /qt promo.
+
 ## 10.8.0
 
 Al iniciar sesión con esta versión, podrás ver un video de 37 segundos sobre ChocolateBars y sus barras de acción con forma de teclado. Pulsa reproducir cuando quieras verlo.

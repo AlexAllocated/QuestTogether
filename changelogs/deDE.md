@@ -2,6 +2,14 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.8.1
+
+Der Werbespot für ChocolateBars hat jetzt den Charme eines Fernsehspots aus den 90ern.
+
+### ChocolateBars im Fernsehen
+
+- Die Musik und das Knacken der Schokoladenstücke sind auf die Bilder abgestimmt. Mit /qt promo kannst du den Spot noch einmal ansehen.
+
 ## 10.8.0
 
 Beim ersten Anmelden mit dieser Version könnt ihr euch ChocolateBars ansehen. In 37 Sekunden zeigt der Spot, wie eine Aktionsleiste in Tastaturform funktioniert.

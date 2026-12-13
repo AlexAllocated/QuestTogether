@@ -1,12 +1,11 @@
 {
-  "version": "10.8.0",
-  "welcome": "ChocolateBars gets a 37-second spot in QuestTogether. Press Play to see how a keyboard-shaped action bar works.",
+  "version": "10.8.1",
+  "welcome": "ChocolateBars is back with a commercial straight out of the ’90s.",
   "sections": [
     {
-      "title": "Watch it your way",
+      "title": "ChocolateBars commercial",
       "items": [
-        "Pause, scrub or mute the video, or close it and come back later with /qt promo.",
-        "Check “Do not show self-promotions” to skip future promo pop-ups on all your characters. You’ll still get QuestTogether news and patch notes."
+        "Watch the wrappers peel and the bars snap together to the new soundtrack. Type /qt promo to replay the spot."
       ]
     }
   ]
