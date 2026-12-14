@@ -370,11 +370,9 @@ local function Create(addon, parent)
 		end
 	end)
 	Call(addon, frame.presets, "SetPoint", "RIGHT", frame.settings, "LEFT", -8, 0)
-	frame.discord = Button(addon, frame, frame, L("Join our Discord"), function()
-		if addon:OpenDiscordSupport() then
-			Call(addon, frame, "Hide")
-		end
-	end)
+	frame.discord = addon:CreatePatchNotesDiscordButton(function(onClick)
+		return Button(addon, frame, frame, L("Join our Discord"), onClick)
+	end, function() Call(addon, frame, "Hide") end)
 	local discordTextWidth = addon:SafeToNumber(Call(addon, frame.discord.label, "GetStringWidth")) or 128
 	Call(addon, frame.discord, "SetSize", math.ceil(discordTextWidth) + 32, 24)
 	Call(addon, frame.discord, "SetPoint", "BOTTOMLEFT", 30, ACTION_BOTTOM)

@@ -70,6 +70,34 @@ The service restarts after failures and starts with the user's session. For a
 future always-on host, move the entire private data directory and environment;
 preserve the existing issuer key and public pin.
 
+### Windows with WSL
+
+Install the Linux user service above in the intended WSL distribution, then
+copy `services/vip/start-windows.ps1` to a Windows-local directory as
+`start-vip.ps1`, alongside `services/vip/start-windows.vbs`. Run the VBS file
+with `wscript.exe //B //NoLogo` as the Windows Task Scheduler action at login.
+The GUI launcher hides PowerShell at process creation, before Windows Terminal
+can open; PowerShell's own `-WindowStyle Hidden` takes effect too late. Local
+copies avoid depending on WSL already running to open the launcher. The default
+distribution/user are `Ubuntu-26.04` and `alx`; adjust the PowerShell parameters
+for another installation. Use an interactive
+user task with no execution time limit, allow battery operation, and do not
+start another instance if it is already running.
+
+The launcher starts WSL with console creation disabled, starts the user service,
+and holds WSL open with a foreground Linux process. Hiding PowerShell alone does
+not prevent a native child from opening Windows Terminal. The Linux service handles worker crashes; the launcher retries if WSL
+exits. Systemd services alone do not keep WSL running. The task starts at
+Windows login, so this is not a host that runs while Windows is logged out.
+Credentials remain in the private Linux environment file.
+
+After a workstation migration, rebuild the private virtual environment from
+`requirements.txt`; do not reuse copied interpreter links. Restore the complete
+ledger and issuer key, confirm the key matches `VIPPublicKey.lua`, and preserve
+a private backup before starting. Never initialize a replacement issuer key.
+Verify the journal reports `QuestTogether VIP worker connected`, then check a
+real `/qt status` or `/qt grant` interaction in Discord.
+
 Back up the **entire private data directory** with the service stopped (or use
 SQLite's backup API). Protect backups as credentials. Repeated claims retrieve
 the original activation, and ten new installations per user per day bounds
