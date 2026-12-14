@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.4
+
+Agora dá para assistir ao comercial de ChocolateBars no QuestTogether com dublagem no idioma do seu jogo.
+
+### Assistir ao comercial
+
+- Digite /qt promo para ver o comercial de novo. A dublagem, a arte das embalagens e as legendas acompanham o idioma do WoW. Todas as versões já vêm com o addon.
+- As legendas começam ativadas, inclusive em inglês. Use o botão CC ao lado do volume para ocultar ou mostrar as legendas. Sua escolha vale para a próxima vez que assistir.
+
 ## 10.9.3
 
 QuestTogether e ChocolateBars agora compartilham o leitor de notas de atualização. Cada addon mantém seu visual e seu próprio link da comunidade.

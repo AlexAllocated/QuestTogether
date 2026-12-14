@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.4
+
+Retrouvez la pub ChocolateBars dans QuestTogether, avec des voix et des emballages dans la langue de votre jeu.
+
+### Revoir la pub
+
+- Tapez /qt promo pour la revoir. Toutes les versions sont incluses dans l’addon. La bande-son, les illustrations des emballages et les sous-titres suivent la langue de WoW.
+- Les sous-titres sont activés par défaut, même en anglais. Un clic sur CC à côté du volume permet de les masquer ou de les réafficher. Votre choix est conservé pour la prochaine lecture.
+
 ## 10.9.3
 
 QuestTogether et ChocolateBars partagent désormais leur lecteur de notes de mise à jour. Chaque addon garde son habillage et son lien communautaire.

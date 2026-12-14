@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.4
+
+Ya puedes ver el comercial de ChocolateBars en QuestTogether con las voces de tu idioma.
+
+### Ver el comercial
+
+- Escribe /qt promo para volver a verlo. Las voces, los diseños de las envolturas y los subtítulos corresponden al idioma de WoW. Todas las versiones vienen con el addon.
+- Los subtítulos aparecen desde el inicio, incluso en inglés. Usa el botón CC junto al volumen para ocultarlos o volver a mostrarlos. Tu preferencia se guarda para la próxima vez.
+
 ## 10.9.3
 
 QuestTogether y ChocolateBars ya usan el mismo lector de notas. Cada uno conserva su diseño y el enlace a su propia comunidad.

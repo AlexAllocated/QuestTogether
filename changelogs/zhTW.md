@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.4
+
+現在可以在 QuestTogether 裡直接用遊戲語言欣賞 ChocolateBars 廣告。
+
+### 重看廣告
+
+- 輸入 /qt promo 就能再次播放。配音、巧克力包裝的圖案和字幕都會配合遊戲語言，所有語言版本也都已收錄在插件內。
+- 字幕預設開啟，英文版也一樣。點選音量旁的 CC 按鈕就能關閉或開啟字幕，下次播放時會保留你的選擇。
+
 ## 10.9.3
 
 QuestTogether 和 ChocolateBars 現在共用更新說明的閱讀功能，各自保有專屬的視窗外觀與社群連結。

@@ -1,14 +1,14 @@
 {
-  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
+  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
   "notes": {
-    "version": "10.9.3",
-    "welcome": "QuestTogether et ChocolateBars partagent désormais leur lecteur de notes de mise à jour. Chaque addon garde son habillage et son lien communautaire.",
+    "version": "10.9.4",
+    "welcome": "Retrouvez la pub ChocolateBars dans QuestTogether, avec des voix et des emballages dans la langue de votre jeu.",
     "sections": [
       {
-        "title": "Notes de mise à jour",
+        "title": "Revoir la pub",
         "items": [
-          "Pour poser une question sur les quêtes, le bouton Discord des notes de QuestTogether vous conduit toujours à sa communauté, même si ChocolateBars est installé.",
-          "Votre historique est conservé, tout comme les annonces déjà vues. Chaque addon mémorise ses propres lectures."
+          "Tapez /qt promo pour la revoir. Toutes les versions sont incluses dans l’addon. La bande-son, les illustrations des emballages et les sous-titres suivent la langue de WoW.",
+          "Les sous-titres sont activés par défaut, même en anglais. Un clic sur CC à côté du volume permet de les masquer ou de les réafficher. Votre choix est conservé pour la prochaine lecture."
         ]
       }
     ]

@@ -1,12 +1,12 @@
 {
-  "version": "10.9.3",
-  "welcome": "QuestTogether and ChocolateBars now use the same patch-notes reader, each with its own look and community link.",
+  "version": "10.9.4",
+  "welcome": "You can now watch the ChocolateBars commercial in your WoW language, right inside QuestTogether.",
   "sections": [
     {
-      "title": "Patch notes",
+      "title": "Watching the commercial",
       "items": [
-        "Looking for questing help? Join our Discord in the patch notes still takes you to the QuestTogether community, even if you also use ChocolateBars.",
-        "Your patch history and the announcements you’ve already seen carry over. Reading notes in one addon keeps your place in the other."
+        "Type /qt promo to replay it. The voices, wrapper artwork and subtitles follow your game language, and every edition comes with the addon.",
+        "Subtitles start on, including in English. Use the CC button beside the volume controls to hide them. The player remembers your choice next time."
       ]
     }
   ]

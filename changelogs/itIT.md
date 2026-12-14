@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.4
+
+Ora puoi guardare lo spot di ChocolateBars in QuestTogether nella lingua in cui giochi a WoW.
+
+### Rivedere lo spot
+
+- Digita /qt promo per rivederlo. Il doppiaggio, la grafica degli incarti e i sottotitoli seguono la lingua del gioco. L’addon include tutte le versioni.
+- I sottotitoli sono attivi fin dall’inizio, anche in inglese. Il pulsante CC accanto al volume permette di nasconderli o mostrarli di nuovo. Il lettore ricorda la tua scelta.
+
 ## 10.9.3
 
 QuestTogether e ChocolateBars ora condividono il lettore delle note di aggiornamento. Ognuno conserva il proprio stile e il collegamento alla propria community.

@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.9.4
+
+You can now watch the ChocolateBars commercial in your WoW language, right inside QuestTogether.
+
+### Watching the commercial
+
+- Type /qt promo to replay it. The voices, wrapper artwork and subtitles follow your game language, and every edition comes with the addon.
+- Subtitles start on, including in English. Use the CC button beside the volume controls to hide them. The player remembers your choice next time.
+
 ## 10.9.3
 
 QuestTogether and ChocolateBars now use the same patch-notes reader, each with its own look and community link.

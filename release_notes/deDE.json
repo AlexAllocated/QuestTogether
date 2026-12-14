@@ -1,14 +1,14 @@
 {
-  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
+  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
   "notes": {
-    "version": "10.9.3",
-    "welcome": "QuestTogether und ChocolateBars verwenden jetzt dieselbe Technik für ihre Versionshinweise. Beide behalten ihr eigenes Fenster und ihre eigene Community.",
+    "version": "10.9.4",
+    "welcome": "Der ChocolateBars-Werbespot läuft in QuestTogether jetzt in der Sprache deines WoW-Clients.",
     "sections": [
       {
-        "title": "Versionshinweise",
+        "title": "Den Werbespot ansehen",
         "items": [
-          "Du suchst Hilfe zu Quests? Über die Discord-Schaltfläche im QuestTogether-Fenster erreichst du weiterhin den QuestTogether-Server, auch wenn ChocolateBars installiert ist.",
-          "Dein Verlauf und bereits angezeigte Ankündigungen bleiben erhalten. Die beiden Addons merken sich unabhängig voneinander, was du gesehen hast."
+          "Mit /qt promo kannst du den Spot erneut ansehen. Stimmen, Schriftzüge auf den Verpackungen und Untertitel passen zur Spielsprache. Alle Sprachfassungen sind im Addon enthalten.",
+          "Die Untertitel sind auch auf Englisch zunächst eingeschaltet. Über CC neben dem Lautstärkeregler blendest du sie ein oder aus. Der Player merkt sich deine Wahl."
         ]
       }
     ]

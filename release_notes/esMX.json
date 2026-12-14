@@ -1,14 +1,14 @@
 {
-  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
+  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
   "notes": {
-    "version": "10.9.3",
-    "welcome": "QuestTogether y ChocolateBars ya usan el mismo lector de notas. Cada uno conserva su diseño y el enlace a su propia comunidad.",
+    "version": "10.9.4",
+    "welcome": "Ya puedes ver el comercial de ChocolateBars en QuestTogether con las voces de tu idioma.",
     "sections": [
       {
-        "title": "Notas de actualización",
+        "title": "Ver el comercial",
         "items": [
-          "Si tienes dudas sobre una misión, el botón de Discord en las notas de QuestTogether te lleva a su servidor, incluso si también tienes ChocolateBars.",
-          "Tu historial y los avisos que ya viste se conservan. Abrir las notas de un addon no cambia el registro del otro."
+          "Escribe /qt promo para volver a verlo. Las voces, los diseños de las envolturas y los subtítulos corresponden al idioma de WoW. Todas las versiones vienen con el addon.",
+          "Los subtítulos aparecen desde el inicio, incluso en inglés. Usa el botón CC junto al volumen para ocultarlos o volver a mostrarlos. Tu preferencia se guarda para la próxima vez."
         ]
       }
     ]

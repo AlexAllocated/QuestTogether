@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.4
+
+이제 QuestTogether에서 WoW 언어에 맞춰 ChocolateBars 광고를 볼 수 있습니다.
+
+### 광고 다시 보기
+
+- /qt promo 명령어로 광고를 다시 볼 수 있습니다. 음성, 초콜릿 포장 그림, 자막이 게임 언어에 맞춰 바뀝니다. 모든 언어판이 애드온에 포함되어 있습니다.
+- 영어판을 포함해 자막은 기본으로 켜져 있습니다. 음량 조절 옆의 CC 버튼으로 자막을 끄거나 다시 켤 수 있으며, 다음에 볼 때도 설정이 유지됩니다.
+
 ## 10.9.3
 
 QuestTogether와 ChocolateBars가 이제 같은 패치 노트 기능을 사용합니다. 창 모양과 커뮤니티 링크는 애드온마다 다릅니다.

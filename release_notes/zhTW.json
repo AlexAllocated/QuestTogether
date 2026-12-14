@@ -1,14 +1,14 @@
 {
-  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
+  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
   "notes": {
-    "version": "10.9.3",
-    "welcome": "QuestTogether 和 ChocolateBars 現在共用更新說明的閱讀功能，各自保有專屬的視窗外觀與社群連結。",
+    "version": "10.9.4",
+    "welcome": "現在可以在 QuestTogether 裡直接用遊戲語言欣賞 ChocolateBars 廣告。",
     "sections": [
       {
-        "title": "更新說明",
+        "title": "重看廣告",
         "items": [
-          "想找人討論任務嗎？即使也有使用 ChocolateBars，QuestTogether 更新說明裡的 Discord 按鈕仍會連到 QuestTogether 社群。",
-          "原有的更新紀錄和已看過的公告都會保留。兩個插件各自記錄閱讀狀態，互不影響。"
+          "輸入 /qt promo 就能再次播放。配音、巧克力包裝的圖案和字幕都會配合遊戲語言，所有語言版本也都已收錄在插件內。",
+          "字幕預設開啟，英文版也一樣。點選音量旁的 CC 按鈕就能關閉或開啟字幕，下次播放時會保留你的選擇。"
         ]
       }
     ]

@@ -1,14 +1,14 @@
 {
-  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
+  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
   "notes": {
-    "version": "10.9.3",
-    "welcome": "QuestTogether y ChocolateBars comparten ahora el lector de notas del parche. Cada addon conserva su aspecto y su enlace a la comunidad.",
+    "version": "10.9.4",
+    "welcome": "Ahora puedes ver el anuncio de ChocolateBars en QuestTogether en el idioma en el que juegas a WoW.",
     "sections": [
       {
-        "title": "Notas del parche",
+        "title": "Volver a ver el anuncio",
         "items": [
-          "¿Necesitas ayuda con una misión? El botón de Discord de las notas de QuestTogether sigue llevándote a su comunidad aunque también uses ChocolateBars.",
-          "Se mantienen el historial y las noticias que ya has visto. Cada addon recuerda sus lecturas por separado."
+          "Escribe /qt promo para reproducirlo. El doblaje, el diseño de los envoltorios y los subtítulos se adaptan al idioma del juego. El addon incluye todas las versiones.",
+          "Los subtítulos están activados de entrada, también en inglés. Pulsa CC junto al control de volumen para ocultarlos o mostrarlos. El reproductor recordará tu elección."
         ]
       }
     ]

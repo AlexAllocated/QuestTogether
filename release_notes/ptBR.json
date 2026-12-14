@@ -1,14 +1,14 @@
 {
-  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
+  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
   "notes": {
-    "version": "10.9.3",
-    "welcome": "QuestTogether e ChocolateBars agora compartilham o leitor de notas de atualização. Cada addon mantém seu visual e seu próprio link da comunidade.",
+    "version": "10.9.4",
+    "welcome": "Agora dá para assistir ao comercial de ChocolateBars no QuestTogether com dublagem no idioma do seu jogo.",
     "sections": [
       {
-        "title": "Notas de atualização",
+        "title": "Assistir ao comercial",
         "items": [
-          "Precisa de ajuda com uma missão? O botão do Discord nas notas do QuestTogether continua levando à sua comunidade, mesmo com o ChocolateBars instalado.",
-          "O histórico e os anúncios que você já viu são preservados. Cada addon lembra das próprias leituras."
+          "Digite /qt promo para ver o comercial de novo. A dublagem, a arte das embalagens e as legendas acompanham o idioma do WoW. Todas as versões já vêm com o addon.",
+          "As legendas começam ativadas, inclusive em inglês. Use o botão CC ao lado do volume para ocultar ou mostrar as legendas. Sua escolha vale para a próxima vez que assistir."
         ]
       }
     ]
