@@ -22,9 +22,12 @@ TEST_UNMARKED = {"scripts/test_bootstrap.lua", "scripts/test_complete.lua", "Lib
 MANIFEST = "package-manifest.json"
 FLAVORS = ("forever", "retail-classic")
 # Runtime screenshots, current commercial media, editable sources and notices.
-# Includes the 4:3 commercial tile sheets and quarter-second audio seek entries.
-MAX_BYTES = 190 * 1024 * 1024
-MAX_FILES = 2820
+# Includes the 4:3 commercial tile sheets and localized stereo audio seek entries.
+LEGACY_MAX_BYTES = 190 * 1024 * 1024
+REGIONAL_PICTURE_MAX_BYTES = 225 * 1024 * 1024
+SINGLE_AUDIO_MAX_FILES = 2820
+MAX_BYTES = 280 * 1024 * 1024
+MAX_FILES = 5800
 ASSETS = ("Media/**/*.tga", "Media/ChocolateBarsWindows.blp", "Media/LoginAnnouncements/PlayerChrome*.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
@@ -134,25 +137,44 @@ def flavor_toc(text, flavor):
 def current_commercial_assets(read):
     """Resolve just the sheets and seek files used by the installed player."""
     media = "Media/LoginAnnouncements/"
-    film = read("NewsCommercialFilm.lua").decode()
+    if "NewsCommercialPictureData.lua" in toc_entries(read("QuestTogether.toc").decode()):
+        director = read("NewsCommercialPictureData.lua").decode()
+        pages = re.findall(r'\{"(Region[0-9a-f]{16})",\d+,\d+\}', director)
+        if not pages or len(set(pages)) != len(pages):
+            raise PackageError("commercial has missing or duplicate regional picture sheets")
+        names = {media + "Regional/" + name + ".blp" for name in (*pages, "TearEdge", "TearMask")}
+        names.add(media + "CableScanlines.blp")
+    else:
+        film = read("NewsCommercialFilm.lua").decode()
+        prefix = re.search(r'prefix="(Cable[0-9a-f]+)"', film)[1]
+        cell, sheet = map(int, re.search(r'cell=(\d+),sheet=(\d+)', film).groups())
+        per_page = (sheet // cell) ** 2
+        pages = set()
+        for row in re.findall(r'^  \{([\d,]+)\},', film, re.M):
+            pages.update(int(slot) // per_page for slot in row.split(",")[1::2])
+        if not pages:
+            raise PackageError("commercial manifest has no picture tiles")
+        names = {media + prefix + f"{page:03}.blp" for page in pages}
+        names.update((media + prefix + "Poster.blp", media + "CableScanlines.blp"))
     audio = read("NewsCommercialAudio.lua").decode()
-    prefix = re.search(r'prefix="(Cable[0-9a-f]+)"', film)[1]
-    cell, sheet = map(int, re.search(r'cell=(\d+),sheet=(\d+)', film).groups())
-    per_page = (sheet // cell) ** 2
-    pages = set()
-    for row in re.findall(r'^  \{([\d,]+)\},', film, re.M):
-        pages.update(int(slot) // per_page for slot in row.split(",")[1::2])
-    if not pages:
-        raise PackageError("commercial manifest has no picture tiles")
-    names = {media + prefix + f"{page:03}.blp" for page in pages}
-    names.update((media + prefix + "Poster.blp", media + "CableScanlines.blp"))
-    score = media + "CommercialAudio/" + re.search(r'prefix = "([0-9a-f]+-)"', audio)[1]
-    ticks = math.ceil(float(re.search(r'duration = ([\d.]+)', audio)[1]) * 4)
+    bank = media + "CommercialAudio/"
+    if "prefixes =" in audio:
+        prefixes = dict(re.findall(r'^\s*([a-z]{2}[A-Z]{2}) = "([0-9a-f]{12}-)",$', audio, re.M))
+        captions = read("NewsCommercialCaptions.lua").decode()
+        languages = set(re.findall(r'^\s*([a-z]{2}[A-Z]{2}) = \{$', captions, re.M))
+        if "enUS" not in languages or prefixes.keys() != languages:
+            raise PackageError("commercial soundtracks and caption languages disagree")
+        scores = [bank + locale + "/" + prefix for locale, prefix in prefixes.items()]
+    else:
+        scores = [bank + re.search(r'prefix = "([0-9a-f]+-)"', audio)[1]]
+    tick_rate = re.search(r'ticksPerSecond = (\d+)', audio)
+    ticks = math.ceil(float(re.search(r'duration = ([\d.]+)', audio)[1]) * (int(tick_rate[1]) if tick_rate else 4))
     levels = re.search(r'levels = (\d+)', audio)
-    mixes = [score + f"{n}-" for n in range(1, int(levels[1]) + 1)] if levels else [score]
-    for mix in mixes:
-        names.add(mix + "CommercialScore.ogg")
-        names.update(mix + f"{tick:03}.ogg" for tick in range(1, ticks))
+    for score in scores:
+        mixes = [score + f"{n}-" for n in range(1, int(levels[1]) + 1)] if levels else [score]
+        for mix in mixes:
+            names.add(mix + "CommercialScore.ogg")
+            names.update(mix + f"{tick:03}.ogg" for tick in range(1, ticks))
     return names
 
 
@@ -161,19 +183,43 @@ def payloads(root, ref=None, flavor=None):
     commit = None
     if ref:
         commit = subprocess.check_output(["git", "rev-parse", "--verify", ref + "^{commit}"], cwd=root, text=True).strip()
-        names = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", commit], cwd=root, text=True).splitlines()
-        def read(name):
-            mode = subprocess.check_output(["git", "ls-tree", commit, "--", name], cwd=root, text=True).split(" ", 1)[0]
-            if mode != "100644":
-                raise PackageError("package input must be a regular data file: " + name)
-            return subprocess.check_output(["git", "show", commit + ":" + name], cwd=root)
-    else:
-        names = [str(p.relative_to(root)) for pattern in ASSETS + SOURCE_PATTERNS for p in root.glob(pattern)]
-        def read(name):
-            path = root / name
-            if path.is_symlink() or not path.is_file() or root not in path.resolve().parents:
-                raise PackageError("missing or linked package input: " + name)
-            return path.read_bytes()
+        tree = subprocess.check_output(["git", "ls-tree", "-r", "-z", commit], cwd=root)
+        entries = {}
+        for record in tree.rstrip(b"\0").split(b"\0"):
+            metadata, name = record.split(b"\t", 1)
+            mode, kind, oid = metadata.split()
+            entries[name.decode("utf-8", errors="surrogateescape")] = (mode, kind, oid)
+        # A release has thousands of seek clips. Keep one Git object reader open.
+        with subprocess.Popen(["git", "cat-file", "--batch"], cwd=root, stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE) as blobs:
+            def read(name):
+                info = entries.get(name)
+                if not info or info[:2] != (b"100644", b"blob"):
+                    raise PackageError("package input must be a regular data file: " + name)
+                blobs.stdin.write(info[2] + b"\n")
+                blobs.stdin.flush()
+                header = blobs.stdout.readline().split()
+                if len(header) != 3 or header[:2] != [info[2], b"blob"]:
+                    raise PackageError("cannot read Git object for " + name)
+                size = int(header[2])
+                content = blobs.stdout.read(size)
+                if len(content) != size or blobs.stdout.read(1) != b"\n":
+                    raise PackageError("incomplete Git object for " + name)
+                return content
+            try:
+                return collect_payloads(root, entries, read, commit, flavor)
+            finally:
+                blobs.stdin.close()
+    names = [str(p.relative_to(root)) for pattern in ASSETS + SOURCE_PATTERNS for p in root.glob(pattern)]
+    def read(name):
+        path = root / name
+        if path.is_symlink() or not path.is_file() or root not in path.resolve().parents:
+            raise PackageError("missing or linked package input: " + name)
+        return path.read_bytes()
+    return collect_payloads(root, names, read, None, flavor)
+
+
+def collect_payloads(root, names, read, commit, flavor):
     toc = read(ADDON + ".toc")
     text = toc.decode("utf-8")
     version = version_from_toc(text)
@@ -191,15 +237,15 @@ def payloads(root, ref=None, flavor=None):
         # of film atlases and audio. Keep their original package selection.
         for pattern in ("FlavorTour*.blp", "MilkUnwrap*.blp", "Cable*.blp", "*.ogg", "CommercialAudio/*.ogg"):
             pattern = "Media/LoginAnnouncements/" + pattern
-            candidates = names if ref else (str(path.relative_to(root)) for path in root.glob(pattern))
+            candidates = names if commit else (str(path.relative_to(root)) for path in root.glob(pattern))
             selected.update(safe_path(name) for name in candidates if fnmatch.fnmatchcase(name, pattern))
-    elif "NewsCommercialFilm.lua" in selected:
+    elif {"NewsCommercialFilm.lua", "NewsCommercialPictureData.lua"} & selected:
         selected.update(current_commercial_assets(read))
 
     data = {ADDON + "/" + name: read(name) for name in sorted(selected)}
     validate_license_text(data[ADDON + "/LICENSE"])
     test_toc_name = TEST_ADDON + ".toc"
-    if (ref and test_toc_name in names) or (not ref and (root / test_toc_name).is_file()):
+    if (commit and test_toc_name in names) or (not commit and (root / test_toc_name).is_file()):
         test_toc = read(test_toc_name)
         test_entries = validate_test_manifest(test_toc.decode("utf-8"), text)
         validate_license_metadata(test_toc.decode("utf-8"))
@@ -274,7 +320,11 @@ def verify_archive(data, expected=None):
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             entries = archive.infolist()
-            if len(entries) > MAX_FILES or sum(p.file_size for p in entries) > MAX_BYTES:
+            byte_limit, file_limit = MAX_BYTES, MAX_FILES
+            if not any(e.filename.startswith("QuestTogether/Media/LoginAnnouncements/CommercialAudio/enUS/") for e in entries):
+                historical = REGIONAL_PICTURE_MAX_BYTES if "QuestTogether/NewsCommercialPictureData.lua" in archive.namelist() else LEGACY_MAX_BYTES
+                byte_limit, file_limit = min(byte_limit, historical), min(file_limit, SINGLE_AUDIO_MAX_FILES)
+            if len(entries) > file_limit or sum(p.file_size for p in entries) > byte_limit:
                 raise PackageError("archive exceeds package limits")
             names = set()
             for entry in entries:

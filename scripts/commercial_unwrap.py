@@ -29,7 +29,7 @@ class Reveal:
     bare: Image.Image | None = None
 
 
-def capture_reveal(checkout, dest, device):
+def capture_reveal(checkout, dest, device, layer_titles=None):
     import render  # Registered by apply_flavors.
     keypad = device == "tartarus"
     prefix = "PadPeel" if keypad else "Unwrap"
@@ -79,7 +79,13 @@ def capture_reveal(checkout, dest, device):
     if not keypad:
         layers.append(("Shift", render.paint.shift))
     for layer, glyphs in layers:
-        stock = [row.replace("\tBase\t", "\t" + layer + "\t") for row in closed]
+        title = (layer_titles or {}).get(layer, layer)
+        stock = []
+        for row in closed:
+            fields = row.split("\t")
+            if fields[0] in ("header", "printStyle"):
+                fields[1] = title
+            stock.append("\t".join(fields))
         if layer == "Shift":
             stock = [row.replace("\t1\t", "\t2\t", 1) if row.startswith("key\t") else row for row in stock]
         header = [row for row in stock if row.split("\t", 1)[0] in {"printStyle", "lockPose", "header", "gear", "lock", "candy"}]

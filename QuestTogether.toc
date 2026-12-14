@@ -85,8 +85,10 @@ QuestDetails.lua
 ReleaseNotes.lua
 LocalizedReleaseNotes.lua
 ReleaseNotesHistory.lua
-NewsCommercialFilm.lua
+NewsCommercialPictureData.lua
+NewsCommercialPicture.lua
 NewsCommercialAudio.lua
+NewsCommercialCaptions.lua
 NewsCommercial.lua
 CommercialPlayer.lua
 Welcome.lua

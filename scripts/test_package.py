@@ -50,7 +50,9 @@ class PackagingTests(unittest.TestCase):
         source, destination = re.search(r"(?m)^  (QuestTogether/\S+): (\S+)$", metadata).groups()
         ignored = re.findall(r"(?m)^  - (\S+)$", metadata)
         self.assertIn("QuestTogether_Tests.toc", ignored)
-        names = set(subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines())
+        checkout_paths = subprocess.check_output(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, text=True).splitlines()
+        names = {name for name in checkout_paths if (ROOT / name).is_file()}
         read = lambda name: (ROOT / name).read_bytes()
         names.update(package.source_companion_files(read("QuestTogether_Tests.toc").decode(), read))
         # New required source files must be tested before they have been staged.
@@ -170,6 +172,18 @@ class PackagingTests(unittest.TestCase):
         _, contents = package.payloads(ROOT)
         base = "Media/LoginAnnouncements/"
         expected = package.current_commercial_assets(lambda path: (ROOT / path).read_bytes())
+        self.assertIn("QuestTogether/NewsCommercialCaptions.lua", contents)
+        self.assertFalse(any("/LoginAnnouncements/Locales/" in path for path in contents))
+        self.assertTrue(any(path.startswith(base + "Regional/Region") for path in expected))
+        self.assertFalse(any(path.startswith(base + "Regional/") and path.endswith(".ogg") for path in expected))
+        self.assertEqual([base + "CableScanlines.blp"], sorted(path for path in expected if path.startswith(base + "Cable")))
+        mixes = [name for name in expected if "/CommercialAudio/" in name]
+        languages = set("enUS deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW".split())
+        self.assertEqual({name.split("/")[-2] for name in mixes}, languages)
+        for locale in languages:
+            tracks = [name for name in mixes if f"/CommercialAudio/{locale}/" in name]
+            self.assertEqual(len(tracks), 408, locale)
+            self.assertEqual(sum(name.endswith("CommercialScore.ogg") for name in tracks), 4, locale)
         expected.add(base + "PlayerChromeWide.blp")
         media = {path.removeprefix(package.ADDON + "/") for path in contents
                  if path.startswith(package.ADDON + "/" + base) and path.endswith((".ogg", ".blp"))}

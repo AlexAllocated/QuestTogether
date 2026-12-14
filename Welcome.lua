@@ -116,11 +116,12 @@ function Addon:CanPresentReleaseNotes()
 		and self:CanAccessForeignFrame(self:GetReleaseNotesUIParent(), true)
 end
 
-function Addon:OpenCurrentPromo()
+function Addon:OpenCurrentPromo(commercialLocale)
 	local version = self:GetAddonVersion()
 	local news = currentCommercial.build()
 	news.announcementID = currentCommercial.id
-	return self:PresentReleaseNotes(news, version, false, false)
+	news.commercialLocale = commercialLocale
+	return self:PresentReleaseNotes(news, version, false, commercialLocale ~= nil)
 end
 
 function Addon:PreviewLoginAnnouncement(which)

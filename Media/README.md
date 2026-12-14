@@ -88,6 +88,10 @@ magick Media/ReleaseNotes/VIPCosmetics.png -background none -gravity northwest -
 
 ## ChocolateBars login announcement
 
-The current ChocolateBars commercial plays in the login news player at 4:3. Its 960 × 720 picture uses BC1 tile atlases synchronized to a 53-second score. The opening QuestTogether credit is also the paused poster. Rebuild the picture and seekable soundtrack with `python3 scripts/build_news_commercial.py approved.mp4 --audio-master master.wav` (NumPy, Pillow with DDS encoding, FFmpeg and ffprobe).
+The 4:3 ChocolateBars commercial includes eleven stereo voice tracks and one shared camera timeline. The WoW client language selects the voices, wrapper art, spell labels, and subtitles together. Subtitles start enabled in every language. The **CC** button beside the volume controls remembers your choice across characters and editions. Use `/qt promo deDE` to preview German or `/qt promo ptBR` for Brazilian Portuguese.
+
+Starting from the beginning plays the full-quality stereo mix. Seeking, resuming, and changing volume use smaller 32 kHz stereo clips at half-second entry points. Volume choices are 25%, 50%, 75%, and 100%, plus mute. The opening QuestTogether credit doubles as the paused poster.
 
 The snap reveal uses ChocolateBars’ edits of two CC0 recordings. The paper tear is by colorsCrimsonTears and the chocolate break is by Finnssound. [Paper rip](https://freesound.org/people/colorsCrimsonTears/sounds/566199/) · [Dark chocolate snap](https://freesound.org/people/Finnssound/sounds/660866/)
+
+Dubbed video masters for sharing are separate from the in-game media.

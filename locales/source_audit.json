@@ -150,6 +150,7 @@
       "ARTWORK",
       "BACKGROUND",
       "BORDER",
+      "BOTTOM",
       "BOTTOMLEFT",
       "BOTTOMRIGHT",
       "Button",
@@ -626,11 +627,25 @@
       "WHISPER"
     ],
     "NewsCommercial.lua": [
-      "ARTWORK",
+      "BACKGROUND",
+      "BOTTOM",
       "Button",
+      "CENTER",
       "Frame",
       "Hide",
       "OVERLAY",
+      "Show",
+      "TOP",
+      "TOPLEFT"
+    ],
+    "NewsCommercialPicture.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "CENTER",
+      "CLAMPTOBLACKADDITIVE",
+      "Frame",
+      "Hide",
+      "Show",
       "TOPLEFT"
     ],
     "Options.lua": [

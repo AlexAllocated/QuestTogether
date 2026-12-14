@@ -1,59 +1,83 @@
+local _, namespace = ...
 local Addon = _G.QuestTogether
 local film = Addon.newsCommercialFilm
 local media = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\"
 local audio = Addon.newsCommercialAudio
-local audioPrefix = media .. "CommercialAudio\\" .. audio.prefix
 local volumeStep = 100 / audio.levels
 local function normalizeVolume(value)
 	return math.max(0, math.min(audio.levels, math.floor((value or 75) / volumeStep + .5))) * volumeStep
 end
 local duration = audio.duration
-local perRow = film.sheet / film.cell
-local files = {}
-
-local function selectTile(track, frame)
-	local lo, hi = 1, #track / 2
-	while lo < hi do
-		local mid = math.floor((lo + hi + 1) / 2)
-		if track[mid * 2 - 1] <= frame then lo = mid else hi = mid - 1 end
+local tickRate = audio.ticksPerSecond
+local lastTick = math.ceil(duration * tickRate) - 1
+local function updateCaption(addon, stage)
+	local lines = stage.captionTrack
+	if not stage.subtitlesEnabled or not lines then return end
+	local at = stage.position
+	-- Keep captions clear of the monitor's spell instructions along the bottom.
+	local above = at >= 8.85 and at < 18.25
+	if stage.captionAbove ~= above then
+		addon:CallOwnedUI(stage.captionBand, "ClearAllPoints")
+		local anchor = above and "TOP" or "BOTTOM"
+		addon:CallOwnedUI(stage.captionBand, "SetPoint", anchor, stage.canvas, anchor, 0, above and -10 or 12)
+		stage.captionAbove = above
 	end
-	return lo * 2
+	if stage.captionFrom and stage.captionFrom <= at and at < stage.captionUntil then return end
+	local from, untilTime = 0, duration + 1
+	local text
+	for _, cue in ipairs(lines) do
+		if at < cue[1] then
+			untilTime = cue[1]
+			break
+		end
+		if at < cue[2] then
+			from, untilTime, text = cue[1], cue[2], cue[3]
+			break
+		end
+		from = cue[2]
+	end
+	stage.captionFrom, stage.captionUntil = from, untilTime
+	if not text then
+		addon:CallOwnedUI(stage.captionBand, "Hide")
+		return
+	end
+	local label = stage.captionLabel
+	addon:CallOwnedUI(label, "SetWidth", 0)
+	addon:CallOwnedUI(label, "SetText", text)
+	local width = math.min(540, math.ceil(addon:SafeToNumber(addon:CallOwnedUI(label, "GetStringWidth")) or 540) + 2)
+	addon:CallOwnedUI(label, "SetWidth", width)
+	local height = addon:SafeToNumber(addon:CallOwnedUI(label, "GetStringHeight")) or 36
+	addon:CallOwnedUI(stage.captionBand, "SetSize", width + 20, height + 10)
+	addon:CallOwnedUI(stage.captionBand, "Show")
 end
 
-local function sheetsReady(addon, stage)
-	if stage.pictureReady then return true end
-	for _, region in pairs(stage.sheetRegions) do
-		if region.IsObjectLoaded and not addon:CallOwnedUI(region, "IsObjectLoaded") then return false end
-	end
-	stage.pictureReady = true
-	addon:CallOwnedUI(stage.poster, "Hide")
-	addon:CallOwnedUI(stage.canvas, "SetScript", "OnUpdate", nil)
-	return true
+local function refreshCaptions(addon, stage)
+	stage.captionFrom, stage.captionUntil = nil, nil
+	addon:CallOwnedUI(stage.captionBand, "Hide")
+	updateCaption(addon, stage)
+end
+
+function Addon:SetNewsCommercialLocale(stage, previewLocale)
+	self:SetCommercialPictureLocale(stage, previewLocale or namespace.locale)
+	local locale = stage.picture.locale
+	stage.audioPrefix = media .. "CommercialAudio\\" .. locale .. "\\" .. audio.prefixes[locale]
+	stage.captionTrack = namespace.commercialCaptionTracks[locale]
+	refreshCaptions(self, stage)
+end
+
+function Addon:SetNewsCommercialSubtitles(stage, enabled)
+	stage.subtitlesEnabled = enabled
+	if self.db and self.db.global then self.db.global.promoSubtitles = enabled end
+	refreshCaptions(self, stage)
+	if stage.syncControls then stage.syncControls() end
 end
 
 local function setPosition(addon, stage, seconds)
 	stage.position = math.min(duration, math.max(0, seconds))
 	stage.ended = stage.position >= duration
+	updateCaption(addon, stage)
 	local frame = math.min(film.frames - 1, math.floor(stage.position * film.fps + 0.000001))
-	if frame == stage.filmFrame then return end
-	local forward = stage.filmFrame and frame > stage.filmFrame
-	local inset = (film.cell - film.tile) / 2
-	for i, track in ipairs(film.tracks) do
-		local tile = stage.tiles[i]
-		local index = tile.index
-		if not forward or not index or (track[index + 1] and frame >= track[index + 1]) then
-			index = selectTile(track, frame)
-			if index ~= tile.index then
-				tile.index = index
-				local cell = track[index]
-				local x = (cell % perRow) * film.cell + inset
-				local y = (math.floor(cell / perRow) % perRow) * film.cell + inset
-				addon:CallOwnedUI(tile.region, "SetTexCoord", x / film.sheet, (x + film.tile) / film.sheet,
-					y / film.sheet, (y + film.tile) / film.sheet)
-			end
-		end
-	end
-	stage.filmFrame = frame
+	if frame ~= stage.filmFrame then addon:DrawCommercialPicture(stage, frame) end
 end
 
 local function silence(addon, stage)
@@ -76,7 +100,13 @@ end
 
 local function start(addon, stage)
 	stage.playing, stage.startedAt = true, nil
-	if not stage.muted then stage.audioTick = math.ceil(stage.position * 4) end
+	if not stage.muted then
+		-- Scrubbing can preview any frame. Start the selected sound and picture
+		-- together on the nearest playable half-second when playback resumes.
+		local tick = math.min(lastTick, math.floor(stage.position * tickRate + .5))
+		stage.audioTick = tick
+		setPosition(addon, stage, tick / tickRate)
+	end
 	addon:CallOwnedUI(stage, "SetScript", "OnUpdate", stage.advance)
 	sync(stage)
 end
@@ -101,11 +131,11 @@ local function playbackPosition(addon, stage)
 	end
 	stage.startedAt = stage.startedAt or now - stage.position
 	local seconds = math.max(0, now - stage.startedAt)
-	local tick = math.floor(seconds * 4 + .000001)
+	local tick = math.min(lastTick, math.floor(seconds * tickRate + .000001))
 	if seconds >= duration or not stage.audioTick or tick < stage.audioTick then return seconds end
 
 	silence(addon, stage)
-	local mix = audioPrefix .. math.floor(stage.volume / volumeStep + .5) .. "-"
+	local mix = stage.audioPrefix .. math.floor(stage.volume / volumeStep + .5) .. "-"
 	local path = mix .. (tick == 0 and "CommercialScore.ogg" or string.format("%03d.ogg", tick))
 	local played, handle = addon.API.PlayAudioFile(path)
 	if not played then return seconds end
@@ -113,16 +143,15 @@ local function playbackPosition(addon, stage)
 	-- Use the actual start of the chosen clip as the picture's time reference.
 	-- A late UI update or a slow PlaySoundFile call must not leave the film ahead.
 	local dispatchedAt = clock(addon)
-	local clipStart = tick / 4
+	local clipStart = tick / tickRate
 	stage.startedAt = dispatchedAt - clipStart
 	if handle and addon.API.IsAudioFilePlaying and addon.API.IsAudioFilePlaying(handle) == false then
 		stage.audioWaitSince, stage.startedAt = dispatchedAt, nil
 	end
-	for _, interval in ipairs(audio.joinIntervals) do
-		if tick % interval ~= 0 then
-			stage.audioTick = tick - tick % interval + interval
-			break
-		end
+	if tick > 0 then
+		local span = 1
+		while span < audio.maxClipTicks and tick % (2 * span) == 0 do span = 2 * span end
+		stage.audioTick = tick + span
 	end
 	return clipStart
 end
@@ -133,44 +162,30 @@ function Addon:CreateNewsCommercial(parent)
 	local canvas = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", stage)
 	self:CallOwnedUI(canvas, "SetPoint", "TOPLEFT", stage, "TOPLEFT", 0, 0)
 	self:CallOwnedUI(canvas, "SetSize", film.width, film.height)
-	stage.canvas, stage.tiles, stage.sheetRegions = canvas, {}, {}
+	stage.canvas = canvas
 	stage.duration, stage.position = duration, 0
 	local global = self.db and self.db.global
+	stage.subtitlesEnabled = not global or global.promoSubtitles ~= false
 	stage.volume = normalizeVolume(self:SafeToNumber(global and global.promoVolume))
 	stage.muted = stage.volume == 0
-	local columns = film.width / film.tile
-	for i = 1, #film.tracks do
-		local region = self:CallOwnedUI(canvas, "CreateTexture", nil, "ARTWORK")
-		self:CallOwnedUI(region, "SetPoint", "TOPLEFT", canvas, "TOPLEFT",
-			((i - 1) % columns) * film.tile, -math.floor((i - 1) / columns) * film.tile)
-		self:CallOwnedUI(region, "SetSize", film.tile, film.tile)
-		if region.SetSnapToPixelGrid then self:CallOwnedUI(region, "SetSnapToPixelGrid", false) end
-		if region.SetTexelSnappingBias then self:CallOwnedUI(region, "SetTexelSnappingBias", 0) end
-		local page = math.floor(film.tracks[i][2] / (perRow * perRow))
-		files[page] = files[page] or (media .. film.prefix .. string.format("%03d.blp", page))
-		if not region.IsObjectLoaded and region.SetBlockingLoadsRequested then
-			self:CallOwnedUI(region, "SetBlockingLoadsRequested", true)
-		end
-		self:CallOwnedUI(region, "SetTexture", files[page])
-		stage.tiles[i] = {region = region, page = page}
-		stage.sheetRegions[page] = region
-	end
-	-- Keep a single complete credit picture over the visible loading regions.
-	-- During playback each region only changes its UVs on its permanent sheet.
-	stage.poster = self:CallOwnedUI(canvas, "CreateTexture", nil, "OVERLAY")
-	self:CallOwnedUI(stage.poster, "SetAllPoints", canvas)
-	if stage.poster.SetBlockingLoadsRequested then self:CallOwnedUI(stage.poster, "SetBlockingLoadsRequested", true) end
-	self:CallOwnedUI(stage.poster, "SetTexture", media .. film.prefix .. "Poster.blp")
-	self:CallOwnedUI(stage.poster, "SetTexCoord", 0, film.width / 1024, 0, film.height / 1024)
-	local scanlines = self:CallOwnedUI(canvas, "CreateTexture", nil, "OVERLAY", nil, 1)
+	local fx = self:CreateCommercialPicture(stage)
+	local scanlines = self:CallOwnedUI(fx, "CreateTexture", nil, "OVERLAY", nil, 1)
 	self:CallOwnedUI(scanlines, "SetAllPoints", canvas)
 	self:CallOwnedUI(scanlines, "SetTexture", media .. "CableScanlines.blp")
 	self:CallOwnedUI(scanlines, "SetTexCoord", 0, 1, 0, film.height / 1024)
-	if not sheetsReady(self, stage) then
-		self:CallOwnedUI(canvas, "SetScript", "OnUpdate", function()
-			if self:CanMutateOwnedUI(canvas) then sheetsReady(self, stage) end
-		end)
-	end
+	local band = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", canvas)
+	self:CallOwnedUI(band, "SetFrameLevel", stage.pictureTop + 1)
+	self:CallOwnedUI(band, "SetScale", 1.5)
+	self:CallOwnedUI(band, "SetPoint", "BOTTOM", canvas, "BOTTOM", 0, 12)
+	local shade = self:CallOwnedUI(band, "CreateTexture", nil, "BACKGROUND")
+	self:CallOwnedUI(shade, "SetAllPoints", band)
+	self:CallOwnedUI(shade, "SetColorTexture", 0, 0, 0, .86)
+	local label = self:CallOwnedUI(band, "CreateFontString", nil, "OVERLAY", "GameFontHighlightLarge")
+	self:CallOwnedUI(label, "SetPoint", "CENTER", band, "CENTER")
+	self:CallOwnedUI(label, "SetWordWrap", true)
+	self:CallOwnedUI(label, "SetJustifyH", "CENTER")
+	stage.captionBand, stage.captionLabel = band, label
+	self:SetNewsCommercialLocale(stage)
 	self:CallOwnedUI(stage, "SetScript", "OnHide", function()
 		stop(self, stage)
 		stage.scrubbing, stage.resumeAfterScrub = false, false
@@ -181,7 +196,7 @@ function Addon:CreateNewsCommercial(parent)
 	end)
 	stage.advance = function()
 		if not self:CanMutateOwnedUI(canvas) then stop(self, stage); return end
-		if not sheetsReady(self, stage) then return end
+		if not self:IsCommercialPictureReady(stage) then return end
 		setPosition(self, stage, playbackPosition(self, stage))
 		if stage.ended then stop(self, stage) end
 		sync(stage)
@@ -248,7 +263,7 @@ function Addon:SetNewsCommercialVolume(stage, value)
 	elseif stage.playing then
 		-- Keep the old mix audible until the new one can join on a seek boundary.
 		local position = stage.startedAt and clock(self) - stage.startedAt or stage.position
-		stage.audioTick = math.ceil(math.max(0, position) * 4)
+		stage.audioTick = math.ceil(math.max(0, position) * tickRate - .000001)
 	end
 	sync(stage)
 end

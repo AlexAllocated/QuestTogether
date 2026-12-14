@@ -1,6 +1,8 @@
 -- This module runs in /qt test too: all regions and adapters are private.
 local QuestTogether = _G.QuestTogether
 local commercialFilm = QuestTogether.newsCommercialFilm
+local commercialAudio = QuestTogether.newsCommercialAudio
+local clientLocale = QuestTogether.locale
 local activeFixtures
 local function Register(name, callback, options)
 	QuestTogether:RegisterTest(name, function()
@@ -1043,7 +1045,8 @@ Register("commercial preview runs the whole spot in a video-only responsive news
 	Equal(starts, 1)
 	Equal(stage.filmFrame, 0)
 	local film = commercialFilm
-	Equal(#stage.tiles, film.width / film.tile * film.height / film.tile)
+	Equal(stage.picture.roles, film.roles[stage.picture.locale])
+	assert(stage.picture.slots[1].shown)
 	assert(math.abs(stage:GetWidth() / stage:GetHeight() - 4 / 3) < .001)
 	time = origin + stage.duration
 	stage.scripts.OnUpdate(stage)
@@ -1107,7 +1110,7 @@ Register("commercial preview transport keeps the picture and soundtrack together
 	assert(player.close:IsVisible() and not frame.close:IsShown())
 	Equal(player.caption:GetText(), a.Translate("From the author of QuestTogether"))
 	assert(not stage.playing and not stage.scripts.OnUpdate and player.launch:IsVisible())
-	for _, control in ipairs({player.play, player.replay, player.mute, player.slider, player.time}) do
+	for _, control in ipairs({player.play, player.replay, player.mute, player.subtitles, player.slider, player.time}) do
 		assert(not control:IsVisible())
 	end
 	time = time + 120
@@ -1137,17 +1140,16 @@ Register("commercial preview transport keeps the picture and soundtrack together
 	time = time + 8
 	click(player.play)
 	step(0)
-	Equal(stage.position, 1.125)
-	step(.125)
-	assert(paths[2]:find("005.ogg", 1, true))
-	step(2.75)
-	assert(paths[3]:find("016.ogg", 1, true))
+	Equal(stage.position, 1)
+	assert(paths[2]:find("002.ogg", 1, true))
+	step(3)
+	assert(paths[3]:find("008.ogg", 1, true))
 	click(player.mute)
 	assert(stage.muted and not next(handles) and stage.playing)
 	step(1)
 	click(player.mute)
 	step(0)
-	assert(paths[4]:find("020.ogg", 1, true))
+	assert(paths[4]:find("010.ogg", 1, true))
 
 	local slider = player.slider
 	slider.scripts.OnMouseDown(slider, "LeftButton")
@@ -1163,7 +1165,7 @@ Register("commercial preview transport keeps the picture and soundtrack together
 	Equal(#paths, before)
 	slider.scripts.OnMouseUp(slider, "LeftButton")
 	step(0)
-	assert(stage.playing and paths[#paths]:find("026.ogg", 1, true))
+	assert(stage.playing and paths[#paths]:find("013.ogg", 1, true))
 	click(player.play)
 	slider.scripts.OnMouseDown(slider, "LeftButton")
 	slider:SetValue(stage.duration)
@@ -1289,30 +1291,139 @@ Register("commercial volume switches the mix on the running timeline and keeps t
 	Equal(player.volume:GetValue(), 75)
 	player.launch:Click()
 	stage.advance()
-	assert(files[1]:match("%-6%-CommercialScore%.ogg$"))
+	local mediaRoot = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\"
+	for _, page in ipairs(stage.picture.pages) do
+		Equal(stage.picture.loaders[page].texture, mediaRoot .. "Regional\\" .. commercialFilm.pages[page][1] .. ".blp")
+	end
+	local soundtrack = mediaRoot .. "CommercialAudio\\" .. clientLocale .. "\\" .. commercialAudio.prefixes[clientLocale]
+	Equal(files[1], soundtrack .. "3-CommercialScore.ogg")
 	now = 1.1
 	stage.advance()
 	player.volume:SetValue(25)
 	assert(stage.playing and stops == 0 and a.db.global.promoVolume == 25)
 	now = 1.25
 	stage.advance()
-	assert(files[2]:match("%-2%-005%.ogg$") and stops == 1 and stage.position == now)
+	Equal(#files, 1)
+	now = 1.5
+	stage.advance()
+	Equal(files[2], soundtrack .. "1-003.ogg")
+	assert(stops == 1 and stage.position == now)
 	player.volume:SetValue(0)
 	assert(stage.muted and stops == 2 and player.volume:GetValue() == 0)
 	player.mute:Click()
 	Equal(stage.volume, 25)
 	player.volume:SetValue(100)
 	stage.advance()
-	assert(files[#files]:match("%-8%-005%.ogg$"))
+	assert(files[#files]:match("%-4%-003%.ogg$"))
 	now = commercialFilm.frames / commercialFilm.fps + 1
 	a:SeekNewsCommercial(stage, now)
-	assert(not stage.ended and stage.filmFrame == commercialFilm.frames - 1)
+	Equal(stage.ended, now >= stage.duration)
+	Equal(stage.filmFrame, commercialFilm.frames - 1)
 	a:SeekNewsCommercial(stage, stage.duration)
 	assert(stage.ended and stage.filmFrame == commercialFilm.frames - 1)
 	local nextLogin = Fixture()
 	nextLogin.hasLoggedIn, nextLogin.db = true, a.db
 	assert(nextLogin:HandleSlashCommand("preview news commercial"))
 	Equal(nextLogin.releaseNotesWindow.commercialChrome.volume:GetValue(), 100)
+end, { locale = "client" })
+
+Register("commercial subtitles follow the selected language, seeks, pauses and the frozen end card", function()
+	local a = Fixture()
+	a.hasLoggedIn, a.db = true, {global = {promoVolume = 0}}
+	local now = 0
+	a.API = setmetatable({GetPreciseTime = function() return now end}, {__index = QuestTogether.API})
+	assert(a:HandleSlashCommand("promo frFR"))
+	Equal(a.db.global.seenLoginAnnouncements, nil)
+	local stage, player = a.releaseNotesWindow.commercialStage, a.releaseNotesWindow.commercialChrome
+	local tracks = a.commercialCaptionTracks
+	Equal(stage.captionTrack, tracks.frFR)
+	Equal(stage.picture.locale, "frFR")
+	assert(not stage.captionBand.shown)
+	player.launch:Click()
+	stage.advance()
+	now = .35
+	stage.advance()
+	assert(stage.captionBand.shown)
+	Equal(stage.captionLabel.text, tracks.frFR[1][3])
+	a:ToggleNewsCommercialPlayback(stage)
+	now = 8
+	assert(not stage.playing)
+	Equal(stage.captionLabel.text, tracks.frFR[1][3])
+	a:SeekNewsCommercial(stage, 3.075)
+	assert(not stage.captionBand.shown)
+	a:SeekNewsCommercial(stage, 47)
+	Equal(stage.captionLabel.text, tracks.frFR[#tracks.frFR-1][3])
+	local endCard = stage.filmFrame
+	a:SeekNewsCommercial(stage, 50)
+	Equal(stage.filmFrame, endCard)
+	Equal(stage.captionLabel.text, tracks.frFR[#tracks.frFR][3])
+	a:SeekNewsCommercial(stage, stage.duration)
+	assert(not stage.captionBand.shown)
+	a:SeekNewsCommercial(stage, 13)
+	Equal(stage.captionLabel.text, tracks.frFR[5][3])
+	a:PlayNewsCommercial(stage)
+	assert(not stage.captionBand.shown)
+	assert(a:HandleSlashCommand("promo"))
+	Equal(stage.captionTrack, tracks[clientLocale])
+	Equal(stage.picture.locale, clientLocale)
+	a:SeekNewsCommercial(stage, .50)
+	assert(stage.captionBand.shown and stage.subtitlesEnabled)
+	Equal(stage.captionLabel.text, stage.captionTrack[1][3])
+end, { locale = "client" })
+
+Register("promo selects one dub for every transport action and remembers the CC control", function()
+	local a = Fixture()
+	a.hasLoggedIn, a.db = true, {global = {}}
+	local files, now = {}, 0
+	a.API = setmetatable({
+		GetPreciseTime = function() return now end, IsAudioFilePlaying = false,
+		PlayAudioFile = function(path) files[#files+1] = path; return true, #files end,
+		StopAudioFile = function() end,
+	}, {__index = QuestTogether.API})
+	local function preview(locale)
+		assert(a:HandleSlashCommand("promo " .. locale))
+		local stage, chrome = a.releaseNotesWindow.commercialStage, a.releaseNotesWindow.commercialChrome
+		assert(not chrome.subtitles:IsVisible())
+		chrome.launch:Click()
+		stage.advance()
+		assert(chrome.subtitles:IsVisible())
+		local prefix = "CommercialAudio\\" .. locale .. "\\" .. commercialAudio.prefixes[locale]
+		assert(files[#files]:find(prefix .. "3-CommercialScore.ogg", 1, true))
+		return stage, chrome, prefix
+	end
+	local stage, chrome, prefix = preview("deDE")
+	now = .5
+	stage.advance()
+	assert(stage.captionBand.shown and stage.subtitlesEnabled)
+	local handle, position = stage.soundHandle, stage.position
+	chrome.subtitles:Click()
+	assert(not stage.captionBand.shown and not stage.subtitlesEnabled)
+	Equal(a.db.global.promoSubtitles, false)
+	Equal(stage.soundHandle, handle)
+	Equal(stage.position, position)
+	a:SeekNewsCommercial(stage, 12.5)
+	stage.advance()
+	assert(files[#files]:find(prefix .. "3-025.ogg", 1, true))
+	chrome.volume:SetValue(25)
+	stage.advance()
+	assert(files[#files]:find(prefix .. "1-025.ogg", 1, true))
+	chrome.play:Click()
+	chrome.subtitles:Click()
+	assert(stage.captionBand.shown and not stage.playing)
+	Equal(stage.captionLabel.text, a.commercialCaptionTracks.deDE[4][3])
+	chrome.subtitles:Click()
+	chrome.volume:SetValue(75)
+	stage, chrome, prefix = preview("enUS")
+	now = now + .5
+	stage.advance()
+	assert(not stage.captionBand.shown and not stage.subtitlesEnabled)
+	chrome.subtitles:Click()
+	Equal(stage.captionLabel.text, a.commercialCaptionTracks.enUS[1][3])
+	assert(stage.captionBand.shown and stage.playing)
+	local reopened = a:CreateNewsCommercial(a.parent)
+	assert(reopened.subtitlesEnabled)
+	chrome.subtitles:Click()
+	assert(not a:CreateNewsCommercial(a.parent).subtitlesEnabled)
 end)
 
 Register("commercial preview aligns late audio starts and seek clips to the presentation clock", function()
@@ -1348,11 +1459,9 @@ Register("commercial preview aligns late audio starts and seek clips to the pres
 	update()
 	Equal(stage.position, .5)
 	assert(stage.filmFrame < 45)
-	player.slider:SetValue(6.125)
+	player.slider:SetValue(6.375)
 	update()
-	now = now + .4375
-	update()
-	assert(paths[2]:find(mixID .. "026.ogg", 1, true))
+	assert(paths[2]:find(mixID .. "013.ogg", 1, true))
 	Equal(stage.position, 6.5)
 	now = now + .125
 	update()
@@ -1365,46 +1474,91 @@ Register("commercial preview aligns late audio starts and seek clips to the pres
 	assert(not stage.soundHandle and not stage.scripts.OnUpdate)
 end)
 
-Register("commercial seeks restore every picture tile on the score clock", function()
+Register("compact promo audio continues past eight-second joins and covers the final half-second", function()
+	local a = Fixture()
+	a.db = {global = {promoVolume = 62.5}}
+	local files, now = {}, 0
+	a.API = setmetatable({
+		GetPreciseTime = function() return now end, IsAudioFilePlaying = false,
+		PlayAudioFile = function(path) files[#files+1] = path; return true, #files end,
+		StopAudioFile = function() end,
+	}, {__index = QuestTogether.API})
+	local stage = a:CreateNewsCommercial(a.parent)
+	Equal(stage.volume, 75)
+	a:PlayNewsCommercial(stage)
+	stage.advance()
+	now = 16
+	stage.advance()
+	Equal(#files, 1) -- Uninterrupted Play keeps the stereo score.
+	a:SeekNewsCommercial(stage, 7.62)
+	stage.advance()
+	Equal(stage.position, 7.5)
+	local mix = assert(files[#files]:match("^(.*%-3%-)015%.ogg$"))
+	for _, cue in ipairs({8, 16, 24, 32, 40, 48}) do
+		now = 16 + cue - 7.5
+		stage.advance()
+		Equal(stage.position, cue)
+		Equal(files[#files], mix .. string.format("%03d.ogg", 2 * cue))
+	end
+	a:SeekNewsCommercial(stage, stage.duration - .02)
+	stage.advance()
+	Equal(stage.position, 50.5)
+	Equal(files[#files], mix .. "101.ogg")
+	now = now + .5
+	stage.advance()
+	assert(stage.ended and not stage.playing)
+	a:PlayNewsCommercial(stage)
+	stage.advance()
+	Equal(files[#files], mix .. "CommercialScore.ogg")
+end)
+
+Register("commercial seeks restore the regional picture and reveal mask on the score clock", function()
 	local a = Fixture()
 	local stage = a:CreateNewsCommercial(a.parent)
-	local film = commercialFilm
-	for _, frame in ipairs({0, 45, 337, 766, 767, 768, 1500, math.floor(film.frames * .85), film.frames - 1, 12, 1400, 0}) do
+	local film, view = commercialFilm, stage.picture
+	local seenWipe = false
+	for _, frame in ipairs({0, 45, 337, 766, 768, 1500, 2203, 2210, 2264, 2587, film.frames - 1, 12, 1400, 0}) do
 		a:SeekNewsCommercial(stage, frame / film.fps)
 		Equal(stage.filmFrame, frame)
-		for i, track in ipairs(film.tracks) do
-			local k = stage.tiles[i].index
-			assert(track[k-1] <= frame and (not track[k+1] or frame < track[k+1]))
-			Equal(stage.tiles[i].page, math.floor(track[k] / (film.sheet / film.cell)^2))
+		local shot, following = film.timeline[view.cursor], film.timeline[view.cursor+1]
+		assert(shot[1] <= frame and (not following or following[1] > frame))
+		Equal(view.wiping, shot[2] ~= 0)
+		for i = 3, #shot do
+			Equal(view.slots[i-2].id, view.roles[shot[i][1]])
+			assert(view.slots[i-2].shown)
+		end
+		for i = #shot-1, #view.slots do assert(not view.slots[i].shown) end
+		if view.wiping then
+			seenWipe = true
+			assert(view.slots[2].masked and view.edge:IsShown())
+		else
+			assert(not view.edge:IsShown())
 		end
 	end
+	assert(seenWipe)
 end)
-Register("commercial keeps each screen tile on its original sheet throughout the film", function()
+Register("commercial holds the opening credit until ready and preserves each texture's sheet", function()
 	local a = Fixture()
 	a.API = setmetatable({GetPreciseTime = function() return 100 end}, {__index = a.API})
 	local stage = a:CreateNewsCommercial(a.parent)
 	stage.muted = true
-	for i, track in ipairs(commercialFilm.tracks) do
-		local tile = stage.tiles[i]
-		for n = 2, #track, 2 do
-			Equal(math.floor(track[n] / (commercialFilm.sheet / commercialFilm.cell)^2), tile.page)
-		end
-		tile.region.SetTexture = function() error("playback swapped a visible texture sheet") end
-	end
-	local probe = stage.tiles[1].region
-	stage.sheetRegions[stage.tiles[1].page] = probe
-	stage.pictureReady = false
-	stage.poster:Show()
+	local view = stage.picture
+	local probe = view.loaders[view.pages[1]]
 	probe.IsObjectLoaded = function() return false end
 	a:PlayNewsCommercial(stage)
 	stage.advance()
-	assert(stage.poster:IsShown() and stage.position == 0 and not stage.startedAt)
+	assert(view.slots[1].shown and stage.position == 0 and not stage.startedAt)
 	probe.IsObjectLoaded = function() return true end
 	stage.advance()
-	assert(stage.pictureReady and not stage.poster:IsShown())
-	for frame = 0, commercialFilm.frames-1, 3 do
+	assert(stage.pictureReady and stage.startedAt)
+	for _, frame in ipairs({0, 240, 500, 980, 1300, 1799, 2203, 2521, 2709, 1300, 240}) do
 		a:SeekNewsCommercial(stage, frame / commercialFilm.fps)
 		Equal(stage.filmFrame, frame)
+		for _, slot in ipairs(view.slots) do
+			for region in pairs(slot.active) do
+				region.SetTexture = function() error("playback reassigned a texture sheet") end
+			end
+		end
 	end
 end)
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes_window.lua")

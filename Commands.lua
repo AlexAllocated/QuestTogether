@@ -227,6 +227,12 @@ function QuestTogether:HandleSlashCommand(input)
 	local compareCommand = string.lower(self:SafeTrimString(input, ""))
 	if compareCommand == "promo" then
 		return self:OpenCurrentPromo()
+	elseif compareCommand:match("^promo%s+[a-z][a-z][a-z][a-z]$") then
+		local language, region = compareCommand:match("^promo%s+([a-z][a-z])([a-z][a-z])$")
+		local locale = language .. string.upper(region)
+		if self.commercialCaptionTracks[locale] then return self:OpenCurrentPromo(locale) end
+		self:PrintPreviewHelp()
+		return false
 	elseif compareCommand == "partychatpreview" then
 		return self:HandlePreviewCommand("partychat")
 	elseif compareCommand:match("^pqlpreview%s+chains$") then

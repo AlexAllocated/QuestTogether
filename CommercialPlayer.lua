@@ -4,7 +4,7 @@ local film = Addon.newsCommercialFilm
 local volumeStep = 100 / Addon.newsCommercialAudio.levels
 local atlas = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\PlayerChromeWide.blp"
 local rim, header, footer, actionRow = 10, 28, 39, 52
-local trackLeft, trackRight = 88, 220
+local trackLeft, trackRight = 88, 254
 
 local function crop(addon, texture, left, top, right, bottom)
 	addon:CallOwnedUI(texture, "SetTexCoord", left / 256, right / 256, top / 256, bottom / 256)
@@ -40,7 +40,7 @@ local function hint(addon, shell, control, title)
 		addon:CallOwnedUI(shell.hint, "ClearAllPoints")
 		if control == shell.close then
 			addon:CallOwnedUI(shell.hint, "SetPoint", "TOPRIGHT", control, "BOTTOMRIGHT", 0, -2)
-		elseif control == shell.mute or control == shell.volume then
+		elseif control == shell.mute or control == shell.volume or control == shell.subtitles then
 			addon:CallOwnedUI(shell.hint, "SetPoint", "BOTTOMRIGHT", control, "TOPRIGHT", 0, 3)
 		else
 			addon:CallOwnedUI(shell.hint, "SetPoint", "BOTTOMLEFT", control, "TOPLEFT", 0, 3)
@@ -138,7 +138,7 @@ function Addon:CreateCommercialPlayer(frame)
 	self:CallOwnedUI(shell.transport, "Hide")
 	shell.poster = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", shell)
 	self:CallOwnedUI(shell.poster, "SetAllPoints", stage)
-	self:CallOwnedUI(shell.poster, "SetFrameLevel", self:CallOwnedUI(stage.canvas, "GetFrameLevel") + 2)
+	self:CallOwnedUI(shell.poster, "SetFrameLevel", stage.pictureTop + 2)
 	local shade = solid(self, shell.poster, "BACKGROUND", .095, .044, .044, .08)
 	self:CallOwnedUI(shade, "SetAllPoints", shell.poster)
 	shell.launch = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Button", shell.poster)
@@ -191,8 +191,19 @@ function Addon:CreateCommercialPlayer(frame)
 	shell.replay = button(self, frame, shell, 50, false, 30, 28, function() self:PlayNewsCommercial(stage) end)
 	self:CallOwnedUI(shell.replay, "SetPoint", "BOTTOMLEFT", shell, "BOTTOMLEFT", 51, actionRow + 6)
 	shell.mute = button(self, frame, shell, 75, false, 30, 28, function() self:ToggleNewsCommercialMute(stage) end)
+	local subtitles = button(self, frame, shell, nil, true, 32, 26, function()
+		self:SetNewsCommercialSubtitles(stage, not stage.subtitlesEnabled)
+	end)
+	shell.subtitles = subtitles
+	self:CallOwnedUI(subtitles, "SetPoint", "RIGHT", shell.mute, "LEFT", -3, 0)
+	local cc = self:CallOwnedUI(subtitles, "CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
+	self:CallOwnedUI(cc, "SetPoint", "CENTER", subtitles, "CENTER", 0, 1)
+	self:CallOwnedUI(cc, "SetText", "CC")
+	local ccUnderline = solid(self, subtitles, "OVERLAY", 1, .82, .48, 1)
+	self:CallOwnedUI(ccUnderline, "SetSize", 16, 2)
+	self:CallOwnedUI(ccUnderline, "SetPoint", "BOTTOM", subtitles, "BOTTOM", 0, 5)
 	shell.time = self:CallOwnedUI(shell.transport, "CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
-	self:CallOwnedUI(shell.time, "SetPoint", "RIGHT", shell.mute, "LEFT", -8, 0)
+	self:CallOwnedUI(shell.time, "SetPoint", "RIGHT", subtitles, "LEFT", -8, 0)
 	self:CallOwnedUI(shell.time, "SetTextColor", .99, .88, .70)
 
 	local function audioSlider(maximum, step)
@@ -241,7 +252,7 @@ function Addon:CreateCommercialPlayer(frame)
 		end)
 	end
 	shell.hint = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", shell)
-	self:CallOwnedUI(shell.hint, "SetFrameLevel", self:CallOwnedUI(stage.canvas, "GetFrameLevel") + 4)
+	self:CallOwnedUI(shell.hint, "SetFrameLevel", stage.pictureTop + 4)
 	local paper = solid(self, shell.hint, "BACKGROUND", .17, .09, .075, .98)
 	self:CallOwnedUI(paper, "SetAllPoints", shell.hint)
 	shell.hintText = self:CallOwnedUI(shell.hint, "CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
@@ -250,6 +261,7 @@ function Addon:CreateCommercialPlayer(frame)
 	hint(self, shell, shell.play, function() return stage.playing and L("Pause") or L("Play") end)
 	hint(self, shell, shell.replay, function() return L("Replay") end)
 	hint(self, shell, shell.mute, function() return stage.muted and L("Unmute") or L("Mute") end)
+	hint(self, shell, subtitles, function() return stage.subtitlesEnabled and L("Hide subtitles") or L("Show subtitles") end)
 	hint(self, shell, shell.close, function() return L("Close") end)
 	hint(self, shell, slider, function() return L("Seek") end)
 	hint(self, shell, volume, function() return L("Volume") .. "  " .. stage.volume .. "%" end)
@@ -260,6 +272,10 @@ function Addon:CreateCommercialPlayer(frame)
 	stage.syncControls = function()
 		glyph(self, shell.play, stage.playing and 25 or 0)
 		glyph(self, shell.mute, stage.muted and 100 or 75)
+		if shell.lastSubtitles ~= stage.subtitlesEnabled then
+			shell.lastSubtitles = stage.subtitlesEnabled
+			self:CallOwnedUI(ccUnderline, stage.subtitlesEnabled and "Show" or "Hide")
+		end
 		if shell.lastVolume ~= stage.volume then
 			shell.lastVolume, shell.syncing = stage.volume, true
 			self:CallOwnedUI(volume, "SetValue", stage.volume)

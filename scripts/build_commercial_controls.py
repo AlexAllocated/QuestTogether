@@ -10,13 +10,12 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 from build_commercial_art import blp
-import json
 
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / "Media/LoginAnnouncements"
-TICKS_PER_SECOND = 4
-JOIN_INTERVALS = (4, 16, 64)
-VOLUME_LEVELS = 8  # The old mix is level 2 (25%).
+TICKS_PER_SECOND = 2
+MAX_CLIP_TICKS = 8 * TICKS_PER_SECOND
+VOLUME_LEVELS = 4
 
 
 def build_chrome():
@@ -25,66 +24,112 @@ def build_chrome():
         blp(MEDIA / "PlayerChromeWide.blp", image.convert("RGBA"), False)
 
 
-def encode_soundtrack(master):
-    # WoW can retain decoded sounds across /reload. A new edit needs new names
-    # for the uninterrupted score and every alternate entry into that score.
-    probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
-                                     "format=duration", "-of", "json", str(master)])
-    duration = float(json.loads(probe)["format"]["duration"])
-    # Include the mix revision so a client that cached a prior gain curve
-    # reloads the audio even if the editorial master itself is unchanged.
-    prefix = sha256(b"volume-mixes-v2:" + master.read_bytes()).hexdigest()[:12] + "-"
-    output = MEDIA / "CommercialAudio"
-    output.mkdir(exist_ok=True)
-    last_tick = ceil(duration * TICKS_PER_SECOND) - 1
-    keep = set()
-    # Encode uninterrupted playback once per level. Seek entries join the next
-    # whole second, four-second mark, then sixteen-second mark before running out.
-    def encode(tick):
-        start = tick / TICKS_PER_SECOND
-        end = duration
-        for interval in JOIN_INTERVALS:
-            if tick % interval:
-                end = min(end, (tick - tick % interval + interval) / TICKS_PER_SECOND)
-                break
-        name = f"{prefix}{level}-" + ("CommercialScore.ogg" if tick == 0 else f"{tick:03}.ogg")
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(start),
-                        "-i", str(scaled), "-t", str(end - start), "-c:a", "libvorbis",
-                        "-q:a", "3", str(staging / name)], check=True)
-        return name
+def encode_edition(master, locale, destination):
+    """Write one complete stereo edition into the unpublished staging directory."""
+    duration = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+                     "format=duration", "-of", "csv=p=0", str(master)]))
+    prefix = sha256(b"regional-stereo-pickups-v1:" + master.read_bytes()).hexdigest()[:12] + "-"
+    destination.mkdir()
+    scaled = destination / "level.wav"
+    count = ceil(duration * TICKS_PER_SECOND)
+    ffmpeg = ["ffmpeg", "-nostdin", "-v", "error", "-y"]
 
-    with TemporaryDirectory(dir=output) as tmp:
-        staging = Path(tmp)
-        scaled = staging / "level.wav"
+    for level in range(1, VOLUME_LEVELS + 1):
+        gain = level ** .75
+        filters = f"volume={gain}"
+        if gain > 1:
+            headroom = max(.75, 1 - .12 * (level - 1))
+            filters += f",alimiter=limit=0.89:attack=3:release=75:level=0:latency=1,volume={headroom}"
+        subprocess.run([*ffmpeg, "-i", str(master), "-af", filters, "-c:a", "pcm_s24le",
+                        "-ar", "48000", "-ac", "2", str(scaled)], check=True)
+        mix = f"{prefix}{level}-"
+        score = str(destination / (mix + "CommercialScore.ogg"))
+        if locale == "enUS":
+            subprocess.run([*ffmpeg, "-i", str(scaled), "-c:a", "libvorbis", "-q:a", "3", score], check=True)
+        else:
+            # Preserve the approved dubs' 44.1 kHz float mix, including its limiter.
+            samples = subprocess.check_output([*ffmpeg, "-i", str(master), "-af", filters,
+                                               "-ar", "44100", "-ac", "2", "-f", "f32le", "-"])
+            subprocess.run([*ffmpeg, "-f", "f32le", "-ar", "44100", "-ac", "2", "-i", "-",
+                            "-c:a", "libvorbis", "-q:a", "3", score], input=samples, check=True)
+
+        def encode_pickup(tick):
+            start = tick / TICKS_PER_SECOND
+            # Short pickups join aligned clips of up to eight seconds.
+            span = min(tick & -tick, MAX_CLIP_TICKS)
+            end = min(duration, (tick + span) / TICKS_PER_SECOND)
+            target = destination / f"{mix}{tick:03}.ogg"
+            subprocess.run([*ffmpeg, "-ss", str(start), "-i", str(scaled), "-af", f"atrim=duration={end-start}",
+                            "-ar", "32000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "0", str(target)], check=True)
+
         with ThreadPoolExecutor(max_workers=6) as worker:
-            for level in range(1, VOLUME_LEVELS + 1):
-                # Retain quiet listening at the first notch and limit boosted
-                # peaks above the reference level before cutting seek clips.
-                gain = .40 if level == 1 else (level / 2) ** .75
-                filters = f"volume={gain}"
-                if gain > 1:
-                    # Leave reconstruction headroom for Vorbis at the louder notches.
-                    headroom = max(.75, 1 - .06 * (level - 2))
-                    filters += f",alimiter=limit=0.89:attack=3:release=75:level=0:latency=1,volume={headroom}"
-                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(master),
-                                "-af", filters, "-c:a", "pcm_s24le", str(scaled)], check=True)
-                keep.update(worker.map(encode, range(last_tick + 1)))
-        for name in keep:
-            (staging / name).replace(output / name)
-    (ROOT / "NewsCommercialAudio.lua").write_text(
-        "-- Generated by scripts/build_commercial_controls.py.\n"
-        f'_G.QuestTogether.newsCommercialAudio = {{prefix = "{prefix}", duration = {duration:.9f}, levels = {VOLUME_LEVELS}, joinIntervals = {{{", ".join(map(str, JOIN_INTERVALS))}}}}}\n')
-    for clip in output.glob("*.ogg"):
-        if clip.name not in keep and re.fullmatch(r"(?:[0-9a-f]{12}-)?(?:[1-8]-)?(?:[0-9]{3}|CommercialScore)\.ogg", clip.name):
-            clip.unlink()
-    (MEDIA / "CommercialScore.ogg").unlink(missing_ok=True)
+            list(worker.map(encode_pickup, range(1, count)))
+    scaled.unlink()
+    return prefix, duration
 
+
+def encode_soundtrack(master, dub_masters=None):
+    manifest = ROOT / "NewsCommercialAudio.lua"
+    previous = manifest.read_text() if manifest.exists() else ""
+    previous_prefixes = dict(re.findall(r'^\s*([a-z]{2}[A-Z]{2}) = "([0-9a-f]{12}-)",$', previous, re.M))
+    locales = {p.stem for p in (ROOT / "scripts/commercial_locales").glob("*.json")}
+    masters = {"enUS": master}
+    if dub_masters is not None:
+        masters.update({locale: dub_masters / ("takes-" + locale) / "score.wav" for locale in sorted(locales)})
+    missing = (locales | {"enUS"}) - previous_prefixes.keys() - masters.keys()
+    if missing:
+        raise ValueError("Supply the regional masters with --dub-masters to build the full commercial")
+    for source in masters.values():
+        if not source.is_file():
+            raise FileNotFoundError(source)
+
+    media = MEDIA / "CommercialAudio"
+    media.mkdir(exist_ok=True)
+    prefixes = dict(previous_prefixes)
+    with TemporaryDirectory(dir=media) as tmp:
+        staging = Path(tmp)
+        duration = None
+        for locale, source in masters.items():
+            prefixes[locale], seconds = encode_edition(source, locale, staging / locale)
+            if duration is None:
+                duration = seconds
+            elif abs(duration - seconds) > .001:
+                raise ValueError(f"{locale} soundtrack does not match the picture duration")
+        if previous_prefixes.keys() - masters.keys():
+            previous_duration = float(re.search(r'duration = ([\d.]+)', previous)[1])
+            if abs(previous_duration - duration) > .001:
+                raise ValueError("Rebuild every dub when changing the commercial's duration")
+
+        contents = (
+            "-- Generated by scripts/build_commercial_controls.py.\n"
+            f"_G.QuestTogether.newsCommercialAudio = {{duration = {duration:.9f}, levels = {VOLUME_LEVELS}, "
+            f"ticksPerSecond = {TICKS_PER_SECOND}, maxClipTicks = {MAX_CLIP_TICKS}, prefixes = {{\n"
+            + "".join(f'\t{locale} = "{prefixes[locale]}",\n' for locale in sorted(prefixes)) + "}}\n")
+        for locale in masters:
+            directory = media / locale
+            directory.mkdir(exist_ok=True)
+            for clip in (staging / locale).glob("*.ogg"):
+                clip.replace(directory / clip.name)
+        # Switch the whole bank together so failed builds preserve the prior selection.
+        new_manifest = staging / manifest.name
+        new_manifest.write_text(contents)
+        new_manifest.replace(manifest)
+
+    for locale, old_prefix in previous_prefixes.items():
+        if prefixes[locale] != old_prefix:
+            for clip in (media / locale).glob(old_prefix + "*.ogg"):
+                clip.unlink()
+    legacy = re.search(r'\bprefix = "([0-9a-f]{12}-)"', previous)
+    if legacy:
+        for clip in media.glob(legacy[1] + "*.ogg"):
+            clip.unlink()
 
 
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("master", type=Path, help="Approved final audio master")
+    parser.add_argument("--dub-masters", type=Path, help="Directory containing each takes-LOCALE/score.wav")
     args = parser.parse_args()
     build_chrome()
-    encode_soundtrack(args.master)
+    encode_soundtrack(args.master, args.dub_masters)

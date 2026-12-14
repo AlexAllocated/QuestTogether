@@ -676,7 +676,7 @@ local function SetCinemaChrome(addon, frame, cinema)
 	Call(addon, frame.dragHandle, "SetHeight", cinema and 28 or HEADER_HEIGHT)
 	for _, control in ipairs({frame.resizeGrip, frame.dragHandle}) do
 		if not control.newsLevel then control.newsLevel = Call(addon, control, "GetFrameLevel") end
-		Call(addon, control, "SetFrameLevel", cinema and Call(addon, frame.commercialStage.canvas, "GetFrameLevel") + 1 or control.newsLevel)
+		Call(addon, control, "SetFrameLevel", cinema and frame.commercialStage.pictureTop + 2 or control.newsLevel)
 	end
 end
 
@@ -708,6 +708,7 @@ local function RenderCommercial(addon, frame, width, maxHeight, scale, preserve,
 		Call(addon, frame.title, "Hide")
 		Call(addon, frame.headerLogo, "Hide")
 		addon:CueNewsCommercial(frame.commercialStage)
+		addon:SetNewsCommercialLocale(frame.commercialStage, frame.notes.commercialLocale)
 	end
 	frame.inCinema = true
 	local poster = frame.commercialChrome.showPoster

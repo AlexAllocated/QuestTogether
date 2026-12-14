@@ -29,7 +29,7 @@ for tick = 1, 240 do
 		local fx, fy = p.frame.point[4], -p.frame.point[5]
 		local function emit(kind, texture, x, y, w, h)
 			if not texture:IsShown() then return end
-			local path = assert(texture.tex:match("([^\\]+)$")):gsub("%.[^.]+$", "")
+			local path = (texture.tex:match("Media\\(.+)$") or assert(texture.tex:match("([^\\]+)$"))):gsub("\\","/"):gsub("%.[^.]+$", "")
 			local uv = texture.texCoord or {0, 1, 0, 1}
 			print("pose", last, 0, kind, path, "-", fx+x, fy+y, w, h,
 				uv[1], uv[2], uv[3], uv[4], texture:GetAlpha())

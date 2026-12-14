@@ -50,7 +50,7 @@ def read(path):
 def source_strings(root):
     keys=set()
     for p in root.glob('*.lua'):
-        if p.name in ('Tests.lua','Locales.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua'): continue
+        if p.name in ('Tests.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua'): continue
         for m in LOOKUP.finditer(p.read_text()): keys.add(ast.literal_eval(m[1]))
     # Dynamic, canonical status identifiers are translated only at presentation.
     keys.update(read(root/'locales/dynamic.json'))
@@ -90,7 +90,7 @@ def visible_markup_text(value):
 def untranslated_literals(root):
     result={}
     for p in root.glob('*.lua'):
-        if p.name in ('Tests.lua','Localization.lua','Locales.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua','Diagnostics.lua'):continue
+        if p.name in ('Tests.lua','Localization.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua','Diagnostics.lua'):continue
         text=p.read_text()
         localized={m.start(1) for m in LOOKUP.finditer(text)}
         for m in TOKENS.finditer(text):
