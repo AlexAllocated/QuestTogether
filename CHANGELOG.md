@@ -6,12 +6,12 @@
 
 ## 10.9.2
 
-There’s a new cut of the ChocolateBars commercial.
+QuestTogether and ChocolateBars now use the same patch-notes reader, each with its own look and community link.
 
-### ChocolateBars commercial
+### Patch notes
 
-- It opens once per account, even if you skip this update or turn off automatic patch notes. If you opted out of self-promotions, that choice still applies.
-- Use the volume slider in the player, or type /qt promo to watch it again.
+- Looking for questing help? Join our Discord in the patch notes still takes you to the QuestTogether community, even if you also use ChocolateBars.
+- Your patch history and the announcements you’ve already seen carry over. Reading notes in one addon keeps your place in the other.
 
 ## 10.9.1
 

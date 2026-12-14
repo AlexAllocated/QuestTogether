@@ -1,14 +1,14 @@
 {
-  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
+  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
   "notes": {
     "version": "10.9.2",
-    "welcome": "ChocolateBars 광고 영상이 새롭게 돌아왔습니다.",
+    "welcome": "QuestTogether와 ChocolateBars가 이제 같은 패치 노트 기능을 사용합니다. 창 모양과 커뮤니티 링크는 애드온마다 다릅니다.",
     "sections": [
       {
-        "title": "ChocolateBars 광고 영상",
+        "title": "패치 노트",
         "items": [
-          "이번 업데이트를 건너뛰거나 패치 노트 자동 표시를 꺼 두어도 새 영상은 계정당 한 번 표시됩니다. 제작자의 다른 애드온 홍보를 숨겼다면 표시되지 않습니다.",
-          "재생 창에서 음량을 조절할 수 있습니다. 다시 보려면 /qt promo를 입력하세요."
+          "퀘스트에 관해 물어볼 게 있나요? ChocolateBars를 함께 사용해도 QuestTogether 패치 노트의 Discord 버튼은 QuestTogether 서버로 연결됩니다.",
+          "기존 업데이트 기록과 이미 본 공지는 그대로 유지됩니다. 각 애드온의 읽음 기록은 따로 저장됩니다."
         ]
       }
     ]

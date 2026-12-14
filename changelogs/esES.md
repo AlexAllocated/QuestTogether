@@ -4,12 +4,12 @@
 
 ## 10.9.2
 
-El anuncio de ChocolateBars estrena una nueva versión.
+QuestTogether y ChocolateBars comparten ahora el lector de notas del parche. Cada addon conserva su aspecto y su enlace a la comunidad.
 
-### Anuncio de ChocolateBars
+### Notas del parche
 
-- Se muestra una vez por cuenta aunque te saltes esta actualización o hayas desactivado las notas de parche automáticas. Si has elegido ocultar las promociones, no aparecerá.
-- Ajusta el volumen en el reproductor o escribe /qt promo para volver a verlo.
+- ¿Necesitas ayuda con una misión? El botón de Discord de las notas de QuestTogether sigue llevándote a su comunidad aunque también uses ChocolateBars.
+- Se mantienen el historial y las noticias que ya has visto. Cada addon recuerda sus lecturas por separado.
 
 ## 10.9.1
 

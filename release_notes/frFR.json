@@ -1,14 +1,14 @@
 {
-  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
+  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
   "notes": {
     "version": "10.9.2",
-    "welcome": "Découvrez la nouvelle version du spot ChocolateBars.",
+    "welcome": "QuestTogether et ChocolateBars partagent désormais leur lecteur de notes de mise à jour. Chaque addon garde son habillage et son lien communautaire.",
     "sections": [
       {
-        "title": "Spot ChocolateBars",
+        "title": "Notes de mise à jour",
         "items": [
-          "Le spot s’affiche une fois par compte, même si vous sautez cette mise à jour ou désactivez les notes de mise à jour automatiques. Votre choix de masquer les promotions reste respecté.",
-          "Réglez le volume dans le lecteur. Pour revoir le spot, tapez /qt promo."
+          "Pour poser une question sur les quêtes, le bouton Discord des notes de QuestTogether vous conduit toujours à sa communauté, même si ChocolateBars est installé.",
+          "Votre historique est conservé, tout comme les annonces déjà vues. Chaque addon mémorise ses propres lectures."
         ]
       }
     ]

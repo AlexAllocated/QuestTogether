@@ -4,12 +4,12 @@
 
 ## 10.9.2
 
-ChocolateBars 的新版宣传片上线了。
+QuestTogether 和 ChocolateBars 现在共用更新说明阅读功能，各自保留原有的窗口外观和社区链接。
 
-### ChocolateBars 宣传片
+### 更新说明
 
-- 即使跳过本次更新或关闭补丁说明的自动显示，新宣传片仍会在每个账号上弹出一次。已选择隐藏作者推广的玩家不会看到弹窗。
-- 可以在播放器中调整音量，输入 /qt promo 即可重看。
+- 遇到任务问题？即使同时安装了 ChocolateBars，QuestTogether 更新说明中的 Discord 按钮仍会带你前往 QuestTogether 社区。
+- 已有的更新记录和看过的公告都会保留。两个插件分别记录阅读状态，互不影响。
 
 ## 10.9.1
 

@@ -1,14 +1,14 @@
 {
-  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
+  "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
   "notes": {
     "version": "10.9.2",
-    "welcome": "El anuncio de ChocolateBars estrena una nueva versión.",
+    "welcome": "QuestTogether y ChocolateBars comparten ahora el lector de notas del parche. Cada addon conserva su aspecto y su enlace a la comunidad.",
     "sections": [
       {
-        "title": "Anuncio de ChocolateBars",
+        "title": "Notas del parche",
         "items": [
-          "Se muestra una vez por cuenta aunque te saltes esta actualización o hayas desactivado las notas de parche automáticas. Si has elegido ocultar las promociones, no aparecerá.",
-          "Ajusta el volumen en el reproductor o escribe /qt promo para volver a verlo."
+          "¿Necesitas ayuda con una misión? El botón de Discord de las notas de QuestTogether sigue llevándote a su comunidad aunque también uses ChocolateBars.",
+          "Se mantienen el historial y las noticias que ya has visto. Cada addon recuerda sus lecturas por separado."
         ]
       }
     ]
