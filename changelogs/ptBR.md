@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.9.2
+## 10.9.3
 
 QuestTogether e ChocolateBars agora compartilham o leitor de notas de atualização. Cada addon mantém seu visual e seu próprio link da comunidade.
 
@@ -10,6 +10,15 @@ QuestTogether e ChocolateBars agora compartilham o leitor de notas de atualizaç
 
 - Precisa de ajuda com uma missão? O botão do Discord nas notas do QuestTogether continua levando à sua comunidade, mesmo com o ChocolateBars instalado.
 - O histórico e os anúncios que você já viu são preservados. Cada addon lembra das próprias leituras.
+
+## 10.9.2
+
+O comercial de ChocolateBars ganhou uma nova versão.
+
+### Comercial de ChocolateBars
+
+- Ele aparece uma vez por conta, mesmo se você pular esta atualização ou desativar as notas de atualização automáticas. Se você escolheu ocultar as promoções, o comercial não aparece.
+- Ajuste o volume no próprio player. Para assistir de novo, digite /qt promo.
 
 ## 10.9.1
 

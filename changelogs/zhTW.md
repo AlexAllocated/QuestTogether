@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.9.2
+## 10.9.3
 
 QuestTogether 和 ChocolateBars 現在共用更新說明的閱讀功能，各自保有專屬的視窗外觀與社群連結。
 
@@ -10,6 +10,15 @@ QuestTogether 和 ChocolateBars 現在共用更新說明的閱讀功能，各自
 
 - 想找人討論任務嗎？即使也有使用 ChocolateBars，QuestTogether 更新說明裡的 Discord 按鈕仍會連到 QuestTogether 社群。
 - 原有的更新紀錄和已看過的公告都會保留。兩個插件各自記錄閱讀狀態，互不影響。
+
+## 10.9.2
+
+ChocolateBars 推出新版宣傳短片。
+
+### ChocolateBars 宣傳短片
+
+- 即使跳過這次更新，或關閉更新說明的自動顯示，新短片還是會在每個帳號顯示一次。若已選擇隱藏作者的宣傳內容，就不會跳出短片。
+- 播放時可調整音量，也可以輸入 /qt promo 再看一次。
 
 ## 10.9.1
 

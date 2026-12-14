@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.9.2
+## 10.9.3
 
 QuestTogether und ChocolateBars verwenden jetzt dieselbe Technik für ihre Versionshinweise. Beide behalten ihr eigenes Fenster und ihre eigene Community.
 
@@ -10,6 +10,15 @@ QuestTogether und ChocolateBars verwenden jetzt dieselbe Technik für ihre Versi
 
 - Du suchst Hilfe zu Quests? Über die Discord-Schaltfläche im QuestTogether-Fenster erreichst du weiterhin den QuestTogether-Server, auch wenn ChocolateBars installiert ist.
 - Dein Verlauf und bereits angezeigte Ankündigungen bleiben erhalten. Die beiden Addons merken sich unabhängig voneinander, was du gesehen hast.
+
+## 10.9.2
+
+Der Werbespot für ChocolateBars ist in einer neuen Fassung da.
+
+### ChocolateBars-Werbespot
+
+- Der Spot erscheint einmal pro Account, auch wenn du dieses Update überspringst oder automatische Patchnotes deaktiviert hast. Wer keine Eigenwerbung sehen möchte, bekommt ihn weiterhin nicht angezeigt.
+- Die Lautstärke kannst du direkt im Player regeln. Mit /qt promo spielst du den Spot erneut ab.
 
 ## 10.9.1
 

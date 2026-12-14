@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.9.2",
+	version = "10.9.3",
 	welcome = "QuestTogether and ChocolateBars now use the same patch-notes reader, each with its own look and community link.",
 	sections = {
 		{

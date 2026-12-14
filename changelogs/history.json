@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.9.2",
+        "welcome": "There’s a new cut of the ChocolateBars commercial.",
+        "sections": [
+          {
+            "title": "ChocolateBars commercial",
+            "items": [
+              "It opens once per account, even if you skip this update or turn off automatic patch notes. If you opted out of self-promotions, that choice still applies.",
+              "Use the volume slider in the player, or type /qt promo to watch it again."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.9.2",
+        "welcome": "Der Werbespot für ChocolateBars ist in einer neuen Fassung da.",
+        "sections": [
+          {
+            "title": "ChocolateBars-Werbespot",
+            "items": [
+              "Der Spot erscheint einmal pro Account, auch wenn du dieses Update überspringst oder automatische Patchnotes deaktiviert hast. Wer keine Eigenwerbung sehen möchte, bekommt ihn weiterhin nicht angezeigt.",
+              "Die Lautstärke kannst du direkt im Player regeln. Mit /qt promo spielst du den Spot erneut ab."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.9.2",
+        "welcome": "Découvrez la nouvelle version du spot ChocolateBars.",
+        "sections": [
+          {
+            "title": "Spot ChocolateBars",
+            "items": [
+              "Le spot s’affiche une fois par compte, même si vous sautez cette mise à jour ou désactivez les notes de mise à jour automatiques. Votre choix de masquer les promotions reste respecté.",
+              "Réglez le volume dans le lecteur. Pour revoir le spot, tapez /qt promo."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.9.2",
+        "welcome": "El anuncio de ChocolateBars estrena una nueva versión.",
+        "sections": [
+          {
+            "title": "Anuncio de ChocolateBars",
+            "items": [
+              "Se muestra una vez por cuenta aunque te saltes esta actualización o hayas desactivado las notas de parche automáticas. Si has elegido ocultar las promociones, no aparecerá.",
+              "Ajusta el volumen en el reproductor o escribe /qt promo para volver a verlo."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.9.2",
+        "welcome": "Ya está lista la nueva versión del anuncio de ChocolateBars.",
+        "sections": [
+          {
+            "title": "Anuncio de ChocolateBars",
+            "items": [
+              "El anuncio aparece una sola vez por cuenta, incluso si omites esta actualización o desactivas las notas de parche automáticas. Si decidiste ocultar las promociones, se respeta tu preferencia.",
+              "Puedes cambiar el volumen en el reproductor y volver a ver el anuncio con /qt promo."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.9.2",
+        "welcome": "O comercial de ChocolateBars ganhou uma nova versão.",
+        "sections": [
+          {
+            "title": "Comercial de ChocolateBars",
+            "items": [
+              "Ele aparece uma vez por conta, mesmo se você pular esta atualização ou desativar as notas de atualização automáticas. Se você escolheu ocultar as promoções, o comercial não aparece.",
+              "Ajuste o volume no próprio player. Para assistir de novo, digite /qt promo."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.9.2",
+        "welcome": "Вышла новая версия ролика о ChocolateBars.",
+        "sections": [
+          {
+            "title": "Ролик о ChocolateBars",
+            "items": [
+              "Ролик появится один раз на учётную запись, даже если вы пропустите это обновление или отключите автоматический показ описаний обновлений. Если вы скрыли рекламу других аддонов автора, ролик не появится.",
+              "Громкость можно настроить в проигрывателе. Чтобы посмотреть ролик ещё раз, введите /qt promo."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.9.2",
+        "welcome": "Lo spot di ChocolateBars torna in una nuova versione.",
+        "sections": [
+          {
+            "title": "Spot di ChocolateBars",
+            "items": [
+              "Lo spot compare una volta per account, anche se salti questo aggiornamento o disattivi le note della patch automatiche. Se hai scelto di nascondere le promozioni, non comparirà.",
+              "Puoi regolare il volume nel lettore e rivedere lo spot digitando /qt promo."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.9.2",
+        "welcome": "ChocolateBars 광고 영상이 새롭게 돌아왔습니다.",
+        "sections": [
+          {
+            "title": "ChocolateBars 광고 영상",
+            "items": [
+              "이번 업데이트를 건너뛰거나 패치 노트 자동 표시를 꺼 두어도 새 영상은 계정당 한 번 표시됩니다. 제작자의 다른 애드온 홍보를 숨겼다면 표시되지 않습니다.",
+              "재생 창에서 음량을 조절할 수 있습니다. 다시 보려면 /qt promo를 입력하세요."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.9.2",
+        "welcome": "ChocolateBars 的新版宣传片上线了。",
+        "sections": [
+          {
+            "title": "ChocolateBars 宣传片",
+            "items": [
+              "即使跳过本次更新或关闭补丁说明的自动显示，新宣传片仍会在每个账号上弹出一次。已选择隐藏作者推广的玩家不会看到弹窗。",
+              "可以在播放器中调整音量，输入 /qt promo 即可重看。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.9.2",
+        "welcome": "ChocolateBars 推出新版宣傳短片。",
+        "sections": [
+          {
+            "title": "ChocolateBars 宣傳短片",
+            "items": [
+              "即使跳過這次更新，或關閉更新說明的自動顯示，新短片還是會在每個帳號顯示一次。若已選擇隱藏作者的宣傳內容，就不會跳出短片。",
+              "播放時可調整音量，也可以輸入 /qt promo 再看一次。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.9.1",
         "welcome": "The ChocolateBars commercial now shows what you can do with a single key.",
         "sections": [

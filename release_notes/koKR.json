@@ -1,7 +1,7 @@
 {
   "source_sha256": "94453cee5be74885cd38a7ee4189d117073b42e933f87fe28a002b8973f60951",
   "notes": {
-    "version": "10.9.2",
+    "version": "10.9.3",
     "welcome": "QuestTogether와 ChocolateBars가 이제 같은 패치 노트 기능을 사용합니다. 창 모양과 커뮤니티 링크는 애드온마다 다릅니다.",
     "sections": [
       {
