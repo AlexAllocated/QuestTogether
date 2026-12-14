@@ -303,6 +303,7 @@ local function WithIsolatedState(testFn)
 		DEFAULTS = true,
 		API = true,
 		releaseNotes = true,
+		patchNotesPolicy = true,
 		localizations = true,
 		releaseNotesByLocale = true,
 		releaseNotesHistory = true,
