@@ -1,9 +1,10 @@
 local Addon = _G.QuestTogether
 local L = Addon.Translate
 local film = Addon.newsCommercialFilm
-local atlas = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\PlayerChrome.blp"
+local volumeStep = 100 / Addon.newsCommercialAudio.levels
+local atlas = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\PlayerChromeWide.blp"
 local rim, header, footer, actionRow = 10, 28, 39, 52
-local trackLeft, trackRight = 88, 153
+local trackLeft, trackRight = 88, 220
 
 local function crop(addon, texture, left, top, right, bottom)
 	addon:CallOwnedUI(texture, "SetTexCoord", left / 256, right / 256, top / 256, bottom / 256)
@@ -39,7 +40,7 @@ local function hint(addon, shell, control, title)
 		addon:CallOwnedUI(shell.hint, "ClearAllPoints")
 		if control == shell.close then
 			addon:CallOwnedUI(shell.hint, "SetPoint", "TOPRIGHT", control, "BOTTOMRIGHT", 0, -2)
-		elseif control == shell.mute then
+		elseif control == shell.mute or control == shell.volume then
 			addon:CallOwnedUI(shell.hint, "SetPoint", "BOTTOMRIGHT", control, "TOPRIGHT", 0, 3)
 		else
 			addon:CallOwnedUI(shell.hint, "SetPoint", "BOTTOMLEFT", control, "TOPLEFT", 0, 3)
@@ -60,14 +61,16 @@ end
 local function button(addon, frame, shell, cell, molded, width, height, action, dismiss, parent)
 	local control = addon:CreateOwnedUIFrame(addon.CreateReleaseNotesUIFrame, "Button", parent or shell.transport)
 	addon:CallOwnedUI(control, "SetSize", width, height)
+	local wide = molded == "footer"
+	local normalY, pressedY, faceWidth = wide and 40 or 2, wide and 74 or 2, wide and 86 or 33
 	if molded then
-		for _, face in ipairs({{"SetNormalTexture", 168}, {"SetPushedTexture", 208}}) do
-			local texture = art(addon, control, "BACKGROUND", face[2], 2, face[2] + 33, 32)
+		for _, face in ipairs({{"SetNormalTexture", 168, normalY}, {"SetPushedTexture", wide and 168 or 208, pressedY}}) do
+			local texture = art(addon, control, "BACKGROUND", face[2], face[3], face[2] + faceWidth, face[3] + 30)
 			addon:CallOwnedUI(texture, "SetAllPoints", control)
 			addon:CallOwnedUI(control, face[1], texture)
 		end
 	end
-	local hover = art(addon, control, "ARTWORK", 168, 2, 201, 32)
+	local hover = art(addon, control, "ARTWORK", 168, normalY, 168 + faceWidth, normalY + 30)
 	addon:CallOwnedUI(hover, "SetAllPoints", control)
 	addon:CallOwnedUI(hover, "SetAlpha", .33)
 	addon:CallOwnedUI(control, "SetHighlightTexture", hover, "ADD")
@@ -86,15 +89,20 @@ local function button(addon, frame, shell, cell, molded, width, height, action, 
 	return control
 end
 
+-- The wide mold has a 72-pixel face inside the 86-pixel texture.
+local function footerWidth(textWidth)
+	return math.max(90, math.ceil((textWidth + 10) * 86 / 72))
+end
+
 local function footerButton(addon, frame, shell, text, action, dismiss)
-	local control = button(addon, frame, shell, nil, true, 90, 28, action, dismiss, shell)
+	local control = button(addon, frame, shell, nil, "footer", 90, 30, action, dismiss, shell)
 	control.label = addon:CallOwnedUI(control, "CreateFontString", nil, "OVERLAY", "GameFontHighlight")
 	addon:CallOwnedUI(control.label, "SetPoint", "CENTER", control, "CENTER", 0, 1)
 	addon:CallOwnedUI(control.label, "SetTextColor", 1, .92, .77)
 	addon:CallOwnedUI(control.label, "SetWordWrap", false)
 	addon:CallOwnedUI(control.label, "SetText", text)
 	local textWidth = addon:SafeToNumber(addon:CallOwnedUI(control.label, "GetStringWidth")) or 60
-	addon:CallOwnedUI(control, "SetWidth", math.max(90, textWidth + 32))
+	addon:CallOwnedUI(control, "SetWidth", footerWidth(textWidth))
 	return control
 end
 
@@ -183,29 +191,43 @@ function Addon:CreateCommercialPlayer(frame)
 	shell.replay = button(self, frame, shell, 50, false, 30, 28, function() self:PlayNewsCommercial(stage) end)
 	self:CallOwnedUI(shell.replay, "SetPoint", "BOTTOMLEFT", shell, "BOTTOMLEFT", 51, actionRow + 6)
 	shell.mute = button(self, frame, shell, 75, false, 30, 28, function() self:ToggleNewsCommercialMute(stage) end)
-	self:CallOwnedUI(shell.mute, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -24, actionRow + 6)
 	shell.time = self:CallOwnedUI(shell.transport, "CreateFontString", nil, "OVERLAY", "GameFontHighlightSmall")
 	self:CallOwnedUI(shell.time, "SetPoint", "RIGHT", shell.mute, "LEFT", -8, 0)
 	self:CallOwnedUI(shell.time, "SetTextColor", .99, .88, .70)
 
-	local slider = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Slider", shell.transport)
+	local function audioSlider(maximum, step)
+		local control = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Slider", shell.transport)
+		self:CallOwnedUI(control, "EnableMouse", true)
+		self:CallOwnedUI(control, "SetOrientation", "HORIZONTAL")
+		self:CallOwnedUI(control, "SetHeight", 24)
+		self:CallOwnedUI(control, "SetMinMaxValues", 0, maximum)
+		self:CallOwnedUI(control, "SetValueStep", step)
+		local track = solid(self, control, "BACKGROUND", .12, .06, .047, 1)
+		self:CallOwnedUI(track, "SetPoint", "LEFT", control, "LEFT", 7, 0)
+		self:CallOwnedUI(track, "SetPoint", "RIGHT", control, "RIGHT", -7, 0)
+		self:CallOwnedUI(track, "SetHeight", 5)
+		local thumb = art(self, control, "OVERLAY", 98, 157, 114, 173)
+		self:CallOwnedUI(thumb, "SetSize", 16, 16)
+		self:CallOwnedUI(control, "SetThumbTexture", thumb)
+		return control, track
+	end
+	local volume = audioSlider(100, volumeStep)
+	shell.volume = volume
+	self:CallOwnedUI(volume, "SetObeyStepOnDrag", true)
+	self:CallOwnedUI(volume, "SetWidth", 70)
+	self:CallOwnedUI(volume, "SetPoint", "BOTTOMRIGHT", shell, "BOTTOMRIGHT", -18, actionRow + 8)
+	self:CallOwnedUI(shell.mute, "SetPoint", "RIGHT", volume, "LEFT", -2, 0)
+	self:CallOwnedUI(volume, "SetScript", "OnValueChanged", function(_, value, userInput)
+		if userInput == false or shell.syncing or not self:CanMutateOwnedUI(stage) then return end
+		self:SetNewsCommercialVolume(stage, value)
+		if shell.hintOwner == volume then volume.refreshHint() end
+	end)
+	local slider, track = audioSlider(stage.duration, .05)
 	shell.slider = slider
-	self:CallOwnedUI(slider, "EnableMouse", true)
-	self:CallOwnedUI(slider, "SetOrientation", "HORIZONTAL")
 	self:CallOwnedUI(slider, "SetPoint", "BOTTOMLEFT", shell, "BOTTOMLEFT", trackLeft, actionRow + 8)
-	self:CallOwnedUI(slider, "SetHeight", 24)
-	self:CallOwnedUI(slider, "SetMinMaxValues", 0, stage.duration)
-	self:CallOwnedUI(slider, "SetValueStep", .05)
-	local track = solid(self, slider, "BACKGROUND", .12, .06, .047, 1)
-	self:CallOwnedUI(track, "SetPoint", "LEFT", slider, "LEFT", 7, 0)
-	self:CallOwnedUI(track, "SetPoint", "RIGHT", slider, "RIGHT", -7, 0)
-	self:CallOwnedUI(track, "SetHeight", 5)
 	shell.progress = solid(self, slider, "BORDER", .88, .61, .32, 1)
 	self:CallOwnedUI(shell.progress, "SetPoint", "LEFT", track, "LEFT", 0, 0)
 	self:CallOwnedUI(shell.progress, "SetHeight", 3)
-	local thumb = art(self, slider, "OVERLAY", 98, 157, 114, 173)
-	self:CallOwnedUI(thumb, "SetSize", 16, 16)
-	self:CallOwnedUI(slider, "SetThumbTexture", thumb)
 	self:CallOwnedUI(slider, "SetScript", "OnValueChanged", function(_, value, userInput)
 		if userInput == false or shell.syncing or not self:CanMutateOwnedUI(stage) then return end
 		local seconds = self:SafeToNumber(value)
@@ -230,6 +252,7 @@ function Addon:CreateCommercialPlayer(frame)
 	hint(self, shell, shell.mute, function() return stage.muted and L("Unmute") or L("Mute") end)
 	hint(self, shell, shell.close, function() return L("Close") end)
 	hint(self, shell, slider, function() return L("Seek") end)
+	hint(self, shell, volume, function() return L("Volume") .. "  " .. stage.volume .. "%" end)
 	self:CallOwnedUI(shell, "SetScript", "OnHide", function()
 		shell.hintOwner = nil
 		if self:CanMutateOwnedUI(shell.hint, true) then shell.hint:Hide() end
@@ -237,6 +260,11 @@ function Addon:CreateCommercialPlayer(frame)
 	stage.syncControls = function()
 		glyph(self, shell.play, stage.playing and 25 or 0)
 		glyph(self, shell.mute, stage.muted and 100 or 75)
+		if shell.lastVolume ~= stage.volume then
+			shell.lastVolume, shell.syncing = stage.volume, true
+			self:CallOwnedUI(volume, "SetValue", stage.volume)
+			shell.syncing = false
+		end
 		if shell.lastPosition == stage.position then return end
 		shell.lastPosition = stage.position
 		shell.syncing = true
@@ -290,10 +318,10 @@ function Addon:FitCommercialPlayer(frame, width, height)
 	local footerSpace = width - 16 - 21 - 7 - 25 - self:CallOwnedUI(shell.okay, "GetWidth") - 10
 	if page and page.url and page.linkLabel then
 		self:CallOwnedUI(shell.projectLink.label, "SetText", page.linkLabel)
-		local linkWidth = self:CallOwnedUI(shell.projectLink.label, "GetStringWidth") + 32
+		local linkWidth = footerWidth(self:CallOwnedUI(shell.projectLink.label, "GetStringWidth"))
 		if page.compactLinkLabel and linkWidth + shell.optOutLabelWidth + 12 > footerSpace then
 			self:CallOwnedUI(shell.projectLink.label, "SetText", page.compactLinkLabel)
-			linkWidth = self:CallOwnedUI(shell.projectLink.label, "GetStringWidth") + 32
+			linkWidth = footerWidth(self:CallOwnedUI(shell.projectLink.label, "GetStringWidth"))
 		end
 		self:CallOwnedUI(shell.projectLink, "SetWidth", linkWidth)
 		self:CallOwnedUI(shell.projectLink, "Show")

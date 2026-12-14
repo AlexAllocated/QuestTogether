@@ -3,7 +3,10 @@ local film = Addon.newsCommercialFilm
 local media = "Interface\\AddOns\\QuestTogether\\Media\\LoginAnnouncements\\"
 local audio = Addon.newsCommercialAudio
 local audioPrefix = media .. "CommercialAudio\\" .. audio.prefix
-local music = audioPrefix .. "CommercialScore.ogg"
+local volumeStep = 100 / audio.levels
+local function normalizeVolume(value)
+	return math.max(0, math.min(audio.levels, math.floor((value or 75) / volumeStep + .5))) * volumeStep
+end
 local duration = audio.duration
 local perRow = film.sheet / film.cell
 local files = {}
@@ -102,7 +105,8 @@ local function playbackPosition(addon, stage)
 	if seconds >= duration or not stage.audioTick or tick < stage.audioTick then return seconds end
 
 	silence(addon, stage)
-	local path = tick == 0 and music or audioPrefix .. string.format("%03d.ogg", tick)
+	local mix = audioPrefix .. math.floor(stage.volume / volumeStep + .5) .. "-"
+	local path = mix .. (tick == 0 and "CommercialScore.ogg" or string.format("%03d.ogg", tick))
 	local played, handle = addon.API.PlayAudioFile(path)
 	if not played then return seconds end
 	stage.soundHandle = handle
@@ -114,7 +118,12 @@ local function playbackPosition(addon, stage)
 	if handle and addon.API.IsAudioFilePlaying and addon.API.IsAudioFilePlaying(handle) == false then
 		stage.audioWaitSince, stage.startedAt = dispatchedAt, nil
 	end
-	if tick % 16 ~= 0 then stage.audioTick = tick - tick % 16 + 16 end
+	for _, interval in ipairs(audio.joinIntervals) do
+		if tick % interval ~= 0 then
+			stage.audioTick = tick - tick % interval + interval
+			break
+		end
+	end
 	return clipStart
 end
 
@@ -126,6 +135,9 @@ function Addon:CreateNewsCommercial(parent)
 	self:CallOwnedUI(canvas, "SetSize", film.width, film.height)
 	stage.canvas, stage.tiles, stage.sheetRegions = canvas, {}, {}
 	stage.duration, stage.position = duration, 0
+	local global = self.db and self.db.global
+	stage.volume = normalizeVolume(self:SafeToNumber(global and global.promoVolume))
+	stage.muted = stage.volume == 0
 	local columns = film.width / film.tile
 	for i = 1, #film.tracks do
 		local region = self:CallOwnedUI(canvas, "CreateTexture", nil, "ARTWORK")
@@ -224,12 +236,23 @@ function Addon:SetNewsCommercialScrubbing(stage, active)
 	sync(stage)
 end
 
-function Addon:ToggleNewsCommercialMute(stage)
-	stage.muted = not stage.muted
-	silence(self, stage)
-	if not stage.muted and stage.playing then
+function Addon:SetNewsCommercialVolume(stage, value)
+	local volume = normalizeVolume(self:SafeToNumber(value))
+	if volume == stage.volume and stage.muted == (volume == 0) then return end
+	if volume == 0 and stage.volume > 0 then stage.lastAudibleVolume = stage.volume end
+	stage.volume, stage.muted = volume, volume == 0
+	local global = self.db and self.db.global
+	if global then global.promoVolume = volume end
+	if stage.muted then
+		silence(self, stage)
+	elseif stage.playing then
+		-- Keep the old mix audible until the new one can join on a seek boundary.
 		local position = stage.startedAt and clock(self) - stage.startedAt or stage.position
 		stage.audioTick = math.ceil(math.max(0, position) * 4)
 	end
 	sync(stage)
+end
+
+function Addon:ToggleNewsCommercialMute(stage)
+	self:SetNewsCommercialVolume(stage, stage.muted and (stage.lastAudibleVolume or 75) or 0)
 end

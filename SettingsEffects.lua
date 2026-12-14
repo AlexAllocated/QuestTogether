@@ -25,9 +25,11 @@ function QT:ApplyFeaturePolicies(changed, all)
 		end
 	end
 	if Has("showAutomaticReleaseNotes") and self:GetOption("showAutomaticReleaseNotes") == false then
-		self:StopReleaseNotesWakeup()
-		if self.releaseNotesAutomatic and rawget(self, "releaseNotesWindow") then
-			self:DismissManagedWindow(self.releaseNotesWindow)
+		local pending = rawget(self, "pendingReleaseNotes")
+		if not (pending and pending.announcementID) then self:StopReleaseNotesWakeup() end
+		local window = rawget(self, "releaseNotesWindow")
+		if self.releaseNotesAutomatic and window and not (window.notes and window.notes.announcementID) then
+			self:DismissManagedWindow(window)
 		end
 	end
 	if Has("showTrackerFocusIndicators") and self:GetOption("showTrackerFocusIndicators") == false then

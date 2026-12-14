@@ -345,6 +345,12 @@ function QuestTogether:InitializeDatabase(savedDatabase)
 	end
 	if self.db.global.welcomeSetupComplete == nil then self.db.global.welcomeSetupComplete = not fresh end
 	self:ApplyDefaults(self.db.global, self.DEFAULTS.global)
+	local global = self.db.global
+	if type(global.seenLoginAnnouncements) ~= "table" then global.seenLoginAnnouncements = {} end
+	if type(global.loginAnnouncementSeenID) == "string" and global.loginAnnouncementSeenID ~= "" then
+		global.seenLoginAnnouncements[global.loginAnnouncementSeenID] = true
+	end
+	global.loginAnnouncementSeenID = nil
 	self.db.global.debugLogLines = nil
 	if type(self.db.global.debugLogSearchFilter) ~= "string" then
 		if type(self.db.global.debugLogPrefixFilter) == "string" then

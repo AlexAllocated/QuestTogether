@@ -170,7 +170,7 @@ class PackagingTests(unittest.TestCase):
         _, contents = package.payloads(ROOT)
         base = "Media/LoginAnnouncements/"
         expected = package.current_commercial_assets(lambda path: (ROOT / path).read_bytes())
-        expected.add(base + "PlayerChrome.blp")
+        expected.add(base + "PlayerChromeWide.blp")
         media = {path.removeprefix(package.ADDON + "/") for path in contents
                  if path.startswith(package.ADDON + "/" + base) and path.endswith((".ogg", ".blp"))}
         self.assertEqual(expected, media)

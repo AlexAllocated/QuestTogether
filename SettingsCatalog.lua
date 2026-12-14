@@ -99,6 +99,8 @@ QuestTogether.DEFAULTS = {
 	},
 	global = {
 		releaseNotesSeenVersion = "",
+		seenLoginAnnouncements = {},
+		promoVolume = 75,
 		hideSelfPromotions = false,
 		availableAddonVersion = "",
 		addonUpdateAvailable = false,
@@ -662,9 +664,9 @@ presentation = {
 		category = "InitializeOptionsWindow",
 	},
 	showAutomaticReleaseNotes = {
-		label = L("Show patch notes and announcements on login"),
+		label = L("Show patch notes on login"),
 		tooltip = L(
-			"Show patch notes or a featured announcement once per account after a major or minor update. Patch updates do not open this window. You can always open Patch Notes yourself."
+			"Open patch notes after a major or minor update. To turn off promotional windows, check “Do not show self-promotions” in a promo."
 		),
 		category = "InitializeOptionsWindow",
 	},

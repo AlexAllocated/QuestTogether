@@ -387,7 +387,8 @@ QT:RegisterTest("scheduled login news replaces notes once and previews preserve 
 	Equal(a.db.global.releaseNotesSeenVersion, "10.6.2")
 	a.renderResult = true
 	assert(a:TryPendingReleaseNotes())
-	Equal(a.db.global.releaseNotesSeenVersion, "10.7.0")
+	Equal(a.db.global.releaseNotesSeenVersion, "10.6.2")
+	assert(a.db.global.seenLoginAnnouncements["chocolatebars-introduction"])
 	assert(not a:InitializeReleaseNotes())
 	assert(a:HandleSlashCommand("notes") and not a.presentations[#a.presentations].notes.announcement)
 	local alt = Fixture("10.7.1", a.db.global)
@@ -402,20 +403,98 @@ QT:RegisterTest("scheduled login news replaces notes once and previews preserve 
 	local optedOut = Fixture("10.7.0", {releaseNotesSeenVersion = "10.6.2"})
 	optedOut.db.profile.showAutomaticReleaseNotes = false
 	optedOut:OnLogin()
-	Equal(#optedOut.presentations, 0)
+	Equal(#optedOut.presentations, 1)
+	assert(optedOut.presentations[1].notes.selfPromotion)
 	assert(optedOut:PreviewLoginAnnouncement())
 	Equal(optedOut.db.global.releaseNotesSeenVersion, "10.6.2")
 end)
 
 QT:RegisterTest("first install shows the scheduled announcement after selecting a preset", function()
-	local a = Fixture("10.7.0", {welcomeSetupComplete=false})
-	a.hasLoggedIn = true
-	function a:SetOptions() return true end
-	function a:RefreshOptionsWindow() end
+	for _, version in ipairs({"10.7.0", "10.9.2"}) do
+		local a = Fixture(version, {welcomeSetupComplete=false})
+		a.hasLoggedIn = true
+		function a:SetOptions() return true end
+		function a:RefreshOptionsWindow() end
+		assert(not a:InitializeReleaseNotes())
+		assert(a:ApplyPreset("full",true))
+		assert(#a.presentations==1 and a.presentations[1].notes.announcement)
+		if version == "10.9.2" then assert(a.presentations[1].notes.commercial) end
+		Equal(a.db.global.releaseNotesSeenVersion,nil)
+		assert(a.db.global.seenLoginAnnouncements[a.presentations[1].notes.announcementID])
+	end
+end)
+
+QT:RegisterTest("current commercial reaches skipped upgrades and accounts that already opened the current notes", function()
+	for _, previous in ipairs({ "10.6.2", "10.7.1", "10.8.1", "10.9.0", "10.9.1", "10.9.2" }) do
+		local a = Fixture("10.9.2", {releaseNotesSeenVersion = previous, hideSelfPromotions = false,
+			seenLoginAnnouncements = {["chocolatebars-cable"] = true}})
+		a:OnLogin()
+		Equal(#a.presentations, 1)
+		assert(a.presentations[1].notes.commercial, "expected the revised commercial after " .. previous)
+		local alt = Fixture("10.9.3", a.db.global)
+		alt:OnLogin()
+		Equal(#alt.presentations, (previous == "10.9.0" or previous == "10.9.1" or previous == "10.9.2") and 0 or 1)
+		assert(alt:OpenReleaseNotes() and not alt.presentations[1].notes.announcement)
+		local nextMinor = Fixture("10.10.0", a.db.global)
+		nextMinor:OnLogin()
+		Equal(#nextMinor.presentations, 1)
+		assert(not nextMinor.presentations[1].notes.announcement)
+	end
+end)
+
+QT:RegisterTest("the new commercial survives later patches and old promo receipts", function()
+	for _, version in ipairs({"10.9.2", "10.9.3", "10.10.0", "11.0.0"}) do
+		local global = {releaseNotesSeenVersion = version, seenLoginAnnouncements = {
+			["chocolatebars-introduction"] = true, ["chocolatebars-cable"] = true,
+			["chocolatebars-makers-cut-v2"] = true,
+		}}
+		local a = Fixture(version, global)
+		a.db.profile.showAutomaticReleaseNotes = false
+		a:OnLogin()
+		Equal(#a.presentations, 1)
+		Equal(a.presentations[1].notes.announcementID, "chocolatebars-same-key-commercial")
+		assert(global.seenLoginAnnouncements["chocolatebars-same-key-commercial"])
+		local alt = Fixture(version, global)
+		alt:OnLogin()
+		Equal(#alt.presentations, 0)
+		local hidden = Fixture(version, {releaseNotesSeenVersion = version, hideSelfPromotions = true})
+		hidden:OnLogin()
+		Equal(#hidden.presentations, 0)
+	end
+end)
+
+QT:RegisterTest("commercial delivery respects login preferences restrictions and successful presentation", function()
+	local a = Fixture("10.9.2", {releaseNotesSeenVersion = "10.7.1", hideSelfPromotions = true})
+	a:OnLogin()
+	Equal(#a.presentations, 1)
+	assert(not a.presentations[1].notes.announcement)
+	a:SetSelfPromotionsHidden(false)
+	a.db.profile.showAutomaticReleaseNotes = false
+	assert(a:HandleSlashCommand("preview news commercial"))
+	a.blocked = true
+	assert(not a:InitializeReleaseNotes() and a.pendingReleaseNotes)
+	a:ApplyFeaturePolicies({showAutomaticReleaseNotes = true})
+	assert(a.pendingReleaseNotes)
+	a.blocked, a.renderResult = false, false
+	assert(not a:TryPendingReleaseNotes() and a.pendingReleaseNotes)
+	a.renderResult = true
+	assert(a:TryPendingReleaseNotes() and a.presentations[#a.presentations].notes.commercial)
 	assert(not a:InitializeReleaseNotes())
-	assert(a:ApplyPreset("full",true))
-	assert(#a.presentations==1 and a.presentations[1].notes.announcement)
-	Equal(a.db.global.releaseNotesSeenVersion,"10.7.0")
+
+	local downgrade = Fixture("10.9.2", {releaseNotesSeenVersion = "10.10.0"})
+	downgrade:OnLogin()
+	Equal(#downgrade.presentations, 1)
+	assert(downgrade.presentations[1].notes.commercial and downgrade.db.global.releaseNotesSeenVersion == "10.10.0")
+end)
+
+QT:RegisterTest("opening a promo manually only acknowledges that promo", function()
+	local a = Fixture("10.9.2", {releaseNotesSeenVersion = "10.7.0"})
+	a.hasLoggedIn = true
+	assert(a:HandleSlashCommand("promo") and a.presentations[1].notes.commercial)
+	Equal(a.db.global.releaseNotesSeenVersion, "10.7.0")
+	local nextLogin = Fixture("10.9.3", a.db.global)
+	nextLogin:OnLogin()
+	assert(#nextLogin.presentations == 1 and not nextLogin.presentations[1].notes.announcement)
 end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes.lua")

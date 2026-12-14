@@ -1,9 +1,12 @@
 """Build the featured products using the ChocolateBars HUD and gallery artwork."""
 import sys
+from pathlib import Path
 from unittest.mock import patch
 from subprocess import check_output
 
 from PIL import Image, ImageChops
+
+from commercial_loadout import load_icons
 
 SNAP_FLAVOR = "peanutbutter"
 
@@ -60,13 +63,9 @@ def apply_flavors(film, checkout):
     import render  # The same gallery painter that built the editable commercial.
     paint = render.paint
     products = {}
-    glyphs = {
-        "Base": paint.base, "Shift": paint.shift,
-        "Ctrl": {"1": paint.spell["G"], "2": paint.spell["Q"], "4": paint.spell["E"], "Q": paint.spell["T"],
-                 "E": paint.spell["F"], "T": paint.spell["1"], "F": paint.spell["Q"]},
-        "Alt": {"2": paint.spell["T"], "3": paint.spell["F"], "5": paint.spell["G"], "R": paint.spell["E"],
-                "A": paint.spell["Q"], "D": paint.spell["1"], "G": paint.spell["E"]},
-    }
+    cache = Path(__file__).resolve().parents[1] / ".local/commercial-loadout/icons"
+    glyphs = load_icons(cache)
+    paint.base, paint.shift = glyphs["Base"], glyphs["Shift"]
     for dock in range(1, 5):
         for mod, layer in zip((0, 1, 2, 4), film.LAYERS):
             rows = scene_rows(checkout, "tv-spot-v2/capture.lua", SNAP_FLAVOR, 4, dock, mod, "unwrapped", "left")

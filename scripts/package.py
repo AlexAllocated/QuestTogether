@@ -23,9 +23,9 @@ MANIFEST = "package-manifest.json"
 FLAVORS = ("forever", "retail-classic")
 # Runtime screenshots, current commercial media, editable sources and notices.
 # Includes the 4:3 commercial tile sheets and quarter-second audio seek entries.
-MAX_BYTES = 180 * 1024 * 1024
-MAX_FILES = 1216
-ASSETS = ("Media/**/*.tga", "Media/ChocolateBarsWindows.blp", "Media/LoginAnnouncements/PlayerChrome.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
+MAX_BYTES = 190 * 1024 * 1024
+MAX_FILES = 2820
+ASSETS = ("Media/**/*.tga", "Media/ChocolateBarsWindows.blp", "Media/LoginAnnouncements/PlayerChrome*.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
              "CLIENT_COMPATIBILITY.md", "GAMEPAD.md", "logo.png")
@@ -148,8 +148,11 @@ def current_commercial_assets(read):
     names.update((media + prefix + "Poster.blp", media + "CableScanlines.blp"))
     score = media + "CommercialAudio/" + re.search(r'prefix = "([0-9a-f]+-)"', audio)[1]
     ticks = math.ceil(float(re.search(r'duration = ([\d.]+)', audio)[1]) * 4)
-    names.add(score + "CommercialScore.ogg")
-    names.update(score + f"{tick:03}.ogg" for tick in range(1, ticks))
+    levels = re.search(r'levels = (\d+)', audio)
+    mixes = [score + f"{n}-" for n in range(1, int(levels[1]) + 1)] if levels else [score]
+    for mix in mixes:
+        names.add(mix + "CommercialScore.ogg")
+        names.update(mix + f"{tick:03}.ogg" for tick in range(1, ticks))
     return names
 
 

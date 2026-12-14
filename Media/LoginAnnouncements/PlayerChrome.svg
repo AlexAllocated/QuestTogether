@@ -55,6 +55,21 @@
     </g>
   </g>
   <!-- One molded score between header squares and a foil thumbnail for the timeline. -->
+  <!-- Wide footer molds leave a continuous raised face for localized labels. -->
+  <g transform="translate(168 40)">
+    <rect x="1" y="2" width="84" height="27" rx="5" fill="#271411"/>
+    <rect x="1" y="1" width="83" height="26" rx="4" fill="url(#key)" stroke="#331b16"/>
+    <path d="M4 6 7 3h72l3 3-4 2H7Z" fill="#d79b70" opacity=".66"/>
+    <path d="m4 6 3 2v13l-3 3Z" fill="#ab6c49"/>
+    <rect x="7" y="6" width="72" height="16" rx="2" fill="#824e36"/>
+    <path d="M7 22h72l3 3H4Z" fill="#4c2b22"/>
+  </g>
+  <g transform="translate(168 74)">
+    <rect x="1" y="2" width="84" height="27" rx="5" fill="#241411"/>
+    <rect x="2" y="3" width="82" height="24" rx="4" fill="url(#key)" stroke="#301914"/>
+    <rect x="7" y="7" width="72" height="16" rx="2" fill="#6f412d"/>
+  </g>
+
   <g transform="translate(75 158)">
     <path d="m0 1 4 3v14l-4 4Z" fill="#b87854" opacity=".61"/>
     <path d="m5 3 2-2v21l-2-3Z" fill="#311c17"/>

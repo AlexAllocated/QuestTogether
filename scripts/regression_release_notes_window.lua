@@ -1186,6 +1186,24 @@ Register("commercial preview transport keeps the picture and soundtrack together
 	assert(not stage.playing and not stage.scripts.OnUpdate and stage.position == 0)
 end)
 
+Register("login opens the paused commercial player after this update's notes were already shown", function()
+	local a = Fixture()
+	a.hasLoggedIn, a.db = true, {global = {releaseNotesSeenVersion = "10.9.2", hideSelfPromotions = false}}
+	function a:GetAddonVersion() return "10.9.2" end
+	function a:GetCurrentReleaseNotes() return Notes(), self:GetAddonVersion() end
+	function a:CreateReleaseNotesWakeFrame()
+		local wake = Region(self, self.parent, "Frame")
+		function wake:UnregisterAllEvents() self.events = {} end
+		return wake
+	end
+	assert(a:InitializeReleaseNotes())
+	local frame = a.releaseNotesWindow
+	assert(frame:IsVisible() and frame.commercialChrome.launch:IsVisible())
+	assert(frame.notes.commercial and not frame.commercialStage.playing)
+	frame.commercialChrome.okay:Click()
+	assert(not frame:IsShown() and not a:InitializeReleaseNotes())
+end)
+
 Register("commercial preview opens on the playable QT credit and honors the account promotion preference", function()
 	local a = Fixture()
 	a.hasLoggedIn, a.db = true, {global = {releaseNotesSeenVersion = "10.7.1"}}
@@ -1208,10 +1226,12 @@ Register("commercial preview opens on the playable QT credit and honors the acco
 	function a:ShowCopyLinkDialog(url, title) self.copiedURL, self.copiedTitle = url, title end
 	assert(shell.projectLink:IsVisible())
 	a:FitCommercialPlayer(frame, frame.minimumWidth, 320)
+	assert(shell.projectLink:GetWidth() * 72 / 86 >= shell.projectLink.label:GetStringWidth() + 9)
 	local available = frame.minimumWidth - 16 - 21 - 7 - 12 - 10 - 25
 	assert(shell.optOut.Label:GetWidth() + shell.projectLink:GetWidth() + shell.okay:GetWidth() <= available)
 	a:FitCommercialPlayer(frame, 960, a:GetCommercialDefaultHeight(960))
 	Equal(shell.projectLink.label:GetText(), frame.notes.linkLabel)
+	assert(shell.projectLink:GetWidth() * 72 / 86 >= shell.projectLink.label:GetStringWidth() + 9)
 	shell.projectLink:Click()
 	Equal(a.copiedURL, "https://www.curseforge.com/wow/addons/chocolatebars")
 	Equal(a.copiedTitle, "ChocolateBars")
@@ -1221,7 +1241,7 @@ Register("commercial preview opens on the playable QT credit and honors the acco
 	assert(a:AreSelfPromotionsHidden() and a:GetLoginReleaseContent() == regular and frame:IsShown())
 	shell.okay:Click()
 	assert(not frame:IsShown() and stops == 0)
-	Equal(a.db.global.releaseNotesSeenVersion, "10.8.0")
+	Equal(a.db.global.releaseNotesSeenVersion, "10.7.1")
 	assert(not a:ShouldShowReleaseNotes("10.8.0"))
 	assert(a:HandleSlashCommand("preview news commercial"))
 	assert(shell.optOut:GetChecked() and stage.filmFrame < 45)
@@ -1245,13 +1265,54 @@ Register("commercial preview opens on the playable QT credit and honors the acco
 	assert(a:HandleSlashCommand("preview news commercial"))
 	shell.optOut:SetChecked(false)
 	shell.optOut:Click()
-	assert(not a:AreSelfPromotionsHidden() and a:GetLoginReleaseContent().selfPromotion)
+	assert(not a:AreSelfPromotionsHidden() and a:GetLoginReleaseContent() == regular)
 	shell.close:Click()
 	assert(not frame:IsShown() and not stage.scripts.OnUpdate)
 	-- A future informational announcement is still eligible after opting out.
 	a:SetSelfPromotionsHidden(true)
 	function a:GetScheduledLoginAnnouncement() return {build = function() return {announcement = true} end} end
 	assert(a:GetLoginReleaseContent().announcement)
+end)
+
+Register("commercial volume switches the mix on the running timeline and keeps the final card under the slowed read", function()
+	local a = Fixture()
+	a.hasLoggedIn, a.db = true, {global = {}}
+	function a:GetAddonVersion() return "10.9.2" end
+	local now, files, stops = 0, {}, 0
+	a.API = setmetatable({
+		GetPreciseTime = function() return now end, IsAudioFilePlaying = false,
+		PlayAudioFile = function(path) files[#files+1] = path; return true, #files end,
+		StopAudioFile = function() stops = stops + 1 end,
+	}, {__index = QuestTogether.API})
+	assert(a:HandleSlashCommand("preview news commercial"))
+	local player, stage = a.releaseNotesWindow.commercialChrome, a.releaseNotesWindow.commercialStage
+	Equal(player.volume:GetValue(), 75)
+	player.launch:Click()
+	stage.advance()
+	assert(files[1]:match("%-6%-CommercialScore%.ogg$"))
+	now = 1.1
+	stage.advance()
+	player.volume:SetValue(25)
+	assert(stage.playing and stops == 0 and a.db.global.promoVolume == 25)
+	now = 1.25
+	stage.advance()
+	assert(files[2]:match("%-2%-005%.ogg$") and stops == 1 and stage.position == now)
+	player.volume:SetValue(0)
+	assert(stage.muted and stops == 2 and player.volume:GetValue() == 0)
+	player.mute:Click()
+	Equal(stage.volume, 25)
+	player.volume:SetValue(100)
+	stage.advance()
+	assert(files[#files]:match("%-8%-005%.ogg$"))
+	now = commercialFilm.frames / commercialFilm.fps + 1
+	a:SeekNewsCommercial(stage, now)
+	assert(not stage.ended and stage.filmFrame == commercialFilm.frames - 1)
+	a:SeekNewsCommercial(stage, stage.duration)
+	assert(stage.ended and stage.filmFrame == commercialFilm.frames - 1)
+	local nextLogin = Fixture()
+	nextLogin.hasLoggedIn, nextLogin.db = true, a.db
+	assert(nextLogin:HandleSlashCommand("preview news commercial"))
+	Equal(nextLogin.releaseNotesWindow.commercialChrome.volume:GetValue(), 100)
 end)
 
 Register("commercial preview aligns late audio starts and seek clips to the presentation clock", function()

@@ -226,7 +226,7 @@ end
 function QuestTogether:HandleSlashCommand(input)
 	local compareCommand = string.lower(self:SafeTrimString(input, ""))
 	if compareCommand == "promo" then
-		return self:PreviewLoginAnnouncement("commercial")
+		return self:OpenCurrentPromo()
 	elseif compareCommand == "partychatpreview" then
 		return self:HandlePreviewCommand("partychat")
 	elseif compareCommand:match("^pqlpreview%s+chains$") then

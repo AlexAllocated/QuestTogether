@@ -33,8 +33,8 @@ function Addon:GetReleaseNotesSeries(version)
 	return major, minor, patch, suffix
 end
 
-function Addon:ShouldShowReleaseNotes(version)
-	if self:IsWelcomeSetupPending() or self:GetOption("showAutomaticReleaseNotes") == false then return false end
+function Addon:ShouldShowReleaseNotes(version, announcementID)
+	if self:IsWelcomeSetupPending() then return false end
 	if not self.db or type(self.db.global) ~= "table" then
 		return false
 	end
@@ -42,7 +42,12 @@ function Addon:ShouldShowReleaseNotes(version)
 	if not major then
 		return false
 	end
-	local seenMajor, seenMinor = self:GetReleaseNotesSeries(self.db.global.releaseNotesSeenVersion)
+	local global = self.db.global
+	if announcementID then
+		return not (global.seenLoginAnnouncements and global.seenLoginAnnouncements[announcementID])
+	end
+	if rawget(self, "loginPromoPresented") or self:GetOption("showAutomaticReleaseNotes") == false then return false end
+	local seenMajor, seenMinor = self:GetReleaseNotesSeries(global.releaseNotesSeenVersion)
 	return not seenMajor or major > seenMajor or (major == seenMajor and minor > seenMinor)
 end
 
@@ -88,12 +93,15 @@ local function ChocolateBarsCommercial()
 	}
 end
 
--- Newest first. Scheduling is by release series, exactly like startup notes.
+-- The current campaign stays eligible across updates until seen or retired.
+-- Earlier promotions were delivered only in their original release series.
 -- Build the copy on demand so previews use the currently selected UI language.
+local currentCommercial = {firstVersion = "10.9.2", id = "chocolatebars-same-key-commercial", build = ChocolateBarsCommercial}
 local loginAnnouncements = {
-	{series = "10.8", build = ChocolateBarsCommercial},
+	currentCommercial,
+	{series = "10.8", id = "chocolatebars-cable", build = ChocolateBarsCommercial},
 	{
-		series = "10.7",
+		series = "10.7", id = "chocolatebars-introduction",
 		build = function()
 			return {
 				announcement = true, selfPromotion = true, title = "ChocolateBars",
@@ -115,7 +123,10 @@ function Addon:GetScheduledLoginAnnouncement(version)
 	if major then
 		local series = major .. "." .. minor
 		for _, announcement in ipairs(loginAnnouncements) do
-			if announcement.series == series then return announcement end
+			if announcement.series == series or (announcement.firstVersion
+				and (self:CompareAddonVersions(version, announcement.firstVersion) or -1) >= 0) then
+				return announcement
+			end
 		end
 	end
 end
@@ -133,8 +144,10 @@ end
 function Addon:GetLoginReleaseContent()
 	local version = self:GetAddonVersion()
 	local announcement = self:GetScheduledLoginAnnouncement(version)
-	if announcement then
+	local global = self.db and self.db.global
+	if announcement and not (global and global.seenLoginAnnouncements and global.seenLoginAnnouncements[announcement.id]) then
 		local news = announcement.build()
+		news.announcementID = announcement.id
 		if not ((news.selfPromotion or news.commercial) and self:AreSelfPromotionsHidden()) then
 			return news, version
 		end
@@ -261,7 +274,11 @@ local function PresentLoginPage(self, notes, version, automatic, preview)
 		return false
 	end
 	local major, minor = self:GetReleaseNotesSeries(version)
-	if not preview and global and (not seenMajor or major > seenMajor or (major == seenMajor and minor >= seenMinor)) then
+	if not preview and global and notes.announcementID then
+		global.seenLoginAnnouncements = global.seenLoginAnnouncements or {}
+		global.seenLoginAnnouncements[notes.announcementID] = true
+		self.loginPromoPresented = true
+	elseif not preview and global and (not seenMajor or major > seenMajor or (major == seenMajor and minor >= seenMinor)) then
 		-- Record only a successfully visible window; never lower the remembered
 		-- release series on a downgrade, or repeat for another character/profile.
 		global.releaseNotesSeenVersion = version
@@ -286,6 +303,13 @@ function Addon:OpenReleaseNotes(automatic)
 	return PresentLoginPage(self, notes, version, automatic, false)
 end
 
+function Addon:OpenCurrentPromo()
+	local version = self:GetAddonVersion()
+	local news = currentCommercial.build()
+	news.announcementID = currentCommercial.id
+	return PresentLoginPage(self, news, version, false, false)
+end
+
 function Addon:PreviewLoginAnnouncement(which)
 	local version = self:GetAddonVersion()
 	local entry = self:GetScheduledLoginAnnouncement(version) or loginAnnouncements[1]
@@ -299,7 +323,9 @@ function Addon:TryPendingReleaseNotes()
 		return false
 	end
 	local notes, version = self:GetLoginReleaseContent()
-	if self.isLoggingOut or not notes or version ~= pending.version or not self:ShouldShowReleaseNotes(version) then
+	local samePromo = notes and notes.announcementID and notes.announcementID == pending.announcementID
+	if self.isLoggingOut or not notes or (version ~= pending.version and not samePromo)
+		or not self:ShouldShowReleaseNotes(version, notes.announcementID) then
 		self:StopReleaseNotesWakeup()
 		return false
 	end
@@ -317,7 +343,7 @@ end
 
 function Addon:InitializeReleaseNotes()
 	local notes, version = self:GetLoginReleaseContent()
-	if not self.hasLoggedIn or not notes or not self:ShouldShowReleaseNotes(version) then
+	if not self.hasLoggedIn or not notes or not self:ShouldShowReleaseNotes(version, notes.announcementID) then
 		self:StopReleaseNotesWakeup()
 		return false
 	end
@@ -329,7 +355,7 @@ function Addon:InitializeReleaseNotes()
 	if not self.LibChev.CanMutateOwnedRegion(frame) then
 		return false
 	end
-	local pending = { version = version, elapsed = 0 }
+	local pending = { version = version, announcementID = notes.announcementID, elapsed = 0 }
 	self.pendingReleaseNotes = pending
 	frame:SetScript("OnEvent", function()
 		self:TryPendingReleaseNotes()
