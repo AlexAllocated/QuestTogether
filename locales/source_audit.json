@@ -1305,9 +1305,6 @@
     "WaypointActions.lua": [
       "QuestTogether %.1f, %.1f"
     ],
-    "Welcome.lua": [
-      "Frame"
-    ],
     "WindowLayout.lua": [
       "BOTTOMLEFT",
       "CENTER",
