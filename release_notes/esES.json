@@ -1,13 +1,14 @@
 {
-  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
+  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
   "notes": {
-    "version": "10.9.1",
-    "welcome": "El nuevo anuncio de ChocolateBars enseña cuánto partido puedes sacarle a una sola tecla.",
+    "version": "10.9.2",
+    "welcome": "El anuncio de ChocolateBars estrena una nueva versión.",
     "sections": [
       {
         "title": "Anuncio de ChocolateBars",
         "items": [
-          "Mira cómo F lanza otro hechizo al mantener pulsada Mayús y cambia de facultad al adoptar la forma de oso. Escribe /qt promo para volver a verlo."
+          "Se muestra una vez por cuenta aunque te saltes esta actualización o hayas desactivado las notas de parche automáticas. Si has elegido ocultar las promociones, no aparecerá.",
+          "Ajusta el volumen en el reproductor o escribe /qt promo para volver a verlo."
         ]
       }
     ]

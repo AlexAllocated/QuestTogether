@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.2
+
+Lo spot di ChocolateBars torna in una nuova versione.
+
+### Spot di ChocolateBars
+
+- Lo spot compare una volta per account, anche se salti questo aggiornamento o disattivi le note della patch automatiche. Se hai scelto di nascondere le promozioni, non comparirà.
+- Puoi regolare il volume nel lettore e rivedere lo spot digitando /qt promo.
+
 ## 10.9.1
 
 Il nuovo spot di ChocolateBars mostra quante cose puoi fare con un solo tasto.

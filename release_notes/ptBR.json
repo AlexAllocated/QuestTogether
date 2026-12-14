@@ -1,13 +1,14 @@
 {
-  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
+  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
   "notes": {
-    "version": "10.9.1",
-    "welcome": "O novo comercial de ChocolateBars mostra quantas funções cabem em uma tecla.",
+    "version": "10.9.2",
+    "welcome": "O comercial de ChocolateBars ganhou uma nova versão.",
     "sections": [
       {
         "title": "Comercial de ChocolateBars",
         "items": [
-          "Veja a tecla F lançar outro feitiço com Shift e ganhar uma habilidade própria na Forma de Urso. Digite /qt promo para assistir de novo."
+          "Ele aparece uma vez por conta, mesmo se você pular esta atualização ou desativar as notas de atualização automáticas. Se você escolheu ocultar as promoções, o comercial não aparece.",
+          "Ajuste o volume no próprio player. Para assistir de novo, digite /qt promo."
         ]
       }
     ]

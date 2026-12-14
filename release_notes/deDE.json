@@ -1,13 +1,14 @@
 {
-  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
+  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
   "notes": {
-    "version": "10.9.1",
-    "welcome": "Im neuen ChocolateBars-Spot siehst du, was mit einer einzigen Taste alles geht.",
+    "version": "10.9.2",
+    "welcome": "Der Werbespot für ChocolateBars ist in einer neuen Fassung da.",
     "sections": [
       {
         "title": "ChocolateBars-Werbespot",
         "items": [
-          "Mit Umschalt löst F einen anderen Zauber aus. In Bärengestalt bekommt dieselbe Taste eine eigene Fähigkeit. Mit /qt promo kannst du den Spot noch einmal ansehen."
+          "Der Spot erscheint einmal pro Account, auch wenn du dieses Update überspringst oder automatische Patchnotes deaktiviert hast. Wer keine Eigenwerbung sehen möchte, bekommt ihn weiterhin nicht angezeigt.",
+          "Die Lautstärke kannst du direkt im Player regeln. Mit /qt promo spielst du den Spot erneut ab."
         ]
       }
     ]

@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.2
+
+Découvrez la nouvelle version du spot ChocolateBars.
+
+### Spot ChocolateBars
+
+- Le spot s’affiche une fois par compte, même si vous sautez cette mise à jour ou désactivez les notes de mise à jour automatiques. Votre choix de masquer les promotions reste respecté.
+- Réglez le volume dans le lecteur. Pour revoir le spot, tapez /qt promo.
+
 ## 10.9.1
 
 La nouvelle pub ChocolateBars montre tout ce qu’on peut faire avec une seule touche.

@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.2
+
+Der Werbespot für ChocolateBars ist in einer neuen Fassung da.
+
+### ChocolateBars-Werbespot
+
+- Der Spot erscheint einmal pro Account, auch wenn du dieses Update überspringst oder automatische Patchnotes deaktiviert hast. Wer keine Eigenwerbung sehen möchte, bekommt ihn weiterhin nicht angezeigt.
+- Die Lautstärke kannst du direkt im Player regeln. Mit /qt promo spielst du den Spot erneut ab.
+
 ## 10.9.1
 
 Im neuen ChocolateBars-Spot siehst du, was mit einer einzigen Taste alles geht.

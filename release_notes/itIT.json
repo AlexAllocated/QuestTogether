@@ -1,13 +1,14 @@
 {
-  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
+  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
   "notes": {
-    "version": "10.9.1",
-    "welcome": "Il nuovo spot di ChocolateBars mostra quante cose puoi fare con un solo tasto.",
+    "version": "10.9.2",
+    "welcome": "Lo spot di ChocolateBars torna in una nuova versione.",
     "sections": [
       {
         "title": "Spot di ChocolateBars",
         "items": [
-          "Guarda come il tasto F attiva un altro incantesimo con Maiusc e cambia abilità in Forma d’Orso. Digita /qt promo per rivedere lo spot."
+          "Lo spot compare una volta per account, anche se salti questo aggiornamento o disattivi le note della patch automatiche. Se hai scelto di nascondere le promozioni, non comparirà.",
+          "Puoi regolare il volume nel lettore e rivedere lo spot digitando /qt promo."
         ]
       }
     ]

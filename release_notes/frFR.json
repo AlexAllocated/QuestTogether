@@ -1,13 +1,14 @@
 {
-  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
+  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
   "notes": {
-    "version": "10.9.1",
-    "welcome": "La nouvelle pub ChocolateBars montre tout ce qu’on peut faire avec une seule touche.",
+    "version": "10.9.2",
+    "welcome": "Découvrez la nouvelle version du spot ChocolateBars.",
     "sections": [
       {
-        "title": "Publicité ChocolateBars",
+        "title": "Spot ChocolateBars",
         "items": [
-          "Regardez la touche F changer de sort avec Maj, puis de technique en forme d’ours. Tapez /qt promo pour revoir la pub."
+          "Le spot s’affiche une fois par compte, même si vous sautez cette mise à jour ou désactivez les notes de mise à jour automatiques. Votre choix de masquer les promotions reste respecté.",
+          "Réglez le volume dans le lecteur. Pour revoir le spot, tapez /qt promo."
         ]
       }
     ]

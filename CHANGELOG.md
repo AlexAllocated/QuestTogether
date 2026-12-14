@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.9.2
+
+There’s a new cut of the ChocolateBars commercial.
+
+### ChocolateBars commercial
+
+- It opens once per account, even if you skip this update or turn off automatic patch notes. If you opted out of self-promotions, that choice still applies.
+- Use the volume slider in the player, or type /qt promo to watch it again.
+
 ## 10.9.1
 
 The ChocolateBars commercial now shows what you can do with a single key.

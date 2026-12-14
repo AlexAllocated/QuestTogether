@@ -3,6 +3,140 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.9.1",
+        "welcome": "The ChocolateBars commercial now shows what you can do with a single key.",
+        "sections": [
+          {
+            "title": "ChocolateBars commercial",
+            "items": [
+              "Watch F switch between two spells with Shift, then take on a new ability in Bear Form. Type /qt promo to replay the commercial."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.9.1",
+        "welcome": "Im neuen ChocolateBars-Spot siehst du, was mit einer einzigen Taste alles geht.",
+        "sections": [
+          {
+            "title": "ChocolateBars-Werbespot",
+            "items": [
+              "Mit Umschalt löst F einen anderen Zauber aus. In Bärengestalt bekommt dieselbe Taste eine eigene Fähigkeit. Mit /qt promo kannst du den Spot noch einmal ansehen."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.9.1",
+        "welcome": "La nouvelle pub ChocolateBars montre tout ce qu’on peut faire avec une seule touche.",
+        "sections": [
+          {
+            "title": "Publicité ChocolateBars",
+            "items": [
+              "Regardez la touche F changer de sort avec Maj, puis de technique en forme d’ours. Tapez /qt promo pour revoir la pub."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.9.1",
+        "welcome": "El nuevo anuncio de ChocolateBars enseña cuánto partido puedes sacarle a una sola tecla.",
+        "sections": [
+          {
+            "title": "Anuncio de ChocolateBars",
+            "items": [
+              "Mira cómo F lanza otro hechizo al mantener pulsada Mayús y cambia de facultad al adoptar la forma de oso. Escribe /qt promo para volver a verlo."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.9.1",
+        "welcome": "El nuevo comercial de ChocolateBars muestra todo lo que puedes hacer con una tecla.",
+        "sections": [
+          {
+            "title": "Comercial de ChocolateBars",
+            "items": [
+              "F activa otro hechizo al presionar Mayús y una habilidad distinta en forma de oso. Escribe /qt promo para ver el comercial otra vez."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.9.1",
+        "welcome": "O novo comercial de ChocolateBars mostra quantas funções cabem em uma tecla.",
+        "sections": [
+          {
+            "title": "Comercial de ChocolateBars",
+            "items": [
+              "Veja a tecla F lançar outro feitiço com Shift e ganhar uma habilidade própria na Forma de Urso. Digite /qt promo para assistir de novo."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.9.1",
+        "welcome": "В новом ролике ChocolateBars показано, сколько всего можно назначить на одну клавишу.",
+        "sections": [
+          {
+            "title": "Ролик ChocolateBars",
+            "items": [
+              "Удерживайте Shift, и клавиша F применит другое заклинание. В облике медведя у неё появится своя способность. Чтобы посмотреть ролик ещё раз, введите /qt promo."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.9.1",
+        "welcome": "Il nuovo spot di ChocolateBars mostra quante cose puoi fare con un solo tasto.",
+        "sections": [
+          {
+            "title": "Spot di ChocolateBars",
+            "items": [
+              "Guarda come il tasto F attiva un altro incantesimo con Maiusc e cambia abilità in Forma d’Orso. Digita /qt promo per rivedere lo spot."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.9.1",
+        "welcome": "새 ChocolateBars 광고에서 키 하나로 여러 기술을 쓰는 모습을 확인하세요.",
+        "sections": [
+          {
+            "title": "ChocolateBars 광고",
+            "items": [
+              "Shift를 누르면 F에 지정된 주문이 바뀌고, 곰 변신을 하면 같은 키로 다른 기술을 쓸 수 있습니다. /qt promo를 입력하면 광고를 다시 볼 수 있습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.9.1",
+        "welcome": "新版 ChocolateBars 广告展示了一个按键的多种用法。",
+        "sections": [
+          {
+            "title": "ChocolateBars 广告",
+            "items": [
+              "按住 Shift，F 键就能施放另一个法术；切换到熊形态，同一个键又能使用专属技能。输入 /qt promo 即可重看广告。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.9.1",
+        "welcome": "新版 ChocolateBars 廣告示範了如何用同一個按鍵施放不同技能。",
+        "sections": [
+          {
+            "title": "ChocolateBars 廣告",
+            "items": [
+              "按住 Shift，F 鍵就能施放另一個法術。切換到熊形態時，同一個鍵還能換成專屬技能。輸入 /qt promo 即可再次觀看。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.9.0",
         "welcome": "Your quest windows can now wear the same wrapper as your ChocolateBars action bars.",
         "sections": [

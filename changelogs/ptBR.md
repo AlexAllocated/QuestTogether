@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.2
+
+O comercial de ChocolateBars ganhou uma nova versão.
+
+### Comercial de ChocolateBars
+
+- Ele aparece uma vez por conta, mesmo se você pular esta atualização ou desativar as notas de atualização automáticas. Se você escolheu ocultar as promoções, o comercial não aparece.
+- Ajuste o volume no próprio player. Para assistir de novo, digite /qt promo.
+
 ## 10.9.1
 
 O novo comercial de ChocolateBars mostra quantas funções cabem em uma tecla.

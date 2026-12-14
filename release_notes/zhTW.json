@@ -1,13 +1,14 @@
 {
-  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
+  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
   "notes": {
-    "version": "10.9.1",
-    "welcome": "新版 ChocolateBars 廣告示範了如何用同一個按鍵施放不同技能。",
+    "version": "10.9.2",
+    "welcome": "ChocolateBars 推出新版宣傳短片。",
     "sections": [
       {
-        "title": "ChocolateBars 廣告",
+        "title": "ChocolateBars 宣傳短片",
         "items": [
-          "按住 Shift，F 鍵就能施放另一個法術。切換到熊形態時，同一個鍵還能換成專屬技能。輸入 /qt promo 即可再次觀看。"
+          "即使跳過這次更新，或關閉更新說明的自動顯示，新短片還是會在每個帳號顯示一次。若已選擇隱藏作者的宣傳內容，就不會跳出短片。",
+          "播放時可調整音量，也可以輸入 /qt promo 再看一次。"
         ]
       }
     ]

@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.2
+
+Ya está lista la nueva versión del anuncio de ChocolateBars.
+
+### Anuncio de ChocolateBars
+
+- El anuncio aparece una sola vez por cuenta, incluso si omites esta actualización o desactivas las notas de parche automáticas. Si decidiste ocultar las promociones, se respeta tu preferencia.
+- Puedes cambiar el volumen en el reproductor y volver a ver el anuncio con /qt promo.
+
 ## 10.9.1
 
 El nuevo comercial de ChocolateBars muestra todo lo que puedes hacer con una tecla.

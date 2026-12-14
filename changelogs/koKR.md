@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.2
+
+ChocolateBars 광고 영상이 새롭게 돌아왔습니다.
+
+### ChocolateBars 광고 영상
+
+- 이번 업데이트를 건너뛰거나 패치 노트 자동 표시를 꺼 두어도 새 영상은 계정당 한 번 표시됩니다. 제작자의 다른 애드온 홍보를 숨겼다면 표시되지 않습니다.
+- 재생 창에서 음량을 조절할 수 있습니다. 다시 보려면 /qt promo를 입력하세요.
+
 ## 10.9.1
 
 새 ChocolateBars 광고에서 키 하나로 여러 기술을 쓰는 모습을 확인하세요.

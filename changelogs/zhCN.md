@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.2
+
+ChocolateBars 的新版宣传片上线了。
+
+### ChocolateBars 宣传片
+
+- 即使跳过本次更新或关闭补丁说明的自动显示，新宣传片仍会在每个账号上弹出一次。已选择隐藏作者推广的玩家不会看到弹窗。
+- 可以在播放器中调整音量，输入 /qt promo 即可重看。
+
 ## 10.9.1
 
 新版 ChocolateBars 广告展示了一个按键的多种用法。

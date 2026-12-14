@@ -1,13 +1,14 @@
 {
-  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
+  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
   "notes": {
-    "version": "10.9.1",
-    "welcome": "新版 ChocolateBars 广告展示了一个按键的多种用法。",
+    "version": "10.9.2",
+    "welcome": "ChocolateBars 的新版宣传片上线了。",
     "sections": [
       {
-        "title": "ChocolateBars 广告",
+        "title": "ChocolateBars 宣传片",
         "items": [
-          "按住 Shift，F 键就能施放另一个法术；切换到熊形态，同一个键又能使用专属技能。输入 /qt promo 即可重看广告。"
+          "即使跳过本次更新或关闭补丁说明的自动显示，新宣传片仍会在每个账号上弹出一次。已选择隐藏作者推广的玩家不会看到弹窗。",
+          "可以在播放器中调整音量，输入 /qt promo 即可重看。"
         ]
       }
     ]

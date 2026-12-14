@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.9.2
+
+ChocolateBars 推出新版宣傳短片。
+
+### ChocolateBars 宣傳短片
+
+- 即使跳過這次更新，或關閉更新說明的自動顯示，新短片還是會在每個帳號顯示一次。若已選擇隱藏作者的宣傳內容，就不會跳出短片。
+- 播放時可調整音量，也可以輸入 /qt promo 再看一次。
+
 ## 10.9.1
 
 新版 ChocolateBars 廣告示範了如何用同一個按鍵施放不同技能。

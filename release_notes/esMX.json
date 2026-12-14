@@ -1,13 +1,14 @@
 {
-  "source_sha256": "d014ef23b87e13c011d1e0af71475b1b864c9bffd87cdfcb4e4a667dacd38300",
+  "source_sha256": "d2e43654a134f3c0c995b0beeac92ac941443848765493e829db6b1578e6a557",
   "notes": {
-    "version": "10.9.1",
-    "welcome": "El nuevo comercial de ChocolateBars muestra todo lo que puedes hacer con una tecla.",
+    "version": "10.9.2",
+    "welcome": "Ya está lista la nueva versión del anuncio de ChocolateBars.",
     "sections": [
       {
-        "title": "Comercial de ChocolateBars",
+        "title": "Anuncio de ChocolateBars",
         "items": [
-          "F activa otro hechizo al presionar Mayús y una habilidad distinta en forma de oso. Escribe /qt promo para ver el comercial otra vez."
+          "El anuncio aparece una sola vez por cuenta, incluso si omites esta actualización o desactivas las notas de parche automáticas. Si decidiste ocultar las promociones, se respeta tu preferencia.",
+          "Puedes cambiar el volumen en el reproductor y volver a ver el anuncio con /qt promo."
         ]
       }
     ]
