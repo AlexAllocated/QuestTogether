@@ -611,10 +611,10 @@ def verify_archive(release, repository, tag, notes, *, download=download_archive
             # notes. Older releases remain readable for historical reposting.
             entries = archive.infolist()
             has_manifest = "QuestTogether/package-manifest.json" in archive.namelist()
-            # The commercial adds hundreds of individually verified media tiles.
-            if len(entries) > (4096 if has_manifest else 1000):
+            if not has_manifest and len(entries) > 1000:
                 raise ChangelogError("release ZIP has too many entries")
             if has_manifest:
+                # The packager enforces the file and byte limits for this media layout.
                 from package import verify_archive as verify_package, PackageError
                 try:
                     verify_package(data)

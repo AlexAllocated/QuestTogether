@@ -618,6 +618,18 @@ class ArchiveTests(unittest.TestCase):
         release["assets"][0]["size"] = len(data)
         changelog.verify_archive(release, REPO, TAG, notes(), download=lambda url, size: data)
 
+    def test_large_manifest_packages_use_the_packagers_layout_limits(self):
+        import package
+        data = io.BytesIO(self.archive())
+        with zipfile.ZipFile(data, "a") as archive:
+            archive.writestr("QuestTogether/package-manifest.json", "{}")
+            for index in range(4100):
+                archive.writestr(f"QuestTogether/Media/clip-{index}.ogg", b"")
+        with patch.object(package, "verify_archive", side_effect=package.PackageError("media manifest mismatch")) as check:
+            with self.assertRaisesRegex(changelog.ChangelogError, "media manifest mismatch"):
+                self.verify(data.getvalue())
+            check.assert_called_once_with(data.getvalue())
+
     def test_published_zip_matches_baked_notes_and_toc(self):
         self.verify(self.archive())
         for data in (self.archive(lua=changelog.render_lua(notes(item="Outdated content for this version."))),
