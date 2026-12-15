@@ -391,16 +391,13 @@ Click a tip’s bracketed action, such as **[Party Quest Log]**, **[Maps & Minim
 
 Disable **General → Show tips on login** to stop automatic tips. The manual tip commands remain available.
 
-## Celebration emotes
+## Celebration emotes and automatic thanks
 
-Under **Emotes → Celebration Emotes**, four independent options control your character’s emotes:
+Open **Emotes → Emote manager** and leave **All occasions** selected to change every list at once. For example, uncheck `/roar` and `/chicken` to keep your character from using either emote automatically. A count like **2/5** means two lists still include that emote.
 
-- **Emote On Quest Completion**
-- **Emote On Nearby Player Quest Completion**
-- **Emote On Level Up**
-- **Emote On Nearby Player Level Up**
+Choose an individual occasion to customize your own quest completions, your level-ups, nearby players’ quest completions, nearby players’ level-ups or automatic thanks for buffs, heals and resurrections. All 21 emotes start selected. The switches above the manager let you pause each reaction without losing your choices. Changes are saved in the current profile.
 
-They start enabled. Disable the nearby reactions to keep only your own celebrations, or turn all four off. Nearby reactions respect your player-scope preference.
+An asterisk marks emotes that require standing still. When you’re moving or a nearby player uses an emote you excluded, QT picks another eligible emote from that list. If none qualify, your character skips the reaction. Quest announcements still work.
 
 ## Commands
 

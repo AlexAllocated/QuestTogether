@@ -537,9 +537,9 @@ QuestTogether:RegisterNativeAPI("units", {
 	IsMounted = function()
 		return IsMounted()
 	end,
-	DoEmote = function(emoteToken, target)
+	DoEmote = function(emoteToken, target, excluded)
 		if not CanAccessForeignValue(emoteToken) or type(emoteToken) ~= "string" then return false end
-		emoteToken = Emotes.Resolve(string.lower(emoteToken), GetUnitSpeed, math.random, CanAccessForeignValue)
+		emoteToken = Emotes.Resolve(string.lower(emoteToken), GetUnitSpeed, math.random, CanAccessForeignValue, excluded)
 		if not emoteToken then return false end
 		local performEmote = C_ChatInfo and C_ChatInfo.PerformEmote
 		if type(performEmote) ~= "function" then

@@ -1142,8 +1142,27 @@ end
 
 function QuestTogether:RefreshEmotesWindow()
 	if not self.emotesFrame then return end
-	RefreshCheckboxOptions(self.emotesControls, self)
-	self.emotesControls:Layout()
+	local ui = self.emotesControls
+	RefreshCheckboxOptions(ui, self)
+	local contexts = self.FriendlyEmotes.Contexts
+	local exclusions = self:GetOption("emoteExclusions") or {}
+	RefreshDropdownControl(ui.occasion, ui.context and self:GetSettingPresentation(ui.context) or L("All occasions"))
+	for token, box in pairs(ui.choices) do
+		local count = 0
+		for _, key in ipairs(contexts) do
+			if (not ui.context or key == ui.context) and not (exclusions[key] and exclusions[key][token]) then
+				count = count + 1
+			end
+		end
+		local label = "/" .. token
+		if self.FriendlyEmotes.StationaryOnly(token) then label = label .. " *" end
+		if not ui.context and count > 0 and count < #contexts then
+			label = label .. " (" .. count .. "/" .. #contexts .. ")"
+		end
+		box.Label:SetText(label)
+		box:SetChecked(count > 0)
+	end
+	ui:Layout()
 end
 
 function QuestTogether:RefreshWhereToAnnounceWindow()
@@ -1859,11 +1878,70 @@ function QuestTogether:InitializeEmotesWindow(parentCategory)
 	local frame, ui = CreateFeatureSettingsPage("QuestTogetherEmotesPanel", L("Emotes"),
 		L("Choose automatic celebrations and friendly thanks. These settings do not change QT sounds."))
 	ui:Text(L("Celebration Emotes"), true)
-	ui:Check("emoteOnQuestCompletion")
-	ui:Check("emoteOnNearbyPlayerQuestCompletion")
-	ui:Check("emoteOnLevelUp")
-	ui:Check("emoteOnNearbyPlayerLevelUp")
-	ui:Check("autoThankBuffs")
+	local contexts = self.FriendlyEmotes.Contexts
+	for _, key in ipairs(contexts) do ui:Check(key) end
+
+	ui:Text(L("Emote manager"), true)
+	ui:Text(L("Choose which emotes QT can use. A fraction shows how many lists include an emote. Uncheck it under All occasions to remove it everywhere."))
+	ui:Text(L("* Requires standing still. If no selected emote works, QT skips the reaction."))
+	ui.occasion = ui:Add(CreateDropdown(ui.content, L("Occasion"),
+		L("Edit one list or all five at once. Your choices are saved in this profile even if the switch above is off."),
+		16, 0, 490, function(dropdown)
+			local function AddChoice(key, text)
+				dropdown.entries[#dropdown.entries + 1] = {
+					text = text, checked = function() return ui.context == key end,
+					func = function() ui.context = key; self:RefreshEmotesWindow() end,
+				}
+			end
+			AddChoice(nil, L("All occasions"))
+			for _, key in ipairs(contexts) do AddChoice(key, self:GetSettingPresentation(key)) end
+		end), "dropdown")
+
+	local tokens = self.FriendlyEmotes.GetTokens()
+	table.sort(tokens)
+	local function Apply(token, enabled)
+		local changes = self:DeepCopy(self:GetOption("emoteExclusions") or {})
+		for _, key in ipairs(contexts) do
+			if not ui.context or key == ui.context then
+				local list = changes[key] or {}
+				for _, name in ipairs(tokens) do
+					if not token or name == token then list[name] = not enabled end
+				end
+				changes[key] = list
+			end
+		end
+		self:SetOption("emoteExclusions", changes)
+		self:RefreshEmotesWindow()
+	end
+
+	ui.choices = {}
+	local first
+	for i, token in ipairs(tokens) do
+		local box = CreateFrame("CheckButton", nil, ui.content, "MinimalCheckboxTemplate")
+		local column = (i - 1) % 3
+		if column == 0 then
+			first = ui:Add(box, "button", 6)
+		else
+			box:SetPoint("LEFT", first, "LEFT", column * 204, 0)
+		end
+		box.Label = ui.content:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+		box.Label:SetPoint("LEFT", box, "RIGHT", 6, 0)
+		box:SetHitRectInsets(0, -170, 0, 0)
+		self:AttachSettingsTooltip(box, "/" .. token, self.FriendlyEmotes.StationaryOnly(token)
+			and L("QT can use this emote only while you stand still. While moving, it picks another selected emote if possible.")
+			or L("QT can use this emote while moving or standing still, including as a replacement for a nearby player's excluded emote."))
+		box:SetScript("OnClick", function(button) Apply(token, button:GetChecked() == true) end)
+		ui.choices[token] = box
+	end
+	local selectAll = ui:Action("selectAll", L("Select all"), L("Allow every emote for the selected occasion without changing the switches above."),
+		function() Apply(nil, true) end)
+	selectAll:SetWidth(240)
+	local clear = CreateFrame("Button", nil, ui.content, "UIPanelButtonTemplate")
+	clear:SetSize(240, 26); clear:SetText(L("Clear all"))
+	clear:SetPoint("LEFT", selectAll, "RIGHT", 12, 0)
+	self:AttachSettingsTooltip(clear, L("Clear all"), L("Empty the selected list. QT will skip these reactions until you select an emote."))
+	clear:SetScript("OnClick", function() Apply(nil, false) end)
+	ui.clearAll = clear
 	self.emotesFrame, self.emotesControls = frame, ui
 	frame:SetScript("OnShow", function() self:RefreshEmotesWindow() end)
 	self.emotesCategory = RegisterSubcategory(parentCategory, frame, frame.name)

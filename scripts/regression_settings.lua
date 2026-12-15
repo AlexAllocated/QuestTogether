@@ -16,6 +16,22 @@ QT:RegisterTest("focus suggestions preserve existing prompt opt-outs only at pro
 	assert(a.db.profiles.Child.allowFocusSuggestions == false)
 end)
 
+QT:RegisterTest("emote preferences retain only known exclusions and survive preset changes", function()
+	local a = setmetatable({ db = { profile = QT:DeepCopy(QT.DEFAULTS.profile), global = {} } }, { __index = QT })
+	function a:IsRuntimeRestricted() return false end
+	function a:ApplySettingsTransaction() return true end
+	function a:RefreshOptionsWindow() end
+	local input = { autoThankBuffs = { roar = true, fake = true, smile = false }, bogus = { bow = true } }
+	assert(a:SetOption("emoteExclusions", input))
+	input.autoThankBuffs.roar = false
+	local saved = a:GetOption("emoteExclusions")
+	assert(saved.autoThankBuffs.roar and not saved.bogus and not saved.autoThankBuffs.fake and saved.autoThankBuffs.smile == nil)
+	assert(not a:SetOption("emoteExclusions", { autoThankBuffs = "roar" }))
+	assert(a:ApplyPreset("quiet", false) and a:ApplyPreset("full", false))
+	assert(a:GetOption("emoteExclusions").autoThankBuffs.roar)
+	assert(next(a:CreateDefaultProfile().emoteExclusions) == nil)
+end)
+
 QT:RegisterTest("preset bundles preserve unrelated preferences and kid emotes", function()
 	local a = setmetatable({ db = { profile = QT:DeepCopy(QT.DEFAULTS.profile), global = {} } }, { __index = QT })
 	function a:IsRuntimeRestricted() return false end

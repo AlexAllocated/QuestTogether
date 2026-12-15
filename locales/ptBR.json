@@ -165,7 +165,6 @@
   "Audio": "Áudio",
   "Audio settings let you enable each cue, choose its sound, adjust its volume and preview it. Keep useful waypoint or focus cues without hearing every objective update.": "Em Áudio você pode ativar cada sinal, escolher som e volume e ouvi-lo. Mantenha avisos de foco ou pontos sem ouvir cada atualização de objetivo.",
   "Auto-refresh while open": "Atualizar automaticamente enquanto estiver aberto",
-  "Automatic buff thanks waits briefly, then picks a friendly emote for an identifiable nearby helper, including during combat. It shares its emote pool with quest and level-up celebrations. Repeated thanks are limited; disable it in Emotes.": "O agradecimento automático espera um pouco e escolhe um gesto amigável para quem ajudou você por perto e pode ser identificado, inclusive em combate. Ele usa os mesmos gestos das comemorações de missões e níveis. As repetições são limitadas; desative em Emotes.",
   "Automatic party-leader follow uses the actual leader's shared quest focus when you have that quest. It adjusts when leadership changes.": "O acompanhamento automático usa o foco compartilhado do verdadeiro líder quando você tem aquela missão. Ele se adapta às mudanças de liderança.",
   "Automatic patch notes and update notifications have separate switches. Turning them off keeps manual Patch Notes and release history available.": "Notas automáticas e avisos de atualização têm opções separadas. Desativá-los mantém as notas e o histórico acessíveis manualmente.",
   "Automatic quest focus changes": "Mudanças automáticas de missão em foco",
@@ -1271,5 +1270,18 @@
   "Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars.": "Escolha um tema do QuestTogether ou use a aparência do DialogueUI ou do ChocolateBars.",
   "Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme.": "Ative o ChocolateBars para usar o sabor global. O QuestTogether está usando seu último tema do QT.",
   "Following %s. Change the global flavor in ChocolateBars to update these windows.": "Sabor atual: %s. Altere o sabor global no ChocolateBars para atualizar estas janelas.",
-  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "Instale e ative o ChocolateBars. Depois, recarregue a interface e selecione este tema. Suas janelas usarão o sabor global escolhido no ChocolateBars."
+  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "Instale e ative o ChocolateBars. Depois, recarregue a interface e selecione este tema. Suas janelas usarão o sabor global escolhido no ChocolateBars.",
+  "* Requires standing still. If no selected emote works, QT skips the reaction.": "* Apenas sem se mover. Se nenhum emote selecionado puder ser usado, o QT pula essa reação.",
+  "All occasions": "Todas as ocasiões",
+  "Allow every emote for the selected occasion without changing the switches above.": "Permite todos os emotes na ocasião selecionada sem alterar as opções acima.",
+  "Choose which emotes QT can use. A fraction shows how many lists include an emote. Uncheck it under All occasions to remove it everywhere.": "Escolha os emotes que o QT pode usar. A fração mostra em quantas listas cada emote está ativo. Desmarque-o em “Todas as ocasiões” para removê-lo de todas as listas.",
+  "Clear all": "Desmarcar tudo",
+  "Edit one list or all five at once. Your choices are saved in this profile even if the switch above is off.": "Edite uma lista ou as cinco ao mesmo tempo. Suas escolhas ficam salvas neste perfil mesmo se a opção acima estiver desativada.",
+  "Emote manager": "Gerenciar emotes",
+  "Empty the selected list. QT will skip these reactions until you select an emote.": "Esvazia a lista selecionada. O QT pula essas reações até você escolher um emote.",
+  "In Emotes, choose a different list for automatic thanks, your celebrations and reactions to nearby players. To avoid an emote entirely, uncheck it under All occasions.": "Em “Emotes”, escolha listas diferentes para agradecimentos automáticos, comemorações próprias e reações a jogadores próximos. Para nunca usar um emote, desmarque-o em “Todas as ocasiões”.",
+  "Occasion": "Ocasião",
+  "QT can use this emote only while you stand still. While moving, it picks another selected emote if possible.": "Este emote só funciona sem se mover. Em movimento, o QT escolhe outro emote da lista se possível.",
+  "QT can use this emote while moving or standing still, including as a replacement for a nearby player's excluded emote.": "Este emote também funciona em movimento. O QT pode usá-lo no lugar de um emote excluído usado por um jogador próximo.",
+  "Select all": "Selecionar tudo"
 }

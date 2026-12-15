@@ -507,6 +507,45 @@ autoThankBuffs:SetChecked(true)
 autoThankBuffs.scripts.OnClick(autoThankBuffs)
 print("Buff-thanks opt-out, profile refresh, and scrollable native checkbox placement passed")
 
+do
+	local ui = QuestTogether.emotesControls
+	local function toggle(box, checked)
+		box:SetChecked(checked)
+		box.scripts.OnClick(box)
+	end
+	local function selectContext(index)
+		ui.occasion.Dropdown.menu[index].func()
+	end
+	local roar = ui.choices.roar
+	assert(ui.occasion.Dropdown.text == "All occasions" and #ui.occasion.Dropdown.menu == 6)
+	assert(roar:GetChecked() and ui.choices.bow.Label.text == "/bow *")
+	toggle(roar, false)
+	for _, key in ipairs(QuestTogether.FriendlyEmotes.Contexts) do
+		assert(QuestTogether:GetOption("emoteExclusions")[key].roar and QuestTogether:GetOption(key))
+	end
+	selectContext(2)
+	assert(ui.context == "emoteOnQuestCompletion" and not roar:GetChecked())
+	toggle(roar, true)
+	selectContext(1)
+	assert(roar:GetChecked() and roar.Label.text == "/roar (1/5)")
+	selectContext(6)
+	assert(ui.context == "autoThankBuffs" and not roar:GetChecked())
+	ui.clearAll.scripts.OnClick()
+	for _, box in pairs(ui.choices) do assert(not box:GetChecked()) end
+	assert(QuestTogether:GetOption("autoThankBuffs"))
+	assert(QuestTogether:SetActiveProfile("Dropdown test profile"))
+	assert(roar:GetChecked() and ui.choices.thank:GetChecked())
+	assert(QuestTogether:SetActiveProfile(firstProfile))
+	assert(not roar:GetChecked() and not ui.choices.thank:GetChecked())
+	selectContext(2)
+	assert(roar:GetChecked() and ui.choices.thank:GetChecked())
+	selectContext(1)
+	ui.selectAll.scripts.OnClick()
+	assert(next(QuestTogether:GetOption("emoteExclusions")) == nil)
+	assert(roar:GetChecked() and roar.Label.text == "/roar")
+	print("Emote manager all, mixed, per-occasion, bulk and profile controls passed")
+end
+
 local ownBubble = QuestTogether.whereToAnnounceControls.ownChatBubbleModeDropdown
 assert(QuestTogether.whereToAnnounceControls.hideMyOwnChatBubbles == nil)
 assert(ownBubble.title.text == "My chat bubble")

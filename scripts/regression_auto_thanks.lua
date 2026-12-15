@@ -161,6 +161,21 @@ QT:RegisterTest("auto thanks waits for its randomized delay and keeps the exact 
 	end
 end)
 
+QT:RegisterTest("pending automatic thanks use the latest selection and skip an empty list", function()
+	for _, enabled in ipairs({ true, false }) do
+		local addon = Ready()
+		addon:Scan(addon:Buff(1))
+		local excluded = {}
+		for _, token in ipairs(QT.FriendlyEmotes.GetTokens()) do excluded[token] = true end
+		if enabled then excluded.smile = nil end
+		addon.options.emoteExclusions = { autoThankBuffs = excluded }
+		addon.API.Random = function() return 1 end
+		addon:Tick(2)
+		Equal(#addon.emotes, enabled and 1 or 0)
+		if enabled then Equal(addon.emotes[1].emote, "SMILE") end
+	end
+end)
+
 QT:RegisterTest("auto thanks chooses only the three friendly emotes", function()
 	local choices = {}
 	for choice = 1, 3 do

@@ -321,7 +321,9 @@ function QT:UpdateAutoThanks()
 	if not checked or not self:CanAccessValue(ignored) or ignored ~= false then
 		return
 	end
-	local emote = Emotes.Pick(self.API.Random, function(value) return self:CanAccessValue(value) end) or "thank"
+	local excluded = Emotes.Exclusions(self, "autoThankBuffs")
+	local emote = Emotes.Pick(self.API.Random, function(value) return self:CanAccessValue(value) end, excluded)
+	if not emote then return end
 	if
 		rawget(self, "autoThanksState") ~= s
 		or s.profile ~= (self.db and self.db.profile)
@@ -339,7 +341,7 @@ function QT:UpdateAutoThanks()
 	-- error text. A nonthrowing call is not proof of visible emote delivery.
 	s.attempts = math.min((s.attempts or 0) + 1, 1000000)
 	s.lastAttempt, s.lastEmote = now, emote
-	local ok, attempted, outcome, performedEmote = pcall(self.API.PerformAutoThanks, emote, target)
+	local ok, attempted, outcome, performedEmote = pcall(self.API.PerformAutoThanks, emote, target, excluded)
 	performedEmote = ok and Text(self, performedEmote, 16) or nil
 	if Emotes.Contains(performedEmote) then
 		s.lastEmote = performedEmote

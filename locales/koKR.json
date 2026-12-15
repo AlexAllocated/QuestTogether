@@ -165,7 +165,6 @@
   "Audio": "오디오",
   "Audio settings let you enable each cue, choose its sound, adjust its volume and preview it. Keep useful waypoint or focus cues without hearing every objective update.": "오디오 설정에서 신호별 사용 여부, 소리, 음량과 미리듣기를 정하세요. 모든 목표 진행을 듣지 않고도 경유지나 집중 변경 소리는 유지할 수 있습니다.",
   "Auto-refresh while open": "창이 열려 있는 동안 자동 새로 고침",
-  "Automatic buff thanks waits briefly, then picks a friendly emote for an identifiable nearby helper, including during combat. It shares its emote pool with quest and level-up celebrations. Repeated thanks are limited; disable it in Emotes.": "강화 효과 자동 감사는 잠시 기다린 후 근처에서 도움을 준 플레이어를 식별할 수 있으면 친근한 감정 표현을 무작위로 사용합니다. 전투 중에도 작동하며 퀘스트 완료 및 레벨 상승 축하와 같은 감정 표현 목록을 사용합니다. 반복 사용에는 제한이 있으며 감정 표현 설정에서 끌 수 있습니다.",
   "Automatic party-leader follow uses the actual leader's shared quest focus when you have that quest. It adjusts when leadership changes.": "파티장 자동 따라가기는 실제 파티장이 공유하는 퀘스트를 내 목록에 보유한 경우 따라갑니다. 파티장이 바뀌면 새 파티장에 맞춥니다.",
   "Automatic patch notes and update notifications have separate switches. Turning them off keeps manual Patch Notes and release history available.": "자동 패치 노트와 업데이트 알림은 각각 켜고 끕니다. 꺼도 수동으로 패치 노트와 기록을 열 수 있습니다.",
   "Automatic quest focus changes": "집중 퀘스트 자동 변경",
@@ -1271,5 +1270,18 @@
   "Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars.": "QuestTogether 테마를 선택하거나 DialogueUI 또는 ChocolateBars의 디자인을 사용하세요.",
   "Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme.": "ChocolateBars를 활성화하면 전체 맛 설정을 따릅니다. 현재 QuestTogether는 마지막으로 선택한 QT 테마를 사용합니다.",
   "Following %s. Change the global flavor in ChocolateBars to update these windows.": "현재 맛: %s. ChocolateBars에서 전체 맛을 변경하면 이 창에도 적용됩니다.",
-  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "ChocolateBars를 설치하고 활성화한 뒤 인터페이스를 새로고침하고 이 테마를 선택하세요. ChocolateBars에서 지정한 전체 맛에 따라 창 모양이 바뀝니다."
+  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "ChocolateBars를 설치하고 활성화한 뒤 인터페이스를 새로고침하고 이 테마를 선택하세요. ChocolateBars에서 지정한 전체 맛에 따라 창 모양이 바뀝니다.",
+  "* Requires standing still. If no selected emote works, QT skips the reaction.": "* 멈춰 있을 때만 사용할 수 있습니다. 선택한 감정 표현을 하나도 사용할 수 없으면 반응을 건너뜁니다.",
+  "All occasions": "모든 상황",
+  "Allow every emote for the selected occasion without changing the switches above.": "위의 설정은 그대로 두고 선택한 상황에 모든 감정 표현을 허용합니다.",
+  "Choose which emotes QT can use. A fraction shows how many lists include an emote. Uncheck it under All occasions to remove it everywhere.": "QT가 사용할 감정 표현을 선택하세요. 분수는 해당 감정 표현이 포함된 목록 수를 나타냅니다. 모든 목록에서 빼려면 ‘모든 상황’에서 선택을 해제하세요.",
+  "Clear all": "모두 해제",
+  "Edit one list or all five at once. Your choices are saved in this profile even if the switch above is off.": "한 목록씩 또는 다섯 목록을 한 번에 편집하세요. 위의 해당 옵션을 꺼도 선택한 내용은 이 프로필에 저장됩니다.",
+  "Emote manager": "감정 표현 관리",
+  "Empty the selected list. QT will skip these reactions until you select an emote.": "선택한 목록을 비웁니다. 감정 표현을 다시 선택할 때까지 해당 상황에서 반응하지 않습니다.",
+  "In Emotes, choose a different list for automatic thanks, your celebrations and reactions to nearby players. To avoid an emote entirely, uncheck it under All occasions.": "‘감정 표현’에서 자동 감사, 내 축하, 주변 플레이어에 대한 반응 목록을 따로 설정할 수 있습니다. 특정 감정 표현을 전혀 사용하지 않으려면 ‘모든 상황’에서 선택을 해제하세요.",
+  "Occasion": "상황",
+  "QT can use this emote only while you stand still. While moving, it picks another selected emote if possible.": "멈춰 있을 때만 사용할 수 있습니다. 이동 중에는 선택한 다른 감정 표현이 있으면 대신 사용합니다.",
+  "QT can use this emote while moving or standing still, including as a replacement for a nearby player's excluded emote.": "이동 중에도 사용할 수 있습니다. 주변 플레이어가 목록에서 제외한 감정 표현을 사용하면 QT가 이 표현으로 대신 반응할 수 있습니다.",
+  "Select all": "모두 선택"
 }

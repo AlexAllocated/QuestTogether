@@ -1495,7 +1495,7 @@ function QT:GetHintCatalog()
 			id = "hint207",
 			actions = { "emotes" },
 			text = L(
-				"Automatic buff thanks waits briefly, then picks a friendly emote for an identifiable nearby helper, including during combat. It shares its emote pool with quest and level-up celebrations. Repeated thanks are limited; disable it in Emotes."
+				"In Emotes, choose a different list for automatic thanks, your celebrations and reactions to nearby players. To avoid an emote entirely, uncheck it under All occasions."
 			),
 		},
 		{

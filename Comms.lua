@@ -1367,7 +1367,14 @@ function QuestTogether:PlayRemoteCelebrationEmote(eventData, nearbyUnitToken, se
 		return false
 	end
 
-	self.API.DoEmote(token, nearbyUnitToken)
+	-- Mirror only approved wire tokens. A valid but unwanted reaction can
+	-- be replaced from our own list without accepting arbitrary sender input.
+	local excluded = Emotes.Exclusions(self, optionKey)
+	if excluded and excluded[token] then
+		token = Emotes.Pick(api.Random, function(value) return self:CanAccessValue(value) end, excluded)
+		if not token then return false end
+	end
+	self.API.DoEmote(token, nearbyUnitToken, excluded)
 	return true
 end
 

@@ -210,7 +210,7 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		end
 		return true
 	end
-	local function Perform(token, target)
+	local function Perform(token, target, excluded)
 		if not Ready() then return false, "not_ready" end
 		if not Text(token, 16) or not Emotes.Contains(token) or not Text(target, 128) then return false, "invalid_arguments" end
 		-- A failed friend-list read is not evidence that the recipient is
@@ -222,7 +222,7 @@ function QT:CreateAutoThanksNativeAdapter(native)
 		if not Function(perform) then perform = native.DoEmote end
 		if not Function(perform) then return false, "emote_api_unavailable" end
 		local reason
-		token, reason = Emotes.Resolve(token, native.GetUnitSpeed, native.Random, Accessible)
+		token, reason = Emotes.Resolve(token, native.GetUnitSpeed, native.Random, Accessible, excluded)
 		if not token then return false, reason end
 		if not Ready() then return false, "not_ready" end
 		-- Native docs and the native chat parser disagree about the returned
@@ -265,8 +265,8 @@ function QT:CreateAutoThanksNativeAdapter(native)
 			local ok, target = pcall(Target, guid, unit, name)
 			return ok and target or nil
 		end,
-		PerformAutoThanks = function(token, target)
-			local ok, attempted, outcome, performedToken = pcall(Perform, token, target)
+		PerformAutoThanks = function(token, target, excluded)
+			local ok, attempted, outcome, performedToken = pcall(Perform, token, target, excluded)
 			if not ok then return false, "adapter_error" end
 			return attempted == true, outcome, performedToken
 		end,

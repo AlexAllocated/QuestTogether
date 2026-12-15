@@ -37,6 +37,7 @@ QuestTogether.DEFAULTS = {
 		devLogAllAnnouncements = false,
 		chatBubbleSize = 100,
 		chatBubbleDuration = 3,
+		emoteExclusions = {},
 		emoteOnQuestCompletion = true,
 		autoThankBuffs = true,
 		emoteOnNearbyPlayerQuestCompletion = true,
@@ -266,6 +267,7 @@ end
 
 
 local validators = {
+	emoteExclusions = QuestTogether.FriendlyEmotes.ValidateExclusions,
 	sharingAudience = function(_, v)
 		if v == "normal" or v == "party" then
 			return v

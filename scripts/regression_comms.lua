@@ -2527,6 +2527,49 @@ local function ReceiveCelebration(addon, eventType, token, sender)
 	addon:OnCommReceived(addon.commPrefix, wire, "WHISPER", sender or "Friend-Realm", 7, addon.announcementChannelName)
 end
 
+QuestTogether:RegisterTest("nearby emotes mirror allowed tokens and reroll excluded tokens only for their occasion", function()
+	for _, kind in ipairs({ "QUEST_COMPLETED", "PLAYER_LEVEL_UP" }) do
+		for _, token in ipairs({ "roar", "smile", "rude" }) do
+			local addon = NewRemoteCelebrationFixture()
+			addon.db.profile.emoteExclusions = {
+				emoteOnNearbyPlayerQuestCompletion = { roar = true, thank = true },
+				emoteOnNearbyPlayerLevelUp = { roar = true },
+			}
+			ReceiveCelebration(addon, kind, token)
+			if token == "rude" then Equal(#addon.emotes, 0)
+			else
+				Equal(#addon.emotes, 1)
+				Equal(addon.emotes[1].token, token == "smile" and token or kind == "PLAYER_LEVEL_UP" and "thank" or "bow")
+			end
+		end
+		local addon = NewRemoteCelebrationFixture()
+		local excluded = {}
+		for _, token in ipairs(addon.FriendlyEmotes.GetTokens()) do excluded[token] = true end
+		addon.db.profile.emoteExclusions = {
+			emoteOnNearbyPlayerLevelUp = excluded, emoteOnNearbyPlayerQuestCompletion = excluded,
+		}
+		ReceiveCelebration(addon, kind, "chicken")
+		Equal(#addon.emotes, 0)
+	end
+end)
+
+QuestTogether:RegisterTest("local emote lists are independent and an empty list still publishes", function()
+	local addon = NewLevelUpFixture()
+	local blocked = {}
+	for _, token in ipairs(addon.FriendlyEmotes.GetTokens()) do blocked[token] = true end
+	addon.db.profile.emoteExclusions = { emoteOnLevelUp = blocked, emoteOnQuestCompletion = { thank = true } }
+	Equal(addon:PickRandomCompletionEmote(), "bow")
+	Equal(addon:PLAYER_LEVEL_UP("PLAYER_LEVEL_UP", 20), true)
+	Equal(#addon.emotes, 0)
+	Equal(#addon.wire, 1)
+	local event = ReadRecord(addon, addon.wire[1][2])
+	Equal(addon.FriendlyEmotes.Contains(event.emoteToken), true)
+	blocked.salute = nil
+	addon:PLAYER_LEVEL_UP("PLAYER_LEVEL_UP", 21)
+	Equal(#addon.emotes, 1)
+	Equal(addon.emotes[1].token, "salute")
+end)
+
 QuestTogether:RegisterTest("received celebrations reject unsupported and malformed emote tokens", function()
 	for _, eventType in ipairs({ "QUEST_COMPLETED", "PLAYER_LEVEL_UP" }) do
 		for _, token in ipairs({

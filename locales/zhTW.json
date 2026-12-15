@@ -165,7 +165,6 @@
   "Audio": "音效",
   "Audio settings let you enable each cue, choose its sound, adjust its volume and preview it. Keep useful waypoint or focus cues without hearing every objective update.": "音效設定可逐項啟用提示、選擇聲音、調整音量並試聽。可保留路標或焦點提示，不必聽到每次目標進度。",
   "Auto-refresh while open": "視窗開啟時自動更新",
-  "Automatic buff thanks waits briefly, then picks a friendly emote for an identifiable nearby helper, including during combat. It shares its emote pool with quest and level-up celebrations. Repeated thanks are limited; disable it in Emotes.": "增益自動道謝會稍等片刻，再為附近可辨識的幫助者隨機選擇一個友善表情，戰鬥中也可生效。它與任務完成和升級慶祝共用表情清單。重複道謝有頻率限制；可在表情設定中關閉。",
   "Automatic party-leader follow uses the actual leader's shared quest focus when you have that quest. It adjusts when leadership changes.": "自動跟隨隊長會使用真正隊長分享的焦點，前提是你擁有該任務。隊長更換時會隨之調整。",
   "Automatic patch notes and update notifications have separate switches. Turning them off keeps manual Patch Notes and release history available.": "自動更新說明與更新通知各有開關。關閉後，仍可手動開啟說明與版本歷史。",
   "Automatic quest focus changes": "自動切換聚焦任務",
@@ -1271,5 +1270,18 @@
   "Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars.": "選擇 QuestTogether 主題，或套用 DialogueUI 或 ChocolateBars 的外觀。",
   "Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme.": "啟用 ChocolateBars 即可套用其全域口味。QuestTogether 目前使用你上次選擇的 QT 主題。",
   "Following %s. Change the global flavor in ChocolateBars to update these windows.": "目前口味：%s。在 ChocolateBars 中變更全域口味，即可更新這些視窗。",
-  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "安裝並啟用 ChocolateBars，重新載入介面後選擇此主題。視窗會套用你在 ChocolateBars 中選擇的全域口味。"
+  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "安裝並啟用 ChocolateBars，重新載入介面後選擇此主題。視窗會套用你在 ChocolateBars 中選擇的全域口味。",
+  "* Requires standing still. If no selected emote works, QT skips the reaction.": "* 只能在靜止時使用。若勾選的動作都無法使用，QT 會略過這次回應。",
+  "All occasions": "所有場合",
+  "Allow every emote for the selected occasion without changing the switches above.": "允許在所選場合使用所有表情動作，不會變更上方的開關。",
+  "Choose which emotes QT can use. A fraction shows how many lists include an emote. Uncheck it under All occasions to remove it everywhere.": "選擇 QT 可以使用的表情動作。分數表示有幾份清單勾選了該動作。若要從所有清單移除某個動作，請在「所有場合」取消勾選。",
+  "Clear all": "全部取消",
+  "Edit one list or all five at once. Your choices are saved in this profile even if the switch above is off.": "可單獨編輯一份清單，或同時編輯全部五份清單。即使關閉上方的對應選項，所做的選擇仍會儲存在目前的設定檔中。",
+  "Emote manager": "表情動作管理",
+  "Empty the selected list. QT will skip these reactions until you select an emote.": "清空所選清單。重新選擇動作前，QT 會略過這類回應。",
+  "In Emotes, choose a different list for automatic thanks, your celebrations and reactions to nearby players. To avoid an emote entirely, uncheck it under All occasions.": "在「表情動作」中，你可以為自動道謝、自己慶祝及回應附近玩家分別設定動作清單。若想完全停用某個動作，請在「所有場合」取消勾選。",
+  "Occasion": "使用場合",
+  "QT can use this emote only while you stand still. While moving, it picks another selected emote if possible.": "此動作只能在靜止時使用。移動時，QT 會盡量改用其他已勾選的動作。",
+  "QT can use this emote while moving or standing still, including as a replacement for a nearby player's excluded emote.": "靜止和移動時皆可使用。若附近玩家使用了你排除的動作，QT 也可以改用這個動作回應。",
+  "Select all": "全選"
 }

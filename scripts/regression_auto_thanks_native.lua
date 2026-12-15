@@ -268,6 +268,22 @@ QT:RegisterTest("auto thanks native rerolls restricted emotes from the moving po
 	end
 end, { offline = true })
 
+QT:RegisterTest("movement replacements never escape the selected list", function()
+	local h = Fixture()
+	h.native.GetUnitSpeed = function() return 7 end
+	h.native.Random = function() return 1 end
+	local excluded = {}
+	for _, token in ipairs(QT.FriendlyEmotes.GetTokens()) do excluded[token] = true end
+	excluded.dance = nil
+	local ok, reason = h.api.PerformAutoThanks("dance", "Friend-Realm", excluded)
+	Equal(ok, false); Equal(reason, "empty_pool")
+	Equal(h.api.PerformAutoThanks("roar", "Friend-Realm", excluded), false)
+	Equal(#h.emotes, 0)
+	excluded.salute = nil
+	assert(h.api.PerformAutoThanks("dance", "Friend-Realm", excluded))
+	Equal(h.emotes[1].token, "SALUTE")
+end, { offline = true })
+
 QT:RegisterTest("auto thanks native requires a complete not ignored result before emitting", function()
 	for _, state in ipairs({ "ignored", "error", "missing", "secret", "nil" }) do
 		local h = Fixture()

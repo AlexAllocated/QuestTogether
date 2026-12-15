@@ -272,8 +272,9 @@ function QuestTogether:UpdateTrackedObjectiveProgress(questData, objectiveIndex,
 	return shouldAnnounce and true or false
 end
 
-function QuestTogether:PickRandomCompletionEmote()
-	return self.FriendlyEmotes.Pick(self.API.Random, function(value) return self:CanAccessValue(value) end) or "cheer"
+function QuestTogether:PickRandomCompletionEmote(optionKey)
+	local excluded = self.FriendlyEmotes.Exclusions(self, optionKey or "emoteOnQuestCompletion")
+	return self.FriendlyEmotes.Pick(self.API.Random, function(value) return self:CanAccessValue(value) end, excluded)
 end
 
 function QuestTogether:PlayLocalCelebrationEmote(emoteToken, optionKey)
@@ -283,7 +284,9 @@ function QuestTogether:PlayLocalCelebrationEmote(emoteToken, optionKey)
 	if self.suppressLocalAnnouncementDisplayDuringTests then
 		return false
 	end
-	self.API.DoEmote(emoteToken, self:GetPlayerName())
+	local excluded = self.FriendlyEmotes.Exclusions(self, optionKey)
+	if not emoteToken or (excluded and excluded[emoteToken]) then return false end
+	self.API.DoEmote(emoteToken, self:GetPlayerName(), excluded)
 	return true
 end
 
@@ -303,9 +306,9 @@ function QuestTogether:PLAYER_LEVEL_UP(_, newLevel)
 	-- session cache through the normal deferred preparation before painting.
 	if self.partyQuestCompareSession and self.QueuePartyQuestCompareRender then self:QueuePartyQuestCompareRender() end
 
-	local emoteToken = self:PickRandomCompletionEmote()
+	local emoteToken = self:PickRandomCompletionEmote("emoteOnLevelUp")
 	-- Publish even when our own emotes are disabled; receivers choose whether to react.
-	self:PublishAnnouncementEvent("PLAYER_LEVEL_UP", L("Level ") .. tostring(level), nil, { emoteToken = emoteToken, eventFacts = self:BuildAnnouncementFacts("PLAYER_LEVEL_UP", nil, nil, nil, level) })
+	self:PublishAnnouncementEvent("PLAYER_LEVEL_UP", L("Level ") .. tostring(level), nil, { emoteToken = emoteToken or "cheer", eventFacts = self:BuildAnnouncementFacts("PLAYER_LEVEL_UP", nil, nil, nil, level) })
 	self:PlayLocalCelebrationEmote(emoteToken, "emoteOnLevelUp")
 	return true
 end
@@ -313,7 +316,8 @@ end
 function QuestTogether:HandleQuestCompleted(questTitle, questId, extraData, capturedTaskType)
 	local completionEmote = self:PickRandomCompletionEmote()
 	local announcementExtraData = self.SanitizeAnnouncementExtraData and self:SanitizeAnnouncementExtraData(extraData) or {}
-	announcementExtraData.emoteToken = completionEmote
+	-- Keep a valid peer hint even when the local pool is empty.
+	announcementExtraData.emoteToken = completionEmote or "cheer"
 	local taskType = capturedTaskType
 	if taskType ~= "world" and taskType ~= "bonus" and taskType ~= "quest" then
 		taskType = questId and self:GetTaskAnnouncementType(questId) or nil

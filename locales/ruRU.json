@@ -165,7 +165,6 @@
   "Audio": "Звук",
   "Audio settings let you enable each cue, choose its sound, adjust its volume and preview it. Keep useful waypoint or focus cues without hearing every objective update.": "В разделе «Звук» можно включать отдельные сигналы, выбирать звук, громкость и прослушивать их. Оставьте сигналы точек или фокуса без звука каждого продвижения.",
   "Auto-refresh while open": "Автообновление, пока окно открыто",
-  "Automatic buff thanks waits briefly, then picks a friendly emote for an identifiable nearby helper, including during combat. It shares its emote pool with quest and level-up celebrations. Repeated thanks are limited; disable it in Emotes.": "Автоматическая благодарность после небольшой паузы выбирает дружелюбную эмоцию для определённого помощника рядом, в том числе в бою. Используется тот же набор эмоций, что и при завершении заданий и повышении уровня. Повторения ограничены; отключить можно в разделе эмоций.",
   "Automatic party-leader follow uses the actual leader's shared quest focus when you have that quest. It adjusts when leadership changes.": "Автоматическое следование использует общий фокус настоящего лидера группы, если у вас есть это задание. Оно учитывает смену лидера.",
   "Automatic patch notes and update notifications have separate switches. Turning them off keeps manual Patch Notes and release history available.": "Автоматические заметки и уведомления об обновлении имеют отдельные переключатели. После отключения заметки и история всё равно доступны вручную.",
   "Automatic quest focus changes": "Автоматическая смена выбранного задания",
@@ -1271,5 +1270,18 @@
   "Choose a QuestTogether theme or follow the appearance of DialogueUI or ChocolateBars.": "Выберите тему QuestTogether или используйте оформление DialogueUI или ChocolateBars.",
   "Enable ChocolateBars to follow its global flavor. QuestTogether is using your last QT theme.": "Включите ChocolateBars, чтобы использовать выбранный в нём общий вкус. Пока QuestTogether использует вашу последнюю тему QT.",
   "Following %s. Change the global flavor in ChocolateBars to update these windows.": "Текущий вкус: %s. Чтобы изменить оформление этих окон, выберите другой общий вкус в ChocolateBars.",
-  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "Установите и включите ChocolateBars, перезагрузите интерфейс и выберите эту тему. Оформление окон будет соответствовать общему вкусу, выбранному в ChocolateBars."
+  "Install and enable ChocolateBars, then reload and select this theme. Your windows will follow the global flavor you choose in ChocolateBars.": "Установите и включите ChocolateBars, перезагрузите интерфейс и выберите эту тему. Оформление окон будет соответствовать общему вкусу, выбранному в ChocolateBars.",
+  "* Requires standing still. If no selected emote works, QT skips the reaction.": "* Только стоя на месте. Если ни одна выбранная эмоция недоступна, QT пропустит реакцию.",
+  "All occasions": "Все события",
+  "Allow every emote for the selected occasion without changing the switches above.": "Разрешить все эмоции для выбранного события, не меняя настройки выше.",
+  "Choose which emotes QT can use. A fraction shows how many lists include an emote. Uncheck it under All occasions to remove it everywhere.": "Выберите эмоции, которые может использовать QT. Дробь показывает, в скольких списках включена эмоция. Снимите флажок в разделе «Все события», чтобы исключить её везде.",
+  "Clear all": "Снять выбор",
+  "Edit one list or all five at once. Your choices are saved in this profile even if the switch above is off.": "Измените один список или сразу все пять. Выбор сохранится в профиле, даже если соответствующая настройка выше отключена.",
+  "Emote manager": "Управление эмоциями",
+  "Empty the selected list. QT will skip these reactions until you select an emote.": "Очистить выбранный список. QT будет пропускать эти реакции, пока вы не выберете эмоцию.",
+  "In Emotes, choose a different list for automatic thanks, your celebrations and reactions to nearby players. To avoid an emote entirely, uncheck it under All occasions.": "В разделе «Эмоции» можно настроить отдельные списки для автоматической благодарности, своих достижений и реакций на успехи игроков поблизости. Чтобы полностью исключить эмоцию, снимите флажок в разделе «Все события».",
+  "Occasion": "Событие",
+  "QT can use this emote only while you stand still. While moving, it picks another selected emote if possible.": "Эта эмоция доступна только на месте. В движении QT по возможности выберет другую эмоцию из списка.",
+  "QT can use this emote while moving or standing still, including as a replacement for a nearby player's excluded emote.": "Эта эмоция доступна и на месте, и в движении. QT также может заменить ею исключённую эмоцию игрока поблизости.",
+  "Select all": "Выбрать все"
 }
