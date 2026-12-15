@@ -1,7 +1,7 @@
 {
   "source_sha256": "6c9e3e44b9ceb3e372bd50b286561ac7222e746fcb540002c3d46453310da827",
   "notes": {
-    "version": "10.9.4",
+    "version": "10.10.0",
     "welcome": "现在可以自定义角色庆祝和道谢时使用的表情动作，去掉那些不符合角色个性的自动回应。",
     "sections": [
       {

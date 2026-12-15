@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.9.4",
+	version = "10.10.0",
 	welcome = "Choose how your character celebrates and says thanks. You can now leave out any automatic emote that feels out of character.",
 	sections = {
 		{

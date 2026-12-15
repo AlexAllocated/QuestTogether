@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.9.4",
+        "welcome": "You can now watch the ChocolateBars commercial in your WoW language, right inside QuestTogether.",
+        "sections": [
+          {
+            "title": "Watching the commercial",
+            "items": [
+              "Type /qt promo to replay it. The voices, wrapper artwork and subtitles follow your game language, and every edition comes with the addon.",
+              "Subtitles start on, including in English. Use the CC button beside the volume controls to hide them. The player remembers your choice next time."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.9.4",
+        "welcome": "Der ChocolateBars-Werbespot läuft in QuestTogether jetzt in der Sprache deines WoW-Clients.",
+        "sections": [
+          {
+            "title": "Den Werbespot ansehen",
+            "items": [
+              "Mit /qt promo kannst du den Spot erneut ansehen. Stimmen, Schriftzüge auf den Verpackungen und Untertitel passen zur Spielsprache. Alle Sprachfassungen sind im Addon enthalten.",
+              "Die Untertitel sind auch auf Englisch zunächst eingeschaltet. Über CC neben dem Lautstärkeregler blendest du sie ein oder aus. Der Player merkt sich deine Wahl."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.9.4",
+        "welcome": "Retrouvez la pub ChocolateBars dans QuestTogether, avec des voix et des emballages dans la langue de votre jeu.",
+        "sections": [
+          {
+            "title": "Revoir la pub",
+            "items": [
+              "Tapez /qt promo pour la revoir. Toutes les versions sont incluses dans l’addon. La bande-son, les illustrations des emballages et les sous-titres suivent la langue de WoW.",
+              "Les sous-titres sont activés par défaut, même en anglais. Un clic sur CC à côté du volume permet de les masquer ou de les réafficher. Votre choix est conservé pour la prochaine lecture."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.9.4",
+        "welcome": "Ahora puedes ver el anuncio de ChocolateBars en QuestTogether en el idioma en el que juegas a WoW.",
+        "sections": [
+          {
+            "title": "Volver a ver el anuncio",
+            "items": [
+              "Escribe /qt promo para reproducirlo. El doblaje, el diseño de los envoltorios y los subtítulos se adaptan al idioma del juego. El addon incluye todas las versiones.",
+              "Los subtítulos están activados de entrada, también en inglés. Pulsa CC junto al control de volumen para ocultarlos o mostrarlos. El reproductor recordará tu elección."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.9.4",
+        "welcome": "Ya puedes ver el comercial de ChocolateBars en QuestTogether con las voces de tu idioma.",
+        "sections": [
+          {
+            "title": "Ver el comercial",
+            "items": [
+              "Escribe /qt promo para volver a verlo. Las voces, los diseños de las envolturas y los subtítulos corresponden al idioma de WoW. Todas las versiones vienen con el addon.",
+              "Los subtítulos aparecen desde el inicio, incluso en inglés. Usa el botón CC junto al volumen para ocultarlos o volver a mostrarlos. Tu preferencia se guarda para la próxima vez."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.9.4",
+        "welcome": "Agora dá para assistir ao comercial de ChocolateBars no QuestTogether com dublagem no idioma do seu jogo.",
+        "sections": [
+          {
+            "title": "Assistir ao comercial",
+            "items": [
+              "Digite /qt promo para ver o comercial de novo. A dublagem, a arte das embalagens e as legendas acompanham o idioma do WoW. Todas as versões já vêm com o addon.",
+              "As legendas começam ativadas, inclusive em inglês. Use o botão CC ao lado do volume para ocultar ou mostrar as legendas. Sua escolha vale para a próxima vez que assistir."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.9.4",
+        "welcome": "Рекламный ролик ChocolateBars в QuestTogether теперь можно посмотреть на языке игры.",
+        "sections": [
+          {
+            "title": "Просмотр ролика",
+            "items": [
+              "Введите /qt promo, чтобы посмотреть ролик ещё раз. Озвучка, оформление обёрток и субтитры зависят от языка WoW. Все языковые версии уже входят в комплект аддона.",
+              "Субтитры по умолчанию включены даже в английской версии. Кнопкой CC рядом с регулятором громкости их можно скрыть или вернуть. При следующем просмотре сохранится ваш выбор."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.9.4",
+        "welcome": "Ora puoi guardare lo spot di ChocolateBars in QuestTogether nella lingua in cui giochi a WoW.",
+        "sections": [
+          {
+            "title": "Rivedere lo spot",
+            "items": [
+              "Digita /qt promo per rivederlo. Il doppiaggio, la grafica degli incarti e i sottotitoli seguono la lingua del gioco. L’addon include tutte le versioni.",
+              "I sottotitoli sono attivi fin dall’inizio, anche in inglese. Il pulsante CC accanto al volume permette di nasconderli o mostrarli di nuovo. Il lettore ricorda la tua scelta."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.9.4",
+        "welcome": "이제 QuestTogether에서 WoW 언어에 맞춰 ChocolateBars 광고를 볼 수 있습니다.",
+        "sections": [
+          {
+            "title": "광고 다시 보기",
+            "items": [
+              "/qt promo 명령어로 광고를 다시 볼 수 있습니다. 음성, 초콜릿 포장 그림, 자막이 게임 언어에 맞춰 바뀝니다. 모든 언어판이 애드온에 포함되어 있습니다.",
+              "영어판을 포함해 자막은 기본으로 켜져 있습니다. 음량 조절 옆의 CC 버튼으로 자막을 끄거나 다시 켤 수 있으며, 다음에 볼 때도 설정이 유지됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.9.4",
+        "welcome": "现在可以直接在 QuestTogether 里用自己的游戏语言观看 ChocolateBars 广告了。",
+        "sections": [
+          {
+            "title": "重看广告",
+            "items": [
+              "输入 /qt promo 即可重看。配音、巧克力包装图案和字幕都会随游戏语言切换。插件已包含全部语言版本。",
+              "包括英语版在内，所有版本都默认开启字幕。点击音量旁边的 CC 按钮即可隐藏或显示字幕，下次播放时仍会沿用你的设置。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.9.4",
+        "welcome": "現在可以在 QuestTogether 裡直接用遊戲語言欣賞 ChocolateBars 廣告。",
+        "sections": [
+          {
+            "title": "重看廣告",
+            "items": [
+              "輸入 /qt promo 就能再次播放。配音、巧克力包裝的圖案和字幕都會配合遊戲語言，所有語言版本也都已收錄在插件內。",
+              "字幕預設開啟，英文版也一樣。點選音量旁的 CC 按鈕就能關閉或開啟字幕，下次播放時會保留你的選擇。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.9.3",
         "welcome": "QuestTogether and ChocolateBars now use the same patch-notes reader, each with its own look and community link.",
         "sections": [

@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.9.4
+## 10.10.0
 
 Haz que las celebraciones y los agradecimientos de tu personaje reflejen su personalidad. Tú eliges qué emotes puede usar QT.
 
@@ -11,6 +11,15 @@ Haz que las celebraciones y los agradecimientos de tu personaje reflejen su pers
 - Ve a Emociones → Gestor de emotes. Para que tu personaje deje de rugir o cacarear, elige «Todas las ocasiones» y desmarca /roar o /chicken.
 - Los 21 emotes están activos al principio. Cada perfil tiene cinco listas. Dos son para tus misiones completadas y subidas de nivel, dos para reaccionar a esos logros de jugadores cercanos y una para los agradecimientos automáticos.
 - El asterisco indica que debes estar quieto. Si te mueves o alguien cerca usa un emote que excluiste, QT busca otra opción válida en tu lista. Si no encuentra ninguna, omite la reacción.
+
+## 10.9.4
+
+Ya puedes ver el comercial de ChocolateBars en QuestTogether con las voces de tu idioma.
+
+### Ver el comercial
+
+- Escribe /qt promo para volver a verlo. Las voces, los diseños de las envolturas y los subtítulos corresponden al idioma de WoW. Todas las versiones vienen con el addon.
+- Los subtítulos aparecen desde el inicio, incluso en inglés. Usa el botón CC junto al volumen para ocultarlos o volver a mostrarlos. Tu preferencia se guarda para la próxima vez.
 
 ## 10.9.3
 
