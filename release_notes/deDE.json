@@ -1,14 +1,15 @@
 {
-  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
+  "source_sha256": "6c9e3e44b9ceb3e372bd50b286561ac7222e746fcb540002c3d46453310da827",
   "notes": {
     "version": "10.9.4",
-    "welcome": "Der ChocolateBars-Werbespot läuft in QuestTogether jetzt in der Sprache deines WoW-Clients.",
+    "welcome": "Du entscheidest, wie dein Charakter feiert und sich bedankt. Lass einfach die automatischen Emotes weg, die nicht zu ihm passen.",
     "sections": [
       {
-        "title": "Den Werbespot ansehen",
+        "title": "Emotes verwalten",
         "items": [
-          "Mit /qt promo kannst du den Spot erneut ansehen. Stimmen, Schriftzüge auf den Verpackungen und Untertitel passen zur Spielsprache. Alle Sprachfassungen sind im Addon enthalten.",
-          "Die Untertitel sind auch auf Englisch zunächst eingeschaltet. Über CC neben dem Lautstärkeregler blendest du sie ein oder aus. Der Player merkt sich deine Wahl."
+          "Öffne „Emotes“ → „Emotes verwalten“. Soll dein Charakter nie brüllen oder gackern, entferne unter „Alle Anlässe“ die Häkchen bei /roar und /chicken.",
+          "Anfangs sind alle 21 Emotes ausgewählt. Pro Profil gibt es fünf Listen für eigene Questabschlüsse und Stufenaufstiege, die entsprechenden Erfolge von Spielern in der Nähe und den automatischen Dank.",
+          "Ein Sternchen bedeutet, dass du stillstehen musst. Bist du in Bewegung oder nutzt jemand in der Nähe ein ausgeschlossenes Emote, wählt QT ein anderes passendes aus deiner Liste. Passt keines, bleibt die Reaktion aus."
         ]
       }
     ]

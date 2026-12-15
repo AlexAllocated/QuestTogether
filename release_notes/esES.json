@@ -1,14 +1,15 @@
 {
-  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
+  "source_sha256": "6c9e3e44b9ceb3e372bd50b286561ac7222e746fcb540002c3d46453310da827",
   "notes": {
     "version": "10.9.4",
-    "welcome": "Ahora puedes ver el anuncio de ChocolateBars en QuestTogether en el idioma en el que juegas a WoW.",
+    "welcome": "Elige cómo celebra tus logros tu personaje y cómo da las gracias. Ahora puedes descartar los gestos automáticos que no encajen con él.",
     "sections": [
       {
-        "title": "Volver a ver el anuncio",
+        "title": "Gestor de gestos",
         "items": [
-          "Escribe /qt promo para reproducirlo. El doblaje, el diseño de los envoltorios y los subtítulos se adaptan al idioma del juego. El addon incluye todas las versiones.",
-          "Los subtítulos están activados de entrada, también en inglés. Pulsa CC junto al control de volumen para ocultarlos o mostrarlos. El reproductor recordará tu elección."
+          "Abre Gestos → Gestor de gestos. Si prefieres evitar los rugidos y los cacareos, desmarca /roar y /chicken en «Todas las ocasiones».",
+          "Los 21 gestos vienen seleccionados. Cada perfil tiene cinco listas, dos para cuando completas misiones o subes de nivel, otras dos para cuando lo hacen jugadores cercanos y una para dar las gracias automáticamente.",
+          "Los gestos con asterisco requieren que estés quieto. Si te mueves o un jugador cercano usa un gesto excluido, QT elige otro válido de tu lista. Si no hay ninguno, se salta la reacción."
         ]
       }
     ]

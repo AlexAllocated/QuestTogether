@@ -4,12 +4,13 @@
 
 ## 10.9.4
 
-Retrouvez la pub ChocolateBars dans QuestTogether, avec des voix et des emballages dans la langue de votre jeu.
+Choisissez comment votre personnage fête ses exploits et remercie les autres. Vous pouvez écarter les emotes automatiques qui ne lui ressemblent pas.
 
-### Revoir la pub
+### Gestion des emotes
 
-- Tapez /qt promo pour la revoir. Toutes les versions sont incluses dans l’addon. La bande-son, les illustrations des emballages et les sous-titres suivent la langue de WoW.
-- Les sous-titres sont activés par défaut, même en anglais. Un clic sur CC à côté du volume permet de les masquer ou de les réafficher. Votre choix est conservé pour la prochaine lecture.
+- Dans « Emotes » → « Gestion des emotes », gardez « Toutes les occasions » et décochez /roar et /chicken pour éviter les rugissements et les caquètements.
+- Les 21 emotes sont cochées au départ. Chaque profil dispose de cinq listes pour vos fins de quête, vos gains de niveau, les deux mêmes événements chez les joueurs proches et les remerciements automatiques.
+- Les emotes marquées d’un astérisque exigent de rester immobile. Si vous bougez ou qu’un joueur proche utilise une emote exclue, QT en choisit une autre dans votre liste. Si aucune ne convient, votre personnage ne réagit pas.
 
 ## 10.9.3
 

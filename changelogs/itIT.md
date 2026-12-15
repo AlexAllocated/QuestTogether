@@ -4,12 +4,13 @@
 
 ## 10.9.4
 
-Ora puoi guardare lo spot di ChocolateBars in QuestTogether nella lingua in cui giochi a WoW.
+Scegli come festeggia e ringrazia il tuo personaggio. Ora puoi escludere le emote automatiche che non fanno per lui.
 
-### Rivedere lo spot
+### Gestione emote
 
-- Digita /qt promo per rivederlo. Il doppiaggio, la grafica degli incarti e i sottotitoli seguono la lingua del gioco. L’addon include tutte le versioni.
-- I sottotitoli sono attivi fin dall’inizio, anche in inglese. Il pulsante CC accanto al volume permette di nasconderli o mostrarli di nuovo. Il lettore ricorda la tua scelta.
+- Apri Emote → Gestione emote. Per evitare ruggiti e versi da gallina in ogni situazione, deseleziona /roar e /chicken in «Tutte le occasioni».
+- All’inizio sono selezionate tutte e 21 le emote. Ogni profilo ha cinque elenchi. Due riguardano le tue missioni completate e i passaggi di livello, due le reazioni agli stessi traguardi dei giocatori vicini e uno i ringraziamenti automatici.
+- L’asterisco indica le emote che richiedono di stare fermi. Se ti muovi o un giocatore vicino usa un’emote esclusa, QT ne sceglie un’altra adatta dall’elenco. Se non ne trova, salta la reazione.
 
 ## 10.9.3
 

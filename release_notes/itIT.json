@@ -1,14 +1,15 @@
 {
-  "source_sha256": "184b4be9a2633ae8be24b981b2bfb4039438e116ed9482c3593821d8d7893c4c",
+  "source_sha256": "6c9e3e44b9ceb3e372bd50b286561ac7222e746fcb540002c3d46453310da827",
   "notes": {
     "version": "10.9.4",
-    "welcome": "Ora puoi guardare lo spot di ChocolateBars in QuestTogether nella lingua in cui giochi a WoW.",
+    "welcome": "Scegli come festeggia e ringrazia il tuo personaggio. Ora puoi escludere le emote automatiche che non fanno per lui.",
     "sections": [
       {
-        "title": "Rivedere lo spot",
+        "title": "Gestione emote",
         "items": [
-          "Digita /qt promo per rivederlo. Il doppiaggio, la grafica degli incarti e i sottotitoli seguono la lingua del gioco. L’addon include tutte le versioni.",
-          "I sottotitoli sono attivi fin dall’inizio, anche in inglese. Il pulsante CC accanto al volume permette di nasconderli o mostrarli di nuovo. Il lettore ricorda la tua scelta."
+          "Apri Emote → Gestione emote. Per evitare ruggiti e versi da gallina in ogni situazione, deseleziona /roar e /chicken in «Tutte le occasioni».",
+          "All’inizio sono selezionate tutte e 21 le emote. Ogni profilo ha cinque elenchi. Due riguardano le tue missioni completate e i passaggi di livello, due le reazioni agli stessi traguardi dei giocatori vicini e uno i ringraziamenti automatici.",
+          "L’asterisco indica le emote che richiedono di stare fermi. Se ti muovi o un giocatore vicino usa un’emote esclusa, QT ne sceglie un’altra adatta dall’elenco. Se non ne trova, salta la reazione."
         ]
       }
     ]

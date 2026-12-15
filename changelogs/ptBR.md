@@ -4,12 +4,13 @@
 
 ## 10.9.4
 
-Agora dá para assistir ao comercial de ChocolateBars no QuestTogether com dublagem no idioma do seu jogo.
+Escolha como seu personagem comemora e agradece. Agora você pode tirar da lista os emotes automáticos que não combinam com ele.
 
-### Assistir ao comercial
+### Gerenciar emotes
 
-- Digite /qt promo para ver o comercial de novo. A dublagem, a arte das embalagens e as legendas acompanham o idioma do WoW. Todas as versões já vêm com o addon.
-- As legendas começam ativadas, inclusive em inglês. Use o botão CC ao lado do volume para ocultar ou mostrar as legendas. Sua escolha vale para a próxima vez que assistir.
+- Abra Emotes → Gerenciar emotes. Para evitar rugidos e cacarejos em qualquer situação, desmarque /roar e /chicken em “Todas as ocasiões”.
+- Os 21 emotes começam selecionados. Cada perfil tem cinco listas. Duas são para quando você conclui missões ou sobe de nível, duas para reagir a essas conquistas de jogadores próximos e uma para agradecimentos automáticos.
+- Emotes com asterisco exigem que você fique parado. Se estiver em movimento ou se alguém por perto usar um emote excluído, o QT escolhe outro compatível na sua lista. Se não houver nenhum, a reação é ignorada.
 
 ## 10.9.3
 

@@ -1,12 +1,13 @@
 {
   "version": "10.9.4",
-  "welcome": "You can now watch the ChocolateBars commercial in your WoW language, right inside QuestTogether.",
+  "welcome": "Choose how your character celebrates and says thanks. You can now leave out any automatic emote that feels out of character.",
   "sections": [
     {
-      "title": "Watching the commercial",
+      "title": "Emote manager",
       "items": [
-        "Type /qt promo to replay it. The voices, wrapper artwork and subtitles follow your game language, and every edition comes with the addon.",
-        "Subtitles start on, including in English. Use the CC button beside the volume controls to hide them. The player remembers your choice next time."
+        "Open Emotes → Emote manager. To stop roaring or clucking entirely, leave All occasions selected and uncheck /roar or /chicken.",
+        "All 21 emotes start selected. Each profile has five lists. Two cover your quest completions and level-ups, two cover reactions to nearby players doing the same, and one covers automatic thanks.",
+        "An asterisk marks emotes that require standing still. If you're moving or a nearby player uses an emote you excluded, QT picks another eligible emote from your list. If none fit, it skips the reaction."
       ]
     }
   ]
