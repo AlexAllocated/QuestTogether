@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.10.1",
+	version = "10.10.2",
 	welcome = "The ChocolateBars theme now has a design for each of the 25 flavors.",
 	sections = {
 		{

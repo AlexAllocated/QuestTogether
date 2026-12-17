@@ -2,13 +2,22 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.1
+## 10.10.2
 
 이제 ChocolateBars 테마에서 25가지 맛을 모두 만나 보세요.
 
 ### ChocolateBars 테마
 
 - ChocolateBars에서 전체 맛을 ‘피넛버터 컵’으로 설정하면 이미 열려 있는 QuestTogether 창에도 밀크 초콜릿 대신 피넛버터 컵이 표시됩니다. ‘땅콩버터 초콜릿’에는 별도의 그림이 적용됩니다.
+
+## 10.10.1
+
+QuestTogether에서 볼 수 있는 ChocolateBars 광고가 새로워졌습니다.
+
+### ChocolateBars
+
+- /qt promo 명령어로 키보드, 키패드, MMO 마우스에 맞춘 단축바와 25가지 맛을 확인해 보세요. 한국어 대사를 새로 녹음하고 음성에 맞춰 자막이 나오는 시점도 조정했습니다.
+- 이미 본 광고는 자동으로 다시 표시되지 않습니다. 제작자의 다른 애드온 광고를 숨기도록 설정했다면 그 설정도 그대로 유지됩니다.
 
 ## 10.10.0
 

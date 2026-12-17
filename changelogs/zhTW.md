@@ -2,13 +2,22 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.1
+## 10.10.2
 
 ChocolateBars 主題的 25 種口味現在都有專屬圖案了。
 
 ### ChocolateBars 主題
 
 - 在 ChocolateBars 將全域口味設為「花生醬巧克力杯」時，連已開啟的 QuestTogether 視窗也會換上巧克力杯的圖案，不會再顯示牛奶巧克力。「花生醬巧克力」則有另一款專屬圖案。
+
+## 10.10.1
+
+QuestTogether 裡的 ChocolateBars 廣告推出新版了。
+
+### ChocolateBars
+
+- 輸入 /qt promo 就能一次看完 25 種口味，還能看看鍵盤、單手鍵盤和 MMO 滑鼠各自搭配的快捷列。這次重新錄製了中文對白，也配合語音調整了字幕時間。
+- 如果你已經看過這支廣告，登入時就不會再自動跳出。是否顯示作者其他插件的推廣訊息，仍依照你原本的設定。
 
 ## 10.10.0
 

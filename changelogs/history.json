@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.10.1",
+        "welcome": "The ChocolateBars commercial in QuestTogether has a new cut.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Type /qt promo to see all 25 flavors and the action bars for keyboards, keypads and MMO mice. We recorded new dialogue for the regional editions and timed the subtitles to each performance.",
+              "If you’ve already seen the commercial, it won’t pop up again. Your choice about self-promotions stays in place."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.10.1",
+        "welcome": "In QuestTogether gibt es eine neue Fassung des Werbespots für ChocolateBars.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Mit /qt promo kannst du dir alle 25 Sorten ansehen. Der Spot zeigt, wie die Aktionsleisten zu Tastatur, Keypad und MMO-Maus passen. Die deutsche Fassung hat neue Dialoge und darauf abgestimmte Untertitel.",
+              "Wenn du den Spot schon gesehen hast, öffnet er sich nicht noch einmal von selbst. Deine Einstellung zur Eigenwerbung bleibt erhalten."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.10.1",
+        "welcome": "Le spot de ChocolateBars fait peau neuve dans QuestTogether.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Tapez /qt promo pour découvrir les 25 parfums et voir à quoi ressemblent les barres sur un clavier, un pavé de jeu ou une souris MMO. Les sous-titres suivent le rythme des nouveaux dialogues en français.",
+              "Si vous avez déjà vu le spot, il ne se relancera pas automatiquement. Votre choix concernant les annonces promotionnelles est conservé."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.10.1",
+        "welcome": "Hemos renovado el anuncio de ChocolateBars que puedes ver en QuestTogether.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Escribe /qt promo para ver los 25 sabores y las barras para teclado, teclado de una mano y ratón MMO. Hemos grabado nuevos diálogos en español y ajustado los subtítulos a las voces.",
+              "Si ya viste el anuncio, no volverá a aparecer por su cuenta. Se mantiene tu preferencia sobre la autopromoción."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.10.1",
+        "welcome": "Ya puedes ver la nueva versión del comercial de ChocolateBars en QuestTogether.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "¿Cómo se ven las barras para teclado, teclado de una mano y mouse MMO? Escribe /qt promo para verlas y conocer los 25 sabores. El comercial tiene nuevos diálogos en español latino y subtítulos sincronizados.",
+              "Si ya lo viste, el comercial no se abrirá de nuevo al iniciar sesión. Conservamos tu configuración de anuncios promocionales."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.10.1",
+        "welcome": "O comercial de ChocolateBars ganhou uma nova versão no QuestTogether.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Digite /qt promo para conhecer os 25 sabores e conferir as barras para teclado, teclado de uma mão e mouse MMO. A dublagem em português do Brasil ganhou novas falas, e as legendas acompanham o ritmo das vozes.",
+              "Se você já viu o comercial, ele não vai aparecer de novo por conta própria. Sua preferência sobre anúncios de outros addons do autor foi mantida."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.10.1",
+        "welcome": "В QuestTogether обновился ролик о ChocolateBars.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Введите /qt promo, чтобы увидеть все 25 вкусов и панели для клавиатуры, кейпада и ММО-мыши. В русской версии заново записали диалоги и подогнали под них субтитры.",
+              "Если вы уже видели ролик, он не откроется автоматически при входе в игру. Настройки показа рекламы других аддонов автора сохранены."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.10.1",
+        "welcome": "Su QuestTogether è arrivata la nuova versione dello spot di ChocolateBars.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Digita /qt promo per scoprire tutti e 25 i gusti e vedere le barre per tastiera, tastierino e mouse MMO. Abbiamo rinnovato i dialoghi in italiano e sincronizzato i sottotitoli con le voci.",
+              "Se hai già visto lo spot, non si aprirà di nuovo da solo. La tua preferenza sulle autopromozioni resta invariata."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.10.1",
+        "welcome": "QuestTogether에서 볼 수 있는 ChocolateBars 광고가 새로워졌습니다.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "/qt promo 명령어로 키보드, 키패드, MMO 마우스에 맞춘 단축바와 25가지 맛을 확인해 보세요. 한국어 대사를 새로 녹음하고 음성에 맞춰 자막이 나오는 시점도 조정했습니다.",
+              "이미 본 광고는 자동으로 다시 표시되지 않습니다. 제작자의 다른 애드온 광고를 숨기도록 설정했다면 그 설정도 그대로 유지됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.10.1",
+        "welcome": "QuestTogether 中的 ChocolateBars 宣传片换新了。",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "输入 /qt promo 即可观看新版宣传片，看看键盘、单手键盘和 MMO 鼠标对应的动作条，还能一次看遍 25 种口味。新版重新录制了中文对白，字幕也跟着配音的节奏走。",
+              "看过这支宣传片的玩家不会再收到自动弹窗。你对作者其他插件推广内容的显示设置也会保留。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.10.1",
+        "welcome": "QuestTogether 裡的 ChocolateBars 廣告推出新版了。",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "輸入 /qt promo 就能一次看完 25 種口味，還能看看鍵盤、單手鍵盤和 MMO 滑鼠各自搭配的快捷列。這次重新錄製了中文對白，也配合語音調整了字幕時間。",
+              "如果你已經看過這支廣告，登入時就不會再自動跳出。是否顯示作者其他插件的推廣訊息，仍依照你原本的設定。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.10.0",
         "welcome": "Choose how your character celebrates and says thanks. You can now leave out any automatic emote that feels out of character.",
         "sections": [

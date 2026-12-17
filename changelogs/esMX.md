@@ -2,13 +2,22 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.1
+## 10.10.2
 
 Ya puedes ver los 25 sabores de ChocolateBars en las ventanas de QuestTogether.
 
 ### Tema de ChocolateBars
 
 - Si eliges «Copitas de crema de cacahuate» como sabor global en ChocolateBars, las ventanas que ya tengas abiertas también mostrarán las copitas en vez del chocolate con leche. «Chocolate con crema de cacahuate» tiene un diseño aparte.
+
+## 10.10.1
+
+Ya puedes ver la nueva versión del comercial de ChocolateBars en QuestTogether.
+
+### ChocolateBars
+
+- ¿Cómo se ven las barras para teclado, teclado de una mano y mouse MMO? Escribe /qt promo para verlas y conocer los 25 sabores. El comercial tiene nuevos diálogos en español latino y subtítulos sincronizados.
+- Si ya lo viste, el comercial no se abrirá de nuevo al iniciar sesión. Conservamos tu configuración de anuncios promocionales.
 
 ## 10.10.0
 
