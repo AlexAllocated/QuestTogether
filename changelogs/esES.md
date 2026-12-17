@@ -4,11 +4,13 @@
 
 ## 10.10.2
 
-El tema de ChocolateBars ya incluye los 25 sabores.
+Hemos retocado el anuncio de ChocolateBars en español.
 
-### Tema de ChocolateBars
+### Anuncio de ChocolateBars
 
-- Al elegir «Tartaletas de crema de cacahuete» como sabor global en ChocolateBars, ya verás las tartaletas en lugar del chocolate con leche, incluso en las ventanas de QuestTogether que tengas abiertas. «Chocolate con crema de cacahuete» tiene su propio diseño.
+- Ahora se oye mejor el crujido del chocolate. También hemos ajustado la locución y los subtítulos de la letra pequeña para que el chiste llegue justo a tiempo.
+- Hemos revisado las diez versiones dobladas. En alemán, la explicación de la forma de oso se grabó en una sola toma.
+- Escribe /qt promo para volver a verlo. Si ya lo has visto o has desactivado la autopromoción, no se abrirá por sí solo.
 
 ## 10.10.1
 

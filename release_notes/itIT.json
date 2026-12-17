@@ -1,13 +1,15 @@
 {
-  "source_sha256": "15b6208cde31d6f372d37555f3667b936163e8bc235f716830f3e6a7e7f89526",
+  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
   "notes": {
     "version": "10.10.2",
-    "welcome": "Il tema di ChocolateBars ora comprende tutti e 25 i gusti.",
+    "welcome": "Abbiamo rivisto il doppiaggio italiano dello spot di ChocolateBars.",
     "sections": [
       {
-        "title": "Tema di ChocolateBars",
+        "title": "Spot di ChocolateBars",
         "items": [
-          "Se scegli «Cestini al burro d’arachidi» come gusto globale in ChocolateBars, ora vedrai i cestini al posto del cioccolato al latte anche nelle finestre di QuestTogether già aperte. «Cioccolato al burro d’arachidi» ha una grafica tutta sua."
+          "Ora si sente meglio il cioccolato che si spezza. Nel finale, i sottotitoli seguono il ritmo della voce fuori campo senza anticipare la battuta.",
+          "L’aggiornamento riguarda tutte e dieci le versioni doppiate. In tedesco, la spiegazione sulla Forma d’Orso è stata registrata in un’unica ripresa.",
+          "Per rivedere lo spot, digita /qt promo. Se lo hai già visto o hai disattivato le autopromozioni, non si aprirà da solo."
         ]
       }
     ]

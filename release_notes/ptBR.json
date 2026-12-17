@@ -1,13 +1,15 @@
 {
-  "source_sha256": "15b6208cde31d6f372d37555f3667b936163e8bc235f716830f3e6a7e7f89526",
+  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
   "notes": {
     "version": "10.10.2",
-    "welcome": "O tema do ChocolateBars agora tem um visual para cada um dos 25 sabores.",
+    "welcome": "O comercial de ChocolateBars em português ganhou uma nova mixagem.",
     "sections": [
       {
-        "title": "Tema do ChocolateBars",
+        "title": "Comercial de ChocolateBars",
         "items": [
-          "Ao selecionar “Copinhos de pasta de amendoim” como sabor global no ChocolateBars, você verá os copinhos no lugar do chocolate ao leite até nas janelas do QuestTogether que já estiverem abertas. “Chocolate com pasta de amendoim” tem um visual próprio."
+          "Agora dá para ouvir melhor o estalo do chocolate. Também acertamos o ritmo da locução e das legendas nas letrinhas miúdas para não entregar a piada antes da hora.",
+          "Revisamos as dez versões dubladas. Em alemão, a explicação sobre a Forma de Urso foi gravada de uma vez só.",
+          "Digite /qt promo para rever o comercial. Se você já assistiu ou desativou as autopromoções, ele não vai abrir sozinho."
         ]
       }
     ]

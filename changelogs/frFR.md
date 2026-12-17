@@ -4,11 +4,13 @@
 
 ## 10.10.2
 
-Les 25 saveurs de ChocolateBars ont désormais chacune leur décor.
+Le spot ChocolateBars fait peau neuve en français.
 
-### Thème ChocolateBars
+### Spot ChocolateBars
 
-- Vous avez choisi « Coupelles au beurre de cacahuète » comme saveur globale dans ChocolateBars ? Même les fenêtres de QuestTogether déjà ouvertes affichent désormais les coupelles au lieu du chocolat au lait. La saveur « Chocolat au beurre de cacahuète » a son propre décor.
+- On entend mieux le chocolat craquer sous les voix. À la fin du spot, les sous-titres suivent le débit de la voix off pour ne pas gâcher la chute.
+- La mise à jour concerne les dix versions doublées. En allemand, l’explication sur la forme d’ours a été enregistrée d’une seule traite.
+- Tapez /qt promo pour revoir le spot. Il ne se relancera pas automatiquement si vous l’avez déjà vu ou si vous avez désactivé les autopromotions.
 
 ## 10.10.1
 

@@ -6,11 +6,12 @@
 
 ## 10.10.2
 
-The ChocolateBars theme now has a design for each of the 25 flavors.
+We’ve updated all ten non-English editions of the ChocolateBars commercial.
 
-### ChocolateBars theme
+### ChocolateBars commercial
 
-- Choose Peanut Butter Cups as your global flavor in ChocolateBars and you’ll see the cups instead of Milk Chocolate, even in QuestTogether windows you already have open. Peanut Butter Chocolate has its own artwork.
+- The chocolate snap is easier to hear under the voices, and the subtitles now follow the fine print closely enough to keep the punchline a surprise. The German Bear Form demo uses one continuous take.
+- Use /qt promo to watch again. The update keeps your viewing history and self-promotion preference.
 
 ## 10.10.1
 
