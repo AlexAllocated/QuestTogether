@@ -18,7 +18,7 @@
     "peanut": "Quella alle arachidi è mia!",
     "flavors": "Venticinque gusti!",
     "tag": "Chocolate Bars!",
-    "legal": "La tastiera non è di cioccolato. Se la leccate e vi sentite male, sono affari vostri. Su, tirate dentro la lingua."
+    "legal": "La tastiera non è di cioccolato. Si declina ogni responsabilità in caso di malore. Si prega di staccare la lingua dalla tastiera. Grazie."
   },
   "spells": {
     "maul": "Zampata",
@@ -151,7 +151,11 @@
   },
   "legalCaptions": [
     "La tastiera non è di cioccolato.",
-    "Se la leccate e vi sentite male, sono affari vostri.",
-    "Su, tirate dentro la lingua."
+    "Si declina ogni responsabilità in caso di malore.",
+    "Si prega di staccare la lingua dalla tastiera. Grazie."
+  ],
+  "legalCaptionStarts": [
+    46.53,
+    48.69
   ]
 }

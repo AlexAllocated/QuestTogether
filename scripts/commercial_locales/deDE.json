@@ -13,12 +13,12 @@
     "key-maj": "Shift!",
     "key-ctrl": "Steuerung!",
     "key-alt": "Alt!",
-    "forms": "Leg in Bärengestalt Zermalmen auf die Taste F!",
-    "restore": "Raus aus der Bärengestalt, und F heilt wieder!",
+    "forms": "In Bärengestalt legst du Zermalmen auf die Taste F,",
+    "restore": "und sobald du dich zurückverwandelst, heilt F wieder!",
     "peanut": "Die mit Erdnuss ist meine!",
     "flavors": "Fünfundzwanzig Sorten!",
     "tag": "Chocolate Bars!",
-    "legal": "Die Tastatur ist nicht essbar. Wer sie trotzdem ableckt und davon krank wird, ist selbst schuld. Igitt, jetzt hör doch auf."
+    "legal": "Diese Tastatur ist nicht aus Schokolade. Wer seine Tastatur ableckt und davon krank wird, trägt selbst die Verantwortung. Bitte lass das. Das ist eklig."
   },
   "spells": {
     "maul": "Zermalmen",
@@ -120,12 +120,12 @@
       27.42
     ],
     "forms": [
-      28.82,
-      32.099
+      29.36,
+      32.97
     ],
     "restore": [
-      33.24,
-      36.06
+      32.97,
+      35.97
     ],
     "peanut": [
       36.12,
@@ -141,12 +141,18 @@
     ],
     "legal": [
       45.15,
-      50.9
+      50.945
     ]
   },
   "legalCaptions": [
-    "Die Tastatur ist nicht essbar.",
-    "Wer sie trotzdem ableckt und davon krank wird, ist selbst schuld.",
-    "Igitt, jetzt hör doch auf."
+    "Diese Tastatur ist nicht aus Schokolade.",
+    "Wer seine Tastatur ableckt und davon krank wird,",
+    "trägt selbst die Verantwortung.",
+    "Bitte lass das. Das ist eklig."
+  ],
+  "legalCaptionStarts": [
+    46.87,
+    48.53,
+    49.61
   ]
 }

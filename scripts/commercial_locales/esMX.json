@@ -18,7 +18,7 @@
     "peanut": "¡Aparto la de cacahuate!",
     "flavors": "¡Veinticinco sabores!",
     "tag": "¡Chocolate Bars!",
-    "legal": "El teclado no se come. Si te enfermas por lamerlo, es cosa tuya. ¡Guácala, ya suéltalo!"
+    "legal": "Tu teclado no es de chocolate. Si te enfermas por lamerlo, no nos hacemos responsables. Por favor, no lo hagas. Guácala."
   },
   "spells": {
     "maul": "Magullar",
@@ -150,8 +150,12 @@
     "restore": "Sales de la forma de oso y ya puedes curar con la F."
   },
   "legalCaptions": [
-    "El teclado no se come.",
-    "Si te enfermas por lamerlo, es cosa tuya.",
-    "¡Guácala, ya suéltalo!"
+    "Tu teclado no es de chocolate.",
+    "Si te enfermas por lamerlo, no nos hacemos responsables.",
+    "Por favor, no lo hagas. Guácala."
+  ],
+  "legalCaptionStarts": [
+    46.67,
+    49.31
   ]
 }

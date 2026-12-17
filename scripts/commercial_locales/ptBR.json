@@ -18,7 +18,7 @@
     "peanut": "A de amendoim é minha!",
     "flavors": "Vinte e cinco sabores!",
     "tag": "Chocolate Bars!",
-    "legal": "O teclado não é de chocolate. Se você lamber o teclado e passar mal, a responsabilidade é sua. Credo, larga isso."
+    "legal": "Este teclado não é de chocolate. Não nos responsabilizamos se você passar mal depois de lambê-lo. Por favor, não faça isso. Que nojo."
   },
   "spells": {
     "maul": "Malho",
@@ -148,8 +148,12 @@
     "restore": "Saiu da forma de urso? O F volta a curar!"
   },
   "legalCaptions": [
-    "O teclado não é de chocolate.",
-    "Se você lamber o teclado e passar mal, a responsabilidade é sua.",
-    "Credo, larga isso."
+    "Este teclado não é de chocolate.",
+    "Não nos responsabilizamos se você passar mal depois de lambê-lo.",
+    "Por favor, não faça isso. Que nojo."
+  ],
+  "legalCaptionStarts": [
+    46.69,
+    49.1
   ]
 }

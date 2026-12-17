@@ -59,6 +59,13 @@ def regional_captions(path):
         raise ValueError(f"{path.stem}: review the fine-print sentence boundaries")
     length = sum(map(len, parts))
     start, stop = timing["legal"]
+    # Edited dubs have measured boundaries so a short punchline cannot appear mid-warning.
+    if "legalCaptionStarts" in edition:
+        boundaries = [start, *edition["legalCaptionStarts"], stop]
+        if len(boundaries) != len(parts) + 1 or any(a >= b for a, b in zip(boundaries, boundaries[1:])):
+            raise ValueError(f"{path.stem}: invalid disclaimer timing")
+        cues.extend(zip(boundaries, boundaries[1:], parts))
+        return cues
     span = stop - start
     for part in parts:
         end = start + span * len(part) / length

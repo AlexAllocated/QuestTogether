@@ -18,7 +18,7 @@
     "peanut": "À moi celle à la cacahuète !",
     "flavors": "Vingt-cinq parfums !",
     "tag": "[sings a bright short jingle] Chocolate Bars !",
-    "legal": "Ce clavier ne se mange pas. Si vous tombez malade en le léchant, on vous aura prévenu. Beurk, arrêtez ça."
+    "legal": "Ce clavier n’est pas en chocolat. Nous déclinons toute responsabilité si vous tombez malade après l’avoir léché. Par pitié, ne faites pas ça. C’est dégoûtant."
   },
   "spells": {
     "maul": "Mutiler",
@@ -145,8 +145,12 @@
     ]
   },
   "legalCaptions": [
-    "Ce clavier ne se mange pas.",
-    "Si vous tombez malade en le léchant, on vous aura prévenu.",
-    "Beurk, arrêtez ça."
+    "Ce clavier n’est pas en chocolat.",
+    "Nous déclinons toute responsabilité si vous tombez malade après l’avoir léché.",
+    "Par pitié, ne faites pas ça. C’est dégoûtant."
+  ],
+  "legalCaptionStarts": [
+    46.46,
+    49.21
   ]
 }

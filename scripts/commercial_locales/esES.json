@@ -18,7 +18,7 @@
     "peanut": "¡Me pido la de cacahuete!",
     "flavors": "¡Veinticinco sabores!",
     "tag": "¡Chocolate Bars!",
-    "legal": "El teclado no es de chocolate. Si le das un lametón y te pones malo, no nos hacemos responsables. Puaj, qué asco."
+    "legal": "El teclado no es de chocolate. Si te pones malo por darle un lametón, no nos hacemos responsables. Por favor, no lo hagas. Qué asco."
   },
   "spells": {
     "maul": "Machaque",
@@ -141,7 +141,7 @@
     ],
     "legal": [
       45.15,
-      49.547
+      50.9
     ]
   },
   "captions": {
@@ -151,7 +151,11 @@
   },
   "legalCaptions": [
     "El teclado no es de chocolate.",
-    "Si le das un lametón y te pones malo, no nos hacemos responsables.",
-    "Puaj, qué asco."
+    "Si te pones malo por darle un lametón, no nos hacemos responsables.",
+    "Por favor, no lo hagas. Qué asco."
+  ],
+  "legalCaptionStarts": [
+    46.53,
+    49.49
   ]
 }
