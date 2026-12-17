@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.2
+## 10.10.3
 
 Abbiamo rivisto il doppiaggio italiano dello spot di ChocolateBars.
 
@@ -11,6 +11,14 @@ Abbiamo rivisto il doppiaggio italiano dello spot di ChocolateBars.
 - Ora si sente meglio il cioccolato che si spezza. Nel finale, i sottotitoli seguono il ritmo della voce fuori campo senza anticipare la battuta.
 - L’aggiornamento riguarda tutte e dieci le versioni doppiate. In tedesco, la spiegazione sulla Forma d’Orso è stata registrata in un’unica ripresa.
 - Per rivedere lo spot, digita /qt promo. Se lo hai già visto o hai disattivato le autopromozioni, non si aprirà da solo.
+
+## 10.10.2
+
+Il tema di ChocolateBars ora comprende tutti e 25 i gusti.
+
+### Tema di ChocolateBars
+
+- Se scegli «Cestini al burro d’arachidi» come gusto globale in ChocolateBars, ora vedrai i cestini al posto del cioccolato al latte anche nelle finestre di QuestTogether già aperte. «Cioccolato al burro d’arachidi» ha una grafica tutta sua.
 
 ## 10.10.1
 

@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.2
+## 10.10.3
 
 Der deutsche ChocolateBars-Werbespot hat seine Pointe zurück.
 
@@ -11,6 +11,14 @@ Der deutsche ChocolateBars-Werbespot hat seine Pointe zurück.
 - Die Erklärung zur Bärengestalt ist jetzt in einem Stück eingesprochen. Das Knacken der Schokolade ist deutlicher zu hören, und die Untertitel passen besser zum Kleingedruckten am Schluss.
 - Auch in den neun anderen synchronisierten Fassungen haben wir Ton und Untertitel überarbeitet.
 - Mit /qt promo kannst du dir den Spot noch einmal ansehen. Wenn du ihn schon gesehen oder Eigenwerbung deaktiviert hast, öffnet er sich nicht von selbst.
+
+## 10.10.2
+
+Das ChocolateBars-Design unterstützt jetzt alle 25 Sorten.
+
+### Fensterdesign von ChocolateBars
+
+- Wenn du in ChocolateBars „Erdnussbutter-Cups“ als globale Sorte wählst, zeigen auch bereits geöffnete QuestTogether-Fenster jetzt die Cups statt Vollmilchschokolade. „Erdnussbutter-Schokolade“ hat ein eigenes Motiv.
 
 ## 10.10.1
 

@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.2
+## 10.10.3
 
 Ya está lista la nueva versión del comercial de ChocolateBars en español latino.
 
@@ -11,6 +11,14 @@ Ya está lista la nueva versión del comercial de ChocolateBars en español lati
 - Ajustamos las voces para que se escuche mejor cómo truena el chocolate. Al final, los subtítulos de las letras chiquitas ya no se adelantan al remate.
 - Actualizamos las diez versiones dobladas. En alemán, la explicación sobre la forma de oso se grabó en una sola toma.
 - Para volver a verlo, escribe /qt promo. Si ya lo viste o desactivaste la autopromoción, el comercial no se abrirá automáticamente.
+
+## 10.10.2
+
+Ya puedes ver los 25 sabores de ChocolateBars en las ventanas de QuestTogether.
+
+### Tema de ChocolateBars
+
+- Si eliges «Copitas de crema de cacahuate» como sabor global en ChocolateBars, las ventanas que ya tengas abiertas también mostrarán las copitas en vez del chocolate con leche. «Chocolate con crema de cacahuate» tiene un diseño aparte.
 
 ## 10.10.1
 

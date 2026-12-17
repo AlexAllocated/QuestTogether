@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.2
+## 10.10.3
 
 O comercial de ChocolateBars em português ganhou uma nova mixagem.
 
@@ -11,6 +11,14 @@ O comercial de ChocolateBars em português ganhou uma nova mixagem.
 - Agora dá para ouvir melhor o estalo do chocolate. Também acertamos o ritmo da locução e das legendas nas letrinhas miúdas para não entregar a piada antes da hora.
 - Revisamos as dez versões dubladas. Em alemão, a explicação sobre a Forma de Urso foi gravada de uma vez só.
 - Digite /qt promo para rever o comercial. Se você já assistiu ou desativou as autopromoções, ele não vai abrir sozinho.
+
+## 10.10.2
+
+O tema do ChocolateBars agora tem um visual para cada um dos 25 sabores.
+
+### Tema do ChocolateBars
+
+- Ao selecionar “Copinhos de pasta de amendoim” como sabor global no ChocolateBars, você verá os copinhos no lugar do chocolate ao leite até nas janelas do QuestTogether que já estiverem abertas. “Chocolate com pasta de amendoim” tem um visual próprio.
 
 ## 10.10.1
 

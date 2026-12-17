@@ -3,6 +3,140 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.10.2",
+        "welcome": "The ChocolateBars theme now has a design for each of the 25 flavors.",
+        "sections": [
+          {
+            "title": "ChocolateBars theme",
+            "items": [
+              "Choose Peanut Butter Cups as your global flavor in ChocolateBars and you’ll see the cups instead of Milk Chocolate, even in QuestTogether windows you already have open. Peanut Butter Chocolate has its own artwork."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.10.2",
+        "welcome": "Das ChocolateBars-Design unterstützt jetzt alle 25 Sorten.",
+        "sections": [
+          {
+            "title": "Fensterdesign von ChocolateBars",
+            "items": [
+              "Wenn du in ChocolateBars „Erdnussbutter-Cups“ als globale Sorte wählst, zeigen auch bereits geöffnete QuestTogether-Fenster jetzt die Cups statt Vollmilchschokolade. „Erdnussbutter-Schokolade“ hat ein eigenes Motiv."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.10.2",
+        "welcome": "Les 25 saveurs de ChocolateBars ont désormais chacune leur décor.",
+        "sections": [
+          {
+            "title": "Thème ChocolateBars",
+            "items": [
+              "Vous avez choisi « Coupelles au beurre de cacahuète » comme saveur globale dans ChocolateBars ? Même les fenêtres de QuestTogether déjà ouvertes affichent désormais les coupelles au lieu du chocolat au lait. La saveur « Chocolat au beurre de cacahuète » a son propre décor."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.10.2",
+        "welcome": "El tema de ChocolateBars ya incluye los 25 sabores.",
+        "sections": [
+          {
+            "title": "Tema de ChocolateBars",
+            "items": [
+              "Al elegir «Tartaletas de crema de cacahuete» como sabor global en ChocolateBars, ya verás las tartaletas en lugar del chocolate con leche, incluso en las ventanas de QuestTogether que tengas abiertas. «Chocolate con crema de cacahuete» tiene su propio diseño."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.10.2",
+        "welcome": "Ya puedes ver los 25 sabores de ChocolateBars en las ventanas de QuestTogether.",
+        "sections": [
+          {
+            "title": "Tema de ChocolateBars",
+            "items": [
+              "Si eliges «Copitas de crema de cacahuate» como sabor global en ChocolateBars, las ventanas que ya tengas abiertas también mostrarán las copitas en vez del chocolate con leche. «Chocolate con crema de cacahuate» tiene un diseño aparte."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.10.2",
+        "welcome": "O tema do ChocolateBars agora tem um visual para cada um dos 25 sabores.",
+        "sections": [
+          {
+            "title": "Tema do ChocolateBars",
+            "items": [
+              "Ao selecionar “Copinhos de pasta de amendoim” como sabor global no ChocolateBars, você verá os copinhos no lugar do chocolate ao leite até nas janelas do QuestTogether que já estiverem abertas. “Chocolate com pasta de amendoim” tem um visual próprio."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.10.2",
+        "welcome": "В теме ChocolateBars теперь есть оформление для всех 25 вкусов.",
+        "sections": [
+          {
+            "title": "Тема ChocolateBars",
+            "items": [
+              "Если в ChocolateBars выбрать «Корзиночки с арахисовой пастой» в качестве общего вкуса, вместо молочного шоколада появятся корзиночки. Оформление сменится и в уже открытых окнах QuestTogether. У вкуса «Шоколад с арахисовой пастой» свой рисунок."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.10.2",
+        "welcome": "Il tema di ChocolateBars ora comprende tutti e 25 i gusti.",
+        "sections": [
+          {
+            "title": "Tema di ChocolateBars",
+            "items": [
+              "Se scegli «Cestini al burro d’arachidi» come gusto globale in ChocolateBars, ora vedrai i cestini al posto del cioccolato al latte anche nelle finestre di QuestTogether già aperte. «Cioccolato al burro d’arachidi» ha una grafica tutta sua."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.10.2",
+        "welcome": "이제 ChocolateBars 테마에서 25가지 맛을 모두 만나 보세요.",
+        "sections": [
+          {
+            "title": "ChocolateBars 테마",
+            "items": [
+              "ChocolateBars에서 전체 맛을 ‘피넛버터 컵’으로 설정하면 이미 열려 있는 QuestTogether 창에도 밀크 초콜릿 대신 피넛버터 컵이 표시됩니다. ‘땅콩버터 초콜릿’에는 별도의 그림이 적용됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.10.2",
+        "welcome": "ChocolateBars 主题现已涵盖全部 25 种口味。",
+        "sections": [
+          {
+            "title": "ChocolateBars 主题",
+            "items": [
+              "在 ChocolateBars 中将全局口味设为“花生酱巧克力杯”后，QuestTogether 窗口会显示巧克力杯，不再误用牛奶巧克力的图案。已打开的窗口也会同步更新。“花生酱巧克力”则有自己独立的图案。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.10.2",
+        "welcome": "ChocolateBars 主題的 25 種口味現在都有專屬圖案了。",
+        "sections": [
+          {
+            "title": "ChocolateBars 主題",
+            "items": [
+              "在 ChocolateBars 將全域口味設為「花生醬巧克力杯」時，連已開啟的 QuestTogether 視窗也會換上巧克力杯的圖案，不會再顯示牛奶巧克力。「花生醬巧克力」則有另一款專屬圖案。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.10.1",
         "welcome": "The ChocolateBars commercial in QuestTogether has a new cut.",
         "sections": [
