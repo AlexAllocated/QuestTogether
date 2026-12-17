@@ -1,24 +1,24 @@
 {
   "dialogue": {
-    "credit": "[excited] NOUVEAU ! [big announcer voice] Par les créateurs de Quest Together !",
+    "credit": "Du nouveau chez Quest Together !",
     "brand": "[shouts excitedly] C’est CHOCOLATE BARS !",
-    "keyboard": "[animated] Tes barres d’action ? Comme ton clavier ! [playfully] Et avec du goût !",
-    "modifier": "[excited] Plus de place sur ta barre ? Maintiens Maj !",
-    "drop": "[upbeat] Glisse un sort sur F !",
-    "shift": "[playfully] Appuie sur Maj !",
-    "reply": "[delighted] Même touche, AUTRE sort !",
-    "more": "[excited] Et c’est pas fini !",
-    "listen": "[conspiratorial whisper] Écoute ça…",
-    "snap": "[excited shout] Et CLAC !",
+    "keyboard": "Tes sorts à la même place que sur ton clavier. À croquer, non ?",
+    "modifier": "Ta barre est pleine ? Garde la touche Maj enfoncée !",
+    "drop": "Glisse ton soin sur F !",
+    "shift": "Avec Maj !",
+    "reply": "Oh ! Un autre sort sur la même touche !",
+    "more": "Le meilleur, c’est le bruit.",
+    "listen": "Écoute…",
+    "snap": "Clac !",
     "key-maj": "[playfully] Maj !",
     "key-ctrl": "[excited] Contrôle !",
     "key-alt": "[upbeat] Alt !",
-    "forms": "Et tes formes aussi ! En ours, remplace le sort sur F par Mutiler.",
-    "restore": "Reprends ta forme normale, et F te soigne à nouveau.",
-    "peanut": "[playfully] Le beurre de cacahuète est pour moi !",
-    "flavors": "[excited] Vingt-quatre saveurs !",
+    "forms": "Tu joues druide ? En ours, mets Mutiler sur la touche F.",
+    "restore": "Tu quittes la forme d’ours, et hop, tu retrouves ton soin !",
+    "peanut": "À moi celle à la cacahuète !",
+    "flavors": "Vingt-cinq parfums !",
     "tag": "[sings a bright short jingle] Chocolate Bars !",
-    "legal": "Ce clavier n’est pas en chocolat. Si vous tombez malade en le léchant, Chocolate Bars décline toute responsabilité. Par pitié, ne faites pas ça. C’est dégoûtant."
+    "legal": "Ce clavier ne se mange pas. Si vous tombez malade en le léchant, on vous aura prévenu. Beurk, arrêtez ça."
   },
   "spells": {
     "maul": "Mutiler",
@@ -28,28 +28,25 @@
   },
   "screen": {
     "NEW!": "NOUVEAU !",
-    "From the makers of": "Par les créateurs de",
+    "From the makers of": "Par l’équipe de",
     "Action bars for World of Warcraft": "Des barres d’action pour World of Warcraft",
-    "Hold a modifier for another layer.": "Maintiens un modificateur pour changer de couche.",
-    "Drop an ability on F": "Glisse un sort sur F",
-    "Press F to cast Rejuvenation.": "Appuie sur F pour lancer Récupération.",
-    "Shift + F casts Healing Touch.": "Maj + F lance Toucher guérisseur.",
-    "F casts Rejuvenation.": "F lance Récupération.",
-    "Snap them together for extra visibility!": "Emboîte tes barres pour tout voir !",
-    "Base layer": "Couche de base",
-    "Shift layer": "Couche Maj",
-    "Ctrl layer": "Couche Ctrl",
-    "Alt layer": "Couche Alt",
-    "Shapeshift your keys!": "Tes touches changent de forme !",
-    "BACK TO BASE": "RETOUR À LA BASE",
+    "Hold a modifier for another layer.": "Maintiens une de ces touches pour changer de barre.",
+    "Drop an ability on F": "Glisse un sort sur la touche F",
+    "Press F to cast Rejuvenation.": "F pour lancer Récupération",
+    "Shift + F casts Healing Touch.": "Maj + F pour lancer Toucher guérisseur",
+    "F casts Rejuvenation.": "F pour lancer Récupération",
+    "Snap them together for extra visibility!": "Emboîte les barres pour tout voir d’un coup !",
+    "Base layer": "Base",
+    "Shift layer": "Maj",
+    "Ctrl layer": "Ctrl",
+    "Alt layer": "Alt",
+    "Shapeshift your keys!": "À chaque forme son raccourci !",
+    "BACK TO BASE": "RETOUR À LA NORMALE",
     "BASE": "BASE",
-    "Stance override": "Sort de cette forme",
-    "Base mapping": "Sort de base",
-    "Your other keys keep their Base mappings.": "Tes autres touches gardent leurs sorts de base.",
-    "Keyboard-shaped action bars": "Des barres à l’image de ton clavier",
-    "for World of Warcraft": "pour World of Warcraft",
+    "Stance override": "En ours",
+    "Base mapping": "Par défaut",
+    "Your other keys keep their Base mappings.": "Les autres touches gardent leur fonction habituelle.",
     "Find it on CurseForge": "À découvrir sur CurseForge",
-    "24 Chocolate Flavors": "24 saveurs de chocolat",
     "SHIFT": "MAJ",
     "CTRL": "CTRL",
     "ALT": "ALT",
@@ -58,6 +55,98 @@
     "Maul": "Mutiler",
     "Healing Touch": "Toucher guérisseur",
     "Rejuvenation": "Récupération",
-    "SHIFT + F": "MAJ + F"
-  }
+    "SHIFT + F": "MAJ + F",
+    "Keyboard, keypad & mouse": "Clavier, pavé et souris",
+    "action bars for WoW": "Barres d’action pour WoW",
+    "25 Chocolate Flavors": "25 parfums",
+    "25 flavors": "25 parfums",
+    "MMO mouse": "Souris MMO",
+    "Base": "Base",
+    "Shift": "Maj",
+    "Ctrl": "Ctrl",
+    "Alt": "Alt"
+  },
+  "timings": {
+    "credit": [
+      0.1,
+      2.169
+    ],
+    "brand": [
+      3.1,
+      4.99
+    ],
+    "keyboard": [
+      5.03,
+      8.677
+    ],
+    "modifier": [
+      9.14,
+      12.497
+    ],
+    "drop": [
+      12.57,
+      14.46
+    ],
+    "shift": [
+      14.52,
+      15.747
+    ],
+    "reply": [
+      15.807,
+      18.14
+    ],
+    "more": [
+      18.2,
+      20.02
+    ],
+    "listen": [
+      20.08,
+      20.86
+    ],
+    "snap": [
+      22.39,
+      23.56
+    ],
+    "key-maj": [
+      23.69,
+      24.75
+    ],
+    "key-ctrl": [
+      25.14,
+      26.388
+    ],
+    "key-alt": [
+      26.64,
+      27.819
+    ],
+    "forms": [
+      28.82,
+      33.18
+    ],
+    "restore": [
+      33.24,
+      36.06
+    ],
+    "peanut": [
+      36.12,
+      37.626
+    ],
+    "flavors": [
+      38.0,
+      39.654
+    ],
+    "tag": [
+      43.04,
+      44.469
+    ],
+    "legal": [
+      45.15,
+      50.9
+    ]
+  },
+  "legalCaptions": [
+    "Ce clavier ne se mange pas.",
+    "Si vous tombez malade en le léchant, on vous aura prévenu.",
+    "Beurk, arrêtez ça."
+  ]
 }

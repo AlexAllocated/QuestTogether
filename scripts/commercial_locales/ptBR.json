@@ -1,24 +1,24 @@
 {
   "dialogue": {
-    "credit": "Novidade! Dos criadores de QuestTogether!",
+    "credit": "Olha a novidade de quem criou o Quest Together!",
     "brand": "Chegou Chocolate Bars!",
-    "keyboard": "Suas barras de ação, com a cara do seu teclado. E que sabor!",
-    "modifier": "Faltou espaço? Segura o Shift!",
-    "drop": "Arrasta uma magia pro F!",
-    "shift": "Aperta Shift!",
-    "reply": "Mesma tecla, outra magia!",
-    "more": "E tem mais!",
+    "keyboard": "Sua barra de ações com a cara do seu teclado. Dá até água na boca!",
+    "modifier": "Lotou a barra? Segura o Shift aí!",
+    "drop": "Arrasta uma cura pra tecla F!",
+    "shift": "Agora com Shift!",
+    "reply": "Ué, outra magia na mesma tecla?!",
+    "more": "E tem mais, hein?",
     "listen": "Escuta só…",
-    "snap": "E crec!",
+    "snap": "Crec!",
     "key-maj": "Shift!",
     "key-ctrl": "Control!",
     "key-alt": "Alt!",
-    "forms": "Virou urso? Coloca Malho no F enquanto estiver na Forma de Urso.",
-    "restore": "Volta à forma normal e o F te cura de novo.",
-    "peanut": "O de amendoim é meu!",
-    "flavors": "Vinte e quatro sabores!",
+    "forms": "Joga de druida? Na forma de urso, põe o Malho no efe.",
+    "restore": "Saiu da forma de urso? O efe volta a curar!",
+    "peanut": "A de amendoim é minha!",
+    "flavors": "Vinte e cinco sabores!",
     "tag": "Chocolate Bars!",
-    "legal": "Seu teclado não é de chocolate. Se você lamber o teclado e passar mal, a responsabilidade é sua. Por favor, não faça isso. Que nojo."
+    "legal": "O teclado não é de chocolate. Se você lamber o teclado e passar mal, a responsabilidade é sua. Credo, larga isso."
   },
   "spells": {
     "maul": "Malho",
@@ -30,26 +30,23 @@
     "NEW!": "NOVIDADE!",
     "From the makers of": "Dos criadores de",
     "Action bars for World of Warcraft": "Barras de ação para World of Warcraft",
-    "Hold a modifier for another layer.": "Segure uma tecla modificadora para mudar de camada.",
-    "Drop an ability on F": "Arraste uma habilidade para a tecla F",
-    "Press F to cast Rejuvenation.": "Aperte F para lançar Rejuvenescer.",
-    "Shift + F casts Healing Touch.": "Shift + F lança Toque de Cura.",
-    "F casts Rejuvenation.": "F lança Rejuvenescer.",
-    "Snap them together for extra visibility!": "Encaixe as barras e veja tudo de uma vez!",
-    "Base layer": "Camada base",
-    "Shift layer": "Camada Shift",
-    "Ctrl layer": "Camada Ctrl",
-    "Alt layer": "Camada Alt",
-    "Shapeshift your keys!": "Suas teclas também mudam de forma!",
-    "BACK TO BASE": "DE VOLTA À BASE",
+    "Hold a modifier for another layer.": "Segure uma destas teclas pra trocar de camada.",
+    "Drop an ability on F": "Arraste um feitiço pra tecla F",
+    "Press F to cast Rejuvenation.": "F lança Rejuvenescer",
+    "Shift + F casts Healing Touch.": "Shift + F lança Toque de Cura",
+    "F casts Rejuvenation.": "F lança Rejuvenescer",
+    "Snap them together for extra visibility!": "Junte as barras e veja tudo de uma vez!",
+    "Base layer": "Base",
+    "Shift layer": "Shift",
+    "Ctrl layer": "Ctrl",
+    "Alt layer": "Alt",
+    "Shapeshift your keys!": "Mudou de forma? A tecla acompanha!",
+    "BACK TO BASE": "DE VOLTA AO NORMAL",
     "BASE": "BASE",
-    "Stance override": "Habilidade desta forma",
-    "Base mapping": "Habilidade de base",
-    "Your other keys keep their Base mappings.": "As outras teclas mantêm as habilidades de base.",
-    "Keyboard-shaped action bars": "Barras no formato do seu teclado",
-    "for World of Warcraft": "para World of Warcraft",
+    "Stance override": "Na forma de urso",
+    "Base mapping": "Ação padrão",
+    "Your other keys keep their Base mappings.": "As outras teclas continuam do jeito que você deixou.",
     "Find it on CurseForge": "Encontre no CurseForge",
-    "24 Chocolate Flavors": "24 sabores de chocolate",
     "SHIFT": "SHIFT",
     "CTRL": "CTRL",
     "ALT": "ALT",
@@ -58,6 +55,101 @@
     "Maul": "Malho",
     "Healing Touch": "Toque de Cura",
     "Rejuvenation": "Rejuvenescer",
-    "SHIFT + F": "SHIFT + F"
-  }
+    "SHIFT + F": "SHIFT + F",
+    "Keyboard, keypad & mouse": "Teclado, keypad e mouse",
+    "action bars for WoW": "Barras de ação para WoW",
+    "25 Chocolate Flavors": "25 sabores",
+    "25 flavors": "25 sabores",
+    "MMO mouse": "Mouse MMO",
+    "Base": "Base",
+    "Shift": "Shift",
+    "Ctrl": "Ctrl",
+    "Alt": "Alt"
+  },
+  "timings": {
+    "credit": [
+      0.1,
+      3.04
+    ],
+    "brand": [
+      3.1,
+      4.99
+    ],
+    "keyboard": [
+      5.03,
+      9.08
+    ],
+    "modifier": [
+      9.14,
+      11.818
+    ],
+    "drop": [
+      12.57,
+      14.752
+    ],
+    "shift": [
+      14.812,
+      15.878
+    ],
+    "reply": [
+      15.938,
+      18.14
+    ],
+    "more": [
+      18.2,
+      19.238
+    ],
+    "listen": [
+      20.08,
+      20.988
+    ],
+    "snap": [
+      22.39,
+      23.56
+    ],
+    "key-maj": [
+      23.69,
+      24.545
+    ],
+    "key-ctrl": [
+      25.14,
+      26.58
+    ],
+    "key-alt": [
+      26.64,
+      28.05
+    ],
+    "forms": [
+      28.82,
+      33.18
+    ],
+    "restore": [
+      33.24,
+      36.06
+    ],
+    "peanut": [
+      36.12,
+      37.94
+    ],
+    "flavors": [
+      38.0,
+      40.063
+    ],
+    "tag": [
+      43.04,
+      44.475
+    ],
+    "legal": [
+      45.15,
+      50.9
+    ]
+  },
+  "captions": {
+    "restore": "Saiu da forma de urso? O F volta a curar!"
+  },
+  "legalCaptions": [
+    "O teclado não é de chocolate.",
+    "Se você lamber o teclado e passar mal, a responsabilidade é sua.",
+    "Credo, larga isso."
+  ]
 }

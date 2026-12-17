@@ -1,24 +1,24 @@
 {
   "dialogue": {
-    "credit": "신제품! 퀘스트투게더 제작진이 선보입니다!",
+    "credit": "퀘스트투게더 제작진의 신작!",
     "brand": "초콜릿 바스!",
-    "keyboard": "단축바가 내 키보드랑 똑같이! 맛까지 골라 봐!",
-    "modifier": "자리가 부족해? 시프트를 꾹!",
-    "drop": "주문을 에프에 놓고!",
-    "shift": "시프트!",
-    "reply": "같은 키, 다른 주문!",
-    "more": "아직 끝이 아니야!",
-    "listen": "들어 봐…",
+    "keyboard": "키보드 배열 그대로 만든 단축바! 한입 깨물고 싶지 않나요?",
+    "modifier": "빈칸이 없다고요? 시프트를 꾹 눌러 보세요!",
+    "drop": "에프에 회복을 끌어다 놓고!",
+    "shift": "시프트까지!",
+    "reply": "어? 같은 에프인데 다른 주문이 나가네!",
+    "more": "자, 이 소리!",
+    "listen": "잘 들어 봐요…",
     "snap": "딱!",
     "key-maj": "시프트!",
     "key-ctrl": "컨트롤!",
     "key-alt": "알트!",
-    "forms": "곰으로 변신하면 에프에 후려치기를 넣어 봐.",
-    "restore": "변신을 풀면 에프가 다시 치유 주문이야!",
+    "forms": "드루이드라면 곰으로 변신해서 에프에 후려치기를 넣어 보세요!",
+    "restore": "변신을 풀면 에프는 다시 회복!",
     "peanut": "땅콩버터는 내 거야!",
-    "flavors": "스물네 가지 맛!",
+    "flavors": "무려 스물다섯 가지 맛!",
     "tag": "초콜릿 바스!",
-    "legal": "이 키보드는 진짜 초콜릿이 아닙니다. 키보드를 핥다가 병에 걸려도 책임은 본인에게 있습니다. 제발 그러지 마세요. 으, 더러워요."
+    "legal": "키보드는 초콜릿이 아닙니다. 키보드를 핥다가 탈이 나도 책임지지 않습니다. 아 제발 혀 좀 넣으세요."
   },
   "spells": {
     "maul": "후려치기",
@@ -28,28 +28,25 @@
   },
   "screen": {
     "NEW!": "신제품!",
-    "From the makers of": "이 애드온을 만든 팀의 신작",
+    "From the makers of": "제작진이 선보입니다",
     "Action bars for World of Warcraft": "월드 오브 워크래프트용 행동 단축바",
-    "Hold a modifier for another layer.": "보조 키를 누르면 다른 레이어가 열립니다.",
-    "Drop an ability on F": "기술을 F 키로 끌어 놓으세요",
-    "Press F to cast Rejuvenation.": "F를 누르면 회복 시전!",
-    "Shift + F casts Healing Touch.": "Shift + F로 치유의 손길 시전!",
-    "F casts Rejuvenation.": "F로 회복 시전!",
-    "Snap them together for extra visibility!": "바를 붙여 한눈에 확인하세요!",
-    "Base layer": "기본 레이어",
-    "Shift layer": "Shift 레이어",
-    "Ctrl layer": "Ctrl 레이어",
-    "Alt layer": "Alt 레이어",
-    "Shapeshift your keys!": "변신하면 단축키도 변신!",
-    "BACK TO BASE": "기본으로 복귀",
+    "Hold a modifier for another layer.": "이 중 하나를 누르고 있으면 단축바가 바뀝니다.",
+    "Drop an ability on F": "주문을 F 키로 끌어다 놓으세요",
+    "Press F to cast Rejuvenation.": "F를 누르면 회복",
+    "Shift + F casts Healing Touch.": "Shift + F를 누르면 치유의 손길",
+    "F casts Rejuvenation.": "F를 누르면 회복",
+    "Snap them together for extra visibility!": "착 붙이면 단축바가 한눈에!",
+    "Base layer": "기본",
+    "Shift layer": "Shift",
+    "Ctrl layer": "Ctrl",
+    "Alt layer": "Alt",
+    "Shapeshift your keys!": "곰으로 변신하면 F도 변신!",
+    "BACK TO BASE": "변신 해제",
     "BASE": "기본",
-    "Stance override": "변신 중 단축키",
-    "Base mapping": "기본 단축키",
-    "Your other keys keep their Base mappings.": "다른 키는 기본 설정을 그대로 유지합니다.",
-    "Keyboard-shaped action bars": "키보드 모양 행동 단축바",
-    "for World of Warcraft": "월드 오브 워크래프트용",
+    "Stance override": "곰 변신 중",
+    "Base mapping": "기본 설정",
+    "Your other keys keep their Base mappings.": "다른 키는 원래 설정 그대로예요.",
     "Find it on CurseForge": "CurseForge에서 만나 보세요",
-    "24 Chocolate Flavors": "24가지 초콜릿 맛",
     "SHIFT": "SHIFT",
     "CTRL": "CTRL",
     "ALT": "ALT",
@@ -58,6 +55,104 @@
     "Maul": "후려치기",
     "Healing Touch": "치유의 손길",
     "Rejuvenation": "회복",
-    "SHIFT + F": "SHIFT + F"
-  }
+    "SHIFT + F": "SHIFT + F",
+    "Keyboard, keypad & mouse": "키보드, 키패드, 마우스",
+    "action bars for WoW": "월드 오브 워크래프트 단축바",
+    "25 Chocolate Flavors": "25가지 맛",
+    "25 flavors": "25가지 맛",
+    "MMO mouse": "MMO 마우스",
+    "Base": "기본",
+    "Shift": "Shift",
+    "Ctrl": "Ctrl",
+    "Alt": "Alt"
+  },
+  "timings": {
+    "credit": [
+      0.1,
+      2.199
+    ],
+    "brand": [
+      3.1,
+      4.99
+    ],
+    "keyboard": [
+      5.03,
+      9.08
+    ],
+    "modifier": [
+      9.14,
+      12.348
+    ],
+    "drop": [
+      12.57,
+      14.46
+    ],
+    "shift": [
+      14.52,
+      15.627
+    ],
+    "reply": [
+      15.687,
+      18.14
+    ],
+    "more": [
+      18.2,
+      19.297
+    ],
+    "listen": [
+      20.08,
+      21.093
+    ],
+    "snap": [
+      22.39,
+      23.56
+    ],
+    "key-maj": [
+      23.69,
+      24.47
+    ],
+    "key-ctrl": [
+      25.14,
+      26.58
+    ],
+    "key-alt": [
+      26.64,
+      27.42
+    ],
+    "forms": [
+      28.82,
+      33.13
+    ],
+    "restore": [
+      33.24,
+      35.648
+    ],
+    "peanut": [
+      36.12,
+      37.911
+    ],
+    "flavors": [
+      38.0,
+      39.815
+    ],
+    "tag": [
+      43.04,
+      44.611
+    ],
+    "legal": [
+      45.15,
+      50.9
+    ]
+  },
+  "captions": {
+    "drop": "F에 회복을 끌어다 놓고!",
+    "reply": "어? 같은 F인데 다른 주문이 나가네!",
+    "forms": "드루이드라면 곰으로 변신해서 F에 후려치기를 넣어 보세요!",
+    "restore": "변신을 풀면 F는 다시 회복!"
+  },
+  "legalCaptions": [
+    "키보드는 초콜릿이 아닙니다.",
+    "키보드를 핥다가 탈이 나도 책임지지 않습니다.",
+    "아 제발 혀 좀 넣으세요."
+  ]
 }

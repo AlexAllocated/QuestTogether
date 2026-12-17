@@ -1,24 +1,24 @@
 {
   "dialogue": {
-    "credit": "新品登场！来自 QuestTogether 制作团队！",
+    "credit": "来自 Quest Together 团队的全新力作！",
     "brand": "就是 Chocolate Bars！",
-    "keyboard": "动作条长得就像你的键盘，还能选口味！",
-    "modifier": "格子不够？按住 Shift！",
-    "drop": "把法术拖到 F 键！",
-    "shift": "按 Shift！",
-    "reply": "同一个键，换个法术！",
-    "more": "精彩还在后头！",
-    "listen": "你听……",
+    "keyboard": "键盘什么样，动作条就什么样。看着就馋！",
+    "modifier": "技能放不下？按住 Shift 试试！",
+    "drop": "把回春术拖到 F 键。",
+    "shift": "再按住 Shift！",
+    "reply": "嘿，还是 F，技能变了！",
+    "more": "还有更带劲的！",
+    "listen": "听好了……",
     "snap": "咔嚓！",
     "key-maj": "Shift！",
     "key-ctrl": "Control！",
     "key-alt": "Alt！",
-    "forms": "变成熊，就把槌击放到 F 键上！",
-    "restore": "变回来，按 F 又能治疗了！",
+    "forms": "玩德鲁伊？变成熊，给 F 键换上槌击！",
+    "restore": "变回来，F 键又是回春术！",
     "peanut": "花生酱的归我！",
-    "flavors": "二十四种口味！",
+    "flavors": "足足二十五种口味！",
     "tag": "Chocolate Bars！",
-    "legal": "本键盘并非真的巧克力。舔键盘导致身体不适，后果自负。拜托，别舔。太恶心了。"
+    "legal": "键盘不是巧克力。舔键盘吃坏了肚子，后果自负。哎，说你呢，把舌头收回去。"
   },
   "spells": {
     "maul": "槌击",
@@ -28,28 +28,25 @@
   },
   "screen": {
     "NEW!": "新品登场！",
-    "From the makers of": "出自以下插件的制作团队",
+    "From the makers of": "原班团队倾力打造",
     "Action bars for World of Warcraft": "《魔兽世界》动作条",
-    "Hold a modifier for another layer.": "按住组合键，切换到另一层。",
-    "Drop an ability on F": "把技能拖到 F 键上",
-    "Press F to cast Rejuvenation.": "按 F 施放回春术。",
-    "Shift + F casts Healing Touch.": "Shift + F 施放治疗之触。",
-    "F casts Rejuvenation.": "F 施放回春术。",
-    "Snap them together for extra visibility!": "把动作条拼起来，一眼看全！",
-    "Base layer": "基础层",
-    "Shift layer": "Shift 层",
-    "Ctrl layer": "Ctrl 层",
-    "Alt layer": "Alt 层",
-    "Shapeshift your keys!": "变身，按键也跟着变！",
-    "BACK TO BASE": "返回基础层",
+    "Hold a modifier for another layer.": "按住其中一个键，就能切换动作条。",
+    "Drop an ability on F": "把法术拖到 F 键上",
+    "Press F to cast Rejuvenation.": "按 F 施放回春术",
+    "Shift + F casts Healing Touch.": "按 Shift + F 施放治疗之触",
+    "F casts Rejuvenation.": "按 F 施放回春术",
+    "Snap them together for extra visibility!": "动作条拼一拼，所有技能一眼看清！",
+    "Base layer": "基础",
+    "Shift layer": "Shift",
+    "Ctrl layer": "Ctrl",
+    "Alt layer": "Alt",
+    "Shapeshift your keys!": "变身了，按键也跟着变！",
+    "BACK TO BASE": "解除变形",
     "BASE": "基础",
-    "Stance override": "当前形态的绑定",
-    "Base mapping": "基础绑定",
-    "Your other keys keep their Base mappings.": "其他按键保留基础层的技能。",
-    "Keyboard-shaped action bars": "键盘形状的动作条",
-    "for World of Warcraft": "专为《魔兽世界》打造",
+    "Stance override": "熊形态下的技能",
+    "Base mapping": "默认技能",
+    "Your other keys keep their Base mappings.": "其他按键依然保留原来的设置。",
     "Find it on CurseForge": "在 CurseForge 获取",
-    "24 Chocolate Flavors": "24 种巧克力口味",
     "SHIFT": "SHIFT",
     "CTRL": "CTRL",
     "ALT": "ALT",
@@ -58,6 +55,98 @@
     "Maul": "槌击",
     "Healing Touch": "治疗之触",
     "Rejuvenation": "回春术",
-    "SHIFT + F": "SHIFT + F"
-  }
+    "SHIFT + F": "SHIFT + F",
+    "Keyboard, keypad & mouse": "键盘、单手键盘和鼠标",
+    "action bars for WoW": "魔兽世界动作条插件",
+    "25 Chocolate Flavors": "25 种口味",
+    "25 flavors": "25 种口味",
+    "MMO mouse": "MMO 鼠标",
+    "Base": "基础",
+    "Shift": "Shift",
+    "Ctrl": "Ctrl",
+    "Alt": "Alt"
+  },
+  "timings": {
+    "credit": [
+      0.1,
+      3.024
+    ],
+    "brand": [
+      3.1,
+      4.99
+    ],
+    "keyboard": [
+      5.03,
+      9.08
+    ],
+    "modifier": [
+      9.14,
+      12.104
+    ],
+    "drop": [
+      12.57,
+      14.394
+    ],
+    "shift": [
+      14.52,
+      15.9
+    ],
+    "reply": [
+      15.96,
+      18.14
+    ],
+    "more": [
+      18.2,
+      19.585
+    ],
+    "listen": [
+      20.08,
+      21.54
+    ],
+    "snap": [
+      22.39,
+      23.56
+    ],
+    "key-maj": [
+      23.69,
+      24.775
+    ],
+    "key-ctrl": [
+      25.14,
+      26.58
+    ],
+    "key-alt": [
+      26.64,
+      27.593
+    ],
+    "forms": [
+      28.82,
+      33.249
+    ],
+    "restore": [
+      33.309,
+      36.05
+    ],
+    "peanut": [
+      36.12,
+      37.916
+    ],
+    "flavors": [
+      38.0,
+      40.35
+    ],
+    "tag": [
+      43.04,
+      44.173
+    ],
+    "legal": [
+      45.15,
+      50.9
+    ]
+  },
+  "legalCaptions": [
+    "键盘不是巧克力。",
+    "舔键盘吃坏了肚子，后果自负。",
+    "哎，说你呢，把舌头收回去。"
+  ]
 }

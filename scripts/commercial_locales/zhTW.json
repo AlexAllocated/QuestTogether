@@ -1,24 +1,24 @@
 {
   "dialogue": {
-    "credit": "新品上市！QuestTogether 製作團隊再出招！",
+    "credit": "做出 Quest Together 的團隊又有新作啦！",
     "brand": "是 Chocolate Bars！",
-    "keyboard": "快捷列就像你的鍵盤，口味還能自己挑！",
-    "modifier": "格子不夠？按住 Shift！",
-    "drop": "把法術拖到 F 鍵！",
-    "shift": "按 Shift！",
-    "reply": "同一顆鍵，不同法術！",
-    "more": "還有更厲害的！",
-    "listen": "你聽……",
+    "keyboard": "快捷列跟鍵盤排得一模一樣，還有這麼多口味！",
+    "modifier": "技能放不下了嗎？按住 Shift 看看！",
+    "drop": "把回春術拉到 F 鍵。",
+    "shift": "加個 Shift！",
+    "reply": "咦？一樣按 F，招式換了耶！",
+    "more": "最過癮的來了！",
+    "listen": "你聽喔……",
     "snap": "喀嚓！",
     "key-maj": "Shift！",
     "key-ctrl": "Control！",
     "key-alt": "Alt！",
-    "forms": "變成熊，就把槌擊放到 F 鍵上！",
-    "restore": "變回來，按 F 又能補血了！",
-    "peanut": "花生醬的我要！",
-    "flavors": "二十四種口味！",
+    "forms": "玩德魯伊嗎？變成熊，把 F 鍵改成槌擊！",
+    "restore": "變回來，按 F 又能放回春術囉！",
+    "peanut": "花生醬的留給我！",
+    "flavors": "一共二十五種口味！",
     "tag": "Chocolate Bars！",
-    "legal": "本鍵盤並非真的巧克力。如果舔了鍵盤害自己生病，請自行負責。拜託別舔，真的很噁心。"
+    "legal": "鍵盤不是巧克力。舔鍵盤害自己吃壞肚子，本公司概不負責。欸，你還真的舔喔。"
   },
   "spells": {
     "maul": "槌擊",
@@ -28,28 +28,25 @@
   },
   "screen": {
     "NEW!": "全新登場！",
-    "From the makers of": "出自以下插件的製作團隊",
+    "From the makers of": "原班人馬全新力作",
     "Action bars for World of Warcraft": "《魔獸世界》快捷列",
-    "Hold a modifier for another layer.": "按住組合鍵，就能切換到另一層。",
-    "Drop an ability on F": "把技能拖到 F 鍵上",
-    "Press F to cast Rejuvenation.": "按 F 施放回春術。",
-    "Shift + F casts Healing Touch.": "Shift + F 施放治療之觸。",
-    "F casts Rejuvenation.": "F 施放回春術。",
-    "Snap them together for extra visibility!": "把快捷列拼起來，一眼看遍！",
-    "Base layer": "基本層",
-    "Shift layer": "Shift 層",
-    "Ctrl layer": "Ctrl 層",
-    "Alt layer": "Alt 層",
-    "Shapeshift your keys!": "變身，按鍵也跟著變！",
-    "BACK TO BASE": "回到基本層",
+    "Hold a modifier for another layer.": "按住其中一個按鍵，就能切換快捷列。",
+    "Drop an ability on F": "把法術拉到 F 鍵上",
+    "Press F to cast Rejuvenation.": "按 F 施放回春術",
+    "Shift + F casts Healing Touch.": "按 Shift + F 施放治療之觸",
+    "F casts Rejuvenation.": "按 F 施放回春術",
+    "Snap them together for extra visibility!": "快捷列排在一起，技能一目瞭然！",
+    "Base layer": "基本",
+    "Shift layer": "Shift",
+    "Ctrl layer": "Ctrl",
+    "Alt layer": "Alt",
+    "Shapeshift your keys!": "變身時，按鍵也跟著變！",
+    "BACK TO BASE": "解除變身",
     "BASE": "基本",
-    "Stance override": "目前形態的綁定",
-    "Base mapping": "基本綁定",
-    "Your other keys keep their Base mappings.": "其他按鍵保留基本層的技能。",
-    "Keyboard-shaped action bars": "鍵盤造型的快捷列",
-    "for World of Warcraft": "專為《魔獸世界》打造",
+    "Stance override": "熊形態專用",
+    "Base mapping": "預設技能",
+    "Your other keys keep their Base mappings.": "其他按鍵照樣維持原本的設定。",
     "Find it on CurseForge": "在 CurseForge 下載",
-    "24 Chocolate Flavors": "24 種巧克力口味",
     "SHIFT": "SHIFT",
     "CTRL": "CTRL",
     "ALT": "ALT",
@@ -58,6 +55,98 @@
     "Maul": "槌擊",
     "Healing Touch": "治療之觸",
     "Rejuvenation": "回春術",
-    "SHIFT + F": "SHIFT + F"
-  }
+    "SHIFT + F": "SHIFT + F",
+    "Keyboard, keypad & mouse": "鍵盤、單手鍵盤和滑鼠",
+    "action bars for WoW": "魔獸世界快捷列插件",
+    "25 Chocolate Flavors": "25 種口味",
+    "25 flavors": "25 種口味",
+    "MMO mouse": "MMO 滑鼠",
+    "Base": "基本",
+    "Shift": "Shift",
+    "Ctrl": "Ctrl",
+    "Alt": "Alt"
+  },
+  "timings": {
+    "credit": [
+      0.1,
+      3.04
+    ],
+    "brand": [
+      3.1,
+      4.99
+    ],
+    "keyboard": [
+      5.03,
+      9.08
+    ],
+    "modifier": [
+      9.14,
+      12.51
+    ],
+    "drop": [
+      12.57,
+      14.758
+    ],
+    "shift": [
+      14.818,
+      15.746
+    ],
+    "reply": [
+      15.806,
+      18.14
+    ],
+    "more": [
+      18.2,
+      19.786
+    ],
+    "listen": [
+      20.08,
+      20.962
+    ],
+    "snap": [
+      22.39,
+      23.56
+    ],
+    "key-maj": [
+      23.69,
+      24.647
+    ],
+    "key-ctrl": [
+      25.14,
+      26.226
+    ],
+    "key-alt": [
+      26.64,
+      27.42
+    ],
+    "forms": [
+      28.82,
+      32.868
+    ],
+    "restore": [
+      33.24,
+      36.06
+    ],
+    "peanut": [
+      36.12,
+      37.94
+    ],
+    "flavors": [
+      38.0,
+      40.362
+    ],
+    "tag": [
+      43.04,
+      44.568
+    ],
+    "legal": [
+      45.15,
+      50.9
+    ]
+  },
+  "legalCaptions": [
+    "鍵盤不是巧克力。",
+    "舔鍵盤害自己吃壞肚子，本公司概不負責。",
+    "欸，你還真的舔喔。"
+  ]
 }

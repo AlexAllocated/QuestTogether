@@ -1,24 +1,24 @@
 {
   "dialogue": {
-    "credit": "Neu! Von den Machern von QuestTogether!",
+    "credit": "Neu vom QuestTogether-Team!",
     "brand": "Das ist Chocolate Bars!",
-    "keyboard": "Deine Aktionsleisten? Wie deine Tastatur! Mit Geschmack!",
-    "modifier": "Kein Platz mehr? Halt die Umschalttaste!",
-    "drop": "Zieh einen Zauber auf F!",
-    "shift": "Drück Shift!",
-    "reply": "Gleiche Taste, anderer Zauber!",
-    "more": "Und es kommt noch besser!",
-    "listen": "Hör mal…",
-    "snap": "Und knack!",
+    "keyboard": "Deine Aktionsleisten sehen aus wie deine Tastatur. Zum Anbeißen!",
+    "modifier": "Alles voll? Dann halt mal Shift gedrückt!",
+    "drop": "Zieh den Zauber auf die Taste F!",
+    "shift": "Jetzt mit Shift!",
+    "reply": "Ach, da passt ja noch ein Zauber drauf!",
+    "more": "Und das Beste?",
+    "listen": "Hör mal hin …",
+    "snap": "Knack!",
     "key-maj": "Shift!",
     "key-ctrl": "Steuerung!",
     "key-alt": "Alt!",
-    "forms": "Auch als Bär! Leg Zermalmen auf F, solange du in Bärengestalt bist.",
-    "restore": "Zurückverwandelt heilt dich F wieder.",
-    "peanut": "Erdnussbutter gehört mir!",
-    "flavors": "Vierundzwanzig Sorten!",
+    "forms": "Leg in Bärengestalt Zermalmen auf die Taste F!",
+    "restore": "Raus aus der Bärengestalt, und F heilt wieder!",
+    "peanut": "Die mit Erdnuss ist meine!",
+    "flavors": "Fünfundzwanzig Sorten!",
     "tag": "Chocolate Bars!",
-    "legal": "Diese Tastatur ist nicht aus Schokolade. Wer seine Tastatur ableckt und davon krank wird, trägt selbst die Verantwortung. Bitte lass das. Das ist eklig."
+    "legal": "Die Tastatur ist nicht essbar. Wer sie trotzdem ableckt und davon krank wird, ist selbst schuld. Igitt, jetzt hör doch auf."
   },
   "spells": {
     "maul": "Zermalmen",
@@ -28,28 +28,25 @@
   },
   "screen": {
     "NEW!": "NEU!",
-    "From the makers of": "Von den Machern von",
+    "From the makers of": "Vom Team hinter",
     "Action bars for World of Warcraft": "Aktionsleisten für World of Warcraft",
-    "Hold a modifier for another layer.": "Halte eine Zusatztaste für die nächste Ebene.",
-    "Drop an ability on F": "Zieh eine Fähigkeit auf F",
-    "Press F to cast Rejuvenation.": "Drück F für Verjüngung.",
-    "Shift + F casts Healing Touch.": "Umschalt + F wirkt Heilende Berührung.",
-    "F casts Rejuvenation.": "F wirkt Verjüngung.",
-    "Snap them together for extra visibility!": "Steck die Leisten zusammen für mehr Überblick!",
-    "Base layer": "Basisebene",
-    "Shift layer": "Umschaltebene",
-    "Ctrl layer": "Strg-Ebene",
-    "Alt layer": "Alt-Ebene",
-    "Shapeshift your keys!": "Verwandle deine Tasten!",
-    "BACK TO BASE": "ZURÜCK ZUR BASIS",
+    "Hold a modifier for another layer.": "Halt Shift, Strg oder Alt gedrückt, um die Ebene zu wechseln.",
+    "Drop an ability on F": "Zieh einen Zauber auf die Taste F",
+    "Press F to cast Rejuvenation.": "F für Verjüngung",
+    "Shift + F casts Healing Touch.": "Umschalt + F für Heilende Berührung",
+    "F casts Rejuvenation.": "F für Verjüngung",
+    "Snap them together for extra visibility!": "Alle Leisten auf einen Blick!",
+    "Base layer": "Basis",
+    "Shift layer": "Umschalt",
+    "Ctrl layer": "Strg",
+    "Alt layer": "Alt",
+    "Shapeshift your keys!": "Als Bär hat F mehr Biss!",
+    "BACK TO BASE": "WIEDER IN NORMALGESTALT",
     "BASE": "BASIS",
-    "Stance override": "Belegung dieser Gestalt",
-    "Base mapping": "Grundbelegung",
-    "Your other keys keep their Base mappings.": "Alle anderen Tasten behalten ihre Grundbelegung.",
-    "Keyboard-shaped action bars": "Aktionsleisten in Tastaturform",
-    "for World of Warcraft": "für World of Warcraft",
+    "Stance override": "Als Bär",
+    "Base mapping": "Ohne Verwandlung",
+    "Your other keys keep their Base mappings.": "Alle anderen Tasten bleiben wie gewohnt belegt.",
     "Find it on CurseForge": "Jetzt auf CurseForge",
-    "24 Chocolate Flavors": "24 Schokoladensorten",
     "SHIFT": "UMSCHALT",
     "CTRL": "STRG",
     "ALT": "ALT",
@@ -58,6 +55,98 @@
     "Maul": "Zermalmen",
     "Healing Touch": "Heilende Berührung",
     "Rejuvenation": "Verjüngung",
-    "SHIFT + F": "UMSCHALT + F"
-  }
+    "SHIFT + F": "UMSCHALT + F",
+    "Keyboard, keypad & mouse": "Tastatur, Keypad & Maus",
+    "action bars for WoW": "Aktionsleisten für WoW",
+    "25 Chocolate Flavors": "25 Sorten",
+    "25 flavors": "25 Sorten",
+    "MMO mouse": "MMO-Maus",
+    "Base": "Basis",
+    "Shift": "Umschalt",
+    "Ctrl": "Strg",
+    "Alt": "Alt"
+  },
+  "timings": {
+    "credit": [
+      0.1,
+      2.027
+    ],
+    "brand": [
+      3.1,
+      4.99
+    ],
+    "keyboard": [
+      5.03,
+      9.08
+    ],
+    "modifier": [
+      9.14,
+      11.95
+    ],
+    "drop": [
+      12.57,
+      14.64
+    ],
+    "shift": [
+      14.7,
+      15.854
+    ],
+    "reply": [
+      15.914,
+      18.14
+    ],
+    "more": [
+      18.2,
+      19.462
+    ],
+    "listen": [
+      20.08,
+      21.27
+    ],
+    "snap": [
+      22.39,
+      23.56
+    ],
+    "key-maj": [
+      23.69,
+      24.47
+    ],
+    "key-ctrl": [
+      25.14,
+      26.283
+    ],
+    "key-alt": [
+      26.64,
+      27.42
+    ],
+    "forms": [
+      28.82,
+      32.099
+    ],
+    "restore": [
+      33.24,
+      36.06
+    ],
+    "peanut": [
+      36.12,
+      37.94
+    ],
+    "flavors": [
+      38.0,
+      39.911
+    ],
+    "tag": [
+      43.04,
+      44.334
+    ],
+    "legal": [
+      45.15,
+      50.9
+    ]
+  },
+  "legalCaptions": [
+    "Die Tastatur ist nicht essbar.",
+    "Wer sie trotzdem ableckt und davon krank wird, ist selbst schuld.",
+    "Igitt, jetzt hör doch auf."
+  ]
 }

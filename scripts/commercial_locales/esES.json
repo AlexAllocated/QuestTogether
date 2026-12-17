@@ -1,24 +1,24 @@
 {
   "dialogue": {
-    "credit": "¡Nuevo! ¡De los creadores de QuestTogether!",
+    "credit": "¡Lo nuevo de los creadores de Quest Together!",
     "brand": "¡Es Chocolate Bars!",
-    "keyboard": "¡Tus barras de acción, con la forma de tu teclado y con sabor!",
-    "modifier": "¿No te caben más? ¡Mantén pulsada Mayús!",
-    "drop": "¡Arrastra un hechizo a la F!",
-    "shift": "¡Pulsa Mayús!",
-    "reply": "¡Misma tecla, otro hechizo!",
-    "more": "¡Y aún hay más!",
+    "keyboard": "¡Tus barras de acción con la forma de tu teclado! ¿A que se te hace la boca agua?",
+    "modifier": "¿No te cabe ni un hechizo más? Mantén pulsada Mayús.",
+    "drop": "Arrastra una cura a la efe.",
+    "shift": "¡Con Mayús!",
+    "reply": "¡Anda, si en la misma tecla cabe otro!",
+    "more": "Y ojo a esto.",
     "listen": "Escucha…",
-    "snap": "¡Y crac!",
+    "snap": "¡Clac!",
     "key-maj": "¡Mayús!",
     "key-ctrl": "¡Control!",
     "key-alt": "¡Alt!",
-    "forms": "¿Forma de oso? Pon Machaque en la F mientras seas un oso.",
-    "restore": "Vuelve a tu forma normal y la F te cura otra vez.",
-    "peanut": "¡El de cacahuete, para mí!",
-    "flavors": "¡Veinticuatro sabores!",
+    "forms": "¿Llevas un druida? En forma de oso, asigna Machaque a la efe.",
+    "restore": "Al dejar de ser oso, vuelves a curar con la efe.",
+    "peanut": "¡Me pido la de cacahuete!",
+    "flavors": "¡Veinticinco sabores!",
     "tag": "¡Chocolate Bars!",
-    "legal": "El teclado no es de chocolate. Si te pones enfermo por lamerlo, Chocolate Bars declina toda responsabilidad. Por favor, no lo hagas. Qué asco."
+    "legal": "El teclado no es de chocolate. Si le das un lametón y te pones malo, no nos hacemos responsables. Puaj, qué asco."
   },
   "spells": {
     "maul": "Machaque",
@@ -30,26 +30,23 @@
     "NEW!": "¡NUEVO!",
     "From the makers of": "De los creadores de",
     "Action bars for World of Warcraft": "Barras de acción para World of Warcraft",
-    "Hold a modifier for another layer.": "Mantén un modificador para cambiar de capa.",
-    "Drop an ability on F": "Arrastra una facultad a la F",
-    "Press F to cast Rejuvenation.": "Pulsa F para lanzar Rejuvenecimiento.",
-    "Shift + F casts Healing Touch.": "Mayús + F lanza Toque curativo.",
-    "F casts Rejuvenation.": "F lanza Rejuvenecimiento.",
-    "Snap them together for extra visibility!": "¡Encaja las barras para verlo todo!",
-    "Base layer": "Capa base",
-    "Shift layer": "Capa Mayús",
-    "Ctrl layer": "Capa Ctrl",
-    "Alt layer": "Capa Alt",
-    "Shapeshift your keys!": "¡Tus teclas cambian de forma!",
-    "BACK TO BASE": "VUELTA A LA BASE",
+    "Hold a modifier for another layer.": "Mantén pulsada una de estas teclas para cambiar de capa.",
+    "Drop an ability on F": "Arrastra un hechizo a la tecla F",
+    "Press F to cast Rejuvenation.": "F para lanzar Rejuvenecimiento",
+    "Shift + F casts Healing Touch.": "Mayús + F para lanzar Toque curativo",
+    "F casts Rejuvenation.": "F para lanzar Rejuvenecimiento",
+    "Snap them together for extra visibility!": "¡Encaja las barras y tenlo todo a la vista!",
+    "Base layer": "Base",
+    "Shift layer": "Mayús",
+    "Ctrl layer": "Ctrl",
+    "Alt layer": "Alt",
+    "Shapeshift your keys!": "¡Cambia de forma sin cambiar de tecla!",
+    "BACK TO BASE": "DE VUELTA A LA NORMALIDAD",
     "BASE": "BASE",
-    "Stance override": "Asignación de esta forma",
-    "Base mapping": "Asignación base",
-    "Your other keys keep their Base mappings.": "Las demás teclas conservan sus facultades de base.",
-    "Keyboard-shaped action bars": "Barras con la forma de tu teclado",
-    "for World of Warcraft": "para World of Warcraft",
+    "Stance override": "En forma de oso",
+    "Base mapping": "Por defecto",
+    "Your other keys keep their Base mappings.": "Las demás teclas conservan su función habitual.",
     "Find it on CurseForge": "Encuéntralo en CurseForge",
-    "24 Chocolate Flavors": "24 sabores de chocolate",
     "SHIFT": "MAYÚS",
     "CTRL": "CTRL",
     "ALT": "ALT",
@@ -58,6 +55,103 @@
     "Maul": "Machaque",
     "Healing Touch": "Toque curativo",
     "Rejuvenation": "Rejuvenecimiento",
-    "SHIFT + F": "MAYÚS + F"
-  }
+    "SHIFT + F": "MAYÚS + F",
+    "Keyboard, keypad & mouse": "Teclado, pad y ratón",
+    "action bars for WoW": "Barras de acción para WoW",
+    "25 Chocolate Flavors": "25 sabores",
+    "25 flavors": "25 sabores",
+    "MMO mouse": "Ratón MMO",
+    "Base": "Base",
+    "Shift": "Mayús",
+    "Ctrl": "Ctrl",
+    "Alt": "Alt"
+  },
+  "timings": {
+    "credit": [
+      0.1,
+      2.433
+    ],
+    "brand": [
+      3.1,
+      4.99
+    ],
+    "keyboard": [
+      5.03,
+      9.08
+    ],
+    "modifier": [
+      9.14,
+      12.51
+    ],
+    "drop": [
+      12.57,
+      14.76
+    ],
+    "shift": [
+      14.82,
+      15.724
+    ],
+    "reply": [
+      15.784,
+      17.879
+    ],
+    "more": [
+      18.2,
+      19.637
+    ],
+    "listen": [
+      20.08,
+      21.022
+    ],
+    "snap": [
+      22.39,
+      23.56
+    ],
+    "key-maj": [
+      23.69,
+      24.733
+    ],
+    "key-ctrl": [
+      25.14,
+      26.58
+    ],
+    "key-alt": [
+      26.64,
+      27.581
+    ],
+    "forms": [
+      28.82,
+      33.18
+    ],
+    "restore": [
+      33.24,
+      36.06
+    ],
+    "peanut": [
+      36.12,
+      37.71
+    ],
+    "flavors": [
+      38.0,
+      39.882
+    ],
+    "tag": [
+      43.04,
+      44.81
+    ],
+    "legal": [
+      45.15,
+      49.547
+    ]
+  },
+  "captions": {
+    "drop": "Arrastra una cura a la F.",
+    "forms": "¿Llevas un druida? En forma de oso, asigna Machaque a la F.",
+    "restore": "Al dejar de ser oso, vuelves a curar con la F."
+  },
+  "legalCaptions": [
+    "El teclado no es de chocolate.",
+    "Si le das un lametón y te pones malo, no nos hacemos responsables.",
+    "Puaj, qué asco."
+  ]
 }

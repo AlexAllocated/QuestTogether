@@ -15,9 +15,30 @@ import unittest
 from unittest.mock import patch
 import zipfile
 import package
+import commercial_brief
+import build_commercial_captions as captions
 import check_architecture
 
 ROOT = Path(__file__).resolve().parents[1]
+
+class CommercialTests(unittest.TestCase):
+    def test_local_script_inputs_and_shipped_tracks(self):
+        scripts = sorted(commercial_brief.LOCALES.glob("*.json"))
+        self.assertEqual(10, len(scripts))
+        for path in scripts:
+            with self.subTest(locale=path.stem):
+                inputs = commercial_brief.brief(path.stem)
+                edition = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(inputs["gameTerms"], edition["spells"])
+                self.assertNotIn("dialogue", inputs)
+                self.assertNotIn("screen", inputs)
+                self.assertEqual(edition["spells"]["maul"], edition["screen"]["Maul"])
+                self.assertIn("25", edition["screen"]["25 flavors"])
+                self.assertIn("25", edition["screen"]["25 Chocolate Flavors"])
+                cues = captions.regional_captions(path)
+                self.assertFalse(any(start <= 22.25 < end for start, end, _ in cues))
+        self.assertEqual(captions.render(), (ROOT / "NewsCommercialCaptions.lua").read_text(encoding="utf-8"))
+
 
 class PackagingTests(unittest.TestCase):
     def test_client_distributions_change_only_tocs_and_manifest(self):

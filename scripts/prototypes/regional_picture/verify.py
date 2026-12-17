@@ -7,8 +7,10 @@ import argparse, json, math, re, subprocess
 import numpy as np
 P=argparse.ArgumentParser()
 P.add_argument('locale');P.add_argument('--root',type=Path,default=Path.cwd());P.add_argument('--proof',action='store_true')
+P.add_argument("--work",type=Path,default=Path(".local/promo-visuals"))
+P.add_argument("--masters",type=Path,help="Directory of ChocolateBars-LOCALE.mp4 exports")
 args=P.parse_args()
-work=Path('.local/promo-visuals')
+work=args.work
 data=json.loads((work/'compiled.json').read_text())
 path=args.root/'Media/LoginAnnouncements/Regional'
 role=data['roles'][args.locale];timeline=data['timeline']
@@ -47,10 +49,17 @@ def render(n):
         else:out.alpha_composite(tile,(round(x),round(y)))
     assert out.getchannel('A').getextrema()==(255,255),n
     return out.convert('RGB')
-samples=sorted(set([0,182,240,306,365,515,535,612,700,855,1002,1095,1100,1117,1160,1195,1255,1390,1550,1705,1719,1960,2199,2203,2210,2264,2340,2440,2520,2577,2587,2602,2709,2850]))
+samples = [
+    0, 182, 240, 306, 365, 440, 476, 515, 535, 612, 700, 794,
+    855, 917, 1002, 1095, 1100, 1117, 1160, 1195, 1255, 1335, 1390, 1539,
+    1550, 1599, 1705, 1719, 1750, 1815, 1960, 2070, 2199, 2203, 2210, 2264,
+    2340, 2440, 2520, 2577, 2587, 2602, 2709, 2850,
+]
 expr='+'.join(f'eq(n\\,{s})' for s in samples)
 video=Path('.local/commercial-localization')/f'film-{args.locale}.mp4'
-if args.locale == 'enUS':
+if args.masters:
+    video=args.masters / f'ChocolateBars-{args.locale}.mp4'
+if args.locale == 'enUS' and not args.masters:
     manifest = (args.root / 'NewsCommercialFilm.lua').read_text()
     prefix = re.search(r'prefix="(Cable[0-9a-f]+)"', manifest)[1]
     tracks = [[int(v) for v in line.split(',')] for line in re.findall(r'^  \{([\d,]+)\},', manifest, re.M)]

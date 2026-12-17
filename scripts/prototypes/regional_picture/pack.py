@@ -15,7 +15,9 @@ from build_commercial_art import blp
 parser=argparse.ArgumentParser()
 parser.add_argument('locales',nargs='+')
 parser.add_argument('--output',type=Path,default=ROOT)
+parser.add_argument("--work",type=Path,default=WORK,help="Capture and compiled timeline directory")
 args=parser.parse_args()
+WORK=args.work
 output=args.output
 art=output/'Media/LoginAnnouncements/Regional'
 art.mkdir(parents=True,exist_ok=True)

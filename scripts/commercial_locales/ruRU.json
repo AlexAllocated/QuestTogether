@@ -1,24 +1,24 @@
 {
   "dialogue": {
-    "credit": "Новинка! От создателей Квест Тугезер!",
+    "credit": "Новинка от создателей Квест Тугезер!",
     "brand": "Это Чоколат Барс!",
-    "keyboard": "Панель команд, как твоя клавиатура. И на любой вкус!",
-    "modifier": "Не хватает места? Зажми шифт!",
-    "drop": "Перетащи заклинание на эф!",
-    "shift": "Нажми шифт!",
-    "reply": "Та же клавиша, другое заклинание!",
-    "more": "А это ещё не всё!",
-    "listen": "Слушай…",
-    "snap": "И щёлк!",
+    "keyboard": "Кнопки на панели — прямо как на клавиатуре. Так и хочется откусить!",
+    "modifier": "Места не осталось? Зажми шифт!",
+    "drop": "Перетащи лечение на эф.",
+    "shift": "А с шифтом?",
+    "reply": "Ого! На одной клавише два заклинания!",
+    "more": "А теперь мой любимый момент.",
+    "listen": "Слышишь?..",
+    "snap": "Хрусть!",
     "key-maj": "Шифт!",
     "key-ctrl": "Контрол!",
     "key-alt": "Альт!",
-    "forms": "А в облике медведя назначь Трепку на эф.",
-    "restore": "Вернись в обычный облик, и эф снова тебя лечит.",
-    "peanut": "Мне с арахисовой пастой!",
-    "flavors": "Двадцать четыре вкуса!",
+    "forms": "Играешь друидом? В облике медведя назначь «Трепку» на эф.",
+    "restore": "Выйди из облика, и на эф снова лечение!",
+    "peanut": "Чур, с арахисом моя!",
+    "flavors": "Двадцать пять вкусов!",
     "tag": "Чоколат Барс!",
-    "legal": "Клавиатура не шоколадная. Если вы её оближете и заболеете, ответственность лежит на вас. Пожалуйста, не делайте этого. Фу, гадость."
+    "legal": "Клавиатура несъедобна. Если вы её облизали и заболели, мы за это не отвечаем. Фу, уберите язык."
   },
   "spells": {
     "maul": "Трепка",
@@ -30,26 +30,23 @@
     "NEW!": "НОВИНКА!",
     "From the makers of": "От создателей",
     "Action bars for World of Warcraft": "Панели команд для World of Warcraft",
-    "Hold a modifier for another layer.": "Зажмите модификатор, чтобы сменить слой.",
-    "Drop an ability on F": "Перетащите способность на F",
-    "Press F to cast Rejuvenation.": "Нажмите F для заклинания «Омоложение».",
-    "Shift + F casts Healing Touch.": "Shift + F — «Целительное прикосновение».",
-    "F casts Rejuvenation.": "F — «Омоложение».",
-    "Snap them together for extra visibility!": "Соедините панели, чтобы видеть все сразу!",
-    "Base layer": "Базовый слой",
-    "Shift layer": "Слой Shift",
-    "Ctrl layer": "Слой Ctrl",
-    "Alt layer": "Слой Alt",
-    "Shapeshift your keys!": "Меняйте облик своих клавиш!",
-    "BACK TO BASE": "ВОЗВРАТ К БАЗЕ",
-    "BASE": "БАЗА",
-    "Stance override": "В этом облике",
-    "Base mapping": "Базовая привязка",
-    "Your other keys keep their Base mappings.": "Остальные клавиши сохраняют базовые привязки.",
-    "Keyboard-shaped action bars": "Панели в форме клавиатуры",
-    "for World of Warcraft": "для World of Warcraft",
+    "Hold a modifier for another layer.": "Удерживай одну из этих клавиш, чтобы сменить слой.",
+    "Drop an ability on F": "Перетащи заклинание на клавишу F",
+    "Press F to cast Rejuvenation.": "F — «Омоложение»",
+    "Shift + F casts Healing Touch.": "Shift + F — «Целительное прикосновение»",
+    "F casts Rejuvenation.": "F — «Омоложение»",
+    "Snap them together for extra visibility!": "Соедини панели — всё как на ладони!",
+    "Base layer": "Основа",
+    "Shift layer": "Shift",
+    "Ctrl layer": "Ctrl",
+    "Alt layer": "Alt",
+    "Shapeshift your keys!": "Новый облик — новый приём!",
+    "BACK TO BASE": "СНОВА В ОБЫЧНОМ ОБЛИКЕ",
+    "BASE": "ОСНОВА",
+    "Stance override": "В облике медведя",
+    "Base mapping": "Основное действие",
+    "Your other keys keep their Base mappings.": "Остальные клавиши работают как обычно.",
     "Find it on CurseForge": "Скачать на CurseForge",
-    "24 Chocolate Flavors": "24 вкуса шоколада",
     "SHIFT": "SHIFT",
     "CTRL": "CTRL",
     "ALT": "ALT",
@@ -58,6 +55,103 @@
     "Maul": "Трепка",
     "Healing Touch": "Целительное прикосновение",
     "Rejuvenation": "Омоложение",
-    "SHIFT + F": "SHIFT + F"
-  }
+    "SHIFT + F": "SHIFT + F",
+    "Keyboard, keypad & mouse": "Клавиатура, кейпад и мышь",
+    "action bars for WoW": "Панели команд для WoW",
+    "25 Chocolate Flavors": "25 вкусов",
+    "25 flavors": "25 вкусов",
+    "MMO mouse": "Мышь для MMO",
+    "Base": "Основа",
+    "Shift": "Shift",
+    "Ctrl": "Ctrl",
+    "Alt": "Alt"
+  },
+  "timings": {
+    "credit": [
+      0.1,
+      2.504
+    ],
+    "brand": [
+      3.1,
+      4.99
+    ],
+    "keyboard": [
+      5.03,
+      9.08
+    ],
+    "modifier": [
+      9.14,
+      11.599
+    ],
+    "drop": [
+      12.57,
+      14.322
+    ],
+    "shift": [
+      14.52,
+      15.464
+    ],
+    "reply": [
+      15.58,
+      18.14
+    ],
+    "more": [
+      18.2,
+      20.02
+    ],
+    "listen": [
+      20.08,
+      20.86
+    ],
+    "snap": [
+      22.39,
+      23.56
+    ],
+    "key-maj": [
+      23.69,
+      24.47
+    ],
+    "key-ctrl": [
+      25.14,
+      26.104
+    ],
+    "key-alt": [
+      26.64,
+      27.42
+    ],
+    "forms": [
+      28.82,
+      32.986
+    ],
+    "restore": [
+      33.24,
+      36.06
+    ],
+    "peanut": [
+      36.12,
+      37.535
+    ],
+    "flavors": [
+      38.0,
+      39.768
+    ],
+    "tag": [
+      43.04,
+      44.634
+    ],
+    "legal": [
+      45.15,
+      50.9
+    ]
+  },
+  "captions": {
+    "drop": "Перетащи лечение на F.",
+    "forms": "Играешь друидом? В облике медведя назначь «Трепку» на F.",
+    "restore": "Выйди из облика, и на F снова лечение!"
+  },
+  "legalCaptions": [
+    "Клавиатура несъедобна.",
+    "Если вы её облизали и заболели, мы за это не отвечаем.",
+    "Фу, уберите язык."
+  ]
 }
