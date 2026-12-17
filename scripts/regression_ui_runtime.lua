@@ -966,6 +966,17 @@ QT:RegisterTest("saved ChocolateBars theme repaints open windows after startup w
 	local initial = first.windowThemeBackground.theme
 	assert(initial.name == "Espresso Truffle" and second.windowThemeBackground.theme == initial)
 
+	-- The two peanut butter flavors use different molds, stamps and illustrations.
+	flavor = "peanutbuttercups"
+	watcher:GetScript("OnUpdate")(watcher, .2)
+	local cups = first.windowThemeBackground.theme
+	assert(cups.name == "Peanut Butter Cups" and second.windowThemeBackground.theme == cups)
+	flavor = "peanutbutter"
+	watcher:GetScript("OnUpdate")(watcher, .2)
+	local bar = first.windowThemeBackground.theme
+	assert(bar.name == "Peanut Butter Chocolate" and second.windowThemeBackground.theme == bar)
+	assert(bar.cell ~= cups.cell)
+
 	-- Support windows and previews remain available with gameplay features disabled.
 	a.isEnabled = false
 	a.partyQuestCompareSession = false
