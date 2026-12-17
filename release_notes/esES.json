@@ -1,14 +1,13 @@
 {
-  "source_sha256": "4e2ca2d7e72f05a944849cac8aa1478109a0ca0aad54f71725e8916c167ba30b",
+  "source_sha256": "15b6208cde31d6f372d37555f3667b936163e8bc235f716830f3e6a7e7f89526",
   "notes": {
     "version": "10.10.1",
-    "welcome": "Hemos renovado el anuncio de ChocolateBars que puedes ver en QuestTogether.",
+    "welcome": "El tema de ChocolateBars ya incluye los 25 sabores.",
     "sections": [
       {
-        "title": "ChocolateBars",
+        "title": "Tema de ChocolateBars",
         "items": [
-          "Escribe /qt promo para ver los 25 sabores y las barras para teclado, teclado de una mano y ratón MMO. Hemos grabado nuevos diálogos en español y ajustado los subtítulos a las voces.",
-          "Si ya viste el anuncio, no volverá a aparecer por su cuenta. Se mantiene tu preferencia sobre la autopromoción."
+          "Al elegir «Tartaletas de crema de cacahuete» como sabor global en ChocolateBars, ya verás las tartaletas en lugar del chocolate con leche, incluso en las ventanas de QuestTogether que tengas abiertas. «Chocolate con crema de cacahuete» tiene su propio diseño."
         ]
       }
     ]

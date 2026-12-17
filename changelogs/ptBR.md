@@ -4,12 +4,11 @@
 
 ## 10.10.1
 
-O comercial de ChocolateBars ganhou uma nova versão no QuestTogether.
+O tema do ChocolateBars agora tem um visual para cada um dos 25 sabores.
 
-### ChocolateBars
+### Tema do ChocolateBars
 
-- Digite /qt promo para conhecer os 25 sabores e conferir as barras para teclado, teclado de uma mão e mouse MMO. A dublagem em português do Brasil ganhou novas falas, e as legendas acompanham o ritmo das vozes.
-- Se você já viu o comercial, ele não vai aparecer de novo por conta própria. Sua preferência sobre anúncios de outros addons do autor foi mantida.
+- Ao selecionar “Copinhos de pasta de amendoim” como sabor global no ChocolateBars, você verá os copinhos no lugar do chocolate ao leite até nas janelas do QuestTogether que já estiverem abertas. “Chocolate com pasta de amendoim” tem um visual próprio.
 
 ## 10.10.0
 

@@ -1,14 +1,13 @@
 {
-  "source_sha256": "4e2ca2d7e72f05a944849cac8aa1478109a0ca0aad54f71725e8916c167ba30b",
+  "source_sha256": "15b6208cde31d6f372d37555f3667b936163e8bc235f716830f3e6a7e7f89526",
   "notes": {
     "version": "10.10.1",
-    "welcome": "In QuestTogether gibt es eine neue Fassung des Werbespots für ChocolateBars.",
+    "welcome": "Das ChocolateBars-Design unterstützt jetzt alle 25 Sorten.",
     "sections": [
       {
-        "title": "ChocolateBars",
+        "title": "Fensterdesign von ChocolateBars",
         "items": [
-          "Mit /qt promo kannst du dir alle 25 Sorten ansehen. Der Spot zeigt, wie die Aktionsleisten zu Tastatur, Keypad und MMO-Maus passen. Die deutsche Fassung hat neue Dialoge und darauf abgestimmte Untertitel.",
-          "Wenn du den Spot schon gesehen hast, öffnet er sich nicht noch einmal von selbst. Deine Einstellung zur Eigenwerbung bleibt erhalten."
+          "Wenn du in ChocolateBars „Erdnussbutter-Cups“ als globale Sorte wählst, zeigen auch bereits geöffnete QuestTogether-Fenster jetzt die Cups statt Vollmilchschokolade. „Erdnussbutter-Schokolade“ hat ein eigenes Motiv."
         ]
       }
     ]

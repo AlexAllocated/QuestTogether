@@ -1,14 +1,13 @@
 {
-  "source_sha256": "4e2ca2d7e72f05a944849cac8aa1478109a0ca0aad54f71725e8916c167ba30b",
+  "source_sha256": "15b6208cde31d6f372d37555f3667b936163e8bc235f716830f3e6a7e7f89526",
   "notes": {
     "version": "10.10.1",
-    "welcome": "Le spot de ChocolateBars fait peau neuve dans QuestTogether.",
+    "welcome": "Les 25 saveurs de ChocolateBars ont désormais chacune leur décor.",
     "sections": [
       {
-        "title": "ChocolateBars",
+        "title": "Thème ChocolateBars",
         "items": [
-          "Tapez /qt promo pour découvrir les 25 parfums et voir à quoi ressemblent les barres sur un clavier, un pavé de jeu ou une souris MMO. Les sous-titres suivent le rythme des nouveaux dialogues en français.",
-          "Si vous avez déjà vu le spot, il ne se relancera pas automatiquement. Votre choix concernant les annonces promotionnelles est conservé."
+          "Vous avez choisi « Coupelles au beurre de cacahuète » comme saveur globale dans ChocolateBars ? Même les fenêtres de QuestTogether déjà ouvertes affichent désormais les coupelles au lieu du chocolat au lait. La saveur « Chocolat au beurre de cacahuète » a son propre décor."
         ]
       }
     ]

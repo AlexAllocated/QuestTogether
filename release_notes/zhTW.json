@@ -1,14 +1,13 @@
 {
-  "source_sha256": "4e2ca2d7e72f05a944849cac8aa1478109a0ca0aad54f71725e8916c167ba30b",
+  "source_sha256": "15b6208cde31d6f372d37555f3667b936163e8bc235f716830f3e6a7e7f89526",
   "notes": {
     "version": "10.10.1",
-    "welcome": "QuestTogether 裡的 ChocolateBars 廣告推出新版了。",
+    "welcome": "ChocolateBars 主題的 25 種口味現在都有專屬圖案了。",
     "sections": [
       {
-        "title": "ChocolateBars",
+        "title": "ChocolateBars 主題",
         "items": [
-          "輸入 /qt promo 就能一次看完 25 種口味，還能看看鍵盤、單手鍵盤和 MMO 滑鼠各自搭配的快捷列。這次重新錄製了中文對白，也配合語音調整了字幕時間。",
-          "如果你已經看過這支廣告，登入時就不會再自動跳出。是否顯示作者其他插件的推廣訊息，仍依照你原本的設定。"
+          "在 ChocolateBars 將全域口味設為「花生醬巧克力杯」時，連已開啟的 QuestTogether 視窗也會換上巧克力杯的圖案，不會再顯示牛奶巧克力。「花生醬巧克力」則有另一款專屬圖案。"
         ]
       }
     ]

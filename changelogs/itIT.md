@@ -4,12 +4,11 @@
 
 ## 10.10.1
 
-Su QuestTogether è arrivata la nuova versione dello spot di ChocolateBars.
+Il tema di ChocolateBars ora comprende tutti e 25 i gusti.
 
-### ChocolateBars
+### Tema di ChocolateBars
 
-- Digita /qt promo per scoprire tutti e 25 i gusti e vedere le barre per tastiera, tastierino e mouse MMO. Abbiamo rinnovato i dialoghi in italiano e sincronizzato i sottotitoli con le voci.
-- Se hai già visto lo spot, non si aprirà di nuovo da solo. La tua preferenza sulle autopromozioni resta invariata.
+- Se scegli «Cestini al burro d’arachidi» come gusto globale in ChocolateBars, ora vedrai i cestini al posto del cioccolato al latte anche nelle finestre di QuestTogether già aperte. «Cioccolato al burro d’arachidi» ha una grafica tutta sua.
 
 ## 10.10.0
 
