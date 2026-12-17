@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.1
+
+Ya puedes ver la nueva versión del comercial de ChocolateBars en QuestTogether.
+
+### ChocolateBars
+
+- ¿Cómo se ven las barras para teclado, teclado de una mano y mouse MMO? Escribe /qt promo para verlas y conocer los 25 sabores. El comercial tiene nuevos diálogos en español latino y subtítulos sincronizados.
+- Si ya lo viste, el comercial no se abrirá de nuevo al iniciar sesión. Conservamos tu configuración de anuncios promocionales.
+
 ## 10.10.0
 
 Haz que las celebraciones y los agradecimientos de tu personaje reflejen su personalidad. Tú eliges qué emotes puede usar QT.

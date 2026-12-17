@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.1
+
+O comercial de ChocolateBars ganhou uma nova versão no QuestTogether.
+
+### ChocolateBars
+
+- Digite /qt promo para conhecer os 25 sabores e conferir as barras para teclado, teclado de uma mão e mouse MMO. A dublagem em português do Brasil ganhou novas falas, e as legendas acompanham o ritmo das vozes.
+- Se você já viu o comercial, ele não vai aparecer de novo por conta própria. Sua preferência sobre anúncios de outros addons do autor foi mantida.
+
 ## 10.10.0
 
 Escolha como seu personagem comemora e agradece. Agora você pode tirar da lista os emotes automáticos que não combinam com ele.

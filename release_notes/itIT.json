@@ -1,15 +1,14 @@
 {
-  "source_sha256": "6c9e3e44b9ceb3e372bd50b286561ac7222e746fcb540002c3d46453310da827",
+  "source_sha256": "4e2ca2d7e72f05a944849cac8aa1478109a0ca0aad54f71725e8916c167ba30b",
   "notes": {
-    "version": "10.10.0",
-    "welcome": "Scegli come festeggia e ringrazia il tuo personaggio. Ora puoi escludere le emote automatiche che non fanno per lui.",
+    "version": "10.10.1",
+    "welcome": "Su QuestTogether è arrivata la nuova versione dello spot di ChocolateBars.",
     "sections": [
       {
-        "title": "Gestione emote",
+        "title": "ChocolateBars",
         "items": [
-          "Apri Emote → Gestione emote. Per evitare ruggiti e versi da gallina in ogni situazione, deseleziona /roar e /chicken in «Tutte le occasioni».",
-          "All’inizio sono selezionate tutte e 21 le emote. Ogni profilo ha cinque elenchi. Due riguardano le tue missioni completate e i passaggi di livello, due le reazioni agli stessi traguardi dei giocatori vicini e uno i ringraziamenti automatici.",
-          "L’asterisco indica le emote che richiedono di stare fermi. Se ti muovi o un giocatore vicino usa un’emote esclusa, QT ne sceglie un’altra adatta dall’elenco. Se non ne trova, salta la reazione."
+          "Digita /qt promo per scoprire tutti e 25 i gusti e vedere le barre per tastiera, tastierino e mouse MMO. Abbiamo rinnovato i dialoghi in italiano e sincronizzato i sottotitoli con le voci.",
+          "Se hai già visto lo spot, non si aprirà di nuovo da solo. La tua preferenza sulle autopromozioni resta invariata."
         ]
       }
     ]

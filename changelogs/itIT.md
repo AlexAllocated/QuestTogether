@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.1
+
+Su QuestTogether è arrivata la nuova versione dello spot di ChocolateBars.
+
+### ChocolateBars
+
+- Digita /qt promo per scoprire tutti e 25 i gusti e vedere le barre per tastiera, tastierino e mouse MMO. Abbiamo rinnovato i dialoghi in italiano e sincronizzato i sottotitoli con le voci.
+- Se hai già visto lo spot, non si aprirà di nuovo da solo. La tua preferenza sulle autopromozioni resta invariata.
+
 ## 10.10.0
 
 Scegli come festeggia e ringrazia il tuo personaggio. Ora puoi escludere le emote automatiche che non fanno per lui.

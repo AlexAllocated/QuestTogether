@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.1
+
+QuestTogether 中的 ChocolateBars 宣传片换新了。
+
+### ChocolateBars
+
+- 输入 /qt promo 即可观看新版宣传片，看看键盘、单手键盘和 MMO 鼠标对应的动作条，还能一次看遍 25 种口味。新版重新录制了中文对白，字幕也跟着配音的节奏走。
+- 看过这支宣传片的玩家不会再收到自动弹窗。你对作者其他插件推广内容的显示设置也会保留。
+
 ## 10.10.0
 
 现在可以自定义角色庆祝和道谢时使用的表情动作，去掉那些不符合角色个性的自动回应。

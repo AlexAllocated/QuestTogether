@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.1
+
+Le spot de ChocolateBars fait peau neuve dans QuestTogether.
+
+### ChocolateBars
+
+- Tapez /qt promo pour découvrir les 25 parfums et voir à quoi ressemblent les barres sur un clavier, un pavé de jeu ou une souris MMO. Les sous-titres suivent le rythme des nouveaux dialogues en français.
+- Si vous avez déjà vu le spot, il ne se relancera pas automatiquement. Votre choix concernant les annonces promotionnelles est conservé.
+
 ## 10.10.0
 
 Choisissez comment votre personnage fête ses exploits et remercie les autres. Vous pouvez écarter les emotes automatiques qui ne lui ressemblent pas.

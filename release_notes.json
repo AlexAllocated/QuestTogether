@@ -1,13 +1,12 @@
 {
-  "version": "10.10.0",
-  "welcome": "Choose how your character celebrates and says thanks. You can now leave out any automatic emote that feels out of character.",
+  "version": "10.10.1",
+  "welcome": "The ChocolateBars commercial in QuestTogether has a new cut.",
   "sections": [
     {
-      "title": "Emote manager",
+      "title": "ChocolateBars",
       "items": [
-        "Open Emotes → Emote manager. To stop roaring or clucking entirely, leave All occasions selected and uncheck /roar or /chicken.",
-        "All 21 emotes start selected. Each profile has five lists. Two cover your quest completions and level-ups, two cover reactions to nearby players doing the same, and one covers automatic thanks.",
-        "An asterisk marks emotes that require standing still. If you're moving or a nearby player uses an emote you excluded, QT picks another eligible emote from your list. If none fit, it skips the reaction."
+        "Type /qt promo to see all 25 flavors and the action bars for keyboards, keypads and MMO mice. We recorded new dialogue for the regional editions and timed the subtitles to each performance.",
+        "If you’ve already seen the commercial, it won’t pop up again. Your choice about self-promotions stays in place."
       ]
     }
   ]

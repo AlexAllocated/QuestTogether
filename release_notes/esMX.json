@@ -1,15 +1,14 @@
 {
-  "source_sha256": "6c9e3e44b9ceb3e372bd50b286561ac7222e746fcb540002c3d46453310da827",
+  "source_sha256": "4e2ca2d7e72f05a944849cac8aa1478109a0ca0aad54f71725e8916c167ba30b",
   "notes": {
-    "version": "10.10.0",
-    "welcome": "Haz que las celebraciones y los agradecimientos de tu personaje reflejen su personalidad. Tú eliges qué emotes puede usar QT.",
+    "version": "10.10.1",
+    "welcome": "Ya puedes ver la nueva versión del comercial de ChocolateBars en QuestTogether.",
     "sections": [
       {
-        "title": "Gestor de emotes",
+        "title": "ChocolateBars",
         "items": [
-          "Ve a Emociones → Gestor de emotes. Para que tu personaje deje de rugir o cacarear, elige «Todas las ocasiones» y desmarca /roar o /chicken.",
-          "Los 21 emotes están activos al principio. Cada perfil tiene cinco listas. Dos son para tus misiones completadas y subidas de nivel, dos para reaccionar a esos logros de jugadores cercanos y una para los agradecimientos automáticos.",
-          "El asterisco indica que debes estar quieto. Si te mueves o alguien cerca usa un emote que excluiste, QT busca otra opción válida en tu lista. Si no encuentra ninguna, omite la reacción."
+          "¿Cómo se ven las barras para teclado, teclado de una mano y mouse MMO? Escribe /qt promo para verlas y conocer los 25 sabores. El comercial tiene nuevos diálogos en español latino y subtítulos sincronizados.",
+          "Si ya lo viste, el comercial no se abrirá de nuevo al iniciar sesión. Conservamos tu configuración de anuncios promocionales."
         ]
       }
     ]

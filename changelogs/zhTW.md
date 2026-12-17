@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.1
+
+QuestTogether 裡的 ChocolateBars 廣告推出新版了。
+
+### ChocolateBars
+
+- 輸入 /qt promo 就能一次看完 25 種口味，還能看看鍵盤、單手鍵盤和 MMO 滑鼠各自搭配的快捷列。這次重新錄製了中文對白，也配合語音調整了字幕時間。
+- 如果你已經看過這支廣告，登入時就不會再自動跳出。是否顯示作者其他插件的推廣訊息，仍依照你原本的設定。
+
 ## 10.10.0
 
 自訂角色慶祝和道謝的方式，讓自動使用的表情動作更符合角色個性。

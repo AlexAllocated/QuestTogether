@@ -1,15 +1,14 @@
 {
-  "source_sha256": "6c9e3e44b9ceb3e372bd50b286561ac7222e746fcb540002c3d46453310da827",
+  "source_sha256": "4e2ca2d7e72f05a944849cac8aa1478109a0ca0aad54f71725e8916c167ba30b",
   "notes": {
-    "version": "10.10.0",
-    "welcome": "Du entscheidest, wie dein Charakter feiert und sich bedankt. Lass einfach die automatischen Emotes weg, die nicht zu ihm passen.",
+    "version": "10.10.1",
+    "welcome": "In QuestTogether gibt es eine neue Fassung des Werbespots für ChocolateBars.",
     "sections": [
       {
-        "title": "Emotes verwalten",
+        "title": "ChocolateBars",
         "items": [
-          "Öffne „Emotes“ → „Emotes verwalten“. Soll dein Charakter nie brüllen oder gackern, entferne unter „Alle Anlässe“ die Häkchen bei /roar und /chicken.",
-          "Anfangs sind alle 21 Emotes ausgewählt. Pro Profil gibt es fünf Listen für eigene Questabschlüsse und Stufenaufstiege, die entsprechenden Erfolge von Spielern in der Nähe und den automatischen Dank.",
-          "Ein Sternchen bedeutet, dass du stillstehen musst. Bist du in Bewegung oder nutzt jemand in der Nähe ein ausgeschlossenes Emote, wählt QT ein anderes passendes aus deiner Liste. Passt keines, bleibt die Reaktion aus."
+          "Mit /qt promo kannst du dir alle 25 Sorten ansehen. Der Spot zeigt, wie die Aktionsleisten zu Tastatur, Keypad und MMO-Maus passen. Die deutsche Fassung hat neue Dialoge und darauf abgestimmte Untertitel.",
+          "Wenn du den Spot schon gesehen hast, öffnet er sich nicht noch einmal von selbst. Deine Einstellung zur Eigenwerbung bleibt erhalten."
         ]
       }
     ]

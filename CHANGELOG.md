@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.10.1
+
+The ChocolateBars commercial in QuestTogether has a new cut.
+
+### ChocolateBars
+
+- Type /qt promo to see all 25 flavors and the action bars for keyboards, keypads and MMO mice. We recorded new dialogue for the regional editions and timed the subtitles to each performance.
+- If you’ve already seen the commercial, it won’t pop up again. Your choice about self-promotions stays in place.
+
 ## 10.10.0
 
 Choose how your character celebrates and says thanks. You can now leave out any automatic emote that feels out of character.

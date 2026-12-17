@@ -1,15 +1,14 @@
 {
-  "source_sha256": "6c9e3e44b9ceb3e372bd50b286561ac7222e746fcb540002c3d46453310da827",
+  "source_sha256": "4e2ca2d7e72f05a944849cac8aa1478109a0ca0aad54f71725e8916c167ba30b",
   "notes": {
-    "version": "10.10.0",
-    "welcome": "Elige cómo celebra tus logros tu personaje y cómo da las gracias. Ahora puedes descartar los gestos automáticos que no encajen con él.",
+    "version": "10.10.1",
+    "welcome": "Hemos renovado el anuncio de ChocolateBars que puedes ver en QuestTogether.",
     "sections": [
       {
-        "title": "Gestor de gestos",
+        "title": "ChocolateBars",
         "items": [
-          "Abre Gestos → Gestor de gestos. Si prefieres evitar los rugidos y los cacareos, desmarca /roar y /chicken en «Todas las ocasiones».",
-          "Los 21 gestos vienen seleccionados. Cada perfil tiene cinco listas, dos para cuando completas misiones o subes de nivel, otras dos para cuando lo hacen jugadores cercanos y una para dar las gracias automáticamente.",
-          "Los gestos con asterisco requieren que estés quieto. Si te mueves o un jugador cercano usa un gesto excluido, QT elige otro válido de tu lista. Si no hay ninguno, se salta la reacción."
+          "Escribe /qt promo para ver los 25 sabores y las barras para teclado, teclado de una mano y ratón MMO. Hemos grabado nuevos diálogos en español y ajustado los subtítulos a las voces.",
+          "Si ya viste el anuncio, no volverá a aparecer por su cuenta. Se mantiene tu preferencia sobre la autopromoción."
         ]
       }
     ]
