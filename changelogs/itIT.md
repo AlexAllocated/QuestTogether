@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.3
+## 10.10.4
 
 Lo spot di ChocolateBars mostra la nuova tastiera.
 
@@ -10,6 +10,16 @@ Lo spot di ChocolateBars mostra la nuova tastiera.
 
 - In tutte le undici versioni dello spot, la tastiera intera ha quattro file da dieci tasti, come in ChocolateBars 1.9.3.
 - Digita /qt promo per rivedere lo spot. La cronologia delle visualizzazioni e le preferenze sulle promozioni dei nostri addon restano invariate.
+
+## 10.10.3
+
+Abbiamo rivisto il doppiaggio italiano dello spot di ChocolateBars.
+
+### Spot di ChocolateBars
+
+- Ora si sente meglio il cioccolato che si spezza. Nel finale, i sottotitoli seguono il ritmo della voce fuori campo senza anticipare la battuta.
+- L’aggiornamento riguarda tutte e dieci le versioni doppiate. In tedesco, la spiegazione sulla Forma d’Orso è stata registrata in un’unica ripresa.
+- Per rivedere lo spot, digita /qt promo. Se lo hai già visto o hai disattivato le autopromozioni, non si aprirà da solo.
 
 ## 10.10.2
 

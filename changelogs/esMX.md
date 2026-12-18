@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.3
+## 10.10.4
 
 Actualizamos el teclado que aparece en el anuncio de ChocolateBars.
 
@@ -10,6 +10,16 @@ Actualizamos el teclado que aparece en el anuncio de ChocolateBars.
 
 - Las once versiones del anuncio muestran el teclado completo de ChocolateBars 1.9.3 con cuatro filas de diez teclas cada una.
 - Para verlo de nuevo, escribe /qt promo. Se conserva tu historial de reproducción y se respeta tu elección sobre los anuncios de nuestros otros addons.
+
+## 10.10.3
+
+Ya está lista la nueva versión del comercial de ChocolateBars en español latino.
+
+### Comercial de ChocolateBars
+
+- Ajustamos las voces para que se escuche mejor cómo truena el chocolate. Al final, los subtítulos de las letras chiquitas ya no se adelantan al remate.
+- Actualizamos las diez versiones dobladas. En alemán, la explicación sobre la forma de oso se grabó en una sola toma.
+- Para volver a verlo, escribe /qt promo. Si ya lo viste o desactivaste la autopromoción, el comercial no se abrirá automáticamente.
 
 ## 10.10.2
 

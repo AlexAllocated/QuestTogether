@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.3
+## 10.10.4
 
 Im ChocolateBars-Werbespot ist jetzt die neue Tastatur zu sehen.
 
@@ -10,6 +10,16 @@ Im ChocolateBars-Werbespot ist jetzt die neue Tastatur zu sehen.
 
 - In allen elf Sprachfassungen hat die ganze Tastatur jetzt vier Reihen mit je zehn Tasten wie in ChocolateBars 1.9.3.
 - Mit /qt promo kannst du den Spot noch einmal ansehen. Ob du ihn schon gesehen oder Eigenwerbung ausgeblendet hast, bleibt gespeichert.
+
+## 10.10.3
+
+Der deutsche ChocolateBars-Werbespot hat seine Pointe zurück.
+
+### ChocolateBars-Werbespot
+
+- Die Erklärung zur Bärengestalt ist jetzt in einem Stück eingesprochen. Das Knacken der Schokolade ist deutlicher zu hören, und die Untertitel passen besser zum Kleingedruckten am Schluss.
+- Auch in den neun anderen synchronisierten Fassungen haben wir Ton und Untertitel überarbeitet.
+- Mit /qt promo kannst du dir den Spot noch einmal ansehen. Wenn du ihn schon gesehen oder Eigenwerbung deaktiviert hast, öffnet er sich nicht von selbst.
 
 ## 10.10.2
 

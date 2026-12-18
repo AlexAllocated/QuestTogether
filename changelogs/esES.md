@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.3
+## 10.10.4
 
 Ya puedes ver el nuevo teclado en el anuncio de ChocolateBars.
 
@@ -10,6 +10,16 @@ Ya puedes ver el nuevo teclado en el anuncio de ChocolateBars.
 
 - El teclado completo del anuncio tiene cuatro filas de diez teclas, igual que en ChocolateBars 1.9.3. Hemos actualizado las once versiones.
 - Escribe /qt promo para volver a verlo. Se conservan el historial de visualización y tus preferencias de autopromoción.
+
+## 10.10.3
+
+Hemos retocado el anuncio de ChocolateBars en español.
+
+### Anuncio de ChocolateBars
+
+- Ahora se oye mejor el crujido del chocolate. También hemos ajustado la locución y los subtítulos de la letra pequeña para que el chiste llegue justo a tiempo.
+- Hemos revisado las diez versiones dobladas. En alemán, la explicación de la forma de oso se grabó en una sola toma.
+- Escribe /qt promo para volver a verlo. Si ya lo has visto o has desactivado la autopromoción, no se abrirá por sí solo.
 
 ## 10.10.2
 
