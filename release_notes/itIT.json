@@ -1,15 +1,14 @@
 {
-  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
+  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
   "notes": {
     "version": "10.10.3",
-    "welcome": "Abbiamo rivisto il doppiaggio italiano dello spot di ChocolateBars.",
+    "welcome": "Lo spot di ChocolateBars mostra la nuova tastiera.",
     "sections": [
       {
         "title": "Spot di ChocolateBars",
         "items": [
-          "Ora si sente meglio il cioccolato che si spezza. Nel finale, i sottotitoli seguono il ritmo della voce fuori campo senza anticipare la battuta.",
-          "L’aggiornamento riguarda tutte e dieci le versioni doppiate. In tedesco, la spiegazione sulla Forma d’Orso è stata registrata in un’unica ripresa.",
-          "Per rivedere lo spot, digita /qt promo. Se lo hai già visto o hai disattivato le autopromozioni, non si aprirà da solo."
+          "In tutte le undici versioni dello spot, la tastiera intera ha quattro file da dieci tasti, come in ChocolateBars 1.9.3.",
+          "Digita /qt promo per rivedere lo spot. La cronologia delle visualizzazioni e le preferenze sulle promozioni dei nostri addon restano invariate."
         ]
       }
     ]

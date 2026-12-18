@@ -1,15 +1,14 @@
 {
-  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
+  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
   "notes": {
     "version": "10.10.3",
-    "welcome": "Hemos retocado el anuncio de ChocolateBars en español.",
+    "welcome": "Ya puedes ver el nuevo teclado en el anuncio de ChocolateBars.",
     "sections": [
       {
         "title": "Anuncio de ChocolateBars",
         "items": [
-          "Ahora se oye mejor el crujido del chocolate. También hemos ajustado la locución y los subtítulos de la letra pequeña para que el chiste llegue justo a tiempo.",
-          "Hemos revisado las diez versiones dobladas. En alemán, la explicación de la forma de oso se grabó en una sola toma.",
-          "Escribe /qt promo para volver a verlo. Si ya lo has visto o has desactivado la autopromoción, no se abrirá por sí solo."
+          "El teclado completo del anuncio tiene cuatro filas de diez teclas, igual que en ChocolateBars 1.9.3. Hemos actualizado las once versiones.",
+          "Escribe /qt promo para volver a verlo. Se conservan el historial de visualización y tus preferencias de autopromoción."
         ]
       }
     ]

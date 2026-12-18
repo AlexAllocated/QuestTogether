@@ -4,13 +4,12 @@
 
 ## 10.10.3
 
-Le spot ChocolateBars fait peau neuve en français.
+Le spot de ChocolateBars présente le nouveau clavier.
 
-### Spot ChocolateBars
+### Publicité pour ChocolateBars
 
-- On entend mieux le chocolat craquer sous les voix. À la fin du spot, les sous-titres suivent le débit de la voix off pour ne pas gâcher la chute.
-- La mise à jour concerne les dix versions doublées. En allemand, l’explication sur la forme d’ours a été enregistrée d’une seule traite.
-- Tapez /qt promo pour revoir le spot. Il ne se relancera pas automatiquement si vous l’avez déjà vu ou si vous avez désactivé les autopromotions.
+- Dans les onze versions du spot, le clavier complet comporte désormais quatre rangées de dix touches, comme dans ChocolateBars 1.9.3.
+- Tapez /qt promo pour revoir le spot. Votre historique de visionnage et vos préférences d’autopromotion sont conservés.
 
 ## 10.10.2
 

@@ -1,15 +1,14 @@
 {
-  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
+  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
   "notes": {
     "version": "10.10.3",
-    "welcome": "Der deutsche ChocolateBars-Werbespot hat seine Pointe zurück.",
+    "welcome": "Im ChocolateBars-Werbespot ist jetzt die neue Tastatur zu sehen.",
     "sections": [
       {
         "title": "ChocolateBars-Werbespot",
         "items": [
-          "Die Erklärung zur Bärengestalt ist jetzt in einem Stück eingesprochen. Das Knacken der Schokolade ist deutlicher zu hören, und die Untertitel passen besser zum Kleingedruckten am Schluss.",
-          "Auch in den neun anderen synchronisierten Fassungen haben wir Ton und Untertitel überarbeitet.",
-          "Mit /qt promo kannst du dir den Spot noch einmal ansehen. Wenn du ihn schon gesehen oder Eigenwerbung deaktiviert hast, öffnet er sich nicht von selbst."
+          "In allen elf Sprachfassungen hat die ganze Tastatur jetzt vier Reihen mit je zehn Tasten wie in ChocolateBars 1.9.3.",
+          "Mit /qt promo kannst du den Spot noch einmal ansehen. Ob du ihn schon gesehen oder Eigenwerbung ausgeblendet hast, bleibt gespeichert."
         ]
       }
     ]

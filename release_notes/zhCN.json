@@ -1,15 +1,14 @@
 {
-  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
+  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
   "notes": {
     "version": "10.10.3",
-    "welcome": "ChocolateBars 宣传短片的普通话配音和字幕已更新。",
+    "welcome": "ChocolateBars 宣传片换上了新版键盘。",
     "sections": [
       {
-        "title": "ChocolateBars 宣传短片",
+        "title": "ChocolateBars 宣传片",
         "items": [
-          "调整音量后，旁白不再盖过巧克力掰开的脆响。片尾那段小字的字幕也跟上了语速，不会提前抖出包袱。",
-          "这次更新涵盖全部 10 个配音版本。德语版中介绍熊形态的那句台词改为一口气录完。",
-          "输入 /qt promo 即可重看。看过短片或已关闭自我推广的玩家不会再自动看到弹窗。"
+          "全部 11 个语言版本都采用了 ChocolateBars 1.9.3 的完整键盘布局，共四排，每排十个键。",
+          "输入 /qt promo 即可重看。观看记录和是否显示作者其他插件推广的设置都会保留。"
         ]
       }
     ]

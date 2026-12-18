@@ -6,12 +6,12 @@
 
 ## 10.10.3
 
-We’ve updated all ten non-English editions of the ChocolateBars commercial.
+The ChocolateBars commercial now shows the updated keyboard.
 
 ### ChocolateBars commercial
 
-- The chocolate snap is easier to hear under the voices, and the subtitles now follow the fine print closely enough to keep the punchline a surprise. The German Bear Form demo uses one continuous take.
-- Use /qt promo to watch again. The update keeps your viewing history and self-promotion preference.
+- The full keyboard in all 11 editions now shows four rows of ten keys, matching ChocolateBars 1.9.3.
+- Type /qt promo to watch again. Your viewing history and self-promotion preference stay the same.
 
 ## 10.10.2
 

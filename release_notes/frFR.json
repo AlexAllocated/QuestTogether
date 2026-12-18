@@ -1,15 +1,14 @@
 {
-  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
+  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
   "notes": {
     "version": "10.10.3",
-    "welcome": "Le spot ChocolateBars fait peau neuve en français.",
+    "welcome": "Le spot de ChocolateBars présente le nouveau clavier.",
     "sections": [
       {
-        "title": "Spot ChocolateBars",
+        "title": "Publicité pour ChocolateBars",
         "items": [
-          "On entend mieux le chocolat craquer sous les voix. À la fin du spot, les sous-titres suivent le débit de la voix off pour ne pas gâcher la chute.",
-          "La mise à jour concerne les dix versions doublées. En allemand, l’explication sur la forme d’ours a été enregistrée d’une seule traite.",
-          "Tapez /qt promo pour revoir le spot. Il ne se relancera pas automatiquement si vous l’avez déjà vu ou si vous avez désactivé les autopromotions."
+          "Dans les onze versions du spot, le clavier complet comporte désormais quatre rangées de dix touches, comme dans ChocolateBars 1.9.3.",
+          "Tapez /qt promo pour revoir le spot. Votre historique de visionnage et vos préférences d’autopromotion sont conservés."
         ]
       }
     ]

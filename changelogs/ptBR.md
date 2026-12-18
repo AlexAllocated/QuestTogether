@@ -4,13 +4,12 @@
 
 ## 10.10.3
 
-O comercial de ChocolateBars em português ganhou uma nova mixagem.
+O novo teclado já aparece no comercial de ChocolateBars.
 
 ### Comercial de ChocolateBars
 
-- Agora dá para ouvir melhor o estalo do chocolate. Também acertamos o ritmo da locução e das legendas nas letrinhas miúdas para não entregar a piada antes da hora.
-- Revisamos as dez versões dubladas. Em alemão, a explicação sobre a Forma de Urso foi gravada de uma vez só.
-- Digite /qt promo para rever o comercial. Se você já assistiu ou desativou as autopromoções, ele não vai abrir sozinho.
+- Nas onze versões do comercial, o teclado completo tem quatro fileiras de dez teclas, como no ChocolateBars 1.9.3.
+- Digite /qt promo para assistir de novo. Seu histórico e sua preferência sobre a divulgação dos nossos outros addons continuam salvos.
 
 ## 10.10.2
 

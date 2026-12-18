@@ -1,15 +1,14 @@
 {
-  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
+  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
   "notes": {
     "version": "10.10.3",
-    "welcome": "Ya está lista la nueva versión del comercial de ChocolateBars en español latino.",
+    "welcome": "Actualizamos el teclado que aparece en el anuncio de ChocolateBars.",
     "sections": [
       {
-        "title": "Comercial de ChocolateBars",
+        "title": "Anuncio de ChocolateBars",
         "items": [
-          "Ajustamos las voces para que se escuche mejor cómo truena el chocolate. Al final, los subtítulos de las letras chiquitas ya no se adelantan al remate.",
-          "Actualizamos las diez versiones dobladas. En alemán, la explicación sobre la forma de oso se grabó en una sola toma.",
-          "Para volver a verlo, escribe /qt promo. Si ya lo viste o desactivaste la autopromoción, el comercial no se abrirá automáticamente."
+          "Las once versiones del anuncio muestran el teclado completo de ChocolateBars 1.9.3 con cuatro filas de diez teclas cada una.",
+          "Para verlo de nuevo, escribe /qt promo. Se conserva tu historial de reproducción y se respeta tu elección sobre los anuncios de nuestros otros addons."
         ]
       }
     ]

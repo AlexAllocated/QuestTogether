@@ -1,15 +1,14 @@
 {
-  "source_sha256": "3ff3f74d7a21a48c6ad729d3f11cf62698f0d6e21daaeaf0c51b1b56f0deba88",
+  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
   "notes": {
     "version": "10.10.3",
-    "welcome": "ChocolateBars 宣傳短片的中文配音和字幕都更新了。",
+    "welcome": "ChocolateBars 宣傳影片已換上新版鍵盤。",
     "sections": [
       {
-        "title": "ChocolateBars 宣傳短片",
+        "title": "ChocolateBars 宣傳影片",
         "items": [
-          "調整音量後，巧克力折斷時的清脆聲響更清楚了。片尾那段小字的字幕也配合旁白節奏，不會搶先破梗。",
-          "這次更新涵蓋全部 10 個配音版本。德文版介紹熊形態的台詞也改為一次錄完。",
-          "輸入 /qt promo 就能重看。若你已經看過短片或關閉了自我宣傳，影片視窗就不會自動跳出。"
+          "11 種語言版本的影片都已更新，完整鍵盤和 ChocolateBars 1.9.3 一樣，共有四排，每排十個按鍵。",
+          "輸入 /qt promo 即可重播。觀看紀錄和其他自製插件的宣傳顯示設定都會保留。"
         ]
       }
     ]
