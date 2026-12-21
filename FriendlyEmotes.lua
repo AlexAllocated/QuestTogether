@@ -24,15 +24,21 @@ local contexts = {
 	"emoteOnLevelUp", "emoteOnNearbyPlayerLevelUp", "autoThankBuffs",
 }
 
-local function Pick(pool, random, accessible, excluded)
-	if excluded then
-		local allowed = {}
-		for _, token in ipairs(pool) do
-			if not excluded[token] then allowed[#allowed + 1] = token end
-		end
-		if #allowed == 0 then return nil, "empty_pool" end
-		pool = allowed
+-- Directed at another player these can sound mocking, hostile or flirtatious.
+-- Old profiles only saved exclusions. An explicit false now records an opt-in.
+local optIn = { chicken = true, roar = true, sexy = true, smirk = true }
+
+local function IsExcluded(token, excluded)
+	if excluded and excluded[token] ~= nil then return excluded[token] ~= false end
+	return optIn[token] == true
+end
+
+local function Pick(candidates, random, accessible, excluded)
+	local pool = {}
+	for _, token in ipairs(candidates) do
+		if not IsExcluded(token, excluded) then pool[#pool + 1] = token end
 	end
+	if #pool == 0 then return nil, "empty_pool" end
 	if not accessible(random) or type(random) ~= "function" then return nil end
 	local ok, choice = pcall(random, 1, #pool)
 	if not ok or not accessible(choice) or type(choice) ~= "number"
@@ -42,7 +48,8 @@ end
 
 QT.FriendlyEmotes = {
 	Contexts = contexts,
-	-- Only persist opt-outs. Rebuild from known keys at the settings boundary.
+	IsExcluded = IsExcluded,
+	-- Keep existing opt-outs and explicit opt-ins for known tokens only.
 	ValidateExclusions = function(addon, value)
 		if type(value) ~= "table" or not addon:CanAccessTable(value) then return nil end
 		local clean = {}
@@ -53,9 +60,9 @@ QT.FriendlyEmotes = {
 				if type(blocked) ~= "table" or not addon:CanAccessTable(blocked) then return nil end
 				for _, token in ipairs(tokens) do
 					if not addon:CanAccessValue(blocked[token]) then return nil end
-					if blocked[token] == true then
+					if blocked[token] == true or (optIn[token] and blocked[token] == false) then
 						clean[key] = clean[key] or {}
-						clean[key][token] = true
+						clean[key][token] = blocked[token]
 					end
 				end
 			end
@@ -84,7 +91,7 @@ QT.FriendlyEmotes = {
 		if not accessible(token) or type(token) ~= "string" or not entries[token] then
 			return nil, "invalid_arguments"
 		end
-		if excluded and excluded[token] then return nil, "excluded" end
+		if IsExcluded(token, excluded) then return nil, "excluded" end
 		if entries[token][2] ~= false then return token end
 		local ok, speed
 		if accessible(getSpeed) and type(getSpeed) == "function" then

@@ -221,9 +221,13 @@ QT:RegisterTest("auto thanks native respects tests profile options lifecycle and
 	end
 end, { offline = true })
 
+local function AllEmotes()
+	return { chicken = false, roar = false, sexy = false, smirk = false }
+end
+
 QT:RegisterTest("auto thanks native emits only allowed explicit gratitude attempts", function()
 	local h = Fixture()
-	for _, token in ipairs(QT.FriendlyEmotes.GetTokens()) do assert(h.api.PerformAutoThanks(token, "Friend-Realm")) end
+	for _, token in ipairs(QT.FriendlyEmotes.GetTokens()) do assert(h.api.PerformAutoThanks(token, "Friend-Realm", AllEmotes())) end
 	Equal(#h.emotes, #QT.FriendlyEmotes.GetTokens()); Equal(h.emotes[1].token, "THANK"); Equal(h.emotes[1].target, "Friend-Realm")
 	for _, token in ipairs({ "THANK", "mountspecial", "", "thank\n" }) do
 		Equal(h.api.PerformAutoThanks(token, "Friend-Realm"), false)
@@ -250,7 +254,7 @@ QT:RegisterTest("auto thanks native rerolls restricted emotes from the moving po
 		for _, speed in ipairs({ 0, 7, 14, -1, h.secret }) do
 			h.native.GetUnitSpeed = function(unit) Equal(unit, "player"); return speed end
 			for _, token in ipairs(QT.FriendlyEmotes.GetTokens()) do
-				local attempted, outcome, performed = h.api.PerformAutoThanks(token, "Friend-Realm")
+				local attempted, outcome, performed = h.api.PerformAutoThanks(token, "Friend-Realm", AllEmotes())
 				local expected = (token == "bow" or token == "curtsey" or token == "dance") and speed ~= 0 and replacement or token
 				Equal(attempted, true); Equal(outcome, "native_return_false")
 				Equal(performed, expected)
@@ -261,11 +265,38 @@ QT:RegisterTest("auto thanks native rerolls restricted emotes from the moving po
 		for _, getter in ipairs({ false, function() end, function() error("unavailable") end }) do
 			h.native.GetUnitSpeed = getter or nil
 			for _, token in ipairs({ "bow", "curtsey", "dance" }) do
-				local _, _, performed = h.api.PerformAutoThanks(token, "Friend-Realm")
+				local _, _, performed = h.api.PerformAutoThanks(token, "Friend-Realm", AllEmotes())
 				Equal(performed, replacement)
 			end
 		end
 	end
+end, { offline = true })
+
+QT:RegisterTest("default emotes exclude directed taunts and flirting even on movement rerolls", function()
+	local h = Fixture()
+	local defaults = {
+		"thank", "bow", "applaud", "cheer", "salute", "smile", "curtsey", "drink", "clap", "commend",
+		"congratulate", "dance", "happy", "highfive", "praise", "proud", "victory",
+	}
+	h.native.GetUnitSpeed = function() return 7 end
+	local moving = 0
+	for index, token in ipairs(defaults) do
+		local random = function(low, high) Equal(low, 1); Equal(high, #defaults); return index end
+		local a = setmetatable({ API = { Random = random }, db = { profile = { emoteExclusions = {} } } }, { __index = QT })
+		Equal(a:PickRandomCompletionEmote(), token)
+		Equal(a:PickRandomCompletionEmote("emoteOnLevelUp"), token)
+		if not QT.FriendlyEmotes.StationaryOnly(token) then
+			moving = moving + 1
+			h.native.Random = function(low, high) Equal(low, 1); Equal(high, 14); return moving end
+			local sent, _, performed = h.api.PerformAutoThanks("bow", "Friend-Realm")
+			Equal(sent, true); Equal(performed, token)
+		end
+	end
+	for token in pairs(AllEmotes()) do
+		Equal(h.api.PerformAutoThanks(token, "Friend-Realm"), false)
+		Equal(h.api.PerformAutoThanks(token, "Friend-Realm", { smile = true }), false)
+	end
+	Equal(#h.emotes, 14)
 end, { offline = true })
 
 QT:RegisterTest("movement replacements never escape the selected list", function()
@@ -353,9 +384,10 @@ QT:RegisterTest("friendly emote selection shares the complete pool with celebrat
 		Equal(seen[token], nil)
 		seen[token] = true
 		local random = function(low, high) Equal(low, 1); Equal(high, #pool); return index end
-		local addon = setmetatable({ API = { Random = random } }, { __index = QT })
+		local addon = setmetatable({ API = { Random = random },
+			db = { profile = { emoteExclusions = { emoteOnQuestCompletion = AllEmotes() } } } }, { __index = QT })
 		Equal(addon:PickRandomCompletionEmote(), token)
-		Equal(QT.FriendlyEmotes.Pick(random, function() return true end), token)
+		Equal(QT.FriendlyEmotes.Pick(random, function() return true end, AllEmotes()), token)
 	end
 	Equal(seen.dance, true); Equal(seen.victory, true); Equal(seen.drink, true)
 	Equal(seen.chicken, true); Equal(seen.strut, nil); Equal(seen.magnificent, nil)

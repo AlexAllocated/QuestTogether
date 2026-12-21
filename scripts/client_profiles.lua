@@ -2754,12 +2754,16 @@ return rawRow end
 		local moving = {
 			THANK = true, APPLAUD = true, CHEER = true, SALUTE = true, SMILE = true, DRINK = true,
 			CLAP = true, COMMEND = true, CONGRATULATE = true, HAPPY = true, HIGHFIVE = true, PRAISE = true,
-			PROUD = true, ROAR = true, SEXY = true, SMIRK = true, VICTORY = true, CHICKEN = true,
+			PROUD = true, VICTORY = true,
 		}
 		for _, token in ipairs({ "bow", "CURTSEY", "dance" }) do
 			local before = sentCount
 			assert(addon.API.DoEmote(token, "party1"))
 			assert(moving[sentToken] and sentTarget == "party1" and sentCount == before + 1)
+		end
+		for _, optional in ipairs({ "chicken", "smirk", "sexy", "roar" }) do
+			assert(addon.API.DoEmote(optional, "party1") == false)
+			assert(addon.API.DoEmote(optional, "party1", { [optional] = false }) and sentToken == optional:upper())
 		end
 		assert(addon.API.DoEmote("victory", "MyPlayer") and sentToken == "VICTORY")
 		GetUnitSpeed = function() return 0 end

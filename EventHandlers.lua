@@ -285,7 +285,7 @@ function QuestTogether:PlayLocalCelebrationEmote(emoteToken, optionKey)
 		return false
 	end
 	local excluded = self.FriendlyEmotes.Exclusions(self, optionKey)
-	if not emoteToken or (excluded and excluded[emoteToken]) then return false end
+	if not emoteToken or self.FriendlyEmotes.IsExcluded(emoteToken, excluded) then return false end
 	self.API.DoEmote(emoteToken, self:GetPlayerName(), excluded)
 	return true
 end

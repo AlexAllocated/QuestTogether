@@ -21,14 +21,19 @@ QT:RegisterTest("emote preferences retain only known exclusions and survive pres
 	function a:IsRuntimeRestricted() return false end
 	function a:ApplySettingsTransaction() return true end
 	function a:RefreshOptionsWindow() end
-	local input = { autoThankBuffs = { roar = true, fake = true, smile = false }, bogus = { bow = true } }
+	local input = { autoThankBuffs = { roar = true, chicken = false, fake = true, smile = false }, bogus = { bow = true } }
 	assert(a:SetOption("emoteExclusions", input))
 	input.autoThankBuffs.roar = false
 	local saved = a:GetOption("emoteExclusions")
 	assert(saved.autoThankBuffs.roar and not saved.bogus and not saved.autoThankBuffs.fake and saved.autoThankBuffs.smile == nil)
 	assert(not a:SetOption("emoteExclusions", { autoThankBuffs = "roar" }))
 	assert(a:ApplyPreset("quiet", false) and a:ApplyPreset("full", false))
-	assert(a:GetOption("emoteExclusions").autoThankBuffs.roar)
+	a:NormalizeSettingsProfile()
+	local emotes = QT.FriendlyEmotes
+	local thanks = emotes.Exclusions(a, "autoThankBuffs")
+	assert(thanks.roar and thanks.chicken == false)
+	assert(not emotes.IsExcluded("chicken", thanks) and emotes.IsExcluded("smirk", thanks))
+	assert(emotes.IsExcluded("chicken", emotes.Exclusions(a, "emoteOnQuestCompletion")))
 	assert(next(a:CreateDefaultProfile().emoteExclusions) == nil)
 end)
 

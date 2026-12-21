@@ -2590,10 +2590,24 @@ QuestTogether:RegisterTest("received celebrations reject unsupported and malform
 	end
 end)
 
+QuestTogether:RegisterTest("nearby reactions require opt-in even when the sender chose an optional emote", function()
+	for _, kind in ipairs({ "QUEST_COMPLETED", "WORLD_QUEST_COMPLETED", "BONUS_OBJECTIVE_COMPLETED", "PLAYER_LEVEL_UP" }) do
+		for _, token in ipairs({ "chicken", "roar", "sexy", "smirk" }) do
+			local addon = NewRemoteCelebrationFixture()
+			addon.db.profile.emoteExclusions = { autoThankBuffs = { [token] = false } }
+			ReceiveCelebration(addon, kind, token)
+			Equal(#addon.emotes, 1)
+			Equal(addon.emotes[1].token, "thank")
+		end
+	end
+end)
+
 QuestTogether:RegisterTest("received celebrations canonicalize every approved local emote", function()
 	for _, eventType in ipairs({ "QUEST_COMPLETED", "PLAYER_LEVEL_UP" }) do
 		for _, token in ipairs(QuestTogether.FriendlyEmotes.GetTokens()) do
 			local addon = NewRemoteCelebrationFixture()
+			local key = eventType == "PLAYER_LEVEL_UP" and "emoteOnNearbyPlayerLevelUp" or "emoteOnNearbyPlayerQuestCompletion"
+			addon.db.profile.emoteExclusions[key] = { [token] = false }
 			ReceiveCelebration(addon, eventType, " \t" .. string.upper(token) .. " \n")
 			Equal(#addon.emotes, 1)
 			Equal(addon.emotes[1].token, token)

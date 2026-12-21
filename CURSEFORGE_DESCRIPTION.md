@@ -393,9 +393,9 @@ Disable **General → Show tips on login** to stop automatic tips. The manual ti
 
 ## Celebration emotes and automatic thanks
 
-Open **Emotes → Emote manager** and leave **All occasions** selected to change every list at once. For example, uncheck `/roar` and `/chicken` to keep your character from using either emote automatically. A count like **2/5** means two lists still include that emote.
+Open **Emotes → Emote manager** and leave **All occasions** selected to change every list at once. QT starts with 17 of 21 emotes enabled. To use any of `/chicken`, `/roar`, `/sexy`, or `/smirk`, check it here or for a specific occasion. A count like **2/5** means two lists still include that emote.
 
-Choose an individual occasion to customize your own quest completions, your level-ups, nearby players’ quest completions, nearby players’ level-ups or automatic thanks for buffs, heals and resurrections. All 21 emotes start selected. The switches above the manager let you pause each reaction without losing your choices. Changes are saved in the current profile.
+Choose an individual occasion to customize your own quest completions, your level-ups, nearby players’ quest completions, nearby players’ level-ups or automatic thanks for buffs, heals and resurrections. The switches above the manager let you pause each reaction without losing your choices. Changes are saved in the current profile.
 
 An asterisk marks emotes that require standing still. When you’re moving or a nearby player uses an emote you excluded, QT picks another eligible emote from that list. If none qualify, your character skips the reaction. Quest announcements still work.
 

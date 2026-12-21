@@ -1150,7 +1150,7 @@ function QuestTogether:RefreshEmotesWindow()
 	for token, box in pairs(ui.choices) do
 		local count = 0
 		for _, key in ipairs(contexts) do
-			if (not ui.context or key == ui.context) and not (exclusions[key] and exclusions[key][token]) then
+			if (not ui.context or key == ui.context) and not self.FriendlyEmotes.IsExcluded(token, exclusions[key]) then
 				count = count + 1
 			end
 		end

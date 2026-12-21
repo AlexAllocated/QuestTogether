@@ -518,7 +518,14 @@ do
 	end
 	local roar = ui.choices.roar
 	assert(ui.occasion.Dropdown.text == "All occasions" and #ui.occasion.Dropdown.menu == 6)
-	assert(roar:GetChecked() and ui.choices.bow.Label.text == "/bow *")
+	assert(ui.choices.bow.Label.text == "/bow *")
+	for _, name in ipairs({ "chicken", "roar", "sexy", "smirk" }) do
+		assert(not ui.choices[name]:GetChecked())
+	end
+	toggle(roar, true)
+	for _, key in ipairs(QuestTogether.FriendlyEmotes.Contexts) do
+		assert(QuestTogether:GetOption("emoteExclusions")[key].roar == false)
+	end
 	toggle(roar, false)
 	for _, key in ipairs(QuestTogether.FriendlyEmotes.Contexts) do
 		assert(QuestTogether:GetOption("emoteExclusions")[key].roar and QuestTogether:GetOption(key))
@@ -534,14 +541,17 @@ do
 	for _, box in pairs(ui.choices) do assert(not box:GetChecked()) end
 	assert(QuestTogether:GetOption("autoThankBuffs"))
 	assert(QuestTogether:SetActiveProfile("Dropdown test profile"))
-	assert(roar:GetChecked() and ui.choices.thank:GetChecked())
+	assert(not roar:GetChecked() and ui.choices.thank:GetChecked())
 	assert(QuestTogether:SetActiveProfile(firstProfile))
 	assert(not roar:GetChecked() and not ui.choices.thank:GetChecked())
 	selectContext(2)
 	assert(roar:GetChecked() and ui.choices.thank:GetChecked())
 	selectContext(1)
 	ui.selectAll.scripts.OnClick()
-	assert(next(QuestTogether:GetOption("emoteExclusions")) == nil)
+	for _, key in ipairs(QuestTogether.FriendlyEmotes.Contexts) do
+		local saved = QuestTogether:GetOption("emoteExclusions")[key]
+		assert(saved.chicken == false and saved.smirk == false and saved.sexy == false and saved.roar == false)
+	end
 	assert(roar:GetChecked() and roar.Label.text == "/roar")
 	print("Emote manager all, mixed, per-occasion, bulk and profile controls passed")
 end
