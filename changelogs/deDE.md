@@ -4,12 +4,12 @@
 
 ## 10.10.4
 
-Im ChocolateBars-Werbespot ist jetzt die neue Tastatur zu sehen.
+QT verwendet /chicken, /roar, /sexy und /smirk nur noch automatisch, wenn du sie selbst auswählst.
 
-### ChocolateBars-Werbespot
+### Emotes verwalten
 
-- In allen elf Sprachfassungen hat die ganze Tastatur jetzt vier Reihen mit je zehn Tasten wie in ChocolateBars 1.9.3.
-- Mit /qt promo kannst du den Spot noch einmal ansehen. Ob du ihn schon gesehen oder Eigenwerbung ausgeblendet hast, bleibt gespeichert.
+- Die vier Emotes sind für alle fünf Anlässe zunächst aus, auch beim automatischen Dank und bei Reaktionen auf Spieler in der Nähe. Das gilt ebenso für die Ersatzauswahl in Bewegung. Deine Einstellungen für die übrigen 17 bleiben erhalten.
+- Ältere Profile haben nur abgewählte Emotes gespeichert. Unter „Emotes“ → „Emotes verwalten“ kannst du die vier einzeln für einen bestimmten Anlass oder für „Alle Anlässe“ wieder aktivieren.
 
 ## 10.10.3
 

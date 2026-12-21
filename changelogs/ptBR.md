@@ -4,12 +4,12 @@
 
 ## 10.10.4
 
-O novo teclado já aparece no comercial de ChocolateBars.
+O QT só usa /chicken, /roar, /sexy e /smirk automaticamente se você escolher esses emotes.
 
-### Comercial de ChocolateBars
+### Gerenciar emotes
 
-- Nas onze versões do comercial, o teclado completo tem quatro fileiras de dez teclas, como no ChocolateBars 1.9.3.
-- Digite /qt promo para assistir de novo. Seu histórico e sua preferência sobre a divulgação dos nossos outros addons continuam salvos.
+- Os quatro começam desativados nas cinco ocasiões, inclusive nos agradecimentos automáticos e nas reações a jogadores próximos. Isso também vale para substituições em movimento. Os outros 17 mantêm suas configurações.
+- Os perfis antigos só registravam os emotes desmarcados. Para voltar a usar algum desses quatro, abra Emotes → Gerenciar emotes e marque a opção para uma ocasião específica ou em “Todas as ocasiões”.
 
 ## 10.10.3
 

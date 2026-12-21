@@ -1,14 +1,14 @@
 {
-  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
+  "source_sha256": "9701985ef8b3dbb0746170e8355a59744e63a7d94db18b7612e0546868b72b74",
   "notes": {
     "version": "10.10.4",
-    "welcome": "Le spot de ChocolateBars présente le nouveau clavier.",
+    "welcome": "QT vous laisse décider si votre personnage utilise automatiquement /chicken, /roar, /sexy ou /smirk.",
     "sections": [
       {
-        "title": "Publicité pour ChocolateBars",
+        "title": "Gestion des emotes",
         "items": [
-          "Dans les onze versions du spot, le clavier complet comporte désormais quatre rangées de dix touches, comme dans ChocolateBars 1.9.3.",
-          "Tapez /qt promo pour revoir le spot. Votre historique de visionnage et vos préférences d’autopromotion sont conservés."
+          "Ces quatre emotes sont désactivées par défaut pour les cinq occasions, y compris les remerciements automatiques et les réactions aux joueurs proches. Ce choix vaut aussi en mouvement. Vos réglages pour les 17 autres emotes restent inchangés.",
+          "Les anciens profils ne mémorisaient que les emotes décochées. Pour en réactiver une, ouvrez « Emotes » → « Gestion des emotes » et cochez-la pour une occasion précise ou pour « Toutes les occasions »."
         ]
       }
     ]

@@ -1,14 +1,14 @@
 {
-  "source_sha256": "7761804d5f021a5916e5628e754790895f62346039e51c7641a20397d29b866c",
+  "source_sha256": "9701985ef8b3dbb0746170e8355a59744e63a7d94db18b7612e0546868b72b74",
   "notes": {
     "version": "10.10.4",
-    "welcome": "Ya puedes ver el nuevo teclado en el anuncio de ChocolateBars.",
+    "welcome": "QT solo usará /chicken, /roar, /sexy y /smirk automáticamente si los activas.",
     "sections": [
       {
-        "title": "Anuncio de ChocolateBars",
+        "title": "Gestor de gestos",
         "items": [
-          "El teclado completo del anuncio tiene cuatro filas de diez teclas, igual que en ChocolateBars 1.9.3. Hemos actualizado las once versiones.",
-          "Escribe /qt promo para volver a verlo. Se conservan el historial de visualización y tus preferencias de autopromoción."
+          "Estos cuatro gestos se desactivan de entrada en las cinco ocasiones, incluidos los agradecimientos automáticos y las reacciones a jugadores cercanos. Tampoco se elegirán como sustitutos al moverte. Se conservan tus ajustes para los otros 17.",
+          "Los perfiles anteriores solo guardaban los gestos que habías desmarcado. Para recuperar alguno de estos cuatro, ve a Gestos → Gestor de gestos y márcalo para una ocasión concreta o en «Todas las ocasiones»."
         ]
       }
     ]
