@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.10.4",
+	version = "10.10.5",
 	welcome = "QT now uses /chicken, /roar, /sexy and /smirk automatically only if you choose them.",
 	sections = {
 		{

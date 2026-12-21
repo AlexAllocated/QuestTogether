@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.10.4",
+        "welcome": "The ChocolateBars commercial now shows the updated keyboard.",
+        "sections": [
+          {
+            "title": "ChocolateBars commercial",
+            "items": [
+              "The full keyboard in all 11 editions now shows four rows of ten keys, matching ChocolateBars 1.9.3.",
+              "Type /qt promo to watch again. Your viewing history and self-promotion preference stay the same."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.10.4",
+        "welcome": "Im ChocolateBars-Werbespot ist jetzt die neue Tastatur zu sehen.",
+        "sections": [
+          {
+            "title": "ChocolateBars-Werbespot",
+            "items": [
+              "In allen elf Sprachfassungen hat die ganze Tastatur jetzt vier Reihen mit je zehn Tasten wie in ChocolateBars 1.9.3.",
+              "Mit /qt promo kannst du den Spot noch einmal ansehen. Ob du ihn schon gesehen oder Eigenwerbung ausgeblendet hast, bleibt gespeichert."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.10.4",
+        "welcome": "Le spot de ChocolateBars présente le nouveau clavier.",
+        "sections": [
+          {
+            "title": "Publicité pour ChocolateBars",
+            "items": [
+              "Dans les onze versions du spot, le clavier complet comporte désormais quatre rangées de dix touches, comme dans ChocolateBars 1.9.3.",
+              "Tapez /qt promo pour revoir le spot. Votre historique de visionnage et vos préférences d’autopromotion sont conservés."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.10.4",
+        "welcome": "Ya puedes ver el nuevo teclado en el anuncio de ChocolateBars.",
+        "sections": [
+          {
+            "title": "Anuncio de ChocolateBars",
+            "items": [
+              "El teclado completo del anuncio tiene cuatro filas de diez teclas, igual que en ChocolateBars 1.9.3. Hemos actualizado las once versiones.",
+              "Escribe /qt promo para volver a verlo. Se conservan el historial de visualización y tus preferencias de autopromoción."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.10.4",
+        "welcome": "Actualizamos el teclado que aparece en el anuncio de ChocolateBars.",
+        "sections": [
+          {
+            "title": "Anuncio de ChocolateBars",
+            "items": [
+              "Las once versiones del anuncio muestran el teclado completo de ChocolateBars 1.9.3 con cuatro filas de diez teclas cada una.",
+              "Para verlo de nuevo, escribe /qt promo. Se conserva tu historial de reproducción y se respeta tu elección sobre los anuncios de nuestros otros addons."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.10.4",
+        "welcome": "O novo teclado já aparece no comercial de ChocolateBars.",
+        "sections": [
+          {
+            "title": "Comercial de ChocolateBars",
+            "items": [
+              "Nas onze versões do comercial, o teclado completo tem quatro fileiras de dez teclas, como no ChocolateBars 1.9.3.",
+              "Digite /qt promo para assistir de novo. Seu histórico e sua preferência sobre a divulgação dos nossos outros addons continuam salvos."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.10.4",
+        "welcome": "В ролике ChocolateBars теперь показана обновлённая клавиатура.",
+        "sections": [
+          {
+            "title": "Ролик ChocolateBars",
+            "items": [
+              "Во всех 11 версиях ролика у полной клавиатуры четыре ряда по десять клавиш, как в ChocolateBars 1.9.3.",
+              "Чтобы посмотреть ролик ещё раз, введите /qt promo. История просмотров и настройки показа рекламы наших дополнений сохранены."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.10.4",
+        "welcome": "Lo spot di ChocolateBars mostra la nuova tastiera.",
+        "sections": [
+          {
+            "title": "Spot di ChocolateBars",
+            "items": [
+              "In tutte le undici versioni dello spot, la tastiera intera ha quattro file da dieci tasti, come in ChocolateBars 1.9.3.",
+              "Digita /qt promo per rivedere lo spot. La cronologia delle visualizzazioni e le preferenze sulle promozioni dei nostri addon restano invariate."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.10.4",
+        "welcome": "ChocolateBars 광고에 새 키보드 배열을 반영했습니다.",
+        "sections": [
+          {
+            "title": "ChocolateBars 광고",
+            "items": [
+              "11개 언어판 모두 ChocolateBars 1.9.3과 같이 전체 키보드가 한 줄에 10개씩 총 4줄로 표시됩니다.",
+              "다시 보려면 /qt promo를 입력하세요. 시청 기록과 다른 애드온 홍보 표시 설정은 그대로 유지됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.10.4",
+        "welcome": "ChocolateBars 宣传片换上了新版键盘。",
+        "sections": [
+          {
+            "title": "ChocolateBars 宣传片",
+            "items": [
+              "全部 11 个语言版本都采用了 ChocolateBars 1.9.3 的完整键盘布局，共四排，每排十个键。",
+              "输入 /qt promo 即可重看。观看记录和是否显示作者其他插件推广的设置都会保留。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.10.4",
+        "welcome": "ChocolateBars 宣傳影片已換上新版鍵盤。",
+        "sections": [
+          {
+            "title": "ChocolateBars 宣傳影片",
+            "items": [
+              "11 種語言版本的影片都已更新，完整鍵盤和 ChocolateBars 1.9.3 一樣，共有四排，每排十個按鍵。",
+              "輸入 /qt promo 即可重播。觀看紀錄和其他自製插件的宣傳顯示設定都會保留。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.10.3",
         "welcome": "We’ve updated all ten non-English editions of the ChocolateBars commercial.",
         "sections": [

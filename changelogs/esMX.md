@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.4
+## 10.10.5
 
 Tú decides si QT puede usar /chicken, /roar, /sexy o /smirk de forma automática.
 
@@ -10,6 +10,15 @@ Tú decides si QT puede usar /chicken, /roar, /sexy o /smirk de forma automátic
 
 - Los cuatro emotes vienen desactivados para las cinco ocasiones, incluso al dar las gracias y al reaccionar a jugadores cercanos. Si te mueves, tampoco se usarán como reemplazo. Los otros 17 conservan tu configuración.
 - Los perfiles anteriores solo guardaban los emotes que desactivabas. Si quieres volver a usar alguno de estos cuatro, entra en Emociones → Gestor de emotes y selecciónalo para una ocasión o en «Todas las ocasiones».
+
+## 10.10.4
+
+Actualizamos el teclado que aparece en el anuncio de ChocolateBars.
+
+### Anuncio de ChocolateBars
+
+- Las once versiones del anuncio muestran el teclado completo de ChocolateBars 1.9.3 con cuatro filas de diez teclas cada una.
+- Para verlo de nuevo, escribe /qt promo. Se conserva tu historial de reproducción y se respeta tu elección sobre los anuncios de nuestros otros addons.
 
 ## 10.10.3
 

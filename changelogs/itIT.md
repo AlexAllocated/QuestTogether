@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.4
+## 10.10.5
 
 Ora QT usa automaticamente /chicken, /roar, /sexy e /smirk solo se le selezioni.
 
@@ -10,6 +10,15 @@ Ora QT usa automaticamente /chicken, /roar, /sexy e /smirk solo se le selezioni.
 
 - Queste quattro emote sono disattivate per impostazione predefinita in tutte e cinque le occasioni, compresi i ringraziamenti automatici e le reazioni ai giocatori vicini. QT le esclude anche dalle alternative in movimento. Le preferenze per le altre 17 restano invariate.
 - I vecchi profili salvavano solo le emote deselezionate. Per riattivarne una, apri Emote → Gestione emote e selezionala per una singola occasione o in «Tutte le occasioni».
+
+## 10.10.4
+
+Lo spot di ChocolateBars mostra la nuova tastiera.
+
+### Spot di ChocolateBars
+
+- In tutte le undici versioni dello spot, la tastiera intera ha quattro file da dieci tasti, come in ChocolateBars 1.9.3.
+- Digita /qt promo per rivedere lo spot. La cronologia delle visualizzazioni e le preferenze sulle promozioni dei nostri addon restano invariate.
 
 ## 10.10.3
 

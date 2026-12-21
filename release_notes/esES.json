@@ -1,7 +1,7 @@
 {
   "source_sha256": "9701985ef8b3dbb0746170e8355a59744e63a7d94db18b7612e0546868b72b74",
   "notes": {
-    "version": "10.10.4",
+    "version": "10.10.5",
     "welcome": "QT solo usará /chicken, /roar, /sexy y /smirk automáticamente si los activas.",
     "sections": [
       {

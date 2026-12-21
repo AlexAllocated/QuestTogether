@@ -4,7 +4,7 @@
 
 [Other languages](changelogs/README.md)
 
-## 10.10.4
+## 10.10.5
 
 QT now uses /chicken, /roar, /sexy and /smirk automatically only if you choose them.
 
@@ -12,6 +12,15 @@ QT now uses /chicken, /roar, /sexy and /smirk automatically only if you choose t
 
 - These four are off by default for all five occasions, including automatic thanks and reactions to nearby players. QT also skips them when choosing a replacement while you move. Your choices for the other 17 stay the same.
 - Older profiles saved only the emotes you turned off. If you want any of these four back, open Emotes → Emote manager and check them for one occasion or under All occasions.
+
+## 10.10.4
+
+The ChocolateBars commercial now shows the updated keyboard.
+
+### ChocolateBars commercial
+
+- The full keyboard in all 11 editions now shows four rows of ten keys, matching ChocolateBars 1.9.3.
+- Type /qt promo to watch again. Your viewing history and self-promotion preference stay the same.
 
 ## 10.10.3
 

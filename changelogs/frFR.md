@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.4
+## 10.10.5
 
 QT vous laisse décider si votre personnage utilise automatiquement /chicken, /roar, /sexy ou /smirk.
 
@@ -10,6 +10,15 @@ QT vous laisse décider si votre personnage utilise automatiquement /chicken, /r
 
 - Ces quatre emotes sont désactivées par défaut pour les cinq occasions, y compris les remerciements automatiques et les réactions aux joueurs proches. Ce choix vaut aussi en mouvement. Vos réglages pour les 17 autres emotes restent inchangés.
 - Les anciens profils ne mémorisaient que les emotes décochées. Pour en réactiver une, ouvrez « Emotes » → « Gestion des emotes » et cochez-la pour une occasion précise ou pour « Toutes les occasions ».
+
+## 10.10.4
+
+Le spot de ChocolateBars présente le nouveau clavier.
+
+### Publicité pour ChocolateBars
+
+- Dans les onze versions du spot, le clavier complet comporte désormais quatre rangées de dix touches, comme dans ChocolateBars 1.9.3.
+- Tapez /qt promo pour revoir le spot. Votre historique de visionnage et vos préférences d’autopromotion sont conservés.
 
 ## 10.10.3
 
