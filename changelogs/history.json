@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.10.6",
+        "welcome": "The ChocolateBars commercial has a new cut. Your viewing history stays the same.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Watch the keyboard unwrap and listen for the first bite. All 11 language versions have fresh artwork and a new crunch.",
+              "If you’ve seen the commercial or hidden self-promotions, it won’t play automatically. Type /qt promo to watch it anytime."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.10.6",
+        "welcome": "Der neue ChocolateBars-Spot kommt mit einem hörbaren Knack.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Kaum ist die Schokoladentastatur ausgepackt, fehlt schon die erste Ecke. Für alle 11 Sprachfassungen haben wir die Grafik überarbeitet und den passenden Knackton eingebaut.",
+              "Du hast den Spot schon gesehen oder Eigenwerbung ausgeblendet? Dann startet er nicht von selbst. Mit /qt promo kannst du ihn jederzeit ansehen."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.10.6",
+        "welcome": "Une nouvelle version du spot ChocolateBars est disponible.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "À peine le clavier déballé, on en croque un coin ! Les 11 versions du spot profitent de nouveaux visuels et du petit bruit de chocolat qui craque.",
+              "Si vous avez déjà vu le spot ou masqué les annonces promotionnelles de QT, il ne se lancera pas tout seul. Pour le voir, tapez /qt promo."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.10.6",
+        "welcome": "Hemos renovado el anuncio de ChocolateBars.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "En cuanto se abre el envoltorio, alguien le da un mordisco al teclado. Hemos actualizado las imágenes y añadido el crujido en los 11 idiomas.",
+              "Si ya has visto el anuncio o has ocultado las promociones de QT, no se reproducirá automáticamente. Puedes verlo cuando quieras con /qt promo."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.10.6",
+        "welcome": "El anuncio de ChocolateBars tiene una nueva versión.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "¡Apenas le quitan la envoltura al teclado y ya le dieron una mordida! Renovamos las imágenes y agregamos el sonido de la mordida en los 11 idiomas.",
+              "Si ya viste el anuncio o desactivaste las promociones de QT, no se reproducirá por su cuenta. Escribe /qt promo para verlo cuando quieras."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.10.6",
+        "welcome": "O comercial do ChocolateBars está de cara nova.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "É só abrir a embalagem do teclado que já dá para ouvir a primeira mordida. Atualizamos a arte e incluímos esse efeito sonoro nos 11 idiomas.",
+              "Se você já viu o comercial ou ocultou as promoções do QT, ele não vai começar sozinho. Para assistir quando quiser, digite /qt promo."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.10.6",
+        "welcome": "Мы обновили ролик ChocolateBars.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Стоит развернуть шоколадную клавиатуру, как кто-то с хрустом откусывает уголок. Во всех 11 языковых версиях обновлена графика и добавлен звук хруста.",
+              "Если вы уже видели ролик или скрыли рекламу аддонов от разработчика QT, он не запустится автоматически. Посмотреть его можно в любой момент по команде /qt promo."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.10.6",
+        "welcome": "Lo spot di ChocolateBars si rinnova.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "Il tempo di scartare la tastiera e qualcuno ne ha già morso un angolo! Abbiamo rinnovato la grafica e aggiunto il suono del primo morso in tutte le 11 lingue.",
+              "Se hai già visto lo spot o hai nascosto le promozioni di QT, non partirà da solo. Per guardarlo quando vuoi, digita /qt promo."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.10.6",
+        "welcome": "ChocolateBars 광고 영상이 새로워졌습니다.",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "초콜릿 키보드의 포장을 벗기자마자 누군가 한쪽 귀퉁이를 베어 뭅니다. 11개 언어 버전 모두 그림을 새로 단장하고 바삭한 효과음을 넣었습니다.",
+              "이미 영상을 보셨거나 QT의 자체 홍보를 숨기셨다면 자동으로 재생되지 않습니다. 언제든 /qt promo 명령어로 시청할 수 있습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.10.6",
+        "welcome": "ChocolateBars 宣传片换新了。",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "巧克力键盘刚拆开包装，咔嚓一声，一角就被咬掉了！这次更新了全部 11 个语言版本的画面，还加上了咬巧克力的音效。",
+              "如果你已经看过这段宣传片，或是隐藏了 QT 的推广内容，就不会自动播放。随时输入 /qt promo 即可观看。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.10.6",
+        "welcome": "ChocolateBars 宣傳短片有了新版本。",
+        "sections": [
+          {
+            "title": "ChocolateBars",
+            "items": [
+              "巧克力鍵盤才剛拆封，就聽見喀嚓一聲，少了一角！這次為 11 種語言的版本換上新畫面，也加了咬下巧克力的音效。",
+              "看過短片或已隱藏 QT 自家宣傳內容的玩家，登入時不會再看到短片自動播放。想看的話，隨時都能輸入 /qt promo 播放。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.10.5",
         "welcome": "QT now uses /chicken, /roar, /sexy and /smirk automatically only if you choose them.",
         "sections": [

@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.6
+## 10.10.7
 
 QT ha tre nuovi consigli e ricorda quelli che hai già letto.
 
@@ -10,6 +10,15 @@ QT ha tre nuovi consigli e ricorda quelli che hai già letto.
 
 - Uno presenta ChocolateBars. Gli altri due ti portano ad Aspetto e accessibilità. Se hai attivato il relativo addon, puoi far sì che QT riprenda i colori del gusto globale di ChocolateBars o segua la scelta del tema chiaro o scuro in DialogueUI.
 - Digita /qt tip per leggere un altro consiglio, anche se hai disattivato quelli all’accesso. In chat lo vedi solo tu.
+
+## 10.10.6
+
+Lo spot di ChocolateBars si rinnova.
+
+### ChocolateBars
+
+- Il tempo di scartare la tastiera e qualcuno ne ha già morso un angolo! Abbiamo rinnovato la grafica e aggiunto il suono del primo morso in tutte le 11 lingue.
+- Se hai già visto lo spot o hai nascosto le promozioni di QT, non partirà da solo. Per guardarlo quando vuoi, digita /qt promo.
 
 ## 10.10.5
 

@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.10.6",
+	version = "10.10.7",
 	welcome = "Three new tips join your rotation without resetting the ones you’ve already seen.",
 	sections = {
 		{

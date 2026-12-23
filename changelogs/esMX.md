@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.6
+## 10.10.7
 
 Hay tres consejos nuevos. QT conserva el registro de los que ya viste.
 
@@ -10,6 +10,15 @@ Hay tres consejos nuevos. QT conserva el registro de los que ya viste.
 
 - Uno te presenta ChocolateBars y los otros dos te llevan a Apariencia y accesibilidad. Si tienes activo el addon correspondiente, puedes hacer que QT use los colores del sabor global de ChocolateBars o el modo claro u oscuro de DialogueUI.
 - Escribe /qt tip para ver otro consejo, incluso si desactivaste los consejos al iniciar sesión. Solo tú lo ves.
+
+## 10.10.6
+
+El anuncio de ChocolateBars tiene una nueva versión.
+
+### ChocolateBars
+
+- ¡Apenas le quitan la envoltura al teclado y ya le dieron una mordida! Renovamos las imágenes y agregamos el sonido de la mordida en los 11 idiomas.
+- Si ya viste el anuncio o desactivaste las promociones de QT, no se reproducirá por su cuenta. Escribe /qt promo para verlo cuando quieras.
 
 ## 10.10.5
 

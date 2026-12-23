@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.6
+## 10.10.7
 
 QT incorpora tres consejos y recuerda cuáles has visto ya.
 
@@ -10,6 +10,15 @@ QT incorpora tres consejos y recuerda cuáles has visto ya.
 
 - Uno te presenta ChocolateBars. Los otros dos te llevan a Apariencia y accesibilidad. Si tienes activado el complemento correspondiente, QT puede adoptar el sabor global de ChocolateBars o el modo claro u oscuro de DialogueUI.
 - Con /qt tip puedes pedir otro consejo aunque hayas desactivado los del inicio de sesión. Solo tú lo verás en el chat.
+
+## 10.10.6
+
+Hemos renovado el anuncio de ChocolateBars.
+
+### ChocolateBars
+
+- En cuanto se abre el envoltorio, alguien le da un mordisco al teclado. Hemos actualizado las imágenes y añadido el crujido en los 11 idiomas.
+- Si ya has visto el anuncio o has ocultado las promociones de QT, no se reproducirá automáticamente. Puedes verlo cuando quieras con /qt promo.
 
 ## 10.10.5
 

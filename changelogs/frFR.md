@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.6
+## 10.10.7
 
 Trois astuces s’ajoutent à celles de QT. Votre historique est conservé.
 
@@ -10,6 +10,15 @@ Trois astuces s’ajoutent à celles de QT. Votre historique est conservé.
 
 - L’une présente ChocolateBars. Les deux autres ouvrent « Apparence et accessibilité ». Si l’extension correspondante est activée, QT peut reprendre les couleurs de la saveur globale de ChocolateBars ou le mode clair ou sombre de DialogueUI.
 - Même si vous avez désactivé les astuces à la connexion, tapez /qt tip pour en afficher une autre. Vous seul la voyez.
+
+## 10.10.6
+
+Une nouvelle version du spot ChocolateBars est disponible.
+
+### ChocolateBars
+
+- À peine le clavier déballé, on en croque un coin ! Les 11 versions du spot profitent de nouveaux visuels et du petit bruit de chocolat qui craque.
+- Si vous avez déjà vu le spot ou masqué les annonces promotionnelles de QT, il ne se lancera pas tout seul. Pour le voir, tapez /qt promo.
 
 ## 10.10.5
 
