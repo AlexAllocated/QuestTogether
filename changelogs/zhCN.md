@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.6
+
+ChocolateBars 宣传片换新了。
+
+### ChocolateBars
+
+- 巧克力键盘刚拆开包装，咔嚓一声，一角就被咬掉了！这次更新了全部 11 个语言版本的画面，还加上了咬巧克力的音效。
+- 如果你已经看过这段宣传片，或是隐藏了 QT 的推广内容，就不会自动播放。随时输入 /qt promo 即可观看。
+
 ## 10.10.5
 
 现在只有在你主动勾选后，QT 才会自动使用 /chicken、/roar、/sexy 和 /smirk。

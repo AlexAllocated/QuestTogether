@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.6
+
+ChocolateBars 광고 영상이 새로워졌습니다.
+
+### ChocolateBars
+
+- 초콜릿 키보드의 포장을 벗기자마자 누군가 한쪽 귀퉁이를 베어 뭅니다. 11개 언어 버전 모두 그림을 새로 단장하고 바삭한 효과음을 넣었습니다.
+- 이미 영상을 보셨거나 QT의 자체 홍보를 숨기셨다면 자동으로 재생되지 않습니다. 언제든 /qt promo 명령어로 시청할 수 있습니다.
+
 ## 10.10.5
 
 이제 직접 선택해야만 QT가 /chicken, /roar, /sexy, /smirk를 자동으로 사용합니다.

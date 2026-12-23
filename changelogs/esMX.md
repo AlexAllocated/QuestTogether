@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.6
+
+El anuncio de ChocolateBars tiene una nueva versión.
+
+### ChocolateBars
+
+- ¡Apenas le quitan la envoltura al teclado y ya le dieron una mordida! Renovamos las imágenes y agregamos el sonido de la mordida en los 11 idiomas.
+- Si ya viste el anuncio o desactivaste las promociones de QT, no se reproducirá por su cuenta. Escribe /qt promo para verlo cuando quieras.
+
 ## 10.10.5
 
 Tú decides si QT puede usar /chicken, /roar, /sexy o /smirk de forma automática.

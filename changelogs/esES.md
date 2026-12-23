@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.6
+
+Hemos renovado el anuncio de ChocolateBars.
+
+### ChocolateBars
+
+- En cuanto se abre el envoltorio, alguien le da un mordisco al teclado. Hemos actualizado las imágenes y añadido el crujido en los 11 idiomas.
+- Si ya has visto el anuncio o has ocultado las promociones de QT, no se reproducirá automáticamente. Puedes verlo cuando quieras con /qt promo.
+
 ## 10.10.5
 
 QT solo usará /chicken, /roar, /sexy y /smirk automáticamente si los activas.

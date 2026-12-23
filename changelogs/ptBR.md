@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.6
+
+O comercial do ChocolateBars está de cara nova.
+
+### ChocolateBars
+
+- É só abrir a embalagem do teclado que já dá para ouvir a primeira mordida. Atualizamos a arte e incluímos esse efeito sonoro nos 11 idiomas.
+- Se você já viu o comercial ou ocultou as promoções do QT, ele não vai começar sozinho. Para assistir quando quiser, digite /qt promo.
+
 ## 10.10.5
 
 O QT só usa /chicken, /roar, /sexy e /smirk automaticamente se você escolher esses emotes.

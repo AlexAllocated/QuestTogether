@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.6
+
+Lo spot di ChocolateBars si rinnova.
+
+### ChocolateBars
+
+- Il tempo di scartare la tastiera e qualcuno ne ha già morso un angolo! Abbiamo rinnovato la grafica e aggiunto il suono del primo morso in tutte le 11 lingue.
+- Se hai già visto lo spot o hai nascosto le promozioni di QT, non partirà da solo. Per guardarlo quando vuoi, digita /qt promo.
+
 ## 10.10.5
 
 Ora QT usa automaticamente /chicken, /roar, /sexy e /smirk solo se le selezioni.

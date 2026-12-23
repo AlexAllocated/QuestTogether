@@ -1,14 +1,14 @@
 {
-  "source_sha256": "9701985ef8b3dbb0746170e8355a59744e63a7d94db18b7612e0546868b72b74",
+  "source_sha256": "85ca57516fb53a1eaa2f0c47c75b0924a9f9651aca8af1867efbf9c3b9f8b920",
   "notes": {
-    "version": "10.10.5",
-    "welcome": "Tú decides si QT puede usar /chicken, /roar, /sexy o /smirk de forma automática.",
+    "version": "10.10.6",
+    "welcome": "El anuncio de ChocolateBars tiene una nueva versión.",
     "sections": [
       {
-        "title": "Gestor de emotes",
+        "title": "ChocolateBars",
         "items": [
-          "Los cuatro emotes vienen desactivados para las cinco ocasiones, incluso al dar las gracias y al reaccionar a jugadores cercanos. Si te mueves, tampoco se usarán como reemplazo. Los otros 17 conservan tu configuración.",
-          "Los perfiles anteriores solo guardaban los emotes que desactivabas. Si quieres volver a usar alguno de estos cuatro, entra en Emociones → Gestor de emotes y selecciónalo para una ocasión o en «Todas las ocasiones»."
+          "¡Apenas le quitan la envoltura al teclado y ya le dieron una mordida! Renovamos las imágenes y agregamos el sonido de la mordida en los 11 idiomas.",
+          "Si ya viste el anuncio o desactivaste las promociones de QT, no se reproducirá por su cuenta. Escribe /qt promo para verlo cuando quieras."
         ]
       }
     ]

@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.10.6
+
+The ChocolateBars commercial has a new cut. Your viewing history stays the same.
+
+### ChocolateBars
+
+- Watch the keyboard unwrap and listen for the first bite. All 11 language versions have fresh artwork and a new crunch.
+- If you’ve seen the commercial or hidden self-promotions, it won’t play automatically. Type /qt promo to watch it anytime.
+
 ## 10.10.5
 
 QT now uses /chicken, /roar, /sexy and /smirk automatically only if you choose them.

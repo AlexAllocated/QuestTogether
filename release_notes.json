@@ -1,12 +1,12 @@
 {
-  "version": "10.10.5",
-  "welcome": "QT now uses /chicken, /roar, /sexy and /smirk automatically only if you choose them.",
+  "version": "10.10.6",
+  "welcome": "The ChocolateBars commercial has a new cut. Your viewing history stays the same.",
   "sections": [
     {
-      "title": "Emote manager",
+      "title": "ChocolateBars",
       "items": [
-        "These four are off by default for all five occasions, including automatic thanks and reactions to nearby players. QT also skips them when choosing a replacement while you move. Your choices for the other 17 stay the same.",
-        "Older profiles saved only the emotes you turned off. If you want any of these four back, open Emotes → Emote manager and check them for one occasion or under All occasions."
+        "Watch the keyboard unwrap and listen for the first bite. All 11 language versions have fresh artwork and a new crunch.",
+        "If you’ve seen the commercial or hidden self-promotions, it won’t play automatically. Type /qt promo to watch it anytime."
       ]
     }
   ]

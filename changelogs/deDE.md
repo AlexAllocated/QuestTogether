@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.10.6
+
+Der neue ChocolateBars-Spot kommt mit einem hörbaren Knack.
+
+### ChocolateBars
+
+- Kaum ist die Schokoladentastatur ausgepackt, fehlt schon die erste Ecke. Für alle 11 Sprachfassungen haben wir die Grafik überarbeitet und den passenden Knackton eingebaut.
+- Du hast den Spot schon gesehen oder Eigenwerbung ausgeblendet? Dann startet er nicht von selbst. Mit /qt promo kannst du ihn jederzeit ansehen.
+
 ## 10.10.5
 
 QT verwendet /chicken, /roar, /sexy und /smirk nur noch automatisch, wenn du sie selbst auswählst.
