@@ -110,62 +110,7 @@ local hintActions = {
 	},
 }
 
-local function HintAction(addon, actionID)
-	if not addon:CanAccessValue(actionID) or type(actionID) ~= "string" or #actionID > 32 then
-		return nil
-	end
-	return hintActions[actionID]
-end
-
-function QT:GetHintActionInfo(actionID)
-	local action = HintAction(self, actionID)
-	if not action then
-		return nil
-	end
-	if action.feature then
-		local capabilities = self.API.GetHintCapabilities and self.API.GetHintCapabilities()
-		if type(capabilities) ~= "table" or capabilities[action.feature] ~= true then
-			return nil
-		end
-	end
-	return { id = actionID, label = action.label(), tooltip = L("Click to open.") }
-end
-
-function QT:ParseHintActionLink(link)
-	if not self:CanAccessValue(link) or type(link) ~= "string" or #link > 64 then
-		return nil
-	end
-	local actionID = link:match("^questtogethertip:([a-z_]+)$")
-	return HintAction(self, actionID) and actionID or nil
-end
-
-function QT:HandleHintActionLink(actionID)
-	local action = HintAction(self, actionID)
-	if
-		not action
-		or not self:GetHintActionInfo(actionID)
-		or not self.hasLoggedIn
-		or self.isLoggingOut
-		or self:IsRuntimeRestricted()
-	then
-		return false
-	end
-	local ok, opened = pcall(action.run, self)
-	return ok and opened ~= false
-end
-
-function QT:FormatHintEntry(hint)
-	local text = self:FormatHint(hint.text)
-	for _, actionID in ipairs(hint.actions or {}) do
-		local action = self:GetHintActionInfo(actionID)
-		if action then
-			text = text .. " |cffffd100|Hquesttogethertip:" .. action.id .. "|h[" .. action.label .. "]|h|r"
-		end
-	end
-	return text
-end
-
-function QT:GetHintCatalog()
+local function TipCatalog()
 	return {
 		{
 			id = "hint001",
@@ -1626,121 +1571,50 @@ function QT:GetHintCatalog()
 				"Disable startup tips if you prefer a quiet login. You can still request a local tip at any time with /qt tip or /qt hint."
 			),
 		},
+		{
+			id = "hint226",
+			text = L(
+				"Hungry for a new action bar? Try ChocolateBars on CurseForge. Your spells line up with the keys on your keyboard, keypad or mouse."
+			),
+		},
+		{
+			id = "hint227",
+			actions = { "accessibility" },
+			text = L(
+				"With ChocolateBars enabled, choose ChocolateBars as your QT theme. Change the global flavor in ChocolateBars and your QT windows change with it."
+			),
+		},
+		{
+			id = "hint228",
+			actions = { "accessibility" },
+			text = L(
+				"With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along."
+			),
+		},
 	}
 end
 
-function QT:FormatHint(text, label)
-	return self:GetIconChatTagFromAsset("Interface\\AddOns\\QuestTogether\\Media\\QuestTogetherTipIcon", "texture", 14)
-		.. " |cffffd100"
-		.. (label or L("Tip:"))
-		.. "|r |cfffff2cc"
-		.. text
-		.. "|r"
-end
-
-function QT:ShowHint()
-	if not self.hasLoggedIn or self.isLoggingOut then
-		return false
-	end
-	local global = self.db and self.db.global
-	if type(global) ~= "table" then
-		return false
-	end
-	local capabilities = self.API.GetHintCapabilities and self.API.GetHintCapabilities() or {}
-	if type(capabilities) ~= "table" then
-		capabilities = {}
-	end
-	local previous = type(global.hintPool) == "table" and global.hintPool or {}
-	local seenBefore = type(previous.seen) == "table" and previous.seen or {}
-	local seen, eligible, remaining = {}, {}, {}
-	local last
-	for _, hint in ipairs(self:GetHintCatalog()) do
-		-- Iterate our bounded catalog, not potentially corrupt saved data.
-		if seenBefore[hint.id] == true then
-			seen[hint.id] = true
-		end
-		if previous.last == hint.id then
-			last = hint.id
-		end
-		if
-			(not hint.feature or capabilities[hint.feature] == true) and (not hint.menu or capabilities.menu == true)
-		then
-			eligible[#eligible + 1] = hint
-			if not seen[hint.id] then
-				remaining[#remaining + 1] = hint
-			end
-		end
-	end
-	if #eligible == 0 then
-		return false
-	end
-	if #remaining == 0 then
-		seen = {}
-		for _, hint in ipairs(eligible) do
-			-- Avoid the same tip on both sides of a refill. The previous tip
-			-- remains unseen and can be drawn later in this new cycle.
-			if #eligible == 1 or hint.id ~= last then
-				remaining[#remaining + 1] = hint
-			end
-		end
-	end
-	local index = self:SafeToNumber(self.API.Random(1, #remaining))
-	if not index or index % 1 ~= 0 or index < 1 or index > #remaining then
-		index = 1
-	end
-	local hint = remaining[index]
-	if not self:TryAddMessageToConfiguredChatLogFrames(self:FormatHintEntry(hint)) then
-		return false
-	end
-	-- Drawing uniformly from unseen IDs is a shuffled hat, without storing a
-	-- second order list. Only successfully printed tips consume a draw.
-	seen[hint.id] = true
-	global.hintPool = { seen = seen, last = hint.id }
-	return true
-end
-
-function QT:ScheduleStartupHint()
-	if
-		rawget(self, "startupHintState")
-		or not self.isEnabled
-		or not self.hasLoggedIn
-		or self.isLoggingOut
-		or self:GetOption("showStartupTips") ~= true
-	then
-		return false
-	end
-	local state = { attempts = 0 }
-	self.startupHintState = state
-	local function PrintWhenReady()
-		if
-			rawget(self, "startupHintState") ~= state
-			or state.shown
-			or not self.isEnabled
-			or not self.hasLoggedIn
-			or self.isLoggingOut
-			or self:GetOption("showStartupTips") ~= true
-		then
-			return
-		end
-		state.attempts = state.attempts + 1
-		state.shown = self:ShowHint()
-		if not state.shown and state.attempts < 3 then
-			self:ScheduleRuntimeWork(
-				"foreign_frame_mutation",
-				"startup_hint",
-				PrintWhenReady,
-				{ lifetime = "ui", delay = 2, owner = state }
-			)
-		end
-	end
-	local queued = self:ScheduleRuntimeWork(
-		"foreign_frame_mutation",
-		"startup_hint",
-		PrintWhenReady,
-		{ lifetime = "ui", mode = "nextFrame", owner = state }
-	)
-	if not queued then
-		self.startupHintState = nil
-	end
-	return queued
-end
+QT.LibChev.UseTips(QT, {
+	icon = "Interface\\AddOns\\QuestTogether\\Media\\QuestTogetherTipIcon",
+	catalog = TipCatalog,
+	label = function() return L("Tip:") end,
+	tooltip = function() return L("Click to open.") end,
+	actions = hintActions,
+	linkType = "questtogethertip",
+	canAccess = function(addon, value) return addon:CanAccessValue(value) end,
+	canOpen = function(addon) return not addon:IsRuntimeRestricted() end,
+	onError = function(addon, reason) addon:RecordDiagnosticWarning("tip", addon:SafeToString(reason, L("Tips are unavailable right now."))) end,
+	capabilities = function(addon)
+		return addon.API.GetHintCapabilities and addon.API.GetHintCapabilities()
+	end,
+	active = function(addon) return addon.hasLoggedIn and not addon.isLoggingOut end,
+	startup = function(addon) return addon.isEnabled and addon:GetOption("showStartupTips") == true end,
+	store = function(addon) return addon.db and addon.db.global end,
+	random = function(addon, maximum) return addon:SafeToNumber(addon.API.Random(1, maximum)) end,
+	post = function(addon, message) return addon:TryAddMessageToConfiguredChatLogFrames(message) end,
+	schedule = function(addon, state, callback, delay)
+		local options = { lifetime = "ui", owner = state }
+		if delay == 0 then options.mode = "nextFrame" else options.delay = delay end
+		return addon:ScheduleRuntimeWork("foreign_frame_mutation", "startup_hint", callback, options)
+	end,
+})

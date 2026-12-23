@@ -1283,5 +1283,8 @@
   "Occasion": "Событие",
   "QT can use this emote only while you stand still. While moving, it picks another selected emote if possible.": "Эта эмоция доступна только на месте. В движении QT по возможности выберет другую эмоцию из списка.",
   "QT can use this emote while moving or standing still, including as a replacement for a nearby player's excluded emote.": "Эта эмоция доступна и на месте, и в движении. QT также может заменить ею исключённую эмоцию игрока поблизости.",
-  "Select all": "Выбрать все"
+  "Select all": "Выбрать все",
+  "Hungry for a new action bar? Try ChocolateBars on CurseForge. Your spells line up with the keys on your keyboard, keypad or mouse.": "Как насчёт шоколадной панели команд? Найдите ChocolateBars на CurseForge. Заклинания на панели располагаются так же, как клавиши на клавиатуре, кейпаде или кнопки мыши.",
+  "With ChocolateBars enabled, choose ChocolateBars as your QT theme. Change the global flavor in ChocolateBars and your QT windows change with it.": "Если у вас включён ChocolateBars, выберите одноимённую тему в QT. При смене общего вкуса в ChocolateBars окна QT тоже поменяют цвет.",
+  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "Если вы пользуетесь DialogueUI, выберите в QT тему DialogueUI. Переключайтесь между светлым и тёмным оформлением в DialogueUI, и QT подстроится под ваш выбор."
 }

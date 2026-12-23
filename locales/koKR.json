@@ -1283,5 +1283,8 @@
   "Occasion": "상황",
   "QT can use this emote only while you stand still. While moving, it picks another selected emote if possible.": "멈춰 있을 때만 사용할 수 있습니다. 이동 중에는 선택한 다른 감정 표현이 있으면 대신 사용합니다.",
   "QT can use this emote while moving or standing still, including as a replacement for a nearby player's excluded emote.": "이동 중에도 사용할 수 있습니다. 주변 플레이어가 목록에서 제외한 감정 표현을 사용하면 QT가 이 표현으로 대신 반응할 수 있습니다.",
-  "Select all": "모두 선택"
+  "Select all": "모두 선택",
+  "Hungry for a new action bar? Try ChocolateBars on CurseForge. Your spells line up with the keys on your keyboard, keypad or mouse.": "초콜릿으로 만든 행동 단축바는 어떠세요? CurseForge에서 ChocolateBars를 찾아보세요. 키보드와 키패드, 마우스의 버튼 배치에 맞춰 주문이 표시됩니다.",
+  "With ChocolateBars enabled, choose ChocolateBars as your QT theme. Change the global flavor in ChocolateBars and your QT windows change with it.": "ChocolateBars를 켜고 QT 테마로 ChocolateBars를 선택해 보세요. ChocolateBars에서 전체에 적용할 맛을 바꾸면 QT 창의 색상도 함께 바뀝니다.",
+  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "DialogueUI를 사용한다면 QT 테마로 DialogueUI를 선택해 보세요. DialogueUI에서 밝은 모드와 어두운 모드를 전환하면 QT에도 그대로 적용됩니다."
 }

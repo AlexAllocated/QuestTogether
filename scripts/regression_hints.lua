@@ -418,7 +418,7 @@ QT:RegisterTest("hint catalog preserves unique identities and safe navigation fo
 			links[actionID] = true
 		end
 	end
-	for index = 1, 225 do assert(ids[string.format("hint%03d", index)], "stable tip identity was removed") end
+	for index = 1, 228 do assert(ids[string.format("hint%03d", index)], "stable tip identity was removed") end
 	for _, key in ipairs({ "chains", "retail", "layers", "focus", "sharing", "hud", "nameplates" }) do
 		assert(features[key], "feature tips are missing: " .. key)
 	end
@@ -453,5 +453,18 @@ QT:RegisterTest("chain and client-specific hints require the matching capability
 	a.capabilities.retail, a.capabilities.layers = false, true
 	assert(a:ShowHint() and a.db.global.hintPool.last == "hint179")
 end)
+
+QT:RegisterTest("the new ChocolateBars and DialogueUI tips join an existing rotation", function()
+	local global = { hintPool = { seen = {}, last = "hint225" } }
+	for i = 1, 225 do global.hintPool.seen[string.format("hint%03d", i)] = true end
+	local a = Fixture(global)
+	for i, name in ipairs({ "ChocolateBars", "ChocolateBars", "DialogueUI" }) do
+		assert(a:ShowHint() and global.hintPool.last == "hint" .. (225 + i))
+		assert(a.messages[i]:find(name, 1, true) and global.hintPool.seen.hint225)
+		local link = a.messages[i]:find("|Hquesttogethertip:accessibility|h", 1, true)
+		assert((link ~= nil) == (i > 1))
+	end
+	assert(a:ShowHint() and global.hintPool.last == "hint001")
+end, { locale = "client" })
 
 _G.QuestTogether:RecordTestModule("scripts/regression_hints.lua")

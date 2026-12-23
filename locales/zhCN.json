@@ -1283,5 +1283,8 @@
   "Occasion": "使用场合",
   "QT can use this emote only while you stand still. While moving, it picks another selected emote if possible.": "此动作只能在静止时使用。移动时，QT 会尽量改用其他已选动作。",
   "QT can use this emote while moving or standing still, including as a replacement for a nearby player's excluded emote.": "静止和移动时均可使用。如果附近玩家使用了你排除的动作，QT 也可以改用这个动作回应。",
-  "Select all": "全选"
+  "Select all": "全选",
+  "Hungry for a new action bar? Try ChocolateBars on CurseForge. Your spells line up with the keys on your keyboard, keypad or mouse.": "想来一块巧克力做的动作条吗？在 CurseForge 上搜索 ChocolateBars，就能让法术按键盘、单手键盘或鼠标的按键布局排列。",
+  "With ChocolateBars enabled, choose ChocolateBars as your QT theme. Change the global flavor in ChocolateBars and your QT windows change with it.": "启用 ChocolateBars 后，在 QT 中选择 ChocolateBars 主题。以后在 ChocolateBars 中切换全局口味，QT 窗口也会跟着换色。",
+  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "如果你启用了 DialogueUI，可以在 QT 中选择 DialogueUI 主题。这样，在 DialogueUI 中切换浅色或深色模式时，QT 也会同步切换。"
 }

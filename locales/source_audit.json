@@ -460,9 +460,6 @@
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "Hints.lua": [
-      " |cffffd100|Hquesttogethertip:"
-    ],
     "HotPathRuntime.lua": [
       "Frame",
       "UI restrictions cleared",

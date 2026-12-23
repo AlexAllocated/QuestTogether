@@ -305,6 +305,7 @@ local function WithIsolatedState(testFn)
 		releaseNotes = true,
 		commercialCaptionTracks = true,
 		patchNotesPolicy = true,
+		tipPolicy = true,
 		localizations = true,
 		releaseNotesByLocale = true,
 		releaseNotesHistory = true,
