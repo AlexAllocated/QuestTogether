@@ -6,12 +6,12 @@
 
 ## 10.10.6
 
-The ChocolateBars commercial has a new cut. Your viewing history stays the same.
+Three new tips join your rotation without resetting the ones you’ve already seen.
 
-### ChocolateBars
+### Chat tips
 
-- Watch the keyboard unwrap and listen for the first bite. All 11 language versions have fresh artwork and a new crunch.
-- If you’ve seen the commercial or hidden self-promotions, it won’t play automatically. Type /qt promo to watch it anytime.
+- One tip introduces ChocolateBars. The other two link to Appearance & Accessibility. With the matching addon enabled, you can set QT to follow your global ChocolateBars flavor or DialogueUI’s light or dark mode.
+- Type /qt tip to see another tip in your own chat, even if startup tips are off.
 
 ## 10.10.5
 

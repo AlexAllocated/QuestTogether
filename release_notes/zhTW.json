@@ -1,14 +1,14 @@
 {
-  "source_sha256": "85ca57516fb53a1eaa2f0c47c75b0924a9f9651aca8af1867efbf9c3b9f8b920",
+  "source_sha256": "1eb8d7d97cc069d3a6d01339113f10f4b0f6e774ea2fa091e7720bdc8ef52dc6",
   "notes": {
     "version": "10.10.6",
-    "welcome": "ChocolateBars 宣傳短片有了新版本。",
+    "welcome": "新增三則小提示，先前看過哪些提示，QT 都還記得。",
     "sections": [
       {
-        "title": "ChocolateBars",
+        "title": "聊天視窗小提示",
         "items": [
-          "巧克力鍵盤才剛拆封，就聽見喀嚓一聲，少了一角！這次為 11 種語言的版本換上新畫面，也加了咬下巧克力的音效。",
-          "看過短片或已隱藏 QT 自家宣傳內容的玩家，登入時不會再看到短片自動播放。想看的話，隨時都能輸入 /qt promo 播放。"
+          "其中一則介紹 ChocolateBars，另外兩則可直接開啟「外觀與無障礙」。啟用對應的插件後，就能讓 QT 主題隨著 ChocolateBars 的全域口味換色，或跟著 DialogueUI 切換淺色與深色模式。",
+          "即使關閉登入提示，仍可輸入 /qt tip 再看一則。聊天視窗裡的提示只有你看得到。"
         ]
       }
     ]

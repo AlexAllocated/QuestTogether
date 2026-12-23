@@ -4,12 +4,12 @@
 
 ## 10.10.6
 
-O comercial do ChocolateBars está de cara nova.
+O QT ganhou três dicas e continua lembrando quais você já viu.
 
-### ChocolateBars
+### Dicas no bate-papo
 
-- É só abrir a embalagem do teclado que já dá para ouvir a primeira mordida. Atualizamos a arte e incluímos esse efeito sonoro nos 11 idiomas.
-- Se você já viu o comercial ou ocultou as promoções do QT, ele não vai começar sozinho. Para assistir quando quiser, digite /qt promo.
+- Uma dica apresenta o ChocolateBars. As outras duas levam a Aparência e acessibilidade. Com o addon correspondente ativado, o QT pode acompanhar o sabor global do ChocolateBars ou alternar entre os modos claro e escuro com o DialogueUI.
+- Mesmo com as dicas ao entrar desativadas, você pode digitar /qt tip para ver outra. Só você vê a dica no bate-papo.
 
 ## 10.10.5
 
