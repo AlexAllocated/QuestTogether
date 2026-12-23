@@ -463,6 +463,28 @@ QT:RegisterTest("the new commercial survives later patches and old promo receipt
 	end
 end)
 
+QT:RegisterTest("refreshed ChocolateBars film preserves the account receipt across a patch", function()
+	local id = "chocolatebars-same-key-commercial"
+	for _, seen in ipairs({true, false}) do
+		local global = { releaseNotesSeenVersion = "10.10.5", seenLoginAnnouncements = {} }
+		if seen then global.seenLoginAnnouncements[id] = true end
+		local a = Fixture("10.10.6", global)
+		a:OnLogin()
+		Equal(#a.presentations, seen and 0 or 1)
+		if not seen then
+			Equal(a.presentations[1].notes.announcementID, id)
+			assert(a.presentations[1].notes.commercial)
+		end
+		assert(global.seenLoginAnnouncements[id])
+		local alt = Fixture("10.10.6", global)
+		alt:OnLogin()
+		Equal(#alt.presentations, 0)
+		assert(alt:OpenCurrentPromo())
+		assert(alt.presentations[1].notes.commercial)
+		Equal(alt.presentations[1].notes.announcementID, id)
+	end
+end)
+
 QT:RegisterTest("commercial delivery respects login preferences restrictions and successful presentation", function()
 	local a = Fixture("10.9.2", {releaseNotesSeenVersion = "10.7.1", hideSelfPromotions = true})
 	a:OnLogin()

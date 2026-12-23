@@ -28,7 +28,7 @@ namespace.commercialCaptionTracks = {
 	deDE = {
 		{0.100, 2.027, "Neu vom QuestTogether-Team!"},
 		{3.100, 4.990, "Das ist ChocolateBars!"},
-		{5.030, 9.080, "Deine Aktionsleisten sehen aus wie deine Tastatur. Zum Anbeißen!"},
+		{5.030, 8.910, "Deine Aktionsleisten sehen aus wie deine Tastatur. Zum Anbeißen!"},
 		{9.140, 11.950, "Alles voll? Dann halt mal Shift gedrückt!"},
 		{12.570, 14.640, "Zieh den Zauber auf die Taste F!"},
 		{14.700, 15.854, "Jetzt mit Shift!"},
@@ -52,7 +52,7 @@ namespace.commercialCaptionTracks = {
 	esES = {
 		{0.100, 2.433, "¡Lo nuevo de los creadores de QuestTogether!"},
 		{3.100, 4.990, "¡Es ChocolateBars!"},
-		{5.030, 9.080, "¡Tus barras de acción con la forma de tu teclado! ¿A que se te hace la boca agua?"},
+		{5.030, 8.910, "¡Tus barras de acción con la forma de tu teclado! ¿A que se te hace la boca agua?"},
 		{9.140, 12.510, "¿No te cabe ni un hechizo más? Mantén pulsada Mayús."},
 		{12.570, 14.760, "Arrastra una cura a la F."},
 		{14.820, 15.724, "¡Con Mayús!"},
@@ -75,7 +75,7 @@ namespace.commercialCaptionTracks = {
 	esMX = {
 		{0.100, 2.425, "¡Lo nuevo del equipo de QuestTogether!"},
 		{3.100, 4.990, "¡Llegó ChocolateBars!"},
-		{5.030, 9.080, "¡Mira! Tus barras tienen la forma de tu teclado. ¿A poco no se antojan?"},
+		{5.030, 8.910, "¡Mira! Tus barras tienen la forma de tu teclado. ¿A poco no se antojan?"},
 		{9.140, 12.250, "¿Ya llenaste la barra? Deja apretado Shift."},
 		{12.570, 14.621, "Arrastra una cura a la F."},
 		{14.681, 15.571, "¡Con Shift!"},
@@ -98,7 +98,7 @@ namespace.commercialCaptionTracks = {
 	frFR = {
 		{0.100, 2.169, "Du nouveau chez QuestTogether !"},
 		{3.100, 4.990, "C’est ChocolateBars !"},
-		{5.030, 8.677, "Tes sorts à la même place que sur ton clavier. À croquer, non ?"},
+		{5.030, 8.910, "Tes sorts à la même place que sur ton clavier. À croquer, non ?"},
 		{9.140, 12.497, "Ta barre est pleine ? Garde la touche Maj enfoncée !"},
 		{12.570, 14.460, "Glisse ton soin sur F !"},
 		{14.520, 15.747, "Avec Maj !"},
@@ -121,7 +121,7 @@ namespace.commercialCaptionTracks = {
 	itIT = {
 		{0.100, 2.828, "Dai creatori di QuestTogether, una novità!"},
 		{3.100, 4.990, "È ChocolateBars!"},
-		{5.030, 9.044, "Le barre delle azioni come la tua tastiera. Da prendere a morsi!"},
+		{5.030, 8.910, "Le barre delle azioni come la tua tastiera. Da prendere a morsi!"},
 		{9.140, 12.001, "Barra piena? Tieni premuto Maiusc!"},
 		{12.570, 14.460, "Trascina una cura sulla F!"},
 		{14.520, 15.712, "E con Maiusc?"},
@@ -144,7 +144,7 @@ namespace.commercialCaptionTracks = {
 	koKR = {
 		{0.100, 2.199, "퀘스트투게더 제작진의 신작!"},
 		{3.100, 4.990, "초콜릿 바스!"},
-		{5.030, 9.080, "키보드 배열 그대로 만든 단축바! 한입 깨물고 싶지 않나요?"},
+		{5.030, 8.910, "키보드 배열 그대로 만든 단축바! 한입 깨물고 싶지 않나요?"},
 		{9.140, 12.348, "빈칸이 없다고요? 시프트를 꾹 눌러 보세요!"},
 		{12.570, 14.460, "F에 회복을 끌어다 놓고!"},
 		{14.520, 15.627, "시프트까지!"},
@@ -167,7 +167,7 @@ namespace.commercialCaptionTracks = {
 	ptBR = {
 		{0.100, 3.040, "Olha a novidade de quem criou o QuestTogether!"},
 		{3.100, 4.990, "Chegou ChocolateBars!"},
-		{5.030, 9.080, "Sua barra de ações com a cara do seu teclado. Dá até água na boca!"},
+		{5.030, 8.910, "Sua barra de ações com a cara do seu teclado. Dá até água na boca!"},
 		{9.140, 11.818, "Lotou a barra? Segura o Shift aí!"},
 		{12.570, 14.752, "Arrasta uma cura pra tecla F!"},
 		{14.812, 15.878, "Agora com Shift!"},
@@ -190,7 +190,7 @@ namespace.commercialCaptionTracks = {
 	ruRU = {
 		{0.100, 2.504, "Новинка от создателей Квест Тугезер!"},
 		{3.100, 4.990, "Это Чоколат Барс!"},
-		{5.030, 9.080, "Кнопки на панели — прямо как на клавиатуре. Так и хочется откусить!"},
+		{5.030, 8.910, "Кнопки на панели — прямо как на клавиатуре. Так и хочется откусить!"},
 		{9.140, 11.599, "Места не осталось? Зажми шифт!"},
 		{12.570, 14.322, "Перетащи лечение на F."},
 		{14.520, 15.464, "А с шифтом?"},
@@ -213,7 +213,7 @@ namespace.commercialCaptionTracks = {
 	zhCN = {
 		{0.100, 3.024, "来自 QuestTogether 团队的全新力作！"},
 		{3.100, 4.990, "就是 ChocolateBars！"},
-		{5.030, 9.080, "键盘什么样，动作条就什么样。看着就馋！"},
+		{5.030, 8.910, "键盘什么样，动作条就什么样。看着就馋！"},
 		{9.140, 12.104, "技能放不下？按住 Shift 试试！"},
 		{12.570, 14.394, "把回春术拖到 F 键。"},
 		{14.520, 15.900, "再按住 Shift！"},
@@ -236,7 +236,7 @@ namespace.commercialCaptionTracks = {
 	zhTW = {
 		{0.100, 3.040, "做出 QuestTogether 的團隊又有新作啦！"},
 		{3.100, 4.990, "是 ChocolateBars！"},
-		{5.030, 9.080, "快捷列跟鍵盤排得一模一樣，還有這麼多口味！"},
+		{5.030, 8.910, "快捷列跟鍵盤排得一模一樣，還有這麼多口味！"},
 		{9.140, 12.510, "技能放不下了嗎？按住 Shift 看看！"},
 		{12.570, 14.758, "把回春術拉到 F 鍵。"},
 		{14.818, 15.746, "加個 Shift！"},
