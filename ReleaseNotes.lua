@@ -4,13 +4,20 @@ local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
 	version = "10.10.7",
-	welcome = "Three new tips join your rotation without resetting the ones you’ve already seen.",
+	welcome = "The Party Quest Log can now recover when player names arrive late or a comparison gets interrupted.",
 	sections = {
 		{
-			title = "Chat tips",
+			title = "Party sync",
 			items = {
-				"One tip introduces ChocolateBars. The other two link to Appearance & Accessibility. With the matching addon enabled, you can set QT to follow your global ChocolateBars flavor or DialogueUI’s light or dark mode.",
-				"Type /qt tip to see another tip in your own chat, even if startup tips are off.",
+				"QT checks incomplete names again and retries interrupted requests automatically. If a reply is slow, you’ll see “Waiting for reply” in the player’s column.",
+				"Hovering a quest can bring its objectives ahead of background requests. If sync stalls, /qt diagnostics now shows where each comparison is waiting.",
+			},
+		},
+		{
+			title = "Tracker and map",
+			items = {
+				"When a party member’s progress goes stale, the tracker uses Blizzard’s counters if it can match them to that player. QT also retries if it can’t read your own progress.",
+				"Map tooltips show how many members of a cached party are known. On Retail, quest chain icons stop spinning even if the game never sends the data.",
 			},
 		},
 	},

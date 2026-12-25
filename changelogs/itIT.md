@@ -4,12 +4,17 @@
 
 ## 10.10.7
 
-QT ha tre nuovi consigli e ricorda quelli che hai già letto.
+Il registro missioni del gruppo riprende la sincronizzazione se i nomi arrivano in ritardo o il confronto si interrompe.
 
-### Consigli in chat
+### Missioni di gruppo
 
-- Uno presenta ChocolateBars. Gli altri due ti portano ad Aspetto e accessibilità. Se hai attivato il relativo addon, puoi far sì che QT riprenda i colori del gusto globale di ChocolateBars o segua la scelta del tema chiaro o scuro in DialogueUI.
-- Digita /qt tip per leggere un altro consiglio, anche se hai disattivato quelli all’accesso. In chat lo vedi solo tu.
+- QT ricontrolla i nomi incompleti e ripete le richieste interrotte. Se la risposta tarda, compare «In attesa di risposta».
+- Gli obiettivi della missione sotto il puntatore possono avere la precedenza sulle richieste in background. Se la sincronizzazione si blocca, /qt diagnostics fornisce più dettagli.
+
+### Tracciamento e mappa
+
+- Quando i dati del gruppo sono obsoleti, QT usa i contatori di Blizzard se può associarli al giocatore giusto. Se i tuoi progressi non sono disponibili, riprova a leggerli.
+- Per i gruppi in memoria, la descrizione indica quanti membri sono noti. Su Retail, l’indicatore di caricamento delle serie di missioni si ferma anche in assenza di dati.
 
 ## 10.10.6
 

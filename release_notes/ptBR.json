@@ -1,14 +1,21 @@
 {
-  "source_sha256": "1eb8d7d97cc069d3a6d01339113f10f4b0f6e774ea2fa091e7720bdc8ef52dc6",
+  "source_sha256": "bfa8a3c625dab8ff15f6414beb6c739d8233ae1094402426d877cb453491efdf",
   "notes": {
     "version": "10.10.7",
-    "welcome": "O QT ganhou três dicas e continua lembrando quais você já viu.",
+    "welcome": "O registro de missões do grupo volta a sincronizar se os nomes demorarem a aparecer ou se a comparação for interrompida.",
     "sections": [
       {
-        "title": "Dicas no bate-papo",
+        "title": "Missões em grupo",
         "items": [
-          "Uma dica apresenta o ChocolateBars. As outras duas levam a Aparência e acessibilidade. Com o addon correspondente ativado, o QT pode acompanhar o sabor global do ChocolateBars ou alternar entre os modos claro e escuro com o DialogueUI.",
-          "Mesmo com as dicas ao entrar desativadas, você pode digitar /qt tip para ver outra. Só você vê a dica no bate-papo."
+          "O QT confere de novo os nomes incompletos e repete os pedidos interrompidos. Quando a resposta demora, aparece “Aguardando resposta”.",
+          "Ao passar o mouse sobre uma missão, os objetivos dela podem ter prioridade sobre consultas em segundo plano. Se a sincronização travar, /qt diagnostics traz mais detalhes."
+        ]
+      },
+      {
+        "title": "Rastreador e mapa",
+        "items": [
+          "Se o progresso do grupo estiver desatualizado, o QT usa os contadores da Blizzard quando consegue identificar o jogador. Se não conseguir ler o seu progresso, tenta de novo.",
+          "A dica mostra quantos integrantes são conhecidos nos grupos salvos. No Retail, o ícone de carregamento das séries de missões para de girar mesmo sem resposta."
         ]
       }
     ]

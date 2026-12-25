@@ -4,12 +4,17 @@
 
 ## 10.10.7
 
-Trois astuces s’ajoutent à celles de QT. Votre historique est conservé.
+Le journal de quêtes du groupe reprend la synchronisation si un nom tarde à apparaître ou si la comparaison est interrompue.
 
-### Astuces dans la discussion
+### Quêtes du groupe
 
-- L’une présente ChocolateBars. Les deux autres ouvrent « Apparence et accessibilité ». Si l’extension correspondante est activée, QT peut reprendre les couleurs de la saveur globale de ChocolateBars ou le mode clair ou sombre de DialogueUI.
-- Même si vous avez désactivé les astuces à la connexion, tapez /qt tip pour en afficher une autre. Vous seul la voyez.
+- QT vérifie à nouveau les noms incomplets et relance les demandes interrompues. Si la réponse tarde, la mention « En attente de réponse » apparaît.
+- Les objectifs de la quête survolée peuvent passer avant les demandes en arrière-plan. Si la synchronisation bloque, /qt diagnostics fournit davantage de détails.
+
+### Suivi et carte
+
+- Quand les données du groupe sont périmées, QT affiche les compteurs de Blizzard s’il peut les attribuer au bon joueur. Il réessaie aussi de lire votre progression si elle manque.
+- Pour un groupe en mémoire, l’infobulle indique combien de membres sont connus. Sur Retail, le chargement des suites de quêtes prend fin même sans réponse.
 
 ## 10.10.6
 

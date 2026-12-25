@@ -4,12 +4,17 @@
 
 ## 10.10.7
 
-Drei neue Tipps sind dabei. QT merkt sich weiterhin, welche du schon gesehen hast.
+Das Gruppenquestlog erholt sich jetzt selbst, wenn Spielernamen erst später verfügbar sind oder ein Vergleich abbricht.
 
-### Tipps im Chat
+### Quests in der Gruppe
 
-- Ein Tipp stellt ChocolateBars vor. Zwei weitere führen direkt zu „Darstellung & Barrierefreiheit“. Ist das passende Addon aktiv, kann QT die globale Sorte von ChocolateBars oder das helle bzw. dunkle Design von DialogueUI übernehmen.
-- Mit /qt tip holst du dir jederzeit einen weiteren Tipp in deinen Chat, auch wenn du die Tipps beim Einloggen abgeschaltet hast.
+- QT prüft unvollständige Namen erneut und wiederholt unterbrochene Anfragen. Bleibt eine Antwort aus, erscheint „Warte auf Antwort“.
+- Beim Überfahren einer Quest können ihre Ziele vor Hintergrundanfragen geladen werden. Stockt der Abgleich, liefert /qt diagnostics mehr Details.
+
+### Ziele und Karte
+
+- Bei veralteten Gruppendaten übernimmt QT nach Möglichkeit die passenden Zähler von Blizzard. Fehlt dein eigener Fortschritt, fragt QT ihn erneut ab.
+- Bei gespeicherten Gruppen siehst du, wie viele Mitglieder bekannt sind. In Retail endet die Ladeanzeige für Questreihen auch dann, wenn keine Daten eintreffen.
 
 ## 10.10.6
 

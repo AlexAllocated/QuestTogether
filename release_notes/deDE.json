@@ -1,14 +1,21 @@
 {
-  "source_sha256": "1eb8d7d97cc069d3a6d01339113f10f4b0f6e774ea2fa091e7720bdc8ef52dc6",
+  "source_sha256": "bfa8a3c625dab8ff15f6414beb6c739d8233ae1094402426d877cb453491efdf",
   "notes": {
     "version": "10.10.7",
-    "welcome": "Drei neue Tipps sind dabei. QT merkt sich weiterhin, welche du schon gesehen hast.",
+    "welcome": "Das Gruppenquestlog erholt sich jetzt selbst, wenn Spielernamen erst später verfügbar sind oder ein Vergleich abbricht.",
     "sections": [
       {
-        "title": "Tipps im Chat",
+        "title": "Quests in der Gruppe",
         "items": [
-          "Ein Tipp stellt ChocolateBars vor. Zwei weitere führen direkt zu „Darstellung & Barrierefreiheit“. Ist das passende Addon aktiv, kann QT die globale Sorte von ChocolateBars oder das helle bzw. dunkle Design von DialogueUI übernehmen.",
-          "Mit /qt tip holst du dir jederzeit einen weiteren Tipp in deinen Chat, auch wenn du die Tipps beim Einloggen abgeschaltet hast."
+          "QT prüft unvollständige Namen erneut und wiederholt unterbrochene Anfragen. Bleibt eine Antwort aus, erscheint „Warte auf Antwort“.",
+          "Beim Überfahren einer Quest können ihre Ziele vor Hintergrundanfragen geladen werden. Stockt der Abgleich, liefert /qt diagnostics mehr Details."
+        ]
+      },
+      {
+        "title": "Ziele und Karte",
+        "items": [
+          "Bei veralteten Gruppendaten übernimmt QT nach Möglichkeit die passenden Zähler von Blizzard. Fehlt dein eigener Fortschritt, fragt QT ihn erneut ab.",
+          "Bei gespeicherten Gruppen siehst du, wie viele Mitglieder bekannt sind. In Retail endet die Ladeanzeige für Questreihen auch dann, wenn keine Daten eintreffen."
         ]
       }
     ]
