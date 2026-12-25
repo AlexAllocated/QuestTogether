@@ -1,7 +1,7 @@
 {
   "source_sha256": "bfa8a3c625dab8ff15f6414beb6c739d8233ae1094402426d877cb453491efdf",
   "notes": {
-    "version": "10.10.7",
+    "version": "10.10.8",
     "welcome": "Il registro missioni del gruppo riprende la sincronizzazione se i nomi arrivano in ritardo o il confronto si interrompe.",
     "sections": [
       {

@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.7
+## 10.10.8
 
 O registro de missões do grupo volta a sincronizar se os nomes demorarem a aparecer ou se a comparação for interrompida.
 
@@ -15,6 +15,15 @@ O registro de missões do grupo volta a sincronizar se os nomes demorarem a apar
 
 - Se o progresso do grupo estiver desatualizado, o QT usa os contadores da Blizzard quando consegue identificar o jogador. Se não conseguir ler o seu progresso, tenta de novo.
 - A dica mostra quantos integrantes são conhecidos nos grupos salvos. No Retail, o ícone de carregamento das séries de missões para de girar mesmo sem resposta.
+
+## 10.10.7
+
+O QT ganhou três dicas e continua lembrando quais você já viu.
+
+### Dicas no bate-papo
+
+- Uma dica apresenta o ChocolateBars. As outras duas levam a Aparência e acessibilidade. Com o addon correspondente ativado, o QT pode acompanhar o sabor global do ChocolateBars ou alternar entre os modos claro e escuro com o DialogueUI.
+- Mesmo com as dicas ao entrar desativadas, você pode digitar /qt tip para ver outra. Só você vê a dica no bate-papo.
 
 ## 10.10.6
 

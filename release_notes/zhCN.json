@@ -1,7 +1,7 @@
 {
   "source_sha256": "bfa8a3c625dab8ff15f6414beb6c739d8233ae1094402426d877cb453491efdf",
   "notes": {
-    "version": "10.10.7",
+    "version": "10.10.8",
     "welcome": "队员姓名显示不全或任务对比中断时，队伍任务日志现在会自动重试同步。",
     "sections": [
       {

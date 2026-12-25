@@ -1,7 +1,7 @@
 {
   "source_sha256": "bfa8a3c625dab8ff15f6414beb6c739d8233ae1094402426d877cb453491efdf",
   "notes": {
-    "version": "10.10.7",
+    "version": "10.10.8",
     "welcome": "隊友姓名太晚出現或任務比對中斷時，隊伍任務日誌會自動重試同步。",
     "sections": [
       {

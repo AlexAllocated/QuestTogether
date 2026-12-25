@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.10.7",
+        "welcome": "Three new tips join your rotation without resetting the ones you’ve already seen.",
+        "sections": [
+          {
+            "title": "Chat tips",
+            "items": [
+              "One tip introduces ChocolateBars. The other two link to Appearance & Accessibility. With the matching addon enabled, you can set QT to follow your global ChocolateBars flavor or DialogueUI’s light or dark mode.",
+              "Type /qt tip to see another tip in your own chat, even if startup tips are off."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.10.7",
+        "welcome": "Drei neue Tipps sind dabei. QT merkt sich weiterhin, welche du schon gesehen hast.",
+        "sections": [
+          {
+            "title": "Tipps im Chat",
+            "items": [
+              "Ein Tipp stellt ChocolateBars vor. Zwei weitere führen direkt zu „Darstellung & Barrierefreiheit“. Ist das passende Addon aktiv, kann QT die globale Sorte von ChocolateBars oder das helle bzw. dunkle Design von DialogueUI übernehmen.",
+              "Mit /qt tip holst du dir jederzeit einen weiteren Tipp in deinen Chat, auch wenn du die Tipps beim Einloggen abgeschaltet hast."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.10.7",
+        "welcome": "Trois astuces s’ajoutent à celles de QT. Votre historique est conservé.",
+        "sections": [
+          {
+            "title": "Astuces dans la discussion",
+            "items": [
+              "L’une présente ChocolateBars. Les deux autres ouvrent « Apparence et accessibilité ». Si l’extension correspondante est activée, QT peut reprendre les couleurs de la saveur globale de ChocolateBars ou le mode clair ou sombre de DialogueUI.",
+              "Même si vous avez désactivé les astuces à la connexion, tapez /qt tip pour en afficher une autre. Vous seul la voyez."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.10.7",
+        "welcome": "QT incorpora tres consejos y recuerda cuáles has visto ya.",
+        "sections": [
+          {
+            "title": "Consejos en el chat",
+            "items": [
+              "Uno te presenta ChocolateBars. Los otros dos te llevan a Apariencia y accesibilidad. Si tienes activado el complemento correspondiente, QT puede adoptar el sabor global de ChocolateBars o el modo claro u oscuro de DialogueUI.",
+              "Con /qt tip puedes pedir otro consejo aunque hayas desactivado los del inicio de sesión. Solo tú lo verás en el chat."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.10.7",
+        "welcome": "Hay tres consejos nuevos. QT conserva el registro de los que ya viste.",
+        "sections": [
+          {
+            "title": "Consejos en el chat",
+            "items": [
+              "Uno te presenta ChocolateBars y los otros dos te llevan a Apariencia y accesibilidad. Si tienes activo el addon correspondiente, puedes hacer que QT use los colores del sabor global de ChocolateBars o el modo claro u oscuro de DialogueUI.",
+              "Escribe /qt tip para ver otro consejo, incluso si desactivaste los consejos al iniciar sesión. Solo tú lo ves."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.10.7",
+        "welcome": "O QT ganhou três dicas e continua lembrando quais você já viu.",
+        "sections": [
+          {
+            "title": "Dicas no bate-papo",
+            "items": [
+              "Uma dica apresenta o ChocolateBars. As outras duas levam a Aparência e acessibilidade. Com o addon correspondente ativado, o QT pode acompanhar o sabor global do ChocolateBars ou alternar entre os modos claro e escuro com o DialogueUI.",
+              "Mesmo com as dicas ao entrar desativadas, você pode digitar /qt tip para ver outra. Só você vê a dica no bate-papo."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.10.7",
+        "welcome": "В QT появились три новых совета. История просмотров сохранилась.",
+        "sections": [
+          {
+            "title": "Советы в чате",
+            "items": [
+              "Один совет знакомит с ChocolateBars, а два других ведут в раздел «Оформление и доступность». Если нужная модификация включена, QT может менять цвета вслед за общим вкусом ChocolateBars или переключаться между светлым и тёмным режимами вместе с DialogueUI.",
+              "Даже если вы отключили советы при входе, команда /qt tip покажет в чате ещё один совет. Его увидите только вы."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.10.7",
+        "welcome": "QT ha tre nuovi consigli e ricorda quelli che hai già letto.",
+        "sections": [
+          {
+            "title": "Consigli in chat",
+            "items": [
+              "Uno presenta ChocolateBars. Gli altri due ti portano ad Aspetto e accessibilità. Se hai attivato il relativo addon, puoi far sì che QT riprenda i colori del gusto globale di ChocolateBars o segua la scelta del tema chiaro o scuro in DialogueUI.",
+              "Digita /qt tip per leggere un altro consiglio, anche se hai disattivato quelli all’accesso. In chat lo vedi solo tu."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.10.7",
+        "welcome": "새로운 도움말 3개가 추가되었습니다. 이미 읽은 도움말 기록은 그대로 유지됩니다.",
+        "sections": [
+          {
+            "title": "대화창 도움말",
+            "items": [
+              "하나는 ChocolateBars를 소개하고, 나머지 두 개는 ‘화면 및 접근성’ 설정으로 연결됩니다. 해당 애드온이 켜져 있으면 QT 테마를 ChocolateBars의 전체 맛 설정이나 DialogueUI의 밝은 모드 또는 어두운 모드에 맞출 수 있습니다.",
+              "접속 시 도움말을 꺼도 /qt tip 명령어로 다른 도움말을 볼 수 있습니다. 대화창에서 나에게만 표시됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.10.7",
+        "welcome": "新增三条小提示，之前看过的提示记录会保留。",
+        "sections": [
+          {
+            "title": "聊天提示",
+            "items": [
+              "一条提示介绍了 ChocolateBars，另外两条可直接打开“外观与无障碍”。启用相应插件后，可以让 QT 主题跟随 ChocolateBars 的全局口味，或与 DialogueUI 同步切换浅色和深色模式。",
+              "即使关闭了登录提示，也可以输入 /qt tip 再看一条。聊天框中的提示只有你能看到。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.10.7",
+        "welcome": "新增三則小提示，先前看過哪些提示，QT 都還記得。",
+        "sections": [
+          {
+            "title": "聊天視窗小提示",
+            "items": [
+              "其中一則介紹 ChocolateBars，另外兩則可直接開啟「外觀與無障礙」。啟用對應的插件後，就能讓 QT 主題隨著 ChocolateBars 的全域口味換色，或跟著 DialogueUI 切換淺色與深色模式。",
+              "即使關閉登入提示，仍可輸入 /qt tip 再看一則。聊天視窗裡的提示只有你看得到。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.10.6",
         "welcome": "The ChocolateBars commercial has a new cut. Your viewing history stays the same.",
         "sections": [

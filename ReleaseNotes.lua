@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.10.7",
+	version = "10.10.8",
 	welcome = "The Party Quest Log can now recover when player names arrive late or a comparison gets interrupted.",
 	sections = {
 		{

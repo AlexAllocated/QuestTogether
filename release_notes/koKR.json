@@ -1,7 +1,7 @@
 {
   "source_sha256": "bfa8a3c625dab8ff15f6414beb6c739d8233ae1094402426d877cb453491efdf",
   "notes": {
-    "version": "10.10.7",
+    "version": "10.10.8",
     "welcome": "파티원 이름이 늦게 표시되거나 퀘스트 비교가 중단돼도 파티 퀘스트 목록이 다시 동기화를 시도합니다.",
     "sections": [
       {

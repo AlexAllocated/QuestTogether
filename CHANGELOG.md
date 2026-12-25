@@ -4,7 +4,7 @@
 
 [Other languages](changelogs/README.md)
 
-## 10.10.7
+## 10.10.8
 
 The Party Quest Log can now recover when player names arrive late or a comparison gets interrupted.
 
@@ -17,6 +17,15 @@ The Party Quest Log can now recover when player names arrive late or a compariso
 
 - When a party member’s progress goes stale, the tracker uses Blizzard’s counters if it can match them to that player. QT also retries if it can’t read your own progress.
 - Map tooltips show how many members of a cached party are known. On Retail, quest chain icons stop spinning even if the game never sends the data.
+
+## 10.10.7
+
+Three new tips join your rotation without resetting the ones you’ve already seen.
+
+### Chat tips
+
+- One tip introduces ChocolateBars. The other two link to Appearance & Accessibility. With the matching addon enabled, you can set QT to follow your global ChocolateBars flavor or DialogueUI’s light or dark mode.
+- Type /qt tip to see another tip in your own chat, even if startup tips are off.
 
 ## 10.10.6
 

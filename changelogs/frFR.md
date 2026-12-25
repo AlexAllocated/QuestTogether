@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.7
+## 10.10.8
 
 Le journal de quêtes du groupe reprend la synchronisation si un nom tarde à apparaître ou si la comparaison est interrompue.
 
@@ -15,6 +15,15 @@ Le journal de quêtes du groupe reprend la synchronisation si un nom tarde à ap
 
 - Quand les données du groupe sont périmées, QT affiche les compteurs de Blizzard s’il peut les attribuer au bon joueur. Il réessaie aussi de lire votre progression si elle manque.
 - Pour un groupe en mémoire, l’infobulle indique combien de membres sont connus. Sur Retail, le chargement des suites de quêtes prend fin même sans réponse.
+
+## 10.10.7
+
+Trois astuces s’ajoutent à celles de QT. Votre historique est conservé.
+
+### Astuces dans la discussion
+
+- L’une présente ChocolateBars. Les deux autres ouvrent « Apparence et accessibilité ». Si l’extension correspondante est activée, QT peut reprendre les couleurs de la saveur globale de ChocolateBars ou le mode clair ou sombre de DialogueUI.
+- Même si vous avez désactivé les astuces à la connexion, tapez /qt tip pour en afficher une autre. Vous seul la voyez.
 
 ## 10.10.6
 
