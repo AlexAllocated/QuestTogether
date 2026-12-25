@@ -148,6 +148,11 @@ function QT:RecordQTPlayerPresence(name, active, observation)
 	end
 	-- Recognition lasts for this UI session, independently of short-lived map
 	-- positions and partner status. Departures and evictions still clear logos.
+	local sync = rawget(self, "partyQuestSyncState")
+	local member = sync and sync.members[name]
+	if active and not wasKnown and member and member.stale then
+		member.nextRequest, member.failures = 0, 0
+	end
 	if (wasKnown ~= active or (not active and hadRecord)) and self.RefreshQTPlayerPlatePresence then
 		self:RefreshQTPlayerPlatePresence()
 	end

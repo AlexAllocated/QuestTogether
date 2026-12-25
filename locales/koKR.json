@@ -1286,5 +1286,8 @@
   "Select all": "모두 선택",
   "Hungry for a new action bar? Try ChocolateBars on CurseForge. Your spells line up with the keys on your keyboard, keypad or mouse.": "초콜릿으로 만든 행동 단축바는 어떠세요? CurseForge에서 ChocolateBars를 찾아보세요. 키보드와 키패드, 마우스의 버튼 배치에 맞춰 주문이 표시됩니다.",
   "With ChocolateBars enabled, choose ChocolateBars as your QT theme. Change the global flavor in ChocolateBars and your QT windows change with it.": "ChocolateBars를 켜고 QT 테마로 ChocolateBars를 선택해 보세요. ChocolateBars에서 전체에 적용할 맛을 바꾸면 QT 창의 색상도 함께 바뀝니다.",
-  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "DialogueUI를 사용한다면 QT 테마로 DialogueUI를 선택해 보세요. DialogueUI에서 밝은 모드와 어두운 모드를 전환하면 QT에도 그대로 적용됩니다."
+  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "DialogueUI를 사용한다면 QT 테마로 DialogueUI를 선택해 보세요. DialogueUI에서 밝은 모드와 어두운 모드를 전환하면 QT에도 그대로 적용됩니다.",
+  "%d of %d known": "확인된 인원 %d/%d명",
+  "Last known %ds ago": "%d초 전 정보",
+  "Waiting for reply": "응답 대기 중"
 }

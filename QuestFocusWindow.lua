@@ -249,10 +249,10 @@ function QT:UpdateQuestFocusWindow()
 	end
 	local roster = table.concat(names, "\n")
 	local state = rawget(self, "questFocusState")
-	if not state or state.id ~= id or state.roster ~= roster or state.profile ~= self.db.profile or state.mode ~= mode then
+	if not state or state.id ~= id or state.roster ~= roster or state.own ~= own or state.profile ~= self.db.profile or state.mode ~= mode then
 		self:ResetQuestFocusWindow(editing and state and state.profile == self.db.profile,
 			state and state.profile == self.db.profile and state.mode == mode or not state)
-		state = { id = id, mode = mode, roster = roster, profile = self.db.profile, members = {}, localDirty = true, dirty = true }
+		state = { id = id, mode = mode, roster = roster, own = own, profile = self.db.profile, members = {}, localDirty = true, dirty = true }
 		self.questFocusState = state
 		for _, name in ipairs(names) do
 			local member = {
@@ -285,21 +285,26 @@ function QT:UpdateQuestFocusWindow()
 			end
 		end
 	end
-	if state.localDirty and id then
-		local entries = self:BuildQuestCompareResponseEntries(id)
+	local now = self:GetPartyQuestCompareTime()
+	if state.localDirty and id and own and now >= (state.retryAt or 0) then
 		local member = state.members[1]
-		if member then
-			local entry = entries and entries[1]
-			member.entries[id], member.state = entry, entries and "ready" or "unknown"
-			member.objectiveDetails[id] = {
-				questId = id,
-				state = member.state,
-				entry = entry,
-				hasEntry = entries ~= nil,
-				objectives = entry and entry.objectives,
-			}
+		if member and member.isLocal then
+			local entries = self:BuildQuestCompareResponseEntries(id)
+			if entries then
+				local entry = entries[1]
+				member.entries[id], member.state = entry, "ready"
+				member.objectiveDetails[id] = {
+					questId = id, state = "ready", entry = entry, hasEntry = true,
+					objectives = entry and entry.objectives,
+				}
+				state.localDirty, state.retryAt, state.retryDelay = false, nil, nil
+			else
+				if not member.objectiveDetails[id] then member.state = "unknown" end
+				state.retryDelay = math.min(5, (state.retryDelay or 0.25) * 2)
+				state.retryAt = now + state.retryDelay
+			end
+			state.dirty = true
 		end
-		state.localDirty, state.dirty = false, true
 	end
 	-- Poll on the existing presentation tick: native party updates need no QT
 	-- message and no visible GameTooltip. Never put these partial facts in sync.
@@ -429,7 +434,13 @@ function QT:BuildQuestFocusRows(state)
 	end
 	for _, member in ipairs(state.members) do
 		local index = #rows + 1
-		self:AppendPartyQuestObjectiveRows(rows, member, state.id)
+		local detail = member.objectiveDetails and member.objectiveDetails[state.id]
+		local stale = not member.isLocal and (member.stale or (detail and detail.stale))
+		-- A departed session cannot certify completion. Keep native evidence
+		-- presentation-only and never mix it with rows from the previous session.
+		local source = stale and { name = member.name, classFile = member.classFile,
+			state = "unknown", entries = {}, objectiveDetails = {} } or member
+		self:AppendPartyQuestObjectiveRows(rows, source, state.id)
 		local row = rows[index]
 		local block = nativeByName[member.name]
 		-- Reuse the shared presenter's readiness/conflict rules. Native data

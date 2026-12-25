@@ -103,8 +103,14 @@ local function Fixture()
 			},
 		}
 	end
+	function a:GetGroupAnnouncementDistribution() return "PARTY" end
+	function a:GetCommunicationRequestProgress(id)
+		return self.sent[tonumber(id)] and { startedAt = self.now }
+	end
 	function a:RequestQuestCompare(name, receiver)
 		self.sent[#self.sent + 1] = { name = name, receiver = receiver }
+		self.pendingQuestCompareRequests = self.pendingQuestCompareRequests or {}
+		self.pendingQuestCompareRequests[tostring(#self.sent)] = { receiver = receiver }
 		return true, tostring(#self.sent)
 	end
 	function a:GetQuestFocusEditManager()
@@ -1765,5 +1771,28 @@ QT:RegisterTest("FlareUI objectives keep their title anchor while hover ownershi
 	a.line:Hide()
 	Equal(a:GetExternalQuestTrackerHoverAnchor(row), nil)
 end)
+
+QT:RegisterTest("party recovery never assigns local objectives by sort order and retries unavailable reads", function()
+	for _, order in ipairs({ { "Friend", "Me" }, { "Me", "Friend" } }) do
+		local a = Fixture()
+		a.hover, a.partyMemberOrder = 42, order
+		local read, name, calls = a.BuildQuestCompareResponseEntries, a.GetPlayerFullName, 0
+		function a:GetPlayerFullName() end
+		function a:BuildQuestCompareResponseEntries(...)
+			calls = calls + 1
+			if calls > 1 then return read(self, ...) end
+		end
+		a:UpdateQuestFocusWindow()
+		Equal(calls, 0)
+		assert(not a.questFocusState.members[1].entries[42])
+		a.GetPlayerFullName = name
+		a:UpdateQuestFocusWindow()
+		local me = a.questFocusState.members[1]
+		assert(me.isLocal and me.name == "Me")
+		for _ = 1, 20 do a.now = a.now + 0.2; a:UpdateQuestFocusWindow() end
+		Equal(calls, 2)
+		assert(me.entries[42] and me.state == "ready")
+	end
+end, { offline = true })
 
 _G.QuestTogether:RecordTestModule("scripts/regression_quest_focus.lua")

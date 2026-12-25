@@ -170,7 +170,7 @@ function QuestTogether:BuildDiagnosticReport(questId, extraFields)
 		{ "vip", self:GetVIPCommunicationMetrics() },
 	}) do
 		for key, value in pairs(group[2] or {}) do
-			if type(value) == "number" or type(value) == "string" then
+			if type(value) == "number" or type(value) == "string" or type(value) == "boolean" then
 				Add("comms." .. group[1] .. "." .. key, value)
 			end
 		end

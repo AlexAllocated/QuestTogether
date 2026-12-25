@@ -419,6 +419,9 @@ local function ReadNativeMetadata(addon, state, id, snapshot)
 		info.loading = not state.nativeDataUpdated[id]
 		info.reason = info.loading and "native_loading" or "native_line_unknown"
 	end
+	if info.loading and not state.nativeDeadline then
+		state.nativeDeadline = addon:GetPartyQuestCompareTime() + 5
+	end
 	if info.loading and ID(mapID) and not state.requestedMaps[mapID] then
 		state.requestedMaps[mapID] = true
 		SafeCall(addon.API.RequestQuestLinesForMap, mapID)
@@ -521,6 +524,22 @@ function QT:GetQuestChainStarterLocations(id, currentMap)
 	return result, info and info.locationReason or "loading"
 end
 
+-- Some map requests never get a QUESTLINE_UPDATE. Retry once and then
+-- reread as partial/unknown. A later native event can still supply the line.
+function QT:UpdateNativeQuestLineWait()
+	local state = self.questChainProviderState
+	if not state or not state.nativeDeadline or not Current(self, state) then return end
+	local now = self:GetPartyQuestCompareTime()
+	if now < state.nativeDeadline then return end
+	if state.nativeRetried then
+		self:OnQuestChainDataEvent("QUESTLINE_UPDATE", false)
+		return
+	end
+	state.nativeRetried, state.nativeDeadline = true, now + 5
+	local mapID = SafeCall(self.API.GetBestMapForUnit, "player")
+	if ID(mapID) then SafeCall(self.API.RequestQuestLinesForMap, mapID) end
+end
+
 function QT:OnQuestChainDataEvent(event, questID, success)
 	local state = self.questChainProviderState
 	if not state or not Current(self, state) then return end
@@ -536,6 +555,7 @@ function QT:OnQuestChainDataEvent(event, questID, success)
 	if event == "QUESTLINE_UPDATE" and questID == true then
 		if state.nativeRefreshWaiting then return end
 		state.nativeRefreshWaiting = true
+		state.nativeDeadline = state.nativeDeadline or self:GetPartyQuestCompareTime() + 5
 		for id in pairs(state.requested) do state.nativeDataUpdated[id] = nil end
 		Schedule(self, state, "native_refresh", function()
 			local mapID = SafeCall(self.API.GetBestMapForUnit, "player")
@@ -546,7 +566,9 @@ function QT:OnQuestChainDataEvent(event, questID, success)
 		end)
 		return
 	end
-	if event == "QUESTLINE_UPDATE" then state.nativeRefreshWaiting = nil end
+	if event == "QUESTLINE_UPDATE" then
+		state.nativeRefreshWaiting, state.nativeDeadline, state.nativeRetried = nil, nil, nil
+	end
 	for id in pairs(state.requested) do
 		if event == "QUESTLINE_UPDATE" or id == questID then
 			if event == "QUESTLINE_UPDATE" then state.nativeDataUpdated[id] = true end

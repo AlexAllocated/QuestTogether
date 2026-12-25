@@ -3436,37 +3436,24 @@ QuestTogether:RegisterTest("self comparison reports an unavailable snapshot with
 end)
 
 QuestTogether:RegisterTest(
-	"comparison snapshots wait for missing blank and inaccessible visible quest titles",
+	"comparison snapshots share known IDs through title gaps and skip hidden rows without IDs",
 	function()
-		local a = NewCommsFixture()
-		InstallResponseClock(a)
-		local phase = 0
-		a.IsWorkBlocked = function()
-			return false
+		for _, title in ipairs({ false, "  ", "inaccessible", "Loaded quest" }) do
+			local a = NewCommsFixture()
+			InstallResponseClock(a)
+			a.IsWorkBlocked = function() return false end
+			a.API.GetNumQuestLogEntries = function() return 2 end
+			a.API.GetQuestLogInfo = function(i)
+				if i == 2 then return { isHidden = true } end
+				return { questID = 123, title = title or nil }
+			end
+			a.CanAccessValue = function(_, v) return v ~= "inaccessible" end
+			a.GetQuestShareableStatusLabel = function() return "No" end
+			assert(ReceiveComparison(a, "title"))
+			Equal(#a.responses, 1)
+			Equal(#a.responses[1].record.entries, 1)
+			Equal(a.responses[1].record.entries[1].questTitle, title == "Loaded quest" and title or "Quest 123")
 		end
-		a.API.GetNumQuestLogEntries = function()
-			return 1
-		end
-		a.API.GetQuestLogInfo = function()
-			return { questID = 123, title = ({ [1] = "   ", [2] = "inaccessible", [3] = "Loaded quest" })[phase] }
-		end
-		a.CanAccessValue = function(_, v)
-			return v ~= "inaccessible"
-		end
-		a.GetQuestShareableStatusLabel = function()
-			return "No"
-		end
-		assert(ReceiveComparison(a, "title"))
-		Equal(#a.wire, 0)
-		for i = 1, 2 do
-			phase = i
-			RunResponseTimer(a)
-			Equal(#a.wire, 0)
-		end
-		phase = 3
-		RunResponseTimer(a)
-		Equal(#a.responses, 1)
-		Equal(a.responses[1].record.entries[1].questTitle, "Loaded quest")
 	end
 )
 
@@ -5464,10 +5451,11 @@ end)
 QuestTogether:RegisterTest("comparison snapshot invalidation cannot certify unreadable or restricted native state", function()
 	local a = SharedComparisonSnapshotFixture(2)
 	local before = assert(a:BuildRevisionedQuestCompareEntries())
-	a.rows[2].title = ""
+	a.rows[2].questID = nil
 	a:InvalidateQuestCompareSnapshot()
 	for _ = 1, 16 do Equal(a:BuildRevisionedQuestCompareEntries(), nil) end
 	Equal(a.rowReads, 4) -- The incomplete attempt is shared only within this tick.
+	a.rows[2].questID = 2
 	a.rows[2].title = "Updated title"
 	a.now = a.now + 0.01
 	local after = assert(a:BuildRevisionedQuestCompareEntries())

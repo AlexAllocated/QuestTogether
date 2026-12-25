@@ -217,6 +217,9 @@ function QuestTogether:UpdatePartyQuestCompletion()
 	session.nextHistoryUpdate = now + 1
 	local requested, changed = false, false
 	for _, member in ipairs(session.members) do
+		if member.historyRequestId and not self:GetLiveQuestCompare(member.historyRequestId) then
+			self:CancelPartyQuestCompletionRequest(member)
+		end
 		if member.state == "ready" and not self:IsIgnoredPlayerName(member.name) then
 			member.questHistory = member.questHistory or {}
 			if member.isLocal then
@@ -263,17 +266,18 @@ function QuestTogether:UpdatePartyQuestCompletion()
 						and (session.mode == "target" or self:IsGroupedSender(member.name))
 				end
 				local function Failed()
-					if not Current() then return end
+					if member.historyRequestToken ~= token then return end
+					local current = Current()
 					member.historyRequestId, member.historyRequestToken = nil, nil
+					if not current then return end
 					member.nextHistoryRequest = math.max(member.nextHistoryRequest or 0, self.API.GetTime() + 15)
 					for _, row in ipairs(records) do
 						if session.historyInterests[row.questId] then member.historyFailures[row.questId] = true end
 					end
 					self:QueuePartyQuestCompareRender()
 				end
-				local ok, requestId = self:RequestQuestCompare(member.name, {
+				local ok, requestId = self:StartQuestComparison(member.name, session.mode ~= "target", {
 					historyQuestIds = records,
-					routes = self:GetQuestCompareRoutes(member.name, session.mode ~= "target"),
 					isCurrent = Current,
 					onHistory = function(states)
 						if not Current() then

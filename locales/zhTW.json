@@ -1286,5 +1286,8 @@
   "Select all": "全選",
   "Hungry for a new action bar? Try ChocolateBars on CurseForge. Your spells line up with the keys on your keyboard, keypad or mouse.": "想嚐嚐巧克力做的快捷列嗎？到 CurseForge 搜尋 ChocolateBars，讓法術依照鍵盤、單手鍵盤或滑鼠的按鍵位置排列。",
   "With ChocolateBars enabled, choose ChocolateBars as your QT theme. Change the global flavor in ChocolateBars and your QT windows change with it.": "啟用 ChocolateBars 後，在 QT 選擇 ChocolateBars 主題。日後在 ChocolateBars 更換全域口味，QT 視窗也會跟著換色。",
-  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "如果你有使用 DialogueUI，可以在 QT 選擇 DialogueUI 主題。這樣一來，在 DialogueUI 切換淺色或深色模式時，QT 也會同步切換。"
+  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "如果你有使用 DialogueUI，可以在 QT 選擇 DialogueUI 主題。這樣一來，在 DialogueUI 切換淺色或深色模式時，QT 也會同步切換。",
+  "%d of %d known": "已知成員 %d/%d",
+  "Last known %ds ago": "%d 秒前的紀錄",
+  "Waiting for reply": "等待回覆"
 }

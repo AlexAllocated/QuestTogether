@@ -232,7 +232,9 @@ function Presenter:AppendPartyQuestObjectiveRows(rows, member, questId)
 	-- counters are complete, contradictory, absent, or still loading.
 	-- Do not infer whole-quest readiness from a possibly partial stage list.
 	local notice
-	if detail and detail.notice and detail.notice ~= "Not in log" then
+	if member.stale then
+		notice = "Unknown"
+	elseif detail and detail.notice and detail.notice ~= "Not in log" then
 		notice = detail.notice
 	elseif entry and entry.isComplete == true then
 		notice = "Ready"

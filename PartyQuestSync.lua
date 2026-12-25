@@ -49,6 +49,17 @@ local function CancelRequest(a, member, reason)
 		a:ClearPendingQuestCompare(id, pending, reason)
 	end
 end
+local function RefreshFailed(a, member, reason)
+	CancelRequest(a, member, reason)
+	member.refreshStatus, member.lastError = reason, reason
+	member.failures = math.min(6, (member.failures or 0) + 1)
+	local delay = math.min(60, 3 * 2 ^ (member.failures - 1))
+	member.nextRequest = member.forceRefresh and 0 or Now(a) + delay + (member.slot or 1) * 0.3
+	if member.failures == 2 and not a.partyRosterRetryAt then a.partyRosterRetryAt = Now(a) + 1 end
+	if not member.sampledAt then member.state = reason == "timeout" and "timeout" or "unavailable" end
+	Notify(a)
+end
+
 local function Retire(a, state, member)
 	state.members[member.name], member.retired = nil, true
 	CancelRequest(a, member)
@@ -108,7 +119,7 @@ local function SyncDetails(a, state, member)
 			local function Updated(detail)
 				if not Valid() then return end
 				member.objectiveDetails[id] = detail
-				if detail.hasEntry and (not member.sampledAt
+				if not member.stale and not detail.stale and detail.hasEntry and (not member.sampledAt
 					or (detail.updatedAt and detail.updatedAt >= member.sampledAt)) then
 					a:UpdatePartyQuestMemberEntry(member, id, detail.entry)
 				end
@@ -131,16 +142,39 @@ function QT:GetPartyQuestSyncMember(name)
 	return member and Current(self, state, member) and member or nil
 end
 
+function QT:RetirePartyQuestPeer(name)
+	local state = rawget(self, "partyQuestSyncState")
+	local member = state and state.members[name]
+	if not member then return end
+	CancelRequest(self, member, "cancelled")
+	self:CancelPartyQuestCompletionRequest(member)
+	member.historyGeneration = (member.historyGeneration or 0) + 1
+	member.questHistory, member.historyFailures, member.clocks = {}, {}, {}
+	member.stale, member.revision, member.forceRefresh = true, nil, nil
+	member.state, member.refreshStatus, member.lastError = "unavailable", "stale", "departure"
+	member.nextRequest, member.failures = Now(self) + 5, 0
+	self:InvalidatePartyQuestProgress(member)
+	Notify(self)
+end
+
 function QT:RefreshPartyQuestSyncMember(name, force)
 	local member = self:GetPartyQuestSyncMember(name)
 	if not member then return false end
 	local now, state = Now(self), self.partyQuestSyncState
+	if (member.requestId and not self:GetLiveQuestCompare(member.requestId))
+		or (member.requesting and now - member.lastRequest >= 2) then
+		RefreshFailed(self, member, "interrupted")
+	end
 	if force then member.forceRefresh = true end
 	force = member.forceRefresh == true
 	if force then
 		-- A click explicitly asks for a new baseline. Coalesce repeated clicks
 		-- without moving the deadline, then replace only our summary request.
 		if now < (member.nextForcedRefresh or 0) then return false end
+		local _, progress = self:GetLiveQuestCompare(member.requestId)
+		if progress and progress.lastProgressAt and now - progress.lastProgressAt < FORCE_REFRESH_SECONDS then
+			return false
+		end
 		CancelRequest(self, member, "superseded")
 		member.nextRequest = 0
 	end
@@ -148,33 +182,31 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 	-- Summary, detail and history transfers share a peer's available bandwidth.
 	-- An explicit refresh bypasses that background serialization, leaving useful
 	-- detail/history work alive. The shared transport still owns traffic pacing.
-	if not force then
-		for _, pending in pairs(rawget(self, "pendingQuestCompareRequests") or {}) do
-			if pending.targetName == member.name then return false end
+	if not force and member.sampledAt and not member.stale then
+		for id, pending in pairs(rawget(self, "pendingQuestCompareRequests") or {}) do
+			if pending.targetName == member.name then
+				local progress = self:GetCommunicationRequestProgress(id, pending)
+				if progress and now - (progress.lastProgressAt or progress.startedAt) < 30 then return false end
+			end
 		end
 	end
 	member.forceRefresh = nil
 	if force then member.nextForcedRefresh = now + FORCE_REFRESH_SECONDS end
 	local token, entries, done, startSerial = {}, {}, false, member.serial
 	member.refreshToken, member.requesting, member.refreshStatus = token, true, force and "refreshing" or "loading"
-	member.lastRequest, member.nextRequest, member.lastError = now, now + REFRESH_SECONDS, nil
+	member.lastRequest, member.nextRequest = now, now + REFRESH_SECONDS
 	if not member.sampledAt then member.state = "loading" end
 	local function Valid()
 		return Current(self, state, member) and member.refreshToken == token
 	end
 	local function Failed(reason)
 		done = true
-		if not Valid() then return end
-		member.requestId, member.requesting, member.refreshToken = nil, nil, nil
-		member.refreshStatus, member.lastError = reason, reason
-		member.nextRequest = member.forceRefresh and 0 or Now(self) + REFRESH_SECONDS
-		member.events, member.eventOverflow = {}, nil
-		if not member.sampledAt then member.state = reason == "timeout" and "timeout" or "unavailable" end
-		Notify(self)
+		-- Losing eligibility revokes permission to apply data, never ownership
+		-- of the busy flag. A late callback cannot retire a replacement.
+		if member.refreshToken == token then RefreshFailed(self, member, reason) end
 	end
-	local sent, requestId = self:RequestQuestCompare(member.name, {
-		background = not force,
-		routes = self:GetQuestCompareRoutes(member.name, true),
+	local sent, requestId = self:StartQuestComparison(member.name, true, {
+		background = not force and (member.sampledAt ~= nil or not self.partyQuestCompareSession),
 		isCurrent = Valid,
 		knownRevision = not force and member.revision or nil,
 		previousEntries = not force and member.revision and member.entries or nil,
@@ -185,7 +217,7 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 		end,
 		onDone = function(supportsShareRequests, supportsObjectives, classFile, revision, supportsQuestHistory)
 			done = true
-			if not Valid() then return end
+			if not Valid() then return Failed("cancelled") end
 			member.requestId, member.requesting, member.refreshToken = nil, nil, nil
 			if member.eventOverflow then
 				-- The bounded journal cannot reconcile this response safely. Keep
@@ -195,6 +227,7 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 				Notify(self)
 				return
 			end
+			member.failures, member.stale = 0, nil
 			self:SetPartyQuestMemberSnapshot(member, entries, revision, Now(self))
 			member.state, member.refreshStatus, member.lastError = "ready", "ready", nil
 			member.supportsShareRequests, member.supportsObjectives = supportsShareRequests, supportsObjectives
@@ -220,13 +253,12 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 			if session and session.byName[member.name] == member then self:LoadPartyQuestObjectives(member) end
 			Notify(self)
 		end,
-		onTimeout = function() Failed("timeout") end,
+		onTimeout = function(reason) Failed(reason or "timeout") end,
 	})
-	member.requesting = nil
-	if sent and not done and Valid() then
-		member.requestId = requestId
-	elseif not sent and not done then
-		Failed("unavailable")
+	if not done and member.refreshToken == token then
+		member.requesting, member.requestId = nil, requestId
+		if not sent or not requestId then Failed("unavailable")
+		elseif not Valid() then Failed("cancelled") end
 	end
 	return sent == true
 end
@@ -299,6 +331,7 @@ function QT:UpdatePartyQuestSync()
 				nextRequest = Now(self) + index * 0.3, classFile = self:GetGroupedSenderClassFile(name) }
 			state.members[name] = member
 		end
+		member.slot = index
 		SyncDetails(self, state, member)
 		self:RefreshPartyQuestSyncMember(name)
 	end
@@ -315,10 +348,34 @@ function QT:GetPartyQuestSyncDiagnostics()
 	local result = { members = 0, quests = 0, objectiveSnapshots = 0, pendingSummaries = 0,
 		refreshFailures = 0, oldestSnapshotAge = 0 }
 	local state, now = rawget(self, "partyQuestSyncState"), Now(self)
+	local reception = self.groupReception or {}
+	result.rosterIncomplete = self.partyRosterIncomplete == true
+	result.prefix, result.event = reception.prefix or "unknown", reception.event or "unknown"
+	result.lastGroupMessageAge = reception.lastInbound and math.max(0, now - reception.lastInbound) or "none"
 	for _, member in pairs(state and state.members or {}) do
 		result.members = result.members + 1
 		result.quests = result.quests + Count(member.entries)
-		if member.requestId or member.requesting then result.pendingSummaries = result.pendingSummaries + 1 end
+		local pending, progress = self:GetLiveQuestCompare(member.requestId)
+		if pending then result.pendingSummaries = result.pendingSummaries + 1 end
+		local key = "slot" .. (member.slot or result.members) .. "."
+		result[key .. "display"] = self:GetPartyQuestDisplayState(member)
+		result[key .. "owner"] = "party"
+		result[key .. "pending"] = pending ~= nil
+		result[key .. "lastFailure"] = member.lastError or "none"
+		result[key .. "phase"] = progress and (progress.lastProgressAt and "receiving"
+			or progress.acceptedAt and "waiting" or "queued")
+			or member.requestId and "orphaned" or member.requesting and "submitting"
+			or member.forceRefresh and "coalescing" or member.lastError and "retry"
+			or member.sampledAt and "idle" or "scheduled"
+		result[key .. "nextAttempt"] = not progress and math.max(0, (member.nextRequest or now) - now) or nil
+		result[key .. "failures"] = member.failures or 0
+		if progress then
+			result[key .. "route"] = progress.route or "unknown"
+			result[key .. "retries"] = progress.retries or 0
+			result[key .. "queueSeconds"] = (progress.acceptedAt or now) - progress.startedAt
+			result[key .. "age"] = now - progress.startedAt
+			result[key .. "lastProgressAge"] = progress.lastProgressAt and now - progress.lastProgressAt or "none"
+		end
 		if member.lastError then result.refreshFailures = result.refreshFailures + 1 end
 		if member.sampledAt then result.oldestSnapshotAge = math.max(result.oldestSnapshotAge, now - member.sampledAt) end
 		for _, detail in pairs(member.objectiveDetails) do

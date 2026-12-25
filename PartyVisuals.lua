@@ -741,6 +741,14 @@ function QT:CancelPartyVisualRosterInterest(name)
 	end
 end
 
+function QT:IsPartyVisualRosterPending(key)
+	local state = rawget(self, "partyVisualState")
+	for id, pending in pairs(state and state.pending or {}) do
+		if pending.key == key and PendingFresh(self, id, pending) then return true end
+	end
+	return false
+end
+
 function QT:RequestPartyVisualRoster(sender, hover)
 	local name, now = Name(self, sender), Now(self)
 	local info = name and self:GetPlayerPartyVisualInfo(name)

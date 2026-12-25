@@ -2289,7 +2289,7 @@ QT:RegisterTest("requester world transitions settle real PQL member and objectiv
 		assert(currentMember ~= member, "world resume must attach a new party-data lifetime")
 		Equal(currentMember.state, "ready")
 		if kind == "log" then
-			Equal(member.state, "timeout")
+			Equal(member.state, "unavailable")
 		else
 			Equal(detail.state, "unknown")
 			local current = currentMember.objectiveDetails[1]

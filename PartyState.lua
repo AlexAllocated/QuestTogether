@@ -106,7 +106,17 @@ function QuestTogether:GetUnitFullName(unitToken)
 	end
 	name = self:SafeTrimString(name, "")
 	if name == "" then
-		return self:NormalizeMemberName(self.API.UnitName and self.API.UnitName(unitToken) or nil)
+		local fallback = self:SafeTrimString(self.API.UnitName and self.API.UnitName(unitToken), "")
+		-- A first name cannot establish a surname or a cross-realm party
+		-- member's realm. Retry a populated slot instead of guessing.
+		if self:UsesRegionalPlayerNames() then
+			fallback = self:NormalizeMemberName(fallback)
+			if not fallback or not fallback:find(" ", 1, true) then return nil end
+			return fallback
+		end
+		if (SafeMatch(unitToken, "^party%d+$") or SafeMatch(unitToken, "^raid%d+$"))
+			and self.API.UnitFullName and not fallback:find("-", 1, true) then return nil end
+		return self:NormalizeMemberName(fallback)
 	end
 	if self:UsesRegionalPlayerNames() then
 		if not self:CanAccessValue(realm) then
@@ -116,7 +126,9 @@ function QuestTogether:GetUnitFullName(unitToken)
 		if surname ~= "" and not name:find(" ", 1, true) then
 			name = name .. " " .. surname
 		end
-		return self:NormalizeMemberName(name)
+		local fullName = self:NormalizeMemberName(name)
+		if fullName and fullName:find(" ", 1, true) then return fullName end
+		return nil
 	end
 	realm = NormalizeRealmName(self, realm)
 	if name == "" or not realm or realm == "" then
@@ -142,8 +154,9 @@ local function AddUnitToRoster(addon, unitToken, membersByName, orderedNames)
 
 	local fullName = addon:GetUnitFullName(unitToken)
 
-	if not fullName or membersByName[fullName] then
-		return
+	if not fullName then return true end
+	if membersByName[fullName] then
+		return not unitToken:find("^raid")
 	end
 
 	local _, classFile = addon.API.UnitClass(unitToken)
@@ -154,6 +167,7 @@ local function AddUnitToRoster(addon, unitToken, membersByName, orderedNames)
 		classFile = classFile ~= "" and classFile or nil,
 	}
 	orderedNames[#orderedNames + 1] = fullName
+	return false
 end
 
 function QuestTogether:RefreshPartyRoster()
@@ -163,18 +177,31 @@ function QuestTogether:RefreshPartyRoster()
 	local membersByName = {}
 	local orderedNames = {}
 
-	AddUnitToRoster(self, "player", membersByName, orderedNames)
+	local incomplete = AddUnitToRoster(self, "player", membersByName, orderedNames) or #orderedNames == 0
 
 	if self.API.IsInRaid() then
 		for raidIndex = 1, 40 do
-			AddUnitToRoster(self, "raid" .. SafeText(raidIndex, ""), membersByName, orderedNames)
+			incomplete = AddUnitToRoster(self, "raid" .. SafeText(raidIndex, ""), membersByName, orderedNames) or incomplete
 		end
 	else
 		for partyIndex = 1, 4 do
-			AddUnitToRoster(self, "party" .. SafeText(partyIndex, ""), membersByName, orderedNames)
+			incomplete = AddUnitToRoster(self, "party" .. SafeText(partyIndex, ""), membersByName, orderedNames) or incomplete
 		end
 	end
 
+	-- UnitExists can lag the native count on the same loading screen.
+	if self.API.GetPartyJoinInfo then
+		local grouped, _, count = self.API.GetPartyJoinInfo()
+		if grouped and count and #orderedNames < count then incomplete = true end
+	end
+	self.partyRosterIncomplete = incomplete == true
+	if incomplete and self.API.GetTime then
+		local delay = math.min(30, (self.partyRosterRetryDelay or 0.5) * 2)
+		self.partyRosterRetryDelay = delay
+		self.partyRosterRetryAt = self.partyRosterRetryAt or self.API.GetTime() + delay
+	else
+		self.partyRosterRetryAt, self.partyRosterRetryDelay = nil, nil
+	end
 	SortNames(orderedNames)
 	self.partyMembers = membersByName
 	self.partyMemberOrder = orderedNames
@@ -182,6 +209,17 @@ function QuestTogether:RefreshPartyRoster()
 	local visuals = rawget(self, "partyVisualState")
 	if visuals then visuals.localAt, visuals.localInfo = nil, nil end
 	self:RecordRecentCompanions()
+end
+
+-- Native unit names can resolve after the last GROUP_ROSTER_UPDATE.
+function QuestTogether:RecoverPartyRoster()
+	if self.isLoggingOut or not self.partyRosterRetryAt or self.API.GetTime() < self.partyRosterRetryAt then return end
+	self.partyRosterRetryAt = nil
+	if self.API.UnitExists and self.API.UnitExists("player") then
+		self:HandleGroupRosterChanged("roster_recovery")
+	elseif self.partyRosterIncomplete then
+		self.partyRosterRetryAt = self.API.GetTime() + 5
+	end
 end
 
 function QuestTogether:GetPartyRosterFingerprint()

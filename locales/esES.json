@@ -1286,5 +1286,8 @@
   "Select all": "Seleccionar todo",
   "Hungry for a new action bar? Try ChocolateBars on CurseForge. Your spells line up with the keys on your keyboard, keypad or mouse.": "¿Te apetece una barra de acción de chocolate? Busca ChocolateBars en CurseForge. Tus hechizos se distribuyen como las teclas de tu teclado, teclado auxiliar o ratón.",
   "With ChocolateBars enabled, choose ChocolateBars as your QT theme. Change the global flavor in ChocolateBars and your QT windows change with it.": "Con ChocolateBars activado, elige ChocolateBars como tema de QT. Cuando cambies el sabor global en ChocolateBars, las ventanas de QT también cambiarán de color.",
-  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "Si usas DialogueUI, elige DialogueUI como tema de QT. Al pasar del modo claro al oscuro o viceversa en DialogueUI, QT cambiará contigo."
+  "With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along.": "Si usas DialogueUI, elige DialogueUI como tema de QT. Al pasar del modo claro al oscuro o viceversa en DialogueUI, QT cambiará contigo.",
+  "%d of %d known": "%d de %d conocidos",
+  "Last known %ds ago": "Datos de hace %d s",
+  "Waiting for reply": "Esperando respuesta"
 }

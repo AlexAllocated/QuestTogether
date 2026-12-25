@@ -357,7 +357,9 @@ function QuestTogether:BuildPlayerTooltipModel(row)
 		end
 		if partyText then introText = introText .. "\n\n" .. partyText end
 		if partyKey and partySize <= 5 and not party.members and knownPartyMembers < partySize then
-			introText = introText .. (partyText and "\n" or "\n\n") .. "|cff909090" .. L("Loading party members…") .. "|r"
+			local status = not party.cached and addon:IsPartyVisualRosterPending(party.key)
+				and L("Loading party members…") or string.format(L("%d of %d known"), knownPartyMembers, partySize)
+			introText = introText .. (partyText and "\n" or "\n\n") .. "|cff909090" .. status .. "|r"
 		end
 		text = addon:AppendQuestIDToTooltipText(trackedQuestID, text)
 	end

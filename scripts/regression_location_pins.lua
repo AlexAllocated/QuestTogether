@@ -1618,7 +1618,7 @@ Register("party tooltip lists class colored members and keeps the leader and hov
 	info.knownMembers[2] = hoveredMember
 	info.size = 3
 	a:RefreshPlayerLocationPins()
-	assert(s.tooltipIntro.text:find("Loading party members", 1, true))
+	assert(s.tooltipIntro.text:find("2 of 3 known", 1, true))
 	assert(s.partyRows[1].frame.shown)
 	assert(s.partyRows[2].frame.shown and s.partyRows[2].label.text:find("Friend-Realm", 1, true))
 	assert(not s.partyRows[2].crown.shown and not s.partyRows[3].frame.shown)
@@ -2625,12 +2625,16 @@ Register("partial party membership is consistent across member and leader hovers
 		a:RefreshPlayerLocationPins()
 		local first, second = Pin(a, "map"), Pin(a, "map", 2)
 		first.frame.scripts.OnEnter()
+		-- The first render creates the interest. The next model can report
+		-- loading only after the roster request has actually been admitted.
+		a:RefreshPlayerLocationPins()
 		AssertTooltipParty(a.locationPinState, { leader, sender }, size == 3, size)
 		Equal(a:GetPlayerPartyVisualInfo(sender).members, nil)
 		Equal(#a.rosterWire, 1)
 		first.frame.scripts.OnLeave()
 		second.frame.scripts.OnEnter()
-		AssertTooltipParty(a.locationPinState, { leader, sender }, size == 3, size)
+		AssertTooltipParty(a.locationPinState, { leader, sender }, false, size)
+		if size == 3 then assert(a.locationPinState.tooltipIntro.text:find("2 of 3 known", 1, true)) end
 		Equal(a:GetPlayerPartyVisualInfo(leader).members, nil)
 		assert(first.partyOutline.shown and second.partyOutline.shown and second.partyCrown.shown)
 		second.frame.scripts.OnLeave()

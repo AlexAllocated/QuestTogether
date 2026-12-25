@@ -432,6 +432,9 @@ QT:RegisterTest("detached party requests survive the cache retention interval un
 	local net, peers = Party(2, 0, { fps = 5 })
 	local viewer, remote = peers[1], peers[2]
 	viewer:UpdatePartyQuestSync()
+	-- Isolate eviction from a newer summary, which correctly supersedes
+	-- in-flight details when it confirms this quest is absent.
+	viewer:GetPartyQuestSyncMember(remote.name).nextRequest = net.now + 180
 	local owner, requestId, calls, completed = {}, nil, 0, 0
 	net.deliveryRule = function(packet, receiver)
 		local frame = viewer:DecodeCommFrame(packet.wire)
@@ -569,6 +572,185 @@ QT:RegisterTest("unchanged party names still rebind PQL when converting to and f
 	local partyMember = viewer.partyQuestCompareSession.byName[remote.name]
 	assert(partyMember ~= raidMember and partyMember == viewer:GetPartyQuestSyncMember(remote.name),
 		"returning to a party must reattach PQL to the new shared cache")
+end, { offline = true })
+
+QT:RegisterTest("party recovery resolves both regional rosters without a second group event", function()
+	for _, route in ipairs({ "PARTY", "INSTANCE_CHAT" }) do
+		local net = QT:CreateTestNetwork({ fps = 5, seed = 73 })
+		local names, peers, cold = { "Alex North", "Alex South" }, {}, true
+		for index, name in ipairs(names) do
+			local peer = net:AddPeer(name, { regional = true, group = "family", distribution = route })
+			peers[index] = peer
+			local remote = names[3 - index]
+			peer.API.IsInInstanceGroup = function() return route == "INSTANCE_CHAT" end
+			peer.API.UnitExists = function(unit) return unit == "player" or unit == "party1" end
+			peer.API.UnitName = function() return "Alex" end
+			peer.API.UnitFullName = function(unit)
+				if unit == "party1" and cold then
+					if index == 1 then return "Alex", nil end
+					return nil
+				end
+				return (unit == "player" and name or remote):match("^(%S+) (%S+)$")
+			end
+			peer.GetPlayerFullName = QT.GetPlayerFullName
+			if index == 2 then
+				for key, value in pairs(peer:GetPresetValues("kid")) do peer.db.profile[key] = value end
+			end
+			net:SetQuestLog(peer, { { questID = 11, title = "Shared" } })
+			net:StartPeer(peer)
+		end
+		for _, peer in ipairs(peers) do
+			peer:RefreshPartyRoster()
+			assert(peer.partyRosterIncomplete and not peer:IsGroupedSender("Alex"))
+			assert(peer:RefreshPartyQuestCompare(nil, nil, true))
+		end
+		cold = false
+		Await(net, 15, function()
+			for index, peer in ipairs(peers) do
+				local member = peer.partyQuestCompareSession.byName[names[3 - index]]
+				if peer.partyRosterIncomplete or not member or not member.entries[11] then return false end
+			end
+			return true
+		end, "both identities and logs must recover on " .. route)
+	end
+end, { offline = true })
+
+QT:RegisterTest("party recovery relinquishes interrupted owners and ignores late replies", function()
+	for _, fault in ipairs({ "eligibility", "coordinator", "pending", "admission" }) do
+		local net, peers = Party(2, 3, { fps = 5, seed = 73 })
+		local a, b = peers[1], peers[2]
+		assert(a:RefreshPartyQuestCompare(nil, nil, true))
+		local member = a.partyQuestCompareSession.byName[b.name]
+		local old
+		if fault == "admission" then
+			local original = a.API.IsInInstanceGroup
+			a.API.IsInInstanceGroup = function() error("interrupted route") end
+			assert(not a:RefreshPartyQuestSyncMember(b.name, true))
+			a.API.IsInInstanceGroup = original
+		else
+			Await(net, 2, function() return member.requestId end, "missing initial request")
+			local id = member.requestId
+			old = assert(a:GetPendingQuestCompare(id)).receiver
+			if fault == "eligibility" then
+				local saved = a.API.IsInRaid
+				a.API.IsInRaid = function() return nil end
+				a:UpdateCommunicationRuntime()
+				a.API.IsInRaid = saved
+			else
+				if fault == "coordinator" then a:CancelCommRequest(id, "cancelled")
+				else a.pendingQuestCompareRequests[id] = nil end
+				Equal(a:GetQuestCompareCommunicationDiagnostics().viewOrphanedLoads, 1)
+				Equal(a:GetPartyQuestSyncDiagnostics().pendingSummaries, 0)
+				a:UpdatePartyQuestSync()
+			end
+		end
+		assert(not member.requesting and not member.requestId)
+		Await(net, 12, function() return member.state == "ready" end, fault)
+		if old then
+			assert(a:RefreshPartyQuestSyncMember(b.name, true))
+			local id = assert(member.requestId)
+			old.onTimeout()
+			old.onDone(true, true)
+			Equal(member.requestId, id)
+			Equal(a:GetQuestCompareCommunicationDiagnostics().viewRemoteLoading, 1)
+			Equal(a:GetPartyQuestSyncDiagnostics()["slot1.display"], "loading")
+		end
+	end
+end, { offline = true })
+
+QT:RegisterTest("party recovery brings both logs back after the final retry with active hovers", function()
+	local net, peers = Party(2, 12, { fps = 5, seed = 73 })
+	local start = net.now
+	net.deliveryRule = function(packet, receiver)
+		if net.now - start < 23 and receiver:DecodeCommFrame(packet.wire).operation == "QCRS" then return { drop = true } end
+	end
+	for index, peer in ipairs(peers) do
+		assert(peer:RefreshPartyQuestCompare(nil, nil, true))
+		peer:AcquirePartyQuestProgress(peers[3 - index].name, 3, {}, function() end, true)
+	end
+	net:Advance(11)
+	for index, peer in ipairs(peers) do
+		local member = peer:GetPartyQuestSyncMember(peers[3 - index].name)
+		Equal(peer:GetPartyQuestSnapshotLabel(member), QT.Translate("Waiting for reply"))
+		local stats = peer:GetPartyQuestSyncDiagnostics()
+		Equal(stats["slot1.phase"], "waiting")
+		Equal(stats["slot1.route"], "PARTY")
+		assert(stats["slot1.retries"] >= 1)
+		assert(peer:BuildDiagnosticReport():find("comms.questCompare.viewActive=true", 1, true))
+	end
+	Await(net, 35, function()
+		return peers[1]:GetPartyQuestSyncMember(peers[2].name).entries[12]
+			and peers[2]:GetPartyQuestSyncMember(peers[1].name).entries[12]
+	end, "summary delayed by lost detail request")
+end, { offline = true })
+
+QT:RegisterTest("party recovery uses native objectives after departure without certifying them", function()
+	local net, peers = Party(2, 2, { fps = 5 })
+	local a, b = peers[1], peers[2]
+	Await(net, 15, function() return Ready(a, b.name, 2) end, "no progress")
+	local detail, member = Detail(a, b.name, 1)
+	local state = { id = 1, members = { member }, nativeBlocks = { { name = b.name, lines = { "Native 8/10" } } } }
+	assert(a:BuildQuestFocusRows(state)[2].title ~= "Native 8/10")
+	assert(b:FlushCommunicationDeparture())
+	net:Advance(1)
+	local rows = a:BuildQuestFocusRows(state)
+	Equal(#rows, 2)
+	Equal(rows[2].title, "Native 8/10")
+	assert(detail.stale and member.stale and not member.revision)
+	Equal(detail.objectives[1].current, 2)
+	Equal(a:GetPartyQuestMemberShareReadiness(member, 1).state, "unknown")
+end, { offline = true })
+
+QT:RegisterTest("party recovery bounds local reads and retries after a transient failure", function()
+	local net, peers = Party(2, 1, { fps = 20 })
+	local a = peers[1]
+	assert(a:RefreshPartyQuestCompare(nil, nil, true))
+	local member = a.partyQuestCompareSession.byName[a.name]
+	local first = member.sampledAt
+	for _ = 1, 15 do a:OnPartyQuestLogChanged(); net:Advance(0.1) end
+	assert(member.sampledAt > first and member.state == "ready")
+	local read = a.BuildQuestCompareEntries
+	a.BuildQuestCompareEntries = function() return nil end
+	a:RefreshLocalPartyQuestCompare()
+	net:Advance(0.3)
+	assert(member.entries[1] and member.stale)
+	a.BuildQuestCompareEntries = read
+	Await(net, 3, function() return member.state == "ready" and not member.stale end, "local retry")
+end, { offline = true })
+
+QT:RegisterTest("party recovery lets visible objectives pass a silent background request", function()
+	local net, peers = Party(2, 8, { fps = 5, seed = 73 })
+	local a, b = peers[1], peers[2]
+	local blocked
+	net.deliveryRule = function(packet, receiver)
+		local frame = receiver:DecodeCommFrame(packet.wire)
+		if receiver == a and frame.operation == "QCRS" and frame.requestId == blocked then return { drop = true } end
+	end
+	Await(net, 6, function()
+		local record = Detail(a, b.name, 1)
+		blocked = record and record.requestId
+		return blocked
+	end, "no background request")
+	local detail = a:AcquirePartyQuestProgress(b.name, 8, {}, function() end, true)
+	Await(net, 6, function() return detail.hasEntry end, "visible progress queued behind silent background work")
+	assert(a:GetPendingQuestCompare(blocked))
+end, { offline = true })
+
+QT:RegisterTest("party recovery keeps a progressing summary through repeated refreshes", function()
+	local net, peers = Party(2, 40, { fps = 5, seed = 73 })
+	local a, b = peers[1], peers[2]
+	assert(a:RefreshPartyQuestCompare(nil, nil, true))
+	local m = a:GetPartyQuestSyncMember(b.name)
+	Await(net, 5, function()
+		local _, progress = a:GetLiveQuestCompare(m.requestId)
+		return progress and progress.lastProgressAt
+	end, "expected a fragmented summary")
+	local id = m.requestId
+	for _ = 1, 3 do
+		a:RefreshPartyQuestSyncMember(b.name, true)
+		Equal(m.requestId, id)
+	end
+	Await(net, 20, function() return m.entries[40] end, "first summary was starved")
 end, { offline = true })
 
 _G.QuestTogether:RecordTestModule("scripts/regression_party_sync.lua")

@@ -41,14 +41,12 @@ function QuestTogether:BuildQuestCompareEntries()
 		if not self:CanAccessValue(questInfo.isHeader) or not self:CanAccessValue(questInfo.isHidden) then
 			return nil
 		end
-		local questId = self:NormalizeQuestID(questInfo.questID)
-		if not questInfo.isHeader and not questId then
-			return nil
-		end
 		if not questInfo.isHeader and not questInfo.isHidden then
+			local questId = self:NormalizeQuestID(questInfo.questID)
+			if not questId then return nil, "unavailable" end
 			local questTitle = self:SafeTrimString(questInfo.title, "")
 			if questTitle == "" then
-				return nil
+				questTitle = self:GetLocalizedQuestTitle(questId) or self:GetQuestTitle(questId)
 			end
 			-- Duplicate IDs can indicate rows shifted during the scan. A receiver
 			-- deduplicates IDs, so advertising duplicates would never complete.
@@ -201,6 +199,22 @@ function QuestTogether:GetPendingQuestCompare(id)
 	return self.pendingQuestCompareRequests and self.pendingQuestCompareRequests[id]
 end
 
+-- Allow time for transport admission and both repairs, without spending
+-- the entire large-transfer lifetime waiting on a silent peer.
+function QuestTogether:IsPartyQuestResponseStalled(progress, now)
+	if progress.lastProgressAt then return now - progress.lastProgressAt >= 50 end
+	if progress.acceptedAt then return now - progress.acceptedAt >= 30 end
+	return now - progress.startedAt >= 60
+end
+
+-- Both owners must still agree. A pending table alone cannot deliver a reply.
+function QuestTogether:GetLiveQuestCompare(id)
+	local pending = id and self:GetPendingQuestCompare(id)
+	if not pending then return nil end
+	local progress = self:GetCommunicationRequestProgress(id, pending)
+	if progress then return pending, progress end
+end
+
 function QuestTogether:GetQuestCompareCommunicationDiagnostics()
 	local now = self:SafeToNumber(self.API and self.API.GetTime and self.API.GetTime()) or 0
 	local result = {
@@ -226,11 +240,14 @@ function QuestTogether:GetQuestCompareCommunicationDiagnostics()
 	if session then
 		result.viewActive, result.viewTargeted = true, session.mode == "target"
 		for _, member in ipairs(session.members) do
+			local display = self:GetPartyQuestDisplayState(member)
 			if member.isLocal then
-				result.viewLocalLoading = member.state == "loading"
-			elseif member.state == "loading" then
+				result.viewLocalLoading = display == "loading"
+			elseif display == "loading" then
 				result.viewRemoteLoading = result.viewRemoteLoading + 1
-				if not member.syncOwned and not member.requesting and not self:GetPendingQuestCompare(member.requestId) then
+				if (member.requestId and not self:GetLiveQuestCompare(member.requestId))
+					or (member.requesting and now - (member.lastRequest or 0) >= 2)
+					or (not member.syncOwned and not member.requesting and not member.requestId) then
 					result.viewOrphanedLoads = result.viewOrphanedLoads + 1
 				end
 			elseif member.state == "ready" then
@@ -354,6 +371,23 @@ function QuestTogether:HandleQuestCompareResponse(data, sender)
 	return true
 end
 
+-- Route selection and admission can both fail during native group transitions.
+-- Retire only work created by this exact submission, even on a synchronous error.
+function QuestTogether:StartQuestComparison(name, grouped, receiver)
+	local ok, sent, id = pcall(function()
+		receiver.routes = self:GetQuestCompareRoutes(name, grouped)
+		if not receiver.routes or not receiver.routes[1] then return false end
+		return self:RequestQuestCompare(name, receiver)
+	end)
+	if ok then return sent, id end
+	for key, pending in pairs(self.pendingQuestCompareRequests or {}) do
+		if pending.receiver == receiver then self:ClearPendingQuestCompare(key, pending, "cancelled") end
+	end
+	self:RecordDiagnosticError("quest_compare_submit", sent)
+	return false
+end
+
+local comparisonErrors = { unavailable = true, invalid = true, oversize = true, limit = true, cancelled = true }
 function QuestTogether:RequestQuestCompare(speakerName, receiver)
 	local target = self:NormalizeMemberName(speakerName)
 	if not self.isEnabled or not target or self:IsIgnoredPlayerName(target) then
@@ -429,7 +463,7 @@ function QuestTogether:RequestQuestCompare(speakerName, receiver)
 	local function Active()
 		return self:GetPendingQuestCompare(id) == pending and Current(self, pending)
 	end
-	local function Expire()
+	local function Expire(reason)
 		if self:GetPendingQuestCompare(id) ~= pending then
 			return
 		end
@@ -437,7 +471,7 @@ function QuestTogether:RequestQuestCompare(speakerName, receiver)
 		local currentDB = rawget(self, "db")
 		if pending.profile ~= (currentDB and currentDB.profile) then return end
 		if receiver then
-			receiver.onTimeout()
+			receiver.onTimeout((not reason or reason == "expired") and "timeout" or comparisonErrors[reason] and reason or "unavailable")
 		elseif self.isEnabled then
 			self:RecordDiagnosticWarning("quest_compare",
 				string.format(L("Quest comparison timed out (%d quests received)."), 0))

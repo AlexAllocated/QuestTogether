@@ -6,6 +6,7 @@ local retirement = {
 	"RetireMeshPublicationPeer",
 	"RetireVIPPeer",
 	"RetirePartyNavigationPeer",
+	"RetirePartyQuestPeer",
 	"RetirePlayerLocationPeer",
 	"RetireDeveloperLocationPeer",
 	"RetirePlayerPhasePeer",

@@ -756,6 +756,33 @@ local function ObserveWorldLifecycleWork(addon, clock)
 	return calls, clock
 end
 
+QT:RegisterTest("party recovery retries confirmed registration failures and leaves indeterminate results alone", function()
+	for _, outcome in ipairs({ "failed", "unknown", "registered" }) do
+		local a = NewEnabledOptionFixture(false)
+		ObserveWorldLifecycleWork(a)
+		local attempts, eventAttempts = 0, 0
+		local register = a.eventFrame.RegisterEvent
+		a.eventFrame.RegisterEvent = function(frame, event)
+			if event == "CHAT_MSG_ADDON" then
+				eventAttempts = eventAttempts + 1
+				if outcome == "failed" and eventAttempts == 1 then return false end
+			end
+			return register(frame, event)
+		end
+		a.API.RegisterAddonPrefix = function() attempts = attempts + 1 end
+		a.API.IsAddonPrefixRegistered = function()
+			if outcome ~= "unknown" then return outcome == "registered" or attempts > 1 end
+		end
+		a:Enable()
+		Equal(a.groupReception.prefix, outcome)
+		Equal(a.groupReception.retryAt ~= nil, outcome == "failed")
+		a:DeliverRegisteredEvent("PLAYER_ENTERING_WORLD")
+		Equal(attempts, outcome == "failed" and 2 or 1)
+		Equal(eventAttempts, attempts)
+		assert(a.events.CHAT_MSG_ADDON and not a.groupReception.retryAt)
+	end
+end, { offline = true })
+
 QT:RegisterTest("bootstrap world events survive disable and re-enable without disabled runtime work", function()
 	local addon = NewEnabledOptionFixture()
 	local calls, clock = ObserveWorldLifecycleWork(addon)

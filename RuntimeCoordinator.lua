@@ -4,9 +4,13 @@ local UPDATE_INTERVAL = 0.2
 -- One owner for periodic publication. Share this tick's addon-owned location
 -- sample with nearby streams; never retain it across frames or privacy changes.
 function QT:UpdatePlayerCommunications()
+	local reception = self.groupReception
+	if reception and reception.retryAt and self.API.GetTime() >= reception.retryAt then self:CheckGroupReception() end
+	if self.partyRosterRetryAt then self:RecoverPartyRoster() end
 	self:UpdatePlayerDetailsInterests()
 	self:UpdatePartyQuestSync()
 	self:UpdatePartyQuestCompareFreshness()
+	if self.questChainProviderState then self:UpdateNativeQuestLineWait() end
 	self:UpdateQuestFocusWindow()
 	self:UpdatePartyQuestProgress()
 	if self.UpdatePartyQuestCompletion then self:UpdatePartyQuestCompletion() end

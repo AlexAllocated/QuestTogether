@@ -616,4 +616,24 @@ QT:RegisterTest("contradictory documented positive requirements remain connected
 	end)
 end, { offline = true })
 
+QT:RegisterTest("party recovery settles silent native quest lines and still accepts late evidence", function()
+	local a, now, requests, ready = Fixture("retail"), 0, 0, false
+	a.API.GetTime = function() return now end
+	a.API.GetQuestLineInfo = function() if ready then return { questLineID = 55 } end end
+	a.API.GetQuestLineQuests = function() return { 10, 11 } end
+	a.API.GetQuestChainQuestTitle = function() return "Known quest" end
+	a.API.RequestQuestLinesForMap = function() requests = requests + 1 end
+	a:Open(); Metadata(a, { 10 })
+	for _ = 1, 100 do
+		now = now + 0.2
+		a:UpdateNativeQuestLineWait()
+		a:Flush()
+	end
+	Equal(requests, 2)
+	Equal(a:GetQuestChainGraph(10).loading, false)
+	ready = true
+	a:OnQuestChainDataEvent("QUESTLINE_UPDATE", false); a:Flush()
+	Equal(a:GetQuestChainGraph(10).lineID, 55)
+end, { offline = true })
+
 _G.QuestTogether:RecordTestModule("scripts/regression_quest_chains.lua")

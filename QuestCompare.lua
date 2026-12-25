@@ -311,9 +311,25 @@ function QuestTogether:GetPartyQuestCompareTime()
 	return self.API and self.API.GetTime and self:SafeToNumber(self.API.GetTime()) or 0
 end
 
+function QuestTogether:GetPartyQuestDisplayState(member)
+	if member.forceRefresh or member.refreshStatus == "refreshing" then return "loading" end
+	return member.state
+end
+
 function QuestTogether:GetPartyQuestSnapshotLabel(member)
-	if member.state == "loading" or member.forceRefresh or member.refreshStatus == "refreshing" then
-		return member.isLocal and self:IsWorkBlocked("quest_snapshot_refresh") and L("Waiting for restrictions") or L("Loading")
+	if self:GetPartyQuestDisplayState(member) == "loading" then
+		if member.isLocal and self:IsWorkBlocked("quest_snapshot_refresh") then return L("Waiting for restrictions") end
+		if not member.isLocal and member.lastRequest and member.requestId and self:GetPartyQuestCompareTime() - member.lastRequest >= 8 then
+			local _, progress = self:GetLiveQuestCompare(member.requestId)
+			if progress and progress.acceptedAt
+				and self:GetPartyQuestCompareTime() - (progress.lastProgressAt or progress.acceptedAt) >= 8 then
+				return L("Waiting for reply")
+			end
+		end
+		return L("Loading")
+	end
+	if member.stale and member.sampledAt then
+		return string.format(L("Last known %ds ago"), math.max(0, math.floor(self:GetPartyQuestCompareTime() - member.sampledAt)))
 	end
 	if member.state == "timeout" then
 		return L("No response")
@@ -365,10 +381,9 @@ function QuestTogether:RefreshPartyQuestCompareMember(name, conditional)
 			and (session.mode == "target" or self:IsGroupedSender(member.name))
 	end
 	local sent, requestId
-	local routes = self:GetQuestCompareRoutes(member.name, session.mode ~= "target")
-	if routes and not self:IsIgnoredPlayerName(member.name) then
-		sent, requestId = self:RequestQuestCompare(member.name, {
-			routes = routes,
+	member.lastRequest = self:GetPartyQuestCompareTime()
+	if not self:IsIgnoredPlayerName(member.name) then
+		sent, requestId = self:StartQuestComparison(member.name, session.mode ~= "target", {
 			isCurrent = Current,
 			knownRevision = conditional and member.revision or nil,
 			previousEntries = conditional and member.entries or nil,
@@ -398,13 +413,14 @@ function QuestTogether:RefreshPartyQuestCompareMember(name, conditional)
 				self:LoadPartyQuestObjectives(member)
 				self:QueuePartyQuestCompareRender()
 			end,
-			onTimeout = function()
-				if not Current() then
+			onTimeout = function(reason)
+				if not OwnsRequest() then
 					return
 				end
 				done = true
 				member.requestId, member.refreshToken, member.requesting = nil, nil, nil
-				member.state = "timeout"
+				member.state = (not reason or reason == "timeout") and "timeout" or "unavailable"
+				member.lastError = reason
 				self:QueuePartyQuestCompareRender()
 			end,
 		})
@@ -466,7 +482,10 @@ function QuestTogether:UpdatePartyQuestCompareFreshness()
 		-- against the request owner without adding another timeout or retry loop.
 		-- Local reads and party-owned refreshes have independent lifetimes.
 		if not member.isLocal and not member.syncOwned and member.state == "loading"
-			and not member.requesting and not self:GetPendingQuestCompare(member.requestId) then
+			and (not member.requesting or now - (member.lastRequest or 0) >= 2)
+			and not self:GetLiveQuestCompare(member.requestId) then
+			if member.requestId then self:ClearPendingQuestCompare(member.requestId, self:GetPendingQuestCompare(member.requestId), "cancelled") end
+			member.requesting = nil
 			member.state, member.requestId, member.refreshToken = "unavailable", nil, nil
 			self:QueuePartyQuestCompareRender()
 		end
@@ -494,22 +513,30 @@ function QuestTogether:RefreshLocalPartyQuestCompare(delaySeconds)
 		return
 	end
 	local member = session.byName[session.playerName]
-	member.state = "loading"
-	self:QueuePartyQuestCompareRender()
-	-- Keep this read in the map-sensitive work class. A render alone cannot
-	-- wake an unavailable local snapshot when the map or combat restriction ends.
-	self:ScheduleDeferredWork("quest_snapshot_refresh", "party_compare_local", function()
+	if not member then return end
+	if not member.sampledAt and member.state ~= "unavailable" then member.state = "loading" end
+	-- Bound coalescing to the first event in the burst and to this view.
+	self:ScheduleRuntimeWork("quest_snapshot_refresh", "party_compare_local", function()
 		if self.partyQuestCompareSession ~= session or not self.isEnabled then
 			return
 		end
 		local entries = self:BuildQuestCompareEntries()
+		if not entries then
+			member.localRetry = math.min(5, (member.localRetry or 0.25) * 2)
+			member.state = "unavailable"
+			member.stale = member.sampledAt ~= nil
+			self:QueuePartyQuestCompareRender()
+			self:RefreshLocalPartyQuestCompare(member.localRetry)
+			return
+		end
+		member.localRetry, member.stale = nil, nil
 		self:SetPartyQuestMemberSnapshot(
 			member,
 			EntryMap(self, entries),
 			nil,
-			entries and self:GetPartyQuestCompareTime() or nil
+			self:GetPartyQuestCompareTime()
 		)
-		member.state = entries and "ready" or "unavailable"
+		member.state = "ready"
 		member.objectiveDetails = {}
 		for id in pairs(session.expandedQuestIds or {}) do
 			member.objectiveDetails[id] = {
@@ -519,7 +546,7 @@ function QuestTogether:RefreshLocalPartyQuestCompare(delaySeconds)
 			}
 		end
 		self:QueuePartyQuestCompareRender()
-	end, delaySeconds or 0, "party compare local snapshot")
+	end, { mode = "bounded", owner = session, delay = delaySeconds or 0, reason = "party compare local snapshot" })
 end
 
 function QuestTogether:OnPartyQuestLogChanged()
@@ -821,14 +848,14 @@ function QuestTogether:BuildPartyQuestDiffRows()
 		row.questAreaMapID = presentation and presentation.questAreaMapID
 		row.questAreaName = presentation and presentation.questAreaName
 		for i, member in ipairs(session.members) do
-			local quest = member.entries[id]
+			local quest = not member.stale and member.entries[id]
 			row.cells[i] = quest and (quest.isComplete and "Ready" or "Have")
 				or self:GetPartyQuestEligibilityStatus(member, id, self:GetPartyQuestAbsenceState(member, id))
 			if row.cells[i] == "Missing" or row.cells[i] == "Absent" or row.cells[i] == "Unavailable" then
 				row.missing = row.missing + 1
 			end
 		end
-		if own.entries[id] then
+		if not own.stale and own.entries[id] then
 			local recipients = #session.members > 1
 			if row.missing > 0 or recipients then
 				if own.entries[id].isPushable == true then

@@ -65,6 +65,48 @@ QuestTogether.runtimeEvents = {
 	"IGNORELIST_UPDATE",
 }
 
+-- Some registration APIs succeed without a return value. Only a definite
+-- failure warrants retrying. Prefer a direct registration query when available.
+local function RegistrationStatus(result, check, ...)
+	if type(check) == "function" then
+		local ok, value = pcall(check, ...)
+		if ok and QuestTogether:CanAccessValue(value) and type(value) == "boolean" then result = value end
+	end
+	if result == true then return "registered" end
+	if result == false then return "failed" end
+	return "unknown"
+end
+
+function QuestTogether:CheckGroupReception(initial)
+	local frame, event = self.eventFrame, "CHAT_MSG_ADDON"
+	local state = rawget(self, "groupReception")
+	if initial then state = { attempts = 0 }; self.groupReception = state end
+	if not state then return end
+	local now = self:GetPartyQuestCompareTime()
+	self.registeredRuntimeEvents = self.registeredRuntimeEvents or {}
+	if initial or state.prefix == "failed" then
+		local ok, value = pcall(self.API.RegisterAddonPrefix, self.commPrefix)
+		state.prefix = RegistrationStatus(ok and self:CanAccessValue(value) and value, self.API.IsAddonPrefixRegistered, self.commPrefix)
+	else
+		local status = RegistrationStatus(nil, self.API.IsAddonPrefixRegistered, self.commPrefix)
+		if status ~= "unknown" then state.prefix = status end
+	end
+	if frame then
+		if not initial and state.event == "failed" then
+			local ok, result = pcall(frame.RegisterEvent, frame, event)
+			self.registeredRuntimeEvents[event] = ok and result ~= false
+		end
+		state.event = RegistrationStatus(self.registeredRuntimeEvents[event] == true, frame.IsEventRegistered, frame, event)
+		if state.event == "registered" then self.registeredRuntimeEvents[event] = true end
+	end
+	if state.prefix == "failed" or state.event == "failed" then
+		state.attempts = state.attempts + 1
+		state.retryAt = now + math.min(60, 2 ^ math.min(state.attempts, 6))
+	else
+		state.attempts, state.retryAt = 0, nil
+	end
+end
+
 function QuestTogether:RegisterRuntimeEvents()
 	self.registeredRuntimeEvents = self.registeredRuntimeEvents or {}
 	wipe(self.registeredRuntimeEvents)
@@ -78,7 +120,9 @@ function QuestTogether:RegisterRuntimeEvents()
 		elseif eventName == "UNIT_AURA" and type(self.eventFrame.RegisterUnitEvent) == "function" then
 			ok = pcall(self.eventFrame.RegisterUnitEvent, self.eventFrame, eventName, "player")
 		else
-			ok = pcall(self.eventFrame.RegisterEvent, self.eventFrame, eventName)
+			local result
+			ok, result = pcall(self.eventFrame.RegisterEvent, self.eventFrame, eventName)
+			if eventName == "CHAT_MSG_ADDON" and result == false then ok = false end
 		end
 		if ok then
 			self.registeredRuntimeEvents[eventName] = true
@@ -114,7 +158,7 @@ function QuestTogether:Enable()
 	end
 
 	self:RegisterRuntimeEvents()
-	self.API.RegisterAddonPrefix(self.commPrefix)
+	self:CheckGroupReception(true)
 	self.isEnabled = true
 	self:InitializeQTAudio()
 	self:InitializeAutoThanks()
@@ -289,6 +333,7 @@ function QuestTogether:PLAYER_ENTERING_WORLD()
 	if not rawget(self, "audioState") then
 		self:InitializeQTAudio()
 	end
+	self:CheckGroupReception()
 	self:RefreshPartyRoster()
 	self:ResumeCommsWorldSession()
 	if self.ResumePartyQuestChains then

@@ -761,14 +761,17 @@ function QT:GetCommunicationRequestDeadline(id)
 end
 -- Domains may replace a stalled snapshot without reading transfer buffers or
 -- treating native acceptance, duplicate fragments, or our own probes as progress.
-function QT:GetCommunicationRequestProgress(id)
+function QT:GetCommunicationRequestProgress(id, owner)
 	local state = rawget(self, "communicationState")
 	local request = state and state.requests[id]
-	if not request or not Current(self, state) then
+	if not request or (owner and request.owner ~= owner) or not Current(self, state) then
 		return nil
 	end
 	return {
 		startedAt = request.startedAt,
+		acceptedAt = request.acceptedAt,
+		retries = request.retries,
+		route = request.routes and request.routes[1] and request.routes[1].distribution,
 		firstResponseAt = request.firstResponseAt,
 		lastProgressAt = request.lastProgressAt,
 		expires = request.expires,
@@ -780,7 +783,8 @@ function QT:RecordCommunicationResponseProgress(frame, sender)
 	if not request or not self:IsCommResponseExpected(frame, sender) then
 		return false
 	end
-	FirstResponse(self, request)
+	-- FXEND and status probes carry no new quest data.
+	if request.operation ~= "QCMP" then FirstResponse(self, request) end
 	return true
 end
 local function Seen(s, key, now, remember)
@@ -1162,6 +1166,7 @@ local function Receive(self, prefix, wire, distribution, sender, localID, channe
 	end
 	self:GetCommunicationMetrics().received = self:GetCommunicationMetrics().received + 1
 	local accepted = self:ReceiveCommFragment(frame, body, sender, context)
+	if accepted and GROUP[distribution] and self.groupReception then self.groupReception.lastInbound = Now(self) end
 	if accepted and spec.semantic == "response" then
 		local state = rawget(self, "communicationState")
 		local request = state and state.requests[frame.requestId]
@@ -1196,7 +1201,9 @@ local function MaintainRequests(self, s, now)
 				return
 			end
 			if s.requests[id] == request then
-				if cancelled or (now >= request.expires and not request.acceptLatePongs) then
+				local stalled = request.operation == "QCMP" and request.groupOnly and not request.record.objectiveQuestId
+					and self:IsPartyQuestResponseStalled(request, now)
+				if cancelled or stalled or (now >= request.expires and not request.acceptLatePongs) then
 					self:CancelCommRequest(id, "expired")
 					ExpireRequest(self, request, cancelled and "cancelled" or "expired")
 				elseif now >= request.expires then
@@ -1210,7 +1217,7 @@ local function MaintainRequests(self, s, now)
 						and now >= request.acceptedAt + ({ 5, 15 })[request.retries + 1])
 						or (request.operation == "QCMP" and request.responseProgress
 							and now >= math.max(request.lastProgressAt or request.acceptedAt,
-								request.lastRetryAt or request.acceptedAt) + 30))
+								request.lastRetryAt or request.acceptedAt) + (request.groupOnly and 15 or 30)))
 				then
 					request.retries = request.retries + 1
 					request.lastRetryAt = now

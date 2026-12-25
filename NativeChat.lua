@@ -1155,7 +1155,13 @@ QuestTogether:RegisterNativeAPI("chat", {
 	end,
 	RegisterAddonPrefix = function(prefix)
 		local ok, result = pcall(C_ChatInfo.RegisterAddonMessagePrefix, prefix)
-		return ok and result or nil
+		if not ok then return false end
+		return result
+	end,
+	IsAddonPrefixRegistered = function(prefix)
+		if C_ChatInfo and type(C_ChatInfo.IsAddonMessagePrefixRegistered) == "function" then
+			return C_ChatInfo.IsAddonMessagePrefixRegistered(prefix)
+		end
 	end,
 	SendAddonMessage = function(prefix, message, channel, target)
 		-- Transport owns the error boundary and records native exceptions.

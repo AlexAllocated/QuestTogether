@@ -42,6 +42,7 @@ local serviceMethods = {
 	"GetPartyQuestEligibilityStatus",
 	"GetPartyQuestMemberShareReadiness",
 	"GetPartyQuestShareReadiness",
+	"GetPartyQuestDisplayState",
 	"GetPartyQuestSnapshotLabel",
 	"GetQuestChainGraph",
 	"GetQuestChainProviderCapability",

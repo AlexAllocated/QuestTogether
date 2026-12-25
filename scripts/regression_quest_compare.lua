@@ -209,6 +209,10 @@ local function Fixture(name, entries)
 	function addon:Respond(...)
 		return self:SubmitRecord(...)
 	end
+	function addon:GetCommunicationRequestProgress(id, owner)
+		local options = self.requests and self.requests[id]
+		if options and options.owner == owner then return { startedAt = owner.startedAt } end
+	end
 	function addon:CancelCommRequest(id)
 		if self.requests then
 			self.requests[id] = nil

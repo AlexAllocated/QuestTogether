@@ -76,7 +76,7 @@ function QT:ReconcilePartyQuestProgress(member, entries)
 			if r.hasSummary then previous = r.summaryEntry end
 			local changed = (r.hasSummary or r.hasEntry) and not SameSummary(previous, entry)
 			local first = not r.hasSummary
-			local reset = changed or (first and (not entry or entry.isComplete == true))
+			local reset = (r.stale and not r.hasSummary) or changed or (first and (not entry or entry.isComplete == true))
 			local pending = r.requestId or r.requesting
 			if reset or pending then
 				r.generation = (r.generation or 0) + 1
@@ -87,6 +87,7 @@ function QT:ReconcilePartyQuestProgress(member, entries)
 				r.nextRequest = entry and 0 or Now(self) + 120
 			end
 			if reset then
+				r.stale, r.refreshError, r.updatedAt = nil, nil, Now(self)
 				r.pendingMilestone = nil
 				r.entry, r.objectives, r.hasEntry = entry, nil, entry == nil
 				r.state = entry and "loading" or "ready"
@@ -96,6 +97,7 @@ function QT:ReconcilePartyQuestProgress(member, entries)
 			r.summaryEntry, r.hasSummary = entry, true
 			if reset or first or pending then Notify(self, r) end
 			if not entry then
+				r.updatedAt, r.stale = Now(self), nil
 				-- An event may have created background interest before the first
 				-- log snapshot. Confirmed absence retires that interest as well.
 				r.listeners[member] = nil
@@ -188,32 +190,61 @@ function QT:ApplyPartyQuestProgressEvent(record, event)
 	return Apply(self, record, event)
 end
 
+local function Interrupt(a, r, reason)
+	r.generation = (r.generation or 0) + 1
+	if r.requestId then a:ClearPendingQuestCompare(r.requestId, a:GetPendingQuestCompare(r.requestId), "cancelled") end
+	r.requestId, r.requesting, r.events = nil, nil, {}
+	r.nextRequest, r.refreshError = Now(a) + (Viewed(a, r) and 5 or 30), reason
+	if not r.hasEntry and not r.objectives and not r.notice then r.state = "unknown" end
+	Notify(a, r)
+end
+
+function QT:InvalidatePartyQuestProgress(member)
+	for _, r in pairs(rawget(self, "partyQuestProgress") or {}) do
+		if r.partyOwner == member then
+			r.stale, r.clocks, r.hasSummary = true, {}, nil
+			Interrupt(self, r, "departure")
+		end
+	end
+end
+
 function QT:RequestPartyQuestProgress(r)
+	if r.requestId then
+		local pending, progress = self:GetLiveQuestCompare(r.requestId)
+		if not pending then
+			Interrupt(self, r, "interrupted")
+		elseif pending.requiresGroup and next(r.listeners) and self:IsPartyQuestResponseStalled(progress, Now(self)) then
+			Interrupt(self, r, "timeout")
+		end
+	elseif r.requesting and Now(self) - r.lastRequest >= 2 then
+		Interrupt(self, r, "interrupted")
+	end
 	if
 		not Current(self, r)
 		or r.requestId
 		or r.requesting
 		or Now(self) < (r.nextRequest or 0)
 		or (r.lastRequest and Now(self) < r.lastRequest + 5)
-		or (PartyOwned(self, r) and Now(self) < (self.partyQuestProgressNextRequest or 0))
+		or (PartyOwned(self, r) and not Viewed(self, r) and Now(self) < (self.partyQuestProgressNextRequest or 0))
 	then
 		return
 	end
 	-- Detached views retain their accepted data and in-flight request, but only
 	-- the party's background interests or an active view schedule further reads.
 	if not next(r.listeners) then return end
-	if PartyOwned(self, r) then
+	local background = PartyOwned(self, r) and not Viewed(self, r)
+	if background then
+		if r.partyOwner.stale or not r.partyOwner.sampledAt then return end
 		for _, pending in pairs(rawget(self, "pendingQuestCompareRequests") or {}) do
 			if pending.targetName == r.name then return end
 		end
 	end
-	-- Serialize detail transfers per peer, across both views. A busy peer does
-	-- not prevent another party member from answering.
+	-- One interactive lane per peer may pass a speculative cache fill.
 	for _, other in pairs(Store(self)) do
-		if other ~= r and other.name == r.name and (other.requestId or other.requesting) then
-			return
-		end
+		if other ~= r and other.name == r.name and (other.requestId or other.requesting)
+			and (background or not other.backgroundRequest) then return end
 	end
+	r.backgroundRequest = background
 	r.lastRequest, r.nextRequest, r.requesting = Now(self), Now(self) + Interval(self, r), true
 	if PartyOwned(self, r) then self.partyQuestProgressNextRequest = Now(self) + 0.5 end
 	local start, entry, done = r.serial, nil, false
@@ -228,11 +259,10 @@ function QT:RequestPartyQuestProgress(r)
 			grouped = false
 		end
 	end
-	local sent, id = self:RequestQuestCompare(r.name, {
-		background = PartyOwned(self, r) and not Viewed(self, r) or nil,
+	local sent, id = self:StartQuestComparison(r.name, grouped, {
+		background = background or nil,
 		objectiveQuestId = r.questId,
 		isCurrent = Valid,
-		routes = self:GetQuestCompareRoutes(r.name, grouped),
 		onEntry = function(value)
 			if Valid() then
 				entry = value
@@ -241,8 +271,10 @@ function QT:RequestPartyQuestProgress(r)
 		onDone = function()
 			done = true
 			if not Valid() then
+				if r.generation == generation then Interrupt(self, r, "cancelled") end
 				return
 			end
+			r.stale = nil
 			r.requestId, r.requesting, r.state, r.hasEntry = nil, nil, "ready", true
 			r.nextRequest, r.pendingMilestone = Now(self) + Interval(self, r), nil
 			r.refreshError = nil
@@ -259,26 +291,17 @@ function QT:RequestPartyQuestProgress(r)
 			r.events, r.updatedAt = {}, Now(self)
 			Notify(self, r)
 		end,
-		onTimeout = function()
+		onTimeout = function(reason)
 			done = true
-			if not Valid() then
-				return
-			end
-			r.requestId, r.requesting, r.events = nil, nil, {}
-			r.nextRequest, r.refreshError = Now(self) + 30, "timeout"
-			if not r.hasEntry and not r.objectives and not r.notice then
-				r.state = "unknown"
-			end
-			Notify(self, r)
+			if r.generation == generation then Interrupt(self, r, reason or "timeout") end
 		end,
 	})
+	if done or r.generation ~= generation then return end
 	r.requesting = nil
-	if sent and not done then
+	if sent and id then
 		r.requestId = id
-	elseif not sent and not done then
-		r.state = (r.hasEntry or r.objectives or r.notice) and "ready" or "unknown"
-		r.refreshError = "unavailable"
-		Notify(self, r)
+	else
+		Interrupt(self, r, "unavailable")
 	end
 end
 function QT:AcquirePartyQuestProgress(name, id, owner, callback, requiresGroup, isCurrent, options)
@@ -423,7 +446,7 @@ function QT:ObservePartyQuestProgress(event, sender, context)
 			r.events[#r.events + 1] = { index = index, serial = r.serial, event = self:DeepCopy(event) }
 		end
 	end
-	r.updatedAt = Now(self)
+	r.updatedAt, r.stale, r.refreshError = Now(self), nil, nil
 	Notify(self, r)
 	return true
 end
@@ -449,6 +472,10 @@ function QT:UpdatePartyQuestProgress()
 			and Now(self) - (r.detachedAt or Now(self)) > 120) then
 			Retire(self, r)
 		else
+			if r.updatedAt and not r.stale and Now(self) - r.updatedAt >= 150 then
+				r.stale = true
+				Notify(self, r)
+			end
 			for owner, listener in pairs(r.listeners) do
 				if not Listening(self, r, listener) then self:ReleasePartyQuestProgress(owner, r.questId) end
 			end
