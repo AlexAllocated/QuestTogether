@@ -303,9 +303,11 @@ local function HistoryRow(addon, frame, selected)
 	row.background = Texture(addon, row, nil, "BACKGROUND")
 	Call(addon, row.background, "SetAllPoints")
 	local highlight = Texture(addon, row, nil, "HIGHLIGHT")
-	Call(addon, highlight, "SetAllPoints")
-	Call(addon, highlight, "SetColorTexture", 0.8, 0.65, 0.35, 0.16)
-	Call(addon, row, "SetHighlightTexture", highlight)
+	row.highlight = highlight
+	Call(addon, highlight, "SetPoint", "TOPLEFT")
+	Call(addon, highlight, "SetPoint", "BOTTOMLEFT")
+	Call(addon, highlight, "SetWidth", 4)
+	Call(addon, row, "SetHighlightTexture", highlight, "BLEND")
 	row.rule = Texture(addon, row, nil, "BORDER")
 	Call(addon, row.rule, "SetPoint", "BOTTOMLEFT", 12, 0)
 	Call(addon, row.rule, "SetPoint", "BOTTOMRIGHT", -12, 0)
@@ -502,8 +504,9 @@ local function ApplyTheme(addon, frame)
 		Call(addon, row.version, "SetTextColor", unpack(theme.heading))
 		Call(addon, row.date, "SetTextColor", unpack(theme.muted))
 		Call(addon, row.label, "SetTextColor", unpack(theme.body))
-		local shade = theme.dark and 1 or 0
-		Call(addon, row.background, "SetColorTexture", shade, shade, shade, index % 2 == 1 and 0.045 or 0.015)
+		local shade = theme.dark and 0 or 1
+		Call(addon, row.highlight, "SetColorTexture", unpack(theme.heading))
+		Call(addon, row.background, "SetColorTexture", shade, shade, shade, index % 2 == 1 and .16 or .035)
 		Call(
 			addon,
 			row.rule,

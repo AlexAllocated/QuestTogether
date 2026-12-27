@@ -75,17 +75,30 @@ return pushable end or nil,
 			assert(ok, err)
 		end
 		do
-			local keys = { "issecurevariable", "WorldMapFrame", "QuestMapFrame" }
+			local keys = { "issecurevariable", "WorldMapFrame", "QuestMapFrame", "EventRegistry", "QuestDataProviderMixin" }
 			local saved = {}; for _, key in ipairs(keys) do saved[key] = _G[key] end
 			local ok, err = pcall(function()
 				local forbid = {
 					__index = function() error("diagnostics must not invoke native lookup") end,
 					__newindex = function() error("diagnostics must not modify native state") end,
 				}
-				local pool, details = setmetatable({}, forbid), setmetatable({}, forbid)
-				WorldMapFrame = setmetatable({ pinPools = { QuestPinTemplate = pool } }, forbid)
+				local pool, details = setmetatable({ activeObjects = {} }, forbid), setmetatable({}, forbid)
+				local function NativeOnly() error("diagnostics invoked a native handler") end
+				local scroll = setmetatable({}, forbid)
+				QuestDataProviderMixin = { RefreshAllData = NativeOnly }
+				local provider = setmetatable({ RefreshAllData = NativeOnly }, forbid)
+				local callbacks = { [provider] = NativeOnly }
+				EventRegistry = { callbackTables = { {}, { ["Supertracking.OnChanged"] = callbacks } } }
+				WorldMapFrame = setmetatable({
+					pinPools = { QuestPinTemplate = pool }, ScrollContainer = scroll,
+					dataProviders = { [provider] = true, [pool] = true },
+					callbackTables = { { ClearFocusedQuestID = { [provider] = NativeOnly } }, {} },
+				}, forbid)
 				QuestMapFrame = setmetatable({ DetailsFrame = details }, forbid)
 				issecurevariable = function(object, field)
+					if object == callbacks and field == provider then return false, "QuestTogether" end
+					if field == "Supertracking.OnChanged" then return false, "Invalid owner!" end
+					if object == scroll and field == "targetScale" then return false, "OtherAddon" end
 					if object == details and field == "questID" then return false, "QuestTogether" end
 					if object == pool and field == "activeObjects" then return false, secret end
 					if field == "createFunc" then error("inaccessible") end
@@ -95,7 +108,19 @@ return pushable end or nil,
 				assert(report.available and report["details.questID"] == "tainted:QuestTogether")
 				assert(report["questPool.activeObjects"] == "tainted")
 				assert(report["questPool.createFunc"] == "unavailable")
+				WorldMapFrame.pinPools.QuestPinTemplate = setmetatable({}, forbid)
+				local proxy = addon.API.GetWorldMapDiagnostics()
+				assert(proxy.questPool == "opaque" and proxy["questPool.activeObjects"] == nil)
 				assert(report["map.AcquirePin"] == "secure")
+				assert(report["scroll.targetScale"] == "tainted:OtherAddon")
+				assert(report["provider.owningMap"] == "secure")
+				assert(report["events.Supertracking.OnChanged"] == "tainted")
+				assert(report["callbacks.Supertracking.OnChanged"] == "tainted:QuestTogether")
+				assert(report["callbacks.ClearFocusedQuestID"] == "secure")
+				EventRegistry.callbackTables = inaccessible
+				assert(addon.API.GetWorldMapDiagnostics()["callbacks.Supertracking.OnChanged"] == "unavailable")
+				WorldMapFrame.dataProviders = inaccessible
+				assert(addon.API.GetWorldMapDiagnostics().provider == "unavailable")
 				WorldMapFrame, QuestMapFrame = inaccessible, secret
 				report = addon.API.GetWorldMapDiagnostics()
 				assert(report.map == "unavailable" and report.details == "unavailable")
@@ -724,6 +749,17 @@ return pushable end or nil,
 				GetSuperTrackedQuestID = function() return id end,
 				SetSuperTrackedQuestID = function(value) writes = writes + 1; id = value; active = true end,
 			}
+			-- A native focus change can run between a turn-in and removal.
+			-- No tracking setter can run at that boundary in combat.
+			C_Map.SetUserWaypoint = function() writes = writes + 1; return true end
+			C_SuperTrack.SetSuperTrackedUserWaypoint = function() writes = writes + 1 end
+			blocked = true
+			assert(not addon.API.SetPartyNavigationQuest(0))
+			assert(not addon.API.SetPartyNavigationQuest(187))
+			addon.API.SetUserWaypoint(waypoint)
+			addon.API.SetSuperTrackedUserWaypoint(true)
+			assert(writes == 0, "combat reached a map or supertracking setter")
+			blocked = false
 			local p = addon.API.GetPartyNavigationNativeState()
 			assert(p and p.questID == 123 and p.mapID == 37 and p.x == 0.4 and p.y == 0.5,
 				"native plain-coordinate waypoints must preserve both focus and waypoint")

@@ -85,7 +85,10 @@ function QuestTogether:CheckGroupReception(initial)
 	local now = self:GetPartyQuestCompareTime()
 	self.registeredRuntimeEvents = self.registeredRuntimeEvents or {}
 	if initial or state.prefix == "failed" then
-		local ok, value = pcall(self.API.RegisterAddonPrefix, self.commPrefix)
+		local ok, value, exception = pcall(self.API.RegisterAddonPrefix, self.commPrefix)
+		state.registrations = (state.registrations or 0) + 1
+		state.native = (not ok or exception) and "exception" or not self:CanAccessValue(value) and "inaccessible"
+			or type(value) == "number" and value or value == true and "success" or value == false and "failed" or "unknown"
 		state.prefix = RegistrationStatus(ok and self:CanAccessValue(value) and value, self.API.IsAddonPrefixRegistered, self.commPrefix)
 	else
 		local status = RegistrationStatus(nil, self.API.IsAddonPrefixRegistered, self.commPrefix)
@@ -203,6 +206,7 @@ function QuestTogether:Enable()
 end
 
 function QuestTogether:Disable()
+	self:InterruptDiagnosticSession("disabled")
 	self.db.profile.enabled = false
 	self:ResetQTAudio()
 	self:ResetAutoThanks()
@@ -348,6 +352,7 @@ function QuestTogether:PLAYER_ENTERING_WORLD()
 end
 
 function QuestTogether:PLAYER_LEAVING_WORLD()
+	self:InterruptDiagnosticSession("leaving")
 	self:SuspendAnnouncementChannelJoins()
 	self:ResetAutoThanks()
 	self:ResetQuestStarterItems()
@@ -382,7 +387,9 @@ function QuestTogether:PLAYER_LOGOUT()
 end
 
 -- Shared event dispatcher for all WoW events this addon listens for.
+local diagnosticEvents = QuestTogether.Support.lifecycle
 local function DispatchEvent(addon, eventName, ...)
+	if diagnosticEvents[eventName] then addon:TraceDiagnostic("life", nil, nil, nil, nil, nil, eventName) end
 	local handler = addon[eventName]
 	if type(handler) ~= "function" then
 		return

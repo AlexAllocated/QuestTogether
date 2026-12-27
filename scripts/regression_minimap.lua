@@ -223,7 +223,7 @@ end
 local function CheckMenu(menu)
 	local labels = {
 		"Looking for Questing Partners", false, "Party Quest Log", "Recent Companions", "Open Quest Log",
-		false, "Settings", "Patch Notes", "How to become a VIP", "Move QuestTogether Logs to Separate Window", "Hide Minimap Icon",
+		false, "Settings", "Troubleshoot", "Patch Notes", "How to become a VIP", "Move QuestTogether Logs to Separate Window", "Hide Minimap Icon",
 	}
 	Equal(#menu.entries, #labels)
 	for index, label in ipairs(labels) do
@@ -411,6 +411,7 @@ Register(
 		end
 		Equal(#a.menus, 1)
 		Equal(a.compares, 1)
+		function a:OpenDiagnosticWizard() self.diagnosed = true end
 		local actions = a.menus[1]
 		CheckMenu(actions)
 		a.vipState = { credential = {} }
@@ -420,11 +421,12 @@ Register(
 		assert(Entry(activated, "VIP Settings"), "activated users keep the settings label with cosmetics hidden")
 		a.vipState = nil
 		Equal(Entry(actions, "Looking for Questing Partners").isSelected(), false)
-		for _, label in ipairs({ "Party Quest Log", "Recent Companions", "Open Quest Log", "Settings", "Patch Notes",
+		for _, label in ipairs({ "Party Quest Log", "Recent Companions", "Open Quest Log", "Settings", "Troubleshoot", "Patch Notes",
 			"Move QuestTogether Logs to Separate Window" }) do
 			Entry(actions, label).callback()
 		end
 		Equal(a.settings, 1)
+		assert(a.diagnosed)
 		Equal(a.compares, 2)
 		Equal(a.companions, 1)
 		Equal(a.journals, 1)

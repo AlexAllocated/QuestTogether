@@ -164,6 +164,9 @@ function QuestTogether:PopulateMinimapMenu(rootDescription)
 			self:OpenOptionsWindow()
 		end
 	end)
+	rootDescription:CreateButton(L("Troubleshoot"), function()
+		self:OpenDiagnosticWizard()
+	end)
 	rootDescription:CreateButton(L("Patch Notes"), function()
 		if not self:IsRuntimeRestricted() then
 			self:OpenReleaseNotes()

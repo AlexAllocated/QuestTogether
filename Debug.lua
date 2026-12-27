@@ -111,6 +111,7 @@ function QuestTogether:GetDebugController()
 		getEnvironment = function()
 			return owner:GetDiagnosticEnvironment()
 		end,
+		openDiagnostics = function() return owner:OpenDiagnosticWizard() end,
 		buildReport = function(questId)
 			return owner:BuildDiagnosticReport(questId)
 		end,

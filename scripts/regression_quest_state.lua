@@ -745,6 +745,32 @@ QuestTogether:RegisterTest("acceptance waits for readable quest data through the
 	AssertEqual(#addon.announcements, 1, "later updates must not duplicate acceptance")
 end)
 
+QuestTogether:RegisterTest("combat turn-in and native focus change leave the next pickup readable without map writes", function()
+	local a = NewQuestFixture()
+	a.combat = true
+	local writes = 0
+	local function Write() writes = writes + 1 end
+	a.API.SetPartyNavigationQuest, a.API.SetUserWaypoint, a.API.SetSuperTrackedUserWaypoint = Write, Write, Write
+	a.API.OpenPlayerLocationMap, a.API.OpenQuestChainMap = Write, Write
+	a.API.OpenQuestJournal, a.API.OpenQuestJournalWindow = Write, Write
+	a:WatchQuest(97453, { title = "Weed Whacked" })
+	a:QUEST_TURNED_IN(nil, 97453)
+	a:SUPER_TRACKING_CHANGED()
+	a:QUEST_REMOVED(nil, 97453)
+	a:QUEST_ACCEPTED(nil, 12345)
+	for _, callback in ipairs(a.delayed) do callback() end
+	a:QUEST_LOG_UPDATE()
+	AssertEqual(a.tracker[97453], nil)
+	AssertEqual(a.tracker[12345].title, "Photo Quest")
+	AssertEqual(#a.announcements, 2)
+	AssertEqual(a.announcements[1][1], "QUEST_COMPLETED")
+	AssertEqual(a.announcements[2][1], "QUEST_ACCEPTED")
+	a.combat = false
+	a:PLAYER_REGEN_ENABLED()
+	AssertEqual(#a.announcements, 2)
+	AssertEqual(writes, 0)
+end)
+
 QuestTogether:RegisterTest("acceptance reads continue during combat without replay after it", function()
 	local addon = NewQuestFixture()
 	addon.combat = true

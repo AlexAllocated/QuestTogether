@@ -32,7 +32,7 @@ PYTHON_CHECKS = (
     ("test_release_note_facts.py",), ("test_prepare_release_notes.py",),
     ("test_author_release_notes.py",), ("test_codex_note_author.py",),
     ("test_note_data_evidence.py",), ("test_discord_changelog.py",),
-    ("test_package.py",), ("check_architecture.py",),
+    ("test_package.py",), ("test_diagnostic_reports.py",), ("check_architecture.py",),
     ("check_live_test_numeric.py",), ("test_live_test_numeric.py",),
     ("test_validate_release.py",), ("test_architecture.py",), ("test_release.py",), ("test_deploy.py",),
     ("test_curseforge_upload.py",),

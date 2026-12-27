@@ -1209,6 +1209,12 @@ function QT:InitializeGamepadIntegration()
 				return
 			end
 			if event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN" then
+				-- This listener stays armed between windows. Blizzard's map pin
+				-- refresh can fail then, even with the map closed. Diagnostics
+				-- still records the block. No controller path sets passthrough.
+				local action = restrictionState
+				if event == "ADDON_ACTION_BLOCKED" and Accessible(action)
+					and action == "Button:SetPassThroughButtons()" then return end
 				if state.monitoring and Accessible(source) and source == "QuestTogether" then
 					Fail("security_event")
 				end

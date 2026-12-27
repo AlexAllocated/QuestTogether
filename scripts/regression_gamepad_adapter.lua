@@ -887,6 +887,26 @@ print(
 
 do
 	local h = newHarness()
+	h.combat = true
+	for _ = 1, 3 do
+		h:event("ADDON_ACTION_BLOCKED", "QuestTogether", "Button:SetPassThroughButtons()")
+	end
+	h.combat = false
+	h:event("PLAYER_REGEN_ENABLED")
+	h:flushAll()
+	local status = h.qt:GetGamepadIntegrationStatus()
+	assert(not status.failed and not status.reloadRequired, "map pin errors disabled controller navigation")
+	local root = panel(h, "Root")
+	present(h, root)
+	h:event("ADDON_ACTION_BLOCKED", "OtherAddon", "SetBinding()")
+	assert(h.qt:IsGamepadActionCurrent(root))
+	h:event("ADDON_ACTION_BLOCKED", "QuestTogether", "SetBinding()")
+	failed(h, { root })
+end
+print("PASS: map pin blocks do not disable controller navigation, other blocks still stop it")
+
+do
+	local h = newHarness()
 	local root = panel(h, "Root")
 	present(h, root)
 	root:Hide()

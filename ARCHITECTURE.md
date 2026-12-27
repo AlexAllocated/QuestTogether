@@ -312,6 +312,8 @@ private `.local` notes are historical context, not the source of truth.
   engine positions these units; no additional position loop or network request
   is introduced. This separate passive overlay does not cluster party members
   or replace map input. Hover identity is revalidated against the native token.
+  Check map visibility and a nonempty roster before observing the native group
+  pin, so solo play needs no hook on that pin.
   `PartyMapNative` alone suppresses/restores native party/raid artwork through
   the primitive-only secure appearance delegate, never a shared provider table.
   It requires the readable, trusted secure appearance delegate; clients without
@@ -1236,7 +1238,10 @@ and native retirement. Explicit WindowController policies identify participating
 QT frames; merely showing a HUD or incoming prompt grants no controller ownership.
 Owned frame hiding retires native focus before actual Hide, deferring when the
 native security contract requires it. Session generations and a failure latch
-prevent stale cleanup and repeated blocked native calls.
+prevent stale cleanup and repeated blocked native calls. The specific blocked
+`Button:SetPassThroughButtons()` action occurs during Blizzard map pin refresh.
+It stays in QT diagnostics without disabling controller navigation. Unknown
+blocked actions and forbidden actions still trip the latch.
 
 Admission checks the actual API methods, trusted wrappers, ownership and required
 native values. No feature compares a client version, build or interface number.

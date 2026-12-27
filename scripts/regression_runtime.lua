@@ -906,8 +906,18 @@ QT:RegisterTest("blocked map pin diagnostics are local bounded and ignore other 
 	Equal(a.errors, 0)
 	a:ADDON_ACTION_BLOCKED("ADDON_ACTION_BLOCKED", "QuestTogether", "OtherAction()")
 	Equal(a.captures, 0)
-	for _ = 1, 10 do
+	local now = 578943.445
+	a.API.GetTime = function() return now end
+	a.API.InCombatLockdown = function() return true end
+	for index = 1, 10 do
 		a:ADDON_ACTION_BLOCKED("ADDON_ACTION_BLOCKED", "QuestTogether", "Button:SetPassThroughButtons()")
+		if index == 3 then
+			Equal(a.captures, 1)
+			Equal(a.errors, 4)
+			Equal(a.lastMapBlock, a.logs[1][1])
+			assert(a.lastMapBlock:find("combat=true", 1, true))
+		end
+		if index >= 3 then now = now + 1 end
 	end
 	Equal(a.captures, 3)
 	Equal(#a.logs, 3)

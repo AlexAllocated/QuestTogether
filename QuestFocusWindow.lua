@@ -447,6 +447,10 @@ function QT:BuildQuestFocusRows(state)
 		-- fills missing details, never overrides confirmed QT completion.
 		local missing = #rows == index and row.status ~= "Ready" and row.status ~= "Completed"
 			and row.questStatus ~= "Ready" and row.questStatus ~= "Completed"
+		if not member.isLocal then
+			self:ObserveDiagnosticView("pot", member.name, missing and block and #block.lines > 0 and "native"
+				or stale and "stale" or missing and row.status or "ready")
+		end
 		if missing and block and #block.lines > 0 then
 			rows[index] = nil
 			AppendNativeRows(rows, block, member, state.id)
@@ -696,7 +700,8 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	local titleColor = theme.heading
 	if brightText and (not theme.cell or not theme.dark) then titleColor = { 1, 0.85, 0.55 } end
 	frame.heading:SetTextColor(unpack(titleColor))
-	frame.heading:SetShadowColor(0, 0, 0, brightText and 1 or 0)
+	local shadow, strength = brightText and 0 or 1, brightText and 1 or (1 - opacity)
+	frame.heading:SetShadowColor(shadow, shadow, shadow, strength)
 	frame.heading:SetShadowOffset(1, -1)
 	local top = math.max(18, math.min(36, frame.heading:GetStringHeight())) + 22
 	local bottom = theme.artwork and not theme.dark and 28 or 12
@@ -739,7 +744,7 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			row.statusSymbol:ClearAllPoints()
 			row.statusSymbol:SetPoint("TOPLEFT", row, "TOPLEFT", inset, -padding)
 			row.statusSymbol:SetTextColor(unpack(brightText and { 0.93, 0.92, 0.88 } or theme.body))
-			row.statusSymbol:SetShadowColor(0, 0, 0, brightText and 1 or 0)
+			row.statusSymbol:SetShadowColor(shadow, shadow, shadow, strength)
 			row.statusSymbol:SetShadowOffset(1, -1)
 			local textInset = inset + (questStatus and STATUS_ICON_SIZE + STATUS_ICON_GAP or 0)
 			row.title:ClearAllPoints()
@@ -755,19 +760,19 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			row.title:SetPoint("TOPLEFT", row, "TOPLEFT", textInset, -padding - textOffset)
 			local height = padding + textHeight + (data.fraction and 8 or 4) + (last and 8 or 0)
 			row:SetHeight(height)
-			style.LayoutDetailsPanel(row, width, true, member, last, false, theme.dark, true, opacity, true)
-			local r, g, b = self:GetWindowClassColor(data.classFile)
+			style.LayoutDetailsPanel(row, width, true, member, last, false, brightText, true, opacity, true)
+			local r, g, b = self:GetWindowClassFill(data.classFile, brightText)
 			-- Class fill stays readable independently of the main background slider.
 			style.ColorPanel(row.background, r, g, b, 0.08)
 			style.ShowPanel(row.hover, false)
 			row.accent:Hide()
-			style.LayoutProgressBar(row, data, theme.dark, inset, padding + textHeight + 3, width - inset - 10)
+			style.LayoutProgressBar(row, data, brightText, inset, padding + textHeight + 3, width - inset - 10)
 			if member and data.classFile then
 				row.title:SetTextColor(self:GetWindowClassTextColor(data.classFile, brightText))
 			else
 				row.title:SetTextColor(unpack(brightText and { 0.93, 0.92, 0.88 } or theme.body))
 			end
-			row.title:SetShadowColor(0, 0, 0, brightText and 1 or 0)
+			row.title:SetShadowColor(shadow, shadow, shadow, strength)
 			row.title:SetShadowOffset(1, -1)
 			row:Show()
 			y = y + height

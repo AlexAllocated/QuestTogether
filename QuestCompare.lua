@@ -491,6 +491,7 @@ function QuestTogether:UpdatePartyQuestCompareFreshness()
 		end
 		if frame.headerStatuses[i] then
 			frame.headerStatuses[i]:SetText(self:GetPartyQuestSnapshotLabel(member))
+			if not member.isLocal then self:ObserveDiagnosticView("pql", member.name, self:GetPartyQuestDisplayState(member)) end
 		end
 	end
 	if

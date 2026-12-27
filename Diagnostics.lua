@@ -191,6 +191,8 @@ function QuestTogether:BuildDiagnosticReport(questId, extraFields)
 	for key, value in pairs(tracker or {}) do Add("nativeTracker." .. key, value) end
 	local map = self.API.GetWorldMapDiagnostics and self.API.GetWorldMapDiagnostics()
 	for key, value in pairs(map or {}) do Add("nativeMap." .. key, value) end
+	local lastBlock = rawget(self, "lastMapBlock")
+	if lastBlock then Add("nativeMap.lastBlock", lastBlock) end
 	Add("log.lines", #self:GetDebugLogStore())
 	Add("log.limit", self.DEBUG_LOG_MAX_LINES)
 	Add("log.dropped", self.diagnosticDroppedLogLines or 0)
@@ -233,6 +235,7 @@ function QuestTogether:RecordDiagnosticWarning(context, message)
 end
 
 function QuestTogether:RecordDiagnosticError(context, errorValue)
+	self:TraceDiagnostic("error", nil, nil, nil, nil, nil, context)
 	local detail = self:SafeToString(errorValue, "<inaccessible>")
 	self.diagnosticErrorCount = (self.diagnosticErrorCount or 0) + 1
 	self.diagnosticLastError = self:SafeToString(context, "unknown") .. ": " .. string.sub(detail, 1, 1200)
@@ -247,18 +250,34 @@ function QuestTogether:ADDON_ACTION_BLOCKED(event, addon, action)
 		return
 	end
 	self:RecordDiagnosticError(event, action)
+	local operation = self:CanAccessValue(action) and type(action) == "string" and action:match("([%a]+)%(")
+	self:TraceDiagnostic("blocked", nil, nil, nil, nil, nil, operation or "unknown_action")
 	-- Capture before the player reloads or the map reuses its state. Only the
 	-- reported pin failure needs this snapshot; bound repeated combat errors.
 	if self:CanAccessValue(action) and type(action) == "string"
 		and action:find("SetPassThroughButtons", 1, true)
-		and (self.mapBlockedDiagnosticCaptures or 0) < 3 and self.API.GetWorldMapDiagnostics then
-		self.mapBlockedDiagnosticCaptures = (self.mapBlockedDiagnosticCaptures or 0) + 1
+		and (rawget(self, "mapBlockedDiagnosticCaptures") or 0) < 3 and self.API.GetWorldMapDiagnostics then
+		-- One rebuild can block once per quest. Count every error, but spend
+		-- only one of our three samples on that frame.
+		local now = self.API.GetTime and self:SafeToNumber(self.API.GetTime())
+		if now and now == rawget(self, "mapBlockedDiagnosticTime") then return end
+		self.mapBlockedDiagnosticTime = now
+		self.mapBlockedDiagnosticCaptures = (rawget(self, "mapBlockedDiagnosticCaptures") or 0) + 1
 		local ok, report = pcall(self.API.GetWorldMapDiagnostics)
 		if ok and type(report) == "table" then
 			local fields = {}
-			for key, value in pairs(report) do fields[#fields + 1] = key .. "=" .. tostring(value) end
+			if now then fields[#fields + 1] = "time=" .. tostring(now) end
+			if self.API.InCombatLockdown then
+				fields[#fields + 1] = "combat=" .. tostring(self.API.InCombatLockdown())
+			end
+			self.supportMapTaint = 0
+			for key, value in pairs(report) do
+				fields[#fields + 1] = key .. "=" .. tostring(value)
+				if type(value) == "string" and value ~= "secure" then self.supportMapTaint = self.supportMapTaint + 1 end
+			end
 			table.sort(fields)
-			self:Debug(table.concat(fields, " "), "MAP_TAINT")
+			self.lastMapBlock = table.concat(fields, " ")
+			self:Debug(self.lastMapBlock, "MAP_TAINT")
 		end
 	end
 end

@@ -68,10 +68,10 @@ local function Refresh(a)
 	local state = rawget(a, "partyMapPinState")
 	if not Eligible(a) or (state and state.failed) then a:HidePartyMapPins(); return false end
 	if state and state.retiring then return false end
-	-- Do not sample forty raid identities while the world map is closed.
-	local context = a:GetPartyMapNativeContext()
-	local rows = context and a:GetPartyMapRoster()
-	if not rows or #rows == 0 then context = nil end
+	-- Resolving a native context observes Blizzard's permanent group pin.
+	-- Leave it untouched when solo, and skip roster scans on a closed map.
+	local rows = a.API.IsWorldMapVisible() and a:GetPartyMapRoster()
+	local context = rows and #rows > 0 and a:GetPartyMapNativeContext()
 	if state and state.context and context and state.context.pin == context.pin then
 		-- A native map filter may have changed since takeover. Restore its latest
 		-- policy instead of reviving categories the player has just hidden.

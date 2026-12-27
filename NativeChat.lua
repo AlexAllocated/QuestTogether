@@ -1155,7 +1155,7 @@ QuestTogether:RegisterNativeAPI("chat", {
 	end,
 	RegisterAddonPrefix = function(prefix)
 		local ok, result = pcall(C_ChatInfo.RegisterAddonMessagePrefix, prefix)
-		if not ok then return false end
+		if not ok then return false, true end
 		return result
 	end,
 	IsAddonPrefixRegistered = function(prefix)

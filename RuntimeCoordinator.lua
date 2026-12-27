@@ -9,6 +9,7 @@ function QT:UpdatePlayerCommunications()
 	if self.partyRosterRetryAt then self:RecoverPartyRoster() end
 	self:UpdatePlayerDetailsInterests()
 	self:UpdatePartyQuestSync()
+	if rawget(self, "diagnosticSession") then self:TickDiagnosticSession() end
 	self:UpdatePartyQuestCompareFreshness()
 	if self.questChainProviderState then self:UpdateNativeQuestLineWait() end
 	self:UpdateQuestFocusWindow()
@@ -76,6 +77,12 @@ function QT:InitializeRuntimeCoordinator()
 			state.activeStep = nil
 		end
 		local elapsed = self:SafeToNumber(delta) or 0
+		local session = rawget(self, "diagnosticSession")
+		if session and session.sample and session.phase == "running" then
+			local sample = session.sample
+			sample.frames, sample.max = sample.frames + 1, math.max(sample.max, elapsed)
+			if elapsed >= .05 then sample.slow = sample.slow + 1 end
+		end
 		if elapsed >= 0 and elapsed <= 1000 then state.elapsed = math.min(UPDATE_INTERVAL, state.elapsed + elapsed) end
 		local profile = self.API.ProfileMilliseconds
 		local started = profile and profile()
@@ -101,6 +108,10 @@ function QT:InitializeRuntimeCoordinator()
 			local finished = started and profile()
 			if before and finished then
 				local duration = math.max(0, finished - before)
+				if session and session.sample and session.phase == "running" then
+					local timings = session.sample.steps
+					timings[name] = math.max(timings[name] or 0, duration)
+				end
 				if duration > (state.metrics.maxStepMilliseconds or 0) then
 					state.metrics.maxStepMilliseconds, state.metrics.slowestStep = duration, name
 				end

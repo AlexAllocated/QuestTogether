@@ -12,29 +12,63 @@ local function NativeOwnershipReport()
 	local check = issecurevariable
 	if not CanAccessForeignValue(check) or type(check) ~= "function" then return { available = false }, function() end end
 	local result = { available = true }
+	local function InspectKey(label, object, key)
+		local ok, secure, owner = pcall(check, object, key)
+		local status = "unavailable"
+		if ok and CanAccessForeignValue(secure) then
+			if secure == true then status = "secure"
+			elseif secure == false then
+				status = "tainted"
+				if CanAccessForeignValue(owner) and type(owner) == "string" and #owner <= 128
+					and owner:match("^[%w_%-]+$") then status = status .. ":" .. owner end
+			end
+		end
+		result[label] = status
+	end
 	local function Inspect(prefix, object, fields)
 		if not CanAccessForeignTable(object) then result[prefix] = "unavailable"; return end
-		for _, field in ipairs(fields) do
-			local ok, secure, owner = pcall(check, object, field)
-			local status = "unavailable"
-			if ok and CanAccessForeignValue(secure) then
-				if secure == true then status = "secure"
-				elseif secure == false then
-					status = "tainted"
-					if CanAccessForeignValue(owner) and type(owner) == "string" and #owner <= 128
-						and owner:match("^[%w_%-]+$") then status = status .. ":" .. owner end
-				end
-			end
-			result[prefix .. "." .. field] = status
-		end
+		for _, field in ipairs(fields) do InspectKey(prefix .. "." .. field, object, field) end
 	end
-	return result, Inspect
+	return result, Inspect, InspectKey
 end
 
 local function RawNativeMember(object, key)
 	if not CanAccessForeignTable(object) then return nil end
 	local ok, value = pcall(rawget, object, key)
 	return ok and CanAccessForeignValue(value) and value or nil
+end
+
+-- QuestDataProvider registers its supertracking callback on EventRegistry,
+-- separately from the map's own focus callbacks. It can outlive map visibility.
+-- Identify it by the native mixin without invoking any provider or pool method.
+local function QuestMapProvider()
+	local providers = RawNativeMember(WorldMapFrame, "dataProviders")
+	local refresh = RawNativeMember(QuestDataProviderMixin, "RefreshAllData")
+	if not CanAccessForeignTable(providers) or type(refresh) ~= "function" then return end
+	local provider
+	for _ = 1, 96 do
+		local ok, key = pcall(next, providers, provider)
+		if not ok or not CanAccessForeignValue(key) or key == nil then return end
+		if RawNativeMember(key, "RefreshAllData") == refresh then return key end
+		provider = key
+	end
+end
+
+local function InspectProviderCallback(result, inspectKey, registry, event, provider)
+	local label = "callbacks." .. event
+	result[label] = "unavailable"
+	local tables = RawNativeMember(registry, "callbackTables")
+	-- CallbackRegistry stores closures and functions in separate tables.
+	for index = 1, 2 do
+		local bucket = RawNativeMember(tables, index)
+		local callbacks = RawNativeMember(bucket, event)
+		if type(RawNativeMember(callbacks, provider)) == "function" then
+			-- A client may only allow ownership checks on string keys.
+			inspectKey("events." .. event, bucket, event)
+			inspectKey(label, callbacks, provider)
+			return
+		end
+	end
 end
 
 QuestTogether:RegisterNativeAPI("ui", {
@@ -52,19 +86,35 @@ QuestTogether:RegisterNativeAPI("ui", {
 		return result
 	end,
 	GetWorldMapDiagnostics = function()
-		local result, Inspect = NativeOwnershipReport()
+		local result, Inspect, InspectKey = NativeOwnershipReport()
 		if not result.available then return result end
 		Inspect("globals", _G, { "QuestMapFrame_OpenToQuestDetails", "OpenQuestLog",
 			"QuestMapFrame_CloseQuestDetails", "GetQuestsOnMapCached" })
 		Inspect("map", WorldMapFrame, { "pinPools", "dataProviders", "mapID",
-			"AcquirePin", "ClearFocusedQuestID", "callbacks", "executingEvents" })
+			"AcquirePin", "ClearFocusedQuestID", "callbackTables", "executingEvents", "ScrollContainer" })
+		-- MarkCanvasDirty reads these before each native pin's passthrough check.
+		Inspect("scroll", RawNativeMember(WorldMapFrame, "ScrollContainer"), {
+			"currentScale", "targetScale", "currentScrollX", "targetScrollX", "currentScrollY", "targetScrollY",
+		})
+		local provider = QuestMapProvider()
+		Inspect("provider", provider, { "owningMap", "RefreshAllData", "AddQuest", "GetPinTemplate" })
+		if provider then
+			InspectProviderCallback(result, InspectKey, EventRegistry, "Supertracking.OnChanged", provider)
+			InspectProviderCallback(result, InspectKey, WorldMapFrame, "ClearFocusedQuestID", provider)
+		end
 		Inspect("journal", QuestMapFrame, { "DetailsFrame", "displayMode" })
 		Inspect("details", RawNativeMember(QuestMapFrame, "DetailsFrame"),
 			{ "questID", "questMapID", "returnMapID" })
 		local pools = RawNativeMember(WorldMapFrame, "pinPools")
 		Inspect("pools", pools, { "QuestPinTemplate" })
-		Inspect("questPool", RawNativeMember(pools, "QuestPinTemplate"),
-			{ "activeObjects", "inactiveObjects", "resetFunc", "createFunc" })
+		local pool = RawNativeMember(pools, "QuestPinTemplate")
+		-- Secure frame pools expose a proxy. An absent field on that proxy
+		-- can test secure without saying anything about the underlying pool.
+		if CanAccessForeignTable(pool) and not RawNativeMember(pool, "activeObjects") then
+			result.questPool = "opaque"
+		else
+			Inspect("questPool", pool, { "activeObjects", "inactiveObjects", "resetFunc", "createFunc" })
+		end
 		return result
 	end,
 	GetEditModeManagerFrame = function()

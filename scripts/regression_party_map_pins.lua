@@ -15,7 +15,7 @@ local function Fixture()
 	a.context = { pin = {}, parent = a.parent, mapID = 12, canvasScale = 2, frameLevel = 10,
 		showParty = true, showRaid = true, surface = { parent = a.parent } }
 	a.liveMapID, a.nativeContextVisible = 12, true
-	a.API = { GetTime = function() return 100 end }
+	a.API = { GetTime = function() return 100 end, IsWorldMapVisible = function() return not a.mapClosed end }
 	function a:IsRuntimeRestricted() return self.blocked == true end
 	function a:IsWorkBlocked() return self.blocked == true end
 	function a:GetOption(key) return self.options[key] end
@@ -77,6 +77,28 @@ local function Fixture()
 	end
 	return a
 end
+
+QT:RegisterTest("closed maps and absent party members never reach native map pins", function()
+	local a = Fixture()
+	local probes, rows = 0, a.rows
+	function a:GetPartyMapNativeContext() probes = probes + 1; return self.context end
+	a.mapClosed = true
+	assert(not a:RefreshPartyMapPins())
+	Equal(a.rosterReads, nil)
+	a.mapClosed, a.rows = false, {}
+	assert(not a:RefreshPartyMapPins())
+	a.rows = nil
+	assert(not a:RefreshPartyMapPins())
+	Equal(probes, 0)
+	a.rows = rows
+	assert(a:RefreshPartyMapPins())
+	Equal(probes, 1)
+	a.rows = {}
+	assert(not a:RefreshPartyMapPins())
+	Equal(probes, 1)
+	Equal(a.nativeParty, true)
+	Equal(a.partyMapPinState.context, nil)
+end)
 
 QT:RegisterTest("native party world map markers keep authenticated cosmetics and include non-QT members without coordinates", function()
 	local a = Fixture()

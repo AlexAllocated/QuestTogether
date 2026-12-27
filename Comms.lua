@@ -333,6 +333,10 @@ end
 
 function QuestTogether:RecordCommsDiagnostic(kind, detail)
 	local diagnostics = self:GetCommsDiagnostics()
+	if kind == "suppressedAnnouncements" then
+		local bucket = detail and detail:match("^scope ") and "byScope" or "byOption"
+		diagnostics[bucket] = (diagnostics[bucket] or 0) + 1
+	end
 	diagnostics[kind] = (diagnostics[kind] or 0) + 1
 	if kind == "failedRoutes" or kind == "invalidMessages" or kind == "serverChannelRefusals" or kind == "whisperUnavailable" then
 		diagnostics.lastFailure = detail

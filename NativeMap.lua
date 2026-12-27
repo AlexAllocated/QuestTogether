@@ -241,6 +241,7 @@ QuestTogether:RegisterNativeAPI("map", {
 		return false
 	end,
 	SetUserWaypoint = function(point)
+		if QuestTogether:IsWorkBlocked("waypoint_mutation") then return false end
 		if C_Map and C_Map.SetUserWaypoint then
 			local ok, result = pcall(C_Map.SetUserWaypoint, point)
 			return ok and CanAccessForeignValue(result) and result == true
@@ -248,6 +249,9 @@ QuestTogether:RegisterNativeAPI("map", {
 		return false
 	end,
 	SetSuperTrackedUserWaypoint = function(shouldSuperTrack)
+		-- Setting the point and changing focus are separate native actions.
+		-- Recheck here even if the first call succeeded.
+		if QuestTogether:IsWorkBlocked("waypoint_mutation") then return nil end
 		if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
 			local ok, result = pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, shouldSuperTrack)
 			return ok and result or nil

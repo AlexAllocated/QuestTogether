@@ -1122,26 +1122,56 @@ QT:RegisterTest("theme text keeps contrast across parchment charcoal and semanti
 		local text = Luminance(rgb)
 		-- Conservative reference surfaces include row tint/selection, not just
 		-- the bare parchment. Transparency over the game world is not bounded.
-		local contrast = dark and (text + .05) / (.08 + .05) or (.29 + .05) / (text + .05)
+		local contrast = dark and (text + .05) / (.095 + .05) or (.26 + .05) / (text + .05)
 		assert(contrast >= 4.5, "theme text contrast: " .. contrast)
 	end
 	local colors = { {1, 0, 0}, {1, .5, 0}, {1, 1, 0}, {0, 1, 0}, {.5, .5, .5},
 		{.25, .78, .92}, {.96, .55, .73}, {.22, .44, .87}, {1, 1, 1}, {0, 0, 0} }
-	for mode = 1, 4 do
-		a.options.useDialogueUITheme = mode > 2
+	function a:GetClassColorCode(code) return "|cff" .. code end
+	local modes = { "qtLight", "qtDark", "dialogueLight", "dialogueDark" }
+	-- The companion runs in its own namespace. Exercise every linked flavor
+	-- through the same option and capability callback as a live theme change.
+	for _, flavor in ipairs({
+		"chocolate", "dark", "white", "peanutbuttercups", "peanutbutter", "cookiescream",
+		"caramel", "mint", "orange", "cherry", "smores", "honeycomb", "ruby", "pistachio",
+		"wafer", "birthdaycake", "redvelvet", "ube", "pretzel", "neapolitan", "espresso",
+		"peppermintbark", "coconut", "brownie", "macadamia",
+	}) do
+		modes[#modes + 1] = flavor
+	end
+	local seen = {}
+	for mode, flavor in ipairs(modes) do
+		a.options.useChocolateBarsTheme = mode > 4
+		a.API.GetChocolateBarsFlavor = function() return flavor end
+		a.options.useDialogueUITheme = mode == 3 or mode == 4
 		a.options.lightMode = mode == 1
 		a.API.GetDialogueUITheme = function() return mode - 2 end
 		local theme = a:GetScrollWindowTheme()
+		if mode > 4 then
+			assert(theme.cell and not seen[theme.cell], "missing or duplicate flavor " .. flavor)
+			seen[theme.cell] = true
+		end
 		for _, role in ipairs({ "heading", "body", "muted", "unreached" }) do Check(theme[role], theme.dark) end
+		for _, code in ipairs({ "ffffff", "000000", "0070de", "fff569", "f58cba", "ff7d0a", "00ff98", "c41f3b" }) do
+			Check({a:GetWindowClassTextColor(code)}, theme.dark)
+			local bg = Luminance({a:GetWindowClassFill(code, theme.dark)})
+			assert(theme.dark and bg <= .095 or not theme.dark and bg >= .26)
+		end
+		for _, tint in ipairs({theme.focusTint, theme.rowTint}) do
+			local bg = Luminance(tint)
+			assert(theme.dark and bg <= .095 or not theme.dark and bg >= .26)
+		end
 		for _, rgb in pairs(theme.status) do Check(rgb, theme.dark) end
 		for _, rgb in ipairs(colors) do
 			Check({ a:GetWindowTextColor(unpack(rgb)) }, theme.dark)
 		end
 		-- Controls with native dark artwork are not part of the parchment palette.
-		local dialog = a:CreateScrollDialog(660, 310, "Sample")
-		local button = a:CreateOwnedDropdownButton(dialog, "settings", true)
-		button:SetEnabled(true)
-		assert(button.Text.textColor[1] == 1)
+		if mode <= 5 then
+			local dialog = a:CreateScrollDialog(660, 310, "Sample")
+			local button = a:CreateOwnedDropdownButton(dialog, "settings", true)
+			button:SetEnabled(true)
+			assert(button.Text.textColor[1] == 1)
+		end
 	end
 end)
 

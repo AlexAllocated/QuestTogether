@@ -289,6 +289,7 @@ function QT:RequestPartyQuestProgress(r)
 				end
 			end
 			r.events, r.updatedAt = {}, Now(self)
+			r.snapshotAt = r.updatedAt
 			Notify(self, r)
 		end,
 		onTimeout = function(reason)
@@ -369,6 +370,13 @@ function QT:AcquirePartyQuestProgress(name, id, owner, callback, requiresGroup, 
 		-- A newly visible record gets the faster repair cadence without replacing
 		-- a pending request or throwing away its last successful snapshot.
 		if r.lastRequest then r.nextRequest = math.min(r.nextRequest or 0, r.lastRequest + 30) end
+		-- A caller testing a fresh read can join an outstanding request or
+		-- bring the next one forward. Retain the visible value, normal
+		-- per-peer pacing, and the five-second minimum between requests.
+		if options and options.freshSince and (not r.snapshotAt or r.snapshotAt < options.freshSince)
+			and not r.requestId and not r.requesting then
+			r.nextRequest = 0
+		end
 		self:RequestPartyQuestProgress(r)
 	end
 	return r

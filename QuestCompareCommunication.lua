@@ -19,31 +19,31 @@ local function Current(a, request)
 end
 function QuestTogether:BuildQuestCompareEntries()
 	if self.IsWorkBlocked and self:IsWorkBlocked("quest_snapshot_refresh") then
-		return nil, "restricted"
+		self:TraceDiagnostic("restricted", nil, "QCRS"); return nil, "restricted"
 	end
 	local entries, questLogIndices = {}, {}
 	local numQuestLogEntries = SafeNumber(self, self.API.GetNumQuestLogEntries and self.API.GetNumQuestLogEntries())
 	if not numQuestLogEntries or numQuestLogEntries < 0 or numQuestLogEntries ~= math.floor(numQuestLogEntries) then
-		return nil
+		self:TraceDiagnostic("log_count", nil, "QCRS"); return nil
 	end
 	-- Bound reads as well as retained packets. Headers count as rows, so leave
 	-- ample room above the maximum number of shareable quest entries.
 	if numQuestLogEntries > QUEST_COMPARE_MAX_ENTRIES * 5 then
-		return nil, "limit"
+		self:TraceDiagnostic("log_limit", nil, "QCRS"); return nil, "limit"
 	end
 	local seenQuestIds = {}
 
 	for questLogIndex = 1, numQuestLogEntries do
 		local questInfo = self.API.GetQuestLogInfo and self.API.GetQuestLogInfo(questLogIndex)
 		if type(questInfo) ~= "table" or not self:CanAccessTable(questInfo) then
-			return nil
+			self:TraceDiagnostic("row_unreadable", nil, "QCRS"); return nil
 		end
 		if not self:CanAccessValue(questInfo.isHeader) or not self:CanAccessValue(questInfo.isHidden) then
-			return nil
+			self:TraceDiagnostic("row_flags", nil, "QCRS"); return nil
 		end
 		if not questInfo.isHeader and not questInfo.isHidden then
 			local questId = self:NormalizeQuestID(questInfo.questID)
-			if not questId then return nil, "unavailable" end
+			if not questId then self:TraceDiagnostic("row_id", nil, "QCRS"); return nil, "unavailable" end
 			local questTitle = self:SafeTrimString(questInfo.title, "")
 			if questTitle == "" then
 				questTitle = self:GetLocalizedQuestTitle(questId) or self:GetQuestTitle(questId)
@@ -51,11 +51,11 @@ function QuestTogether:BuildQuestCompareEntries()
 			-- Duplicate IDs can indicate rows shifted during the scan. A receiver
 			-- deduplicates IDs, so advertising duplicates would never complete.
 			if seenQuestIds[questId] then
-				return nil
+				self:TraceDiagnostic("row_duplicate", nil, "QCRS"); return nil
 			end
 			seenQuestIds[questId] = true
 			if #entries >= QUEST_COMPARE_MAX_ENTRIES then
-				return nil, "limit"
+				self:TraceDiagnostic("quest_limit", nil, "QCRS"); return nil, "limit"
 			end
 			local shareableLabel = self:GetQuestShareableStatusLabel(questId)
 			local isPushable
@@ -85,7 +85,7 @@ function QuestTogether:BuildQuestCompareEntries()
 	end
 	local finalCount = SafeNumber(self, self.API.GetNumQuestLogEntries and self.API.GetNumQuestLogEntries())
 	if finalCount ~= numQuestLogEntries then
-		return nil
+		self:TraceDiagnostic("log_changed", nil, "QCRS"); return nil
 	end
 
 	return entries, nil, questLogIndices
@@ -291,15 +291,15 @@ end
 function QuestTogether:HandleQuestCompareResponse(data, sender)
 	local pending = self:GetPendingQuestCompare(data.requestId)
 	if not pending or pending.targetName ~= sender or not Current(self, pending) then
-		return false
+		self:TraceDiagnostic("request_mismatch", sender, "QCRS"); return false
 	end
 	if pending.historyQuestIds then
 		return self:HandleQuestHistoryResponse(data, pending)
 	elseif data.historyStates then
-		return false
+		self:TraceDiagnostic("history_mismatch", sender, "QCRS"); return false
 	end
 	if data.objectiveQuestId ~= pending.objectiveQuestId then
-		return false
+		self:TraceDiagnostic("objective_mismatch", sender, "QCRS"); return false
 	end
 	local entries, order = {}, {}
 	if data.unchanged then
@@ -310,15 +310,15 @@ function QuestTogether:HandleQuestCompareResponse(data, sender)
 			or data.count ~= #pending.previousOrder
 			or (data.entries and #data.entries > 0)
 		then
-			return false
+			self:TraceDiagnostic("revision_mismatch", sender, "QCRS"); return false
 		end
 		entries, order = pending.previousEntries, pending.previousOrder
 	else
 		if type(data.entries) ~= "table" or #data.entries > 100 or data.count ~= #data.entries then
-			return false
+			self:TraceDiagnostic("count_mismatch", sender, "QCRS"); return false
 		end
 		if pending.objectiveQuestId and #data.entries > 1 then
-			return false
+			self:TraceDiagnostic("excess_entries", sender, "QCRS"); return false
 		end
 		for _, row in ipairs(data.entries) do
 			local id = self:NormalizeQuestID(row.questId)
@@ -329,11 +329,11 @@ function QuestTogether:HandleQuestCompareResponse(data, sender)
 				or type(row.questTitle) ~= "string"
 				or row.questTitle == ""
 			then
-				return false
+				self:TraceDiagnostic("invalid_entry", sender, "QCRS"); return false
 			end
 			if row.objectives then
 				if not pending.objectiveQuestId or row.objectiveCount ~= #row.objectives then
-					return false
+					self:TraceDiagnostic("objective_count", sender, "QCRS"); return false
 				end
 				for index, objective in ipairs(row.objectives) do
 					if
@@ -344,17 +344,18 @@ function QuestTogether:HandleQuestCompareResponse(data, sender)
 						or (objective.current and (objective.current < 0 or objective.current % 1 ~= 0))
 						or (objective.required and (objective.required < 0 or objective.required % 1 ~= 0))
 					then
-						return false
+						self:TraceDiagnostic("invalid_objective", sender, "QCRS"); return false
 					end
 				end
 			elseif row.objectiveCount then
-				return false
+				self:TraceDiagnostic("missing_objectives", sender, "QCRS"); return false
 			end
 			row.senderName = sender
 			row.classFile = data.classFile
 			entries[id], order[#order + 1] = row, id
 		end
 	end
+	self:TraceDiagnostic(pending.objectiveQuestId and "detail" or "summary", sender, "QCRS", nil, #order)
 	self:ClearPendingQuestCompare(data.requestId, pending)
 	for _, id in ipairs(order) do
 		if pending.receiver then
@@ -505,11 +506,11 @@ function QuestTogether:HandleQuestCompareRequest(data)
 		or self:IsIgnoredPlayerName(sender)
 		or self:NormalizeMemberName(data.targetName) ~= self:NormalizeMemberName(self:GetPlayerFullName())
 	then
-		return false
+		self:TraceDiagnostic("target_mismatch", sender, "QCMP"); return false
 	end
 	if data.historyQuestIds and (data.objectiveQuestId or data.knownRevision
 		or not self:ValidateQuestHistoryQuery(data.historyQuestIds)) then
-		return false
+		self:TraceDiagnostic("invalid_history", sender, "QCMP"); return false
 	end
 	local now = self.API.GetTime()
 	local cache = rawget(self, "questCompareResponseCache")
@@ -531,7 +532,7 @@ function QuestTogether:HandleQuestCompareRequest(data)
 		end
 	end
 	if count >= 16 then
-		return false
+		self:TraceDiagnostic("response_capacity", sender, "QCMP"); return false
 	end
 	local db = rawget(self, "db")
 	local job = {
@@ -545,6 +546,7 @@ function QuestTogether:HandleQuestCompareRequest(data)
 		attempts = 0,
 		generation = rawget(self, "commsWorldGeneration") or 0,
 	}
+	self:TraceDiagnostic("request", sender, "QCMP")
 	cache[key] = job
 	self:ProgressQuestCompareResponses(now)
 	return true

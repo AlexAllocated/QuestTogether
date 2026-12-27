@@ -111,7 +111,7 @@ function QuestTogether:PrintDebugHelp()
 	self:Print(L("/qt devlogall [on|off|toggle] - Show or control dev all-announcements logging"))
 	self:Print(L("/qt test - Run in-game unit tests, then open /qt dump filtered to TEST"))
 	self:Print(L("/qt dump [clear|CATEGORY] - Open the shared QuestTogether debug window"))
-	self:Print(L("/qt diagnostics [questID] - Copy client, runtime, and recent event diagnostics"))
+	self:Print(L("/qt diagnostics [questID] - Troubleshoot or inspect a quest"))
 	self:Print(L("/qtd - Shortcut for /qt dump"))
 end
 

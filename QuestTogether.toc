@@ -30,6 +30,7 @@ Libs/libchev/libchev.lua
 Libs/libchev/Debug.lua
 Libs/libchev/DebugWindow.lua
 Libs/libchev/ReportWindow.lua
+Libs/libchev/DiagnosticWizard.lua
 Localization.lua
 Locales.lua
 Core.lua
@@ -180,4 +181,7 @@ RuntimeCoordinator.lua
 EventHandlers.lua
 Options.lua
 Diagnostics.lua
+DiagnosticEvidence.lua
+DiagnosticSession.lua
+DiagnosticWizard.lua
 Lifecycle.lua

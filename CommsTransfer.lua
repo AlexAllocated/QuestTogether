@@ -267,6 +267,9 @@ local function RequestMissing(a, state, item)
 		return false
 	end
 	item.repairs = item.repairs + 1
+	if not item.meshTraffic then
+		a:TraceDiagnostic("repair", item.sender, item.frame.operation, nil, item.count, item.frame.messageId, nil, item.frame.total)
+	end
 	for index, chunk in ipairs(chunks) do
 		SendControl(
 			a,
@@ -286,7 +289,7 @@ local function FinishIncoming(a, state, key, item)
 	local valid = Expected(a, item.frame, item.sender)
 	if not valid then
 		RetireIn(state, key)
-		return false
+		return false, "unexpected"
 	end
 	local payload = table.concat(item.parts)
 	local record = a:DecodeCommRecord(item.frame.operation, payload)
@@ -294,7 +297,7 @@ local function FinishIncoming(a, state, key, item)
 		RetireIn(state, key)
 		Tombstone(state, key, item, false)
 		Count(state, "invalid")
-		return false
+		return false, "decode"
 	end
 	-- Remove before domain callbacks, which may cancel/reset the whole service.
 	item.request = a:GetCommOperation(item.frame.operation).semantic == "request"
@@ -513,19 +516,19 @@ function QT:ReceiveCommFragment(frame, body, sender, routeContext)
 		or frame.part > frame.total
 		or frame.part % 1 ~= 0
 	then
-		return false
+		return false, "invalid"
 	end
 	local spec = self:GetCommOperation(frame.operation)
 	if not spec or spec.semantic == "record" then
-		return false
+		return false, "operation"
 	end
 	if spec.semantic == "transfer" then
 		if frame.total ~= 1 then
-			return false
+			return false, "invalid"
 		end
 		local record = self:DecodeCommRecord(frame.operation, body)
 		if not record then
-			return false
+			return false, "decode"
 		end
 		return self:DispatchCommRecord(frame, record, sender, routeContext) == true
 	end
@@ -533,26 +536,26 @@ function QT:ReceiveCommFragment(frame, body, sender, routeContext)
 	local key = Key(sender, frame)
 	local done = state.completed[key]
 	if done and now < done.expires then
-		if not (done.accepted and done.request and SameFrame(done.frame, frame)) then return false end
+		if not (done.accepted and done.request and SameFrame(done.frame, frame)) then return false, "duplicate" end
 		local replayed = self:ReplayCommResponses(sender, frame.requestId)
-		if frame.operation ~= "QCMP" or replayed then return false end
+		if frame.operation ~= "QCMP" or replayed then return false, "duplicate" end
 		-- The completed request can outlive a reply lost to a send failure.
 		-- Reassemble and validate a retried quest read when no reply survives.
 		state.completed[key] = nil
 	end
 	local valid, requestExpiry = Expected(self, frame, sender)
 	if not valid then
-		return false
+		return false, "expired"
 	end
 	local item = state.incoming[key]
 	if item and (not SameFrame(item.frame, frame) or (item.parts[frame.part] and item.parts[frame.part] ~= body)) then
 		RetireIn(state, key)
 		Tombstone(state, key, item, false)
 		Count(state, "invalid")
-		return false
+		return false, "conflict"
 	end
 	if item and item.parts[frame.part] then
-		return false
+		return false, "duplicate"
 	end
 	if not item then
 		local meshTraffic = spec.meshOnly == true or (routeContext and routeContext.meshTraffic == true)
@@ -584,7 +587,7 @@ function QT:ReceiveCommFragment(frame, body, sender, routeContext)
 			or (routeContext and routeContext.backgroundAnnouncement and background >= 8)
 		then
 			Count(state, "capacity")
-			return false
+			return false, "capacity"
 		end
 		local lifetime = spec.semantic == "response" and 600
 			or (frame.operation == "MPUB" and 120 or math.min(30, spec.lifetime or 30))
@@ -608,7 +611,7 @@ function QT:ReceiveCommFragment(frame, body, sender, routeContext)
 			roster = routeContext and GROUP[routeContext.distribution] and self:GetPartyRosterFingerprint() or nil,
 		}
 		if item.expires <= now then
-			return false
+			return false, "expired"
 		end
 		state.incoming[key] = item
 	end
@@ -624,14 +627,14 @@ function QT:ReceiveCommFragment(frame, body, sender, routeContext)
 		RetireIn(state, key)
 		Tombstone(state, key, item, false)
 		Count(state, "capacity")
-		return false
+		return false, "capacity"
 	end
 	item.parts[frame.part], item.bytes, item.count = body, item.bytes + #body, item.count + 1
 	item.lastActivity, state.bytes = now, state.bytes + #body
 	if item.count == frame.total then
 		return FinishIncoming(self, state, key, item)
 	end
-	return true
+	return true, "partial"
 end
 
 local function FindOut(state, record, sender)
@@ -951,6 +954,9 @@ function QT:UpdateCommTransfers()
 			or now >= item.expires
 			or not Expected(self, item.frame, item.sender)
 		then
+			if item.frame.operation == "QCRS" or item.frame.operation == "QDIA" then
+				self:TraceDiagnostic("incomplete", item.sender, item.frame.operation, nil, item.count, item.frame.messageId, nil, item.frame.total)
+			end
 			RetireIn(state, key)
 		elseif item.reliable and now - item.lastActivity >= PROBE_INTERVAL and item.probes < MAX_PROBES then
 			item.probes, item.lastActivity = item.probes + 1, now

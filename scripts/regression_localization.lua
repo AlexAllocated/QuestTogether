@@ -211,6 +211,7 @@ QT:RegisterTest("client locale renders minimap menus tooltip and settings status
 		"Recent Companions",
 		"Open Quest Log",
 		"Settings",
+		"Troubleshoot",
 		"Patch Notes",
 		"How to become a VIP",
 		"Move QuestTogether Logs to Separate Window",

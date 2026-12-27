@@ -167,10 +167,6 @@ local function ShareReadinessTooltip(addon, data)
 	return table.concat(parts, "\n\n")
 end
 
-local function MemberColor(addon, classFile, brightness)
-	return addon:GetWindowClassColor(classFile, brightness)
-end
-
 local Style = QuestTogether.QuestProgressStyle
 local ShowPanel, ColorPanel, LayoutPanel, LayoutDetailsPanel = Style.ShowPanel, Style.ColorPanel, Style.LayoutPanel, Style.LayoutDetailsPanel
 
@@ -443,7 +439,9 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			row.expander:ClearAllPoints(); row.expander:SetPoint("TOPLEFT", 6 + groupIndent, -8)
 			row.title:SetText(QuestTitle(data))
 			ShowPanel(row.hover, false)
-			ColorPanel(row.hover, dark and 1 or 0.35, dark and 1 or 0.24, dark and 1 or 0.10, 0.08)
+			local focus = theme.focusTint
+			ColorPanel(row.hover, focus[1], focus[2], focus[3], .22)
+			row.keyboardHighlight:SetColorTexture(focus[1], focus[2], focus[3], .24)
 			row.title:ClearAllPoints()
 			local indent = data.kind == "objective" and 64 or data.kind == "member" and 48
 				or (data.kind == "chainStep" or data.chainAnchor) and 40 + math.min(8, data.depth or 0) * 14 or 28
@@ -488,7 +486,7 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			row.partySummary:SetTextColor(unpack(colors[data.partySummaryState or "Unknown"]))
 			if ObjectiveDetail(data) then
 				row.accent:Hide()
-				local r, g, b = MemberColor(self, data.classFile)
+				local r, g, b = self:GetWindowClassFill(data.classFile, dark)
 				ColorPanel(row.background, r, g, b, 0.08)
 			else
 				if expanded then
@@ -499,11 +497,9 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 				end
 				ColorPanel(
 					row.background,
-					dark and 1 or 0.4,
-					dark and 0.85 or 0.28,
-					dark and 0.55 or 0.12,
-					data.chainAnchor and 0.12 or (expanded or data.kind == "chainGroup") and 0.09
-						or data.chainInstanceId and 0.07 or (chainRow and 0.08 or (slot.index % 2 == 0 and 0.055 or 0.015))
+					theme.rowTint[1], theme.rowTint[2], theme.rowTint[3],
+					data.chainAnchor and .32 or (expanded or data.kind == "chainGroup") and .26
+						or data.chainInstanceId and .16 or (chainRow and .20 or (slot.index % 2 == 0 and .14 or .02))
 				)
 			end
 			Style.LayoutProgressBar(row, data, dark, 64 + groupIndent, 22 + top, actionX - 80 - groupIndent)
@@ -582,8 +578,8 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 				row.cells[j]:ClearAllPoints()
 				row.cells[j]:SetPoint("TOPLEFT", column.left + 4, -12)
 				row.cells[j]:SetWidth(column.width - ((status == "Have" or status == "Ready") and 36 or 8))
-				local r, g, b = MemberColor(self, session.members[j].classFile)
-				row.cellShades[j]:SetColorTexture(r, g, b, 0.08)
+				local r, g, b = self:GetWindowClassFill(session.members[j].classFile, dark)
+				row.cellShades[j]:SetColorTexture(r, g, b, .24)
 				row.cellShades[j]:Show()
 				row.cells[j]:SetText(column.collapsed and (COMPACT_STATUS[status] or "?") or statusText)
 				row.cells[j]:SetTextColor(unpack(colors[status] or colors.Unknown))
@@ -1585,9 +1581,8 @@ function Presenter:CreatePartyQuestCompareWindow()
 			row.progressFill = row:CreateTexture(nil, "OVERLAY")
 			row.progressFill:SetPoint("TOPLEFT", 44, -32)
 			row.progressFill:SetHeight(3)
-			row.keyboardHighlight = row:CreateTexture(nil, "OVERLAY")
+			row.keyboardHighlight = row:CreateTexture(nil, "BORDER")
 			row.keyboardHighlight:SetAllPoints()
-			row.keyboardHighlight:SetColorTexture(0.95, 0.72, 0.20, 0.09)
 			row.keyboardHighlight:Hide()
 			row.keyboardStripe = row:CreateTexture(nil, "OVERLAY")
 			row.keyboardStripe:SetPoint("TOPLEFT", 1, 0)
@@ -1987,7 +1982,8 @@ function Presenter:RenderPartyQuestCompare()
 	end
 	notice.title:SetTextColor(unpack(theme.heading))
 	notice.body:SetTextColor(unpack(theme.body))
-	notice.background:SetColorTexture(0.65, 0.48, 0.18, dark and 0.16 or 0.12)
+	local tint = theme.focusTint
+	notice.background:SetColorTexture(tint[1], tint[2], tint[3], .32)
 	-- The isolated debug preview supplies its own title and has no mode.
 	if session.mode then
 		frame.title:SetText(session.mode == "target" and L("Compare Quests") or L("Party Quest Log"))
@@ -2043,7 +2039,7 @@ function Presenter:RenderPartyQuestCompare()
 		local header = frame.headers[i]
 		local isLeader = member.name == leaderName and not column.collapsed
 		if isLeader then frame.headerCrowns[i]:Show() else frame.headerCrowns[i]:Hide() end
-		local r, g, b = MemberColor(self, member.classFile)
+		local r, g, b = self:GetWindowClassColor(member.classFile)
 		header:SetTextColor(self:GetWindowClassTextColor(member.classFile))
 		frame.headerAccents[i]:SetColorTexture(r, g, b, 1)
 		frame.headerAccents[i]:Show()
@@ -2064,6 +2060,7 @@ function Presenter:RenderPartyQuestCompare()
 		status:SetTextColor(unpack(theme.muted))
 		status:SetWidth(columnWidth - 30)
 		status:SetText(self:GetPartyQuestSnapshotLabel(member))
+		if not member.isLocal then self:ObserveDiagnosticView("pql", member.name, self:GetPartyQuestDisplayState(member)) end
 		status:Show()
 		if not frame.focusButtons[i] then
 			local button = self:CreateOwnedWindowFrame("Button", nil, frame.content)
@@ -2147,10 +2144,12 @@ function Presenter:RenderPartyQuestCompare()
 		header:SetWidth(columnWidth - 30 - (isLeader and 20 or 0))
 		LayoutPanel(button.paper, frame.content, "BACKGROUND", 0, ColumnLeft(frame, i), 0, columnWidth, 46, true, false)
 		LayoutPanel(button.hover, frame.content, "BORDER", 0, ColumnLeft(frame, i), 0, columnWidth, 46, true, false)
-		ColorPanel(button.paper, r, g, b, dark and 0.14 or 0.10)
-		ColorPanel(button.hover, r, g, b, dark and 0.22 or 0.16)
+		local cr, cg, cb = self:GetWindowClassFill(member.classFile, dark)
+		ColorPanel(button.paper, cr, cg, cb, .30)
+		ColorPanel(button.hover, cr, cg, cb, .46)
+		local ar, ag, ab = self:GetWindowClassTextColor(member.classFile)
 		for _, strip in ipairs(button.arrow) do
-			strip:SetColorTexture(r, g, b, 1)
+			strip:SetColorTexture(ar, ag, ab, 1)
 		end
 		if clickable then
 			button:Show()

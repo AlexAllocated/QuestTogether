@@ -943,6 +943,7 @@ local function DispatchOperation(self, frame, data, sender, context)
 	if operation == "PONG" then
 		return self:HandlePingResponse(data)
 	end
+	if operation == "QDIA" then return self:ReceiveDiagnosticProbe(data, sender, context) end
 	if operation == "DREPORT" then
 		return self:HandleDeveloperReport(data, sender)
 	end
@@ -1104,56 +1105,68 @@ local function AdmitIncoming(a, wire, distribution, sender)
 	return true
 end
 local function Receive(self, prefix, wire, distribution, sender, localID, channelName)
-	if
-		not self:CanAccessValue(prefix)
-		or not self:CanAccessValue(distribution)
-		or not self:CanAccessValue(wire)
-		or prefix ~= self.commPrefix
-		or type(wire) ~= "string"
-		or #wire > 255
-		or type(distribution) ~= "string"
-		or not self.isEnabled
-		or self.isLoggingOut
-	then
+	if not self:CanAccessValue(prefix) or prefix ~= self.commPrefix then return false end
+	if not self:CanAccessValue(distribution) or not self:CanAccessValue(wire) or type(wire) ~= "string"
+		or #wire > 255 or type(distribution) ~= "string" then
+		self:TraceDiagnostic("unreadable")
+		return false
+	end
+	local op = wire:match("^3|(%w+)|")
+	local watch = GROUP[distribution] or op == "QDIA" or op == "QCMP" or op == "QCRS"
+	local function Reject(reason)
+		if watch then self:TraceDiagnostic(reason, sender, op, distribution) end
 		return false
 	end
 	sender = Name(self, sender)
-	if not sender or not self:IsSharingSenderAllowed(sender, distribution) or not AdmitIncoming(self, wire, distribution, sender) then
-		return false
+	if watch then self:TraceDiagnostic("event", sender, op, distribution) end
+	local session = rawget(self, "diagnosticSession")
+	if session and session.phase == "running" then
+		local peer = session.byName[sender]
+		if peer and peer.selected then
+			session.handler = session.handler + 1
+			peer.facts.handler = tostring((tonumber(peer.facts.handler) or 0) + 1)
+		end
 	end
-	if self:IsSelfSender(sender) or self:IsIgnoredPlayerName(sender) then
-		return false
-	end
+	if not self.isEnabled or self.isLoggingOut then return Reject("inactive") end
+	if not sender then return Reject("identity") end
+	if not self:IsSharingSenderAllowed(sender, distribution) then return Reject("policy") end
+	if not AdmitIncoming(self, wire, distribution, sender) then return Reject("ingress") end
+	if self:IsSelfSender(sender) then return Reject("self") end
+	if self:IsIgnoredPlayerName(sender) then return Reject("ignored") end
 	local frame, body = self:DecodeCommFrame(wire)
+	local diagnostics = self:GetCommsDiagnostics()
 	if not frame then
-		return false
+		diagnostics.invalidMessages = (diagnostics.invalidMessages or 0) + 1
+		return Reject("decode")
 	end
+	diagnostics.receivedMessages = (diagnostics.receivedMessages or 0) + 1
+	self:RecordCommsTraffic("received", wire)
 	local spec = self:GetCommOperation(frame.operation)
-	if not self:IsPublicSharingAllowed() and (spec.meshOnly or spec.privateOnly or spec.globalOnly) then return false end
+	if not self:IsPublicSharingAllowed() and (spec.meshOnly or spec.privateOnly or spec.globalOnly) then return Reject("policy") end
 	local context = { distribution = distribution, localID = localID, channelName = channelName }
 	if spec.privateOnly and (distribution ~= "WHISPER" or not self:IsDeveloperLocationSubscriptionCurrent()) then
-		return false
+		return Reject("private")
 	end
 	if GROUP[distribution] then
 		if not self:IsGroupedSender(sender) then
-			return false
+			return Reject("roster")
 		end
 		context.group = true
 	elseif distribution ~= "WHISPER" then
-		return false
+		return Reject("route")
 	end
 	if spec.groupOnly and not self:IsGroupedSender(sender) then
-		return false
+		return Reject("roster")
 	end
 	if spec.globalOnly or (spec.meshOnly and distribution ~= "WHISPER") then
-		return false
+		return Reject("operation")
 	end
 	context.meshTraffic = spec.meshOnly == true
 	context.backgroundAnnouncement = distribution == "WHISPER"
 		and (frame.operation == "ANN" or frame.operation == "LVL" or frame.operation == "DLOC")
 	if spec.semantic == "response" then
 		if not self:IsCommResponseExpected(frame, sender) then
-			return false
+			return Reject("unexpected")
 		end
 		local pending = self.communicationState.requests[frame.requestId]
 		context.targeted = pending and not pending.meshTraffic and pending.target == sender or false
@@ -1165,7 +1178,15 @@ local function Receive(self, prefix, wire, distribution, sender, localID, channe
 		self:ClearAddonWhisperFailure(sender)
 	end
 	self:GetCommunicationMetrics().received = self:GetCommunicationMetrics().received + 1
-	local accepted = self:ReceiveCommFragment(frame, body, sender, context)
+	local accepted, reason = self:ReceiveCommFragment(frame, body, sender, context)
+	if reason == "duplicate" then
+		diagnostics.duplicateMessages = (diagnostics.duplicateMessages or 0) + 1
+		self:RecordCommsTraffic("duplicate", wire)
+	end
+	if watch then
+		self:TraceDiagnostic(accepted and (reason == "partial" and "part" or "processed") or reason or "rejected",
+			sender, frame.operation, distribution, frame.part, frame.messageId, nil, frame.total)
+	end
 	if accepted and GROUP[distribution] and self.groupReception then self.groupReception.lastInbound = Now(self) end
 	if accepted and spec.semantic == "response" then
 		local state = rawget(self, "communicationState")
@@ -1204,6 +1225,9 @@ local function MaintainRequests(self, s, now)
 				local stalled = request.operation == "QCMP" and request.groupOnly and not request.record.objectiveQuestId
 					and self:IsPartyQuestResponseStalled(request, now)
 				if cancelled or stalled or (now >= request.expires and not request.acceptLatePongs) then
+					if request.operation == "QCMP" then
+						self:TraceDiagnostic(cancelled and "cancelled" or stalled and "stalled" or "expired", request.target, "QCMP")
+					end
 					self:CancelCommRequest(id, "expired")
 					ExpireRequest(self, request, cancelled and "cancelled" or "expired")
 				elseif now >= request.expires then
@@ -1221,6 +1245,7 @@ local function MaintainRequests(self, s, now)
 				then
 					request.retries = request.retries + 1
 					request.lastRetryAt = now
+					if request.operation == "QCMP" then self:TraceDiagnostic("retry", request.target, "QCMP", nil, request.retries) end
 					self:SubmitCommunication(request.operation, request.record, request.routes, request.retryOptions)
 				end
 			end

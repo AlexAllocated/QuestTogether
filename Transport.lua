@@ -253,6 +253,10 @@ local function NativeSend(a, s, wire, context, route)
 		end
 	end
 	Count(s, nativeKey)
+	if context == "QCMP" or context == "QCRS" or context == "QDIA" then
+		a:TraceDiagnostic("send", route.recipient or route.target, context, route.distribution, code,
+			wire:match("^3|%w+|[^|]+|(%d+)|"), nativeKey)
+	end
 	if QUEST_OPERATIONS[context] and NATIVE_ROUTES[route.distribution] then
 		Count(s, "questWire." .. context .. "." .. route.distribution .. "." .. nativeKey)
 	end
@@ -505,6 +509,9 @@ function QT:QueueTransportWire(wire, context, route, options)
 	row.route = {
 		distribution = route.distribution,
 		target = route.target,
+		-- Logical group recipient for policy checks and peer diagnostics.
+		-- Only target is passed to the native whisper API.
+		recipient = route.recipient,
 		meshTraffic = options.meshTraffic == true or route.meshTraffic == true,
 	}
 	row.meshTraffic = row.route.meshTraffic

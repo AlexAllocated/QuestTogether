@@ -35,7 +35,8 @@ local DIALOGUE_DARK = {
 -- Text uses bounded relative luminance instead of a fixed RGB multiplier:
 -- the same multiplier leaves blue too dark on charcoal and yellow too pale
 -- on parchment. Keep hue while lifting dark text or deepening light text.
--- Reference surfaces include tinted rows (dark <= .08, light >= .29).
+-- Allow for compressed artwork, row tint and focus (dark <= .095, light >= .26).
+local ON_DARK_MIN, ON_LIGHT_MAX = .62, .018
 local function Linear(value)
 	return value <= 0.04045 and value / 12.92 or ((value + 0.055) / 1.055) ^ 2.4
 end
@@ -45,11 +46,11 @@ end
 local function TextColor(r, g, b, dark)
 	local red, green, blue = Linear(r), Linear(g), Linear(b)
 	local luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
-	if dark and luminance < 0.55 then
-		local mix = (0.55 - luminance) / (1 - luminance)
+	if dark and luminance < ON_DARK_MIN then
+		local mix = (ON_DARK_MIN - luminance) / (1 - luminance)
 		return SRGB(red + (1 - red) * mix), SRGB(green + (1 - green) * mix), SRGB(blue + (1 - blue) * mix)
-	elseif not dark and luminance > 0.025 then
-		local scale = 0.025 / luminance
+	elseif not dark and luminance > ON_LIGHT_MAX then
+		local scale = ON_LIGHT_MAX / luminance
 		return SRGB(red * scale), SRGB(green * scale), SRGB(blue * scale)
 	end
 	return r, g, b
@@ -76,6 +77,10 @@ local function FinishTheme(theme)
 	end
 	theme.status = theme.dark and darkStatus or lightStatus
 	theme.unreached = { TextColor(.5, .5, .5, theme.dark) }
+	-- Paint selection underneath labels. Keep the brightest class colors in
+	-- accents only, even when hover and keyboard focus coincide.
+	theme.rowTint = theme.dark and { .08, .05, .03 } or { 1, .94, .79 }
+	theme.focusTint = theme.dark and { .40, .28, .09 } or { 1, .84, .46 }
 	theme.connector = theme.dark and { .78, .66, .43 } or { .32, .21, .08 }
 end
 
@@ -510,7 +515,8 @@ function QuestTogether:ApplyScrollDialogTheme(frame)
 		end
 	end
 	if frame.memberPanel and self.LibChev.CanMutateOwnedRegion(frame.memberPanel) then
-		frame.memberPanel:SetColorTexture(0, 0, 0, theme.dark and 0.22 or 0.08)
+		local tone = theme.dark and 0 or 1
+		frame.memberPanel:SetColorTexture(tone, tone, tone, .22)
 	end
 	return true
 end
@@ -654,6 +660,13 @@ function QuestTogether:ColorRoundedWindowBackground(pieces, color, alpha)
 		if i <= 3 then texture:SetColorTexture(color[1], color[2], color[3], alpha)
 		else texture:SetVertexColor(color[1], color[2], color[3], alpha) end
 	end
+end
+
+-- Limit the background tint independently of the text or accent hue.
+function QuestTogether:GetWindowClassFill(classFile, dark)
+	local r, g, b = self:GetWindowClassColor(classFile, 1)
+	local floor, span = dark and 0 or .68, dark and .29 or .32
+	return floor + span * r, floor + span * g, floor + span * b
 end
 
 -- Decorative class accents retain their native tint. Text has its own contrast treatment.

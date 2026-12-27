@@ -50,6 +50,7 @@ local function CancelRequest(a, member, reason)
 	end
 end
 local function RefreshFailed(a, member, reason)
+	a:TraceDiagnostic("refresh_failed", member.name, "QCMP", nil, nil, nil, reason)
 	CancelRequest(a, member, reason)
 	member.refreshStatus, member.lastError = reason, reason
 	member.failures = math.min(6, (member.failures or 0) + 1)
@@ -222,6 +223,7 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 			if member.eventOverflow then
 				-- The bounded journal cannot reconcile this response safely. Keep
 				-- the accepted live observations and ask for a newer baseline.
+				self:TraceDiagnostic("journal_overflow", member.name)
 				member.events, member.eventOverflow = {}, nil
 				member.refreshStatus, member.nextRequest = "stale", member.forceRefresh and 0 or Now(self) + 1
 				Notify(self)
@@ -229,6 +231,7 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 			end
 			member.failures, member.stale = 0, nil
 			self:SetPartyQuestMemberSnapshot(member, entries, revision, Now(self))
+			self:TraceDiagnostic("installed", member.name, "QCRS", nil, Count(entries))
 			member.state, member.refreshStatus, member.lastError = "ready", "ready", nil
 			member.supportsShareRequests, member.supportsObjectives = supportsShareRequests, supportsObjectives
 			member.supportsQuestHistory = supportsQuestHistory == true

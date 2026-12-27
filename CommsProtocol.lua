@@ -66,6 +66,11 @@ Add("DEVANN", "event", "control", {
 	F("subscriptionSession", S, 64, true),
 	F("signature", S, 128, true),
 }, { globalOnly = true, authenticatedEvent = true, maxBytes = 512, lifetime = 30 })
+-- Peer diagnostics carry a short-lived test token, never a free-form report.
+Add("QDIA", "event", "control", {
+	F("targetName", S, 120, true), F("token", S, 16, true), F("step", S, 12, true),
+	F("slot", N, nil, true), F("sample", S, 768),
+}, { groupOnly = true, lifetime = 15, maxBytes = 1024 })
 Add("QTPR", "state", "active", { F("active", B, nil, true) })
 Add("QTVR", "state", "active", { F("version", S, 40, true), F("count", N), F("partySize", N) })
 Add("QTLF", "state", "active", { F("session", S, 64), F("sequence", N), F("looking", B, nil, true) })
