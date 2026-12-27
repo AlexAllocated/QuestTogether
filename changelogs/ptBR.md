@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.8
+## 10.11.0
 
 O novo assistente do QuestTogether ajuda você a investigar problemas por conta própria ou com o grupo.
 
@@ -15,6 +15,20 @@ O novo assistente do QuestTogether ajuda você a investigar problemas por conta 
 
 - Melhoramos o contraste do registro de missões, do rastreador, das notas de atualização e do assistente nos temas do QT e do DialogueUI e nas 25 opções do ChocolateBars.
 - A navegação por controle no QT continua funcionando quando o WoW bloqueia uma ação específica dos marcadores do mapa.
+
+## 10.10.8
+
+O registro de missões do grupo volta a sincronizar se os nomes demorarem a aparecer ou se a comparação for interrompida.
+
+### Missões em grupo
+
+- O QT confere de novo os nomes incompletos e repete os pedidos interrompidos. Quando a resposta demora, aparece “Aguardando resposta”.
+- Ao passar o mouse sobre uma missão, os objetivos dela podem ter prioridade sobre consultas em segundo plano. Se a sincronização travar, /qt diagnostics traz mais detalhes.
+
+### Rastreador e mapa
+
+- Se o progresso do grupo estiver desatualizado, o QT usa os contadores da Blizzard quando consegue identificar o jogador. Se não conseguir ler o seu progresso, tenta de novo.
+- A dica mostra quantos integrantes são conhecidos nos grupos salvos. No Retail, o ícone de carregamento das séries de missões para de girar mesmo sem resposta.
 
 ## 10.10.7
 

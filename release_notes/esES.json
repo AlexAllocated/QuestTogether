@@ -1,7 +1,7 @@
 {
   "source_sha256": "f696845e11cc7a87fd60b9a0497f4d30ef55d05cabea9dc1965d62ae74adb9c2",
   "notes": {
-    "version": "10.10.8",
+    "version": "10.11.0",
     "welcome": "El nuevo asistente de QuestTogether te ayuda a detectar problemas por tu cuenta o con tu grupo.",
     "sections": [
       {

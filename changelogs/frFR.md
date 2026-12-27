@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.10.8
+## 10.11.0
 
 Le nouvel assistant de QuestTogether vous aide à vérifier votre installation, seul ou avec votre groupe.
 
@@ -15,6 +15,20 @@ Le nouvel assistant de QuestTogether vous aide à vérifier votre installation, 
 
 - Le contraste du journal de quêtes, du suivi des objectifs, des notes de mise à jour et du diagnostic a été amélioré pour les thèmes QT et DialogueUI ainsi que les 25 variantes de ChocolateBars.
 - La navigation à la manette dans QT reste disponible lorsque WoW bloque une action particulière liée aux marqueurs de la carte.
+
+## 10.10.8
+
+Le journal de quêtes du groupe reprend la synchronisation si un nom tarde à apparaître ou si la comparaison est interrompue.
+
+### Quêtes du groupe
+
+- QT vérifie à nouveau les noms incomplets et relance les demandes interrompues. Si la réponse tarde, la mention « En attente de réponse » apparaît.
+- Les objectifs de la quête survolée peuvent passer avant les demandes en arrière-plan. Si la synchronisation bloque, /qt diagnostics fournit davantage de détails.
+
+### Suivi et carte
+
+- Quand les données du groupe sont périmées, QT affiche les compteurs de Blizzard s’il peut les attribuer au bon joueur. Il réessaie aussi de lire votre progression si elle manque.
+- Pour un groupe en mémoire, l’infobulle indique combien de membres sont connus. Sur Retail, le chargement des suites de quêtes prend fin même sans réponse.
 
 ## 10.10.7
 

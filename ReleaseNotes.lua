@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.10.8",
+	version = "10.11.0",
 	welcome = "QuestTogether can now help you investigate a problem on your own or test a connection with your party.",
 	sections = {
 		{
