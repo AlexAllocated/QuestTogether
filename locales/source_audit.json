@@ -1267,6 +1267,7 @@
       "ADD",
       "ARTWORK",
       "BACKGROUND",
+      "BLEND",
       "BORDER",
       "BOTTOM",
       "BOTTOMLEFT",
