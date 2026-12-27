@@ -4,17 +4,17 @@
 
 ## 10.10.8
 
-El registro de misiones del grupo vuelve a sincronizarse si los nombres tardan en aparecer o se interrumpe la comparación.
+El nuevo asistente de QuestTogether te ayuda a detectar problemas por tu cuenta o con tu grupo.
 
-### Misiones del grupo
+### Comprueba la sincronización
 
-- QT vuelve a consultar los nombres incompletos y repite las solicitudes interrumpidas. Si la respuesta tarda, verás «Esperando respuesta».
-- Los objetivos de la misión sobre la que pases el ratón pueden adelantarse a las consultas en segundo plano. Si la sincronización se atasca, /qt diagnostics ofrece más detalles.
+- Elige Solucionar problemas en el menú de QT o escribe /qt diagnostics o /qt diag. Selecciona un tema o pulsa «Revisar todo». Para comprobar la sincronización, invita a miembros del grupo que hayan actualizado QT. Si aceptan, recibirás sus resultados anónimos automáticamente.
+- Si nadie responde, ejecutad el diagnóstico en cada equipo. Con «Copiar informe» podéis compartir los resultados sin nombres ni identificadores de personajes. No se envía nada al desarrollador de forma automática.
 
-### Seguimiento y mapa
+### Legibilidad y mando
 
-- Si los datos del grupo están desfasados, QT muestra los contadores de Blizzard cuando puede identificar al jugador. También vuelve a consultar tu progreso si no está disponible.
-- En los grupos guardados se indica cuántos miembros se conocen. En Retail, el indicador de carga de las cadenas de misiones se detiene aunque no lleguen datos.
+- Hemos mejorado el contraste del registro de misiones, el seguimiento, las notas del parche y el asistente en los temas de QT, DialogueUI y las 25 variantes de ChocolateBars.
+- El bloqueo de una acción concreta de los marcadores del mapa ya no desactiva la navegación con mando en QT.
 
 ## 10.10.7
 

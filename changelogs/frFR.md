@@ -4,17 +4,17 @@
 
 ## 10.10.8
 
-Le journal de quêtes du groupe reprend la synchronisation si un nom tarde à apparaître ou si la comparaison est interrompue.
+Le nouvel assistant de QuestTogether vous aide à vérifier votre installation, seul ou avec votre groupe.
 
-### Quêtes du groupe
+### En cas de problème de synchronisation
 
-- QT vérifie à nouveau les noms incomplets et relance les demandes interrompues. Si la réponse tarde, la mention « En attente de réponse » apparaît.
-- Les objectifs de la quête survolée peuvent passer avant les demandes en arrière-plan. Si la synchronisation bloque, /qt diagnostics fournit davantage de détails.
+- Ouvrez Dépannage dans le menu de QT ou tapez /qt diagnostics ou /qt diag. Choisissez un sujet ou « Tout vérifier ». Pour tester la synchronisation, invitez des membres du groupe à jour. Si vous acceptez une invitation, vos résultats anonymes sont automatiquement transmis à la personne qui vous a invité.
+- Si l’invitation reste sans réponse, lancez le diagnostic sur chaque ordinateur. Utilisez « Copier le rapport » pour partager les résultats sans noms ni identifiants de personnage. Aucun envoi automatique au développeur.
 
-### Suivi et carte
+### Lisibilité et manette
 
-- Quand les données du groupe sont périmées, QT affiche les compteurs de Blizzard s’il peut les attribuer au bon joueur. Il réessaie aussi de lire votre progression si elle manque.
-- Pour un groupe en mémoire, l’infobulle indique combien de membres sont connus. Sur Retail, le chargement des suites de quêtes prend fin même sans réponse.
+- Le contraste du journal de quêtes, du suivi des objectifs, des notes de mise à jour et du diagnostic a été amélioré pour les thèmes QT et DialogueUI ainsi que les 25 variantes de ChocolateBars.
+- La navigation à la manette dans QT reste disponible lorsque WoW bloque une action particulière liée aux marqueurs de la carte.
 
 ## 10.10.7
 

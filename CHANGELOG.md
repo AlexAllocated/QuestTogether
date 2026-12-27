@@ -6,17 +6,17 @@
 
 ## 10.10.8
 
-The Party Quest Log can now recover when player names arrive late or a comparison gets interrupted.
+QuestTogether can now help you investigate a problem on your own or test a connection with your party.
 
-### Party sync
+### When someone stays on Loading
 
-- QT checks incomplete names again and retries interrupted requests automatically. If a reply is slow, you’ll see “Waiting for reply” in the player’s column.
-- Hovering a quest can bring its objectives ahead of background requests. If sync stalls, /qt diagnostics now shows where each comparison is waiting.
+- Choose Troubleshoot from the QT button menu or type /qt diagnostics or /qt diag. Pick a topic or Check everything. For party sync, you can invite players with the updated addon. Anyone who accepts automatically sends anonymous test results back to you.
+- If you get no reply, run the checks separately on each computer. Use Copy report to share results without character names or IDs. Nothing goes to the developer automatically.
 
-### Tracker and map
+### Readability and controller support
 
-- When a party member’s progress goes stale, the tracker uses Blizzard’s counters if it can match them to that player. QT also retries if it can’t read your own progress.
-- Map tooltips show how many members of a cached party are known. On Retail, quest chain icons stop spinning even if the game never sends the data.
+- Improved contrast in the Party Quest Log, tracker, patch notes and diagnostic wizard across QT, DialogueUI and all 25 ChocolateBars flavors.
+- A blocked map pin action no longer switches off QT controller navigation. WoW may still report the blocked action.
 
 ## 10.10.7
 

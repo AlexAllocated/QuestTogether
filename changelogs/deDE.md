@@ -4,17 +4,17 @@
 
 ## 10.10.8
 
-Das Gruppenquestlog erholt sich jetzt selbst, wenn Spielernamen erst später verfügbar sind oder ein Vergleich abbricht.
+Mit der neuen Fehlersuche kannst du QuestTogether allein oder mit deiner Gruppe prüfen.
 
-### Quests in der Gruppe
+### Wenn die Gruppe nicht synchron ist
 
-- QT prüft unvollständige Namen erneut und wiederholt unterbrochene Anfragen. Bleibt eine Antwort aus, erscheint „Warte auf Antwort“.
-- Beim Überfahren einer Quest können ihre Ziele vor Hintergrundanfragen geladen werden. Stockt der Abgleich, liefert /qt diagnostics mehr Details.
+- Öffne die Fehlersuche im QT-Menü oder gib /qt diagnostics oder /qt diag ein. Wähle ein Thema oder „Alles prüfen“. Bei Gruppenproblemen kannst du Mitspieler mit der neuen Version einladen. Wer zustimmt, sendet dir automatisch anonyme Testergebnisse.
+- Bleibt eine Antwort aus, führt die Prüfung auf beiden Geräten getrennt durch. Mit „Bericht kopieren“ könnt ihr die Ergebnisse selbst weitergeben. Namen und Charakter-IDs fehlen im Bericht. An den Entwickler geht nichts automatisch.
 
-### Ziele und Karte
+### Lesbarkeit und Controller
 
-- Bei veralteten Gruppendaten übernimmt QT nach Möglichkeit die passenden Zähler von Blizzard. Fehlt dein eigener Fortschritt, fragt QT ihn erneut ab.
-- Bei gespeicherten Gruppen siehst du, wie viele Mitglieder bekannt sind. In Retail endet die Ladeanzeige für Questreihen auch dann, wenn keine Daten eintreffen.
+- Questlog, Zielverfolgung, Patchnotes und Fehlersuche sind in den QT- und DialogueUI-Designs sowie in allen 25 ChocolateBars-Varianten besser lesbar.
+- Wenn WoW eine bestimmte Aktion für Kartenmarkierungen blockiert, bleibt die Controller-Navigation in QT verfügbar.
 
 ## 10.10.7
 

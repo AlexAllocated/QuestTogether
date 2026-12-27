@@ -4,17 +4,17 @@
 
 ## 10.10.8
 
-Il registro missioni del gruppo riprende la sincronizzazione se i nomi arrivano in ritardo o il confronto si interrompe.
+Il nuovo assistente di QuestTogether ti aiuta a individuare i problemi da solo o con il gruppo.
 
-### Missioni di gruppo
+### Problemi di sincronizzazione
 
-- QT ricontrolla i nomi incompleti e ripete le richieste interrotte. Se la risposta tarda, compare «In attesa di risposta».
-- Gli obiettivi della missione sotto il puntatore possono avere la precedenza sulle richieste in background. Se la sincronizzazione si blocca, /qt diagnostics fornisce più dettagli.
+- Apri Risoluzione problemi dal menu di QT o digita /qt diagnostics o /qt diag. Scegli un argomento o premi «Controlla tutto». Per verificare la sincronizzazione puoi invitare i membri del gruppo che hanno aggiornato QT. Riceverai automaticamente i risultati anonimi di chi accetta.
+- Se non ricevi risposta, avviate la diagnosi su ciascun computer. Con «Copia rapporto» potete condividere i risultati senza nomi né ID dei personaggi. Nessun dato viene inviato automaticamente allo sviluppatore.
 
-### Tracciamento e mappa
+### Leggibilità e controller
 
-- Quando i dati del gruppo sono obsoleti, QT usa i contatori di Blizzard se può associarli al giocatore giusto. Se i tuoi progressi non sono disponibili, riprova a leggerli.
-- Per i gruppi in memoria, la descrizione indica quanti membri sono noti. Su Retail, l’indicatore di caricamento delle serie di missioni si ferma anche in assenza di dati.
+- Contrasto migliorato per registro missioni, tracciamento degli obiettivi, note della patch e diagnosi nei temi di QT e DialogueUI e in tutte le 25 varianti di ChocolateBars.
+- Quando WoW blocca una specifica azione dei segnaposto sulla mappa, puoi continuare a navigare in QT con il controller.
 
 ## 10.10.7
 
