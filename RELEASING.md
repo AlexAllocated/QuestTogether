@@ -187,7 +187,7 @@ release tag, while the in-game viewer selects the client's overview. The
 expanded-objective capture is Forever-only in-game. Include the matching
 `Media/ReleaseNotes/*.tga` files in the ZIP; see `Media/README.md` for conversion.
 The checker also requires the TOC to load `ReleaseNotes.lua` exactly once after
-`Core.lua`, so generated notes cannot silently be omitted from the addon.
+`Core/Bootstrap.lua`, so generated notes cannot silently be omitted from the addon.
 When the TOC enables `LocalizedReleaseNotes.lua`, it must load exactly once after
 the English notes, and **all ten translations are mandatory for every release**.
 Each translated JSON contains exactly `source_sha256` and `notes`. Its `notes`

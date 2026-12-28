@@ -1,6 +1,6 @@
 # Player tips
 
-`Hints.lua` contains 225 localized tips. Stable IDs preserve the account-wide
+`Features/Windows/Hints.lua` contains 225 localized tips. Stable IDs preserve the account-wide
 unseen pool across wording changes, language changes and new releases. New tips
 join that pool without resetting previously seen tips. Startup tips can be
 turned off; `/qt tip` and `/qt hint` remain available for local, manual draws.

@@ -68,7 +68,7 @@ local function Harness()
 	end
 	env.WorldMapFrame = map
 	h.qt, h.env, h.pin, h.map, h.provider = q, env, pin, map, provider
-	for _, name in ipairs({ "NativeAccess.lua", "PartyMapNative.lua" }) do
+	for _, name in ipairs({ "Native/NativeAccess.lua", "Native/PartyMapNative.lua" }) do
 		local file = root .. "/" .. name
 		local chunk
 		if _VERSION == "Lua 5.1" then chunk = assert(loadfile(file)); setfenv(chunk, env)

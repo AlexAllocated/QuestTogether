@@ -37,12 +37,12 @@ Use numbered lists only for procedures whose actions follow one another. Use bul
 
 | Claim | Starting points |
 | --- | --- |
-| Party Quest Log, compact columns, keyboard controls, and quest states | `QuestCompareWindow.lua`, `QuestCompareInteraction.lua`, `QuestCompletion.lua` |
-| Sharing and explanations of results | `QuestCompare.lua`, `QuestSharingResults.lua` |
-| Map visibility, partner status, and hovered party information | `PlayerLocations.lua`, `PlayerDetails.lua`, `PartyVisuals.lua`, `Options.lua` |
-| Party quest focus and waypoints | `PartyFocusController.lua`, `PartyNavigation.lua`, `PartyWaypointPins.lua` |
-| Private notes, clickable tips, and keybindings | `PlayerNotes.lua`, `Hints.lua`, `Bindings.xml` |
-| Settings, supported clients, localization, and release changes | `Settings.lua`, TOC files, `locales/`, `release_notes.json` |
+| Party Quest Log, compact columns, keyboard controls, and quest states | `Features/QuestLog/QuestCompareWindow.lua`, `Features/QuestLog/QuestCompareInteraction.lua`, `Features/Party/QuestCompletion.lua` |
+| Sharing and explanations of results | `Features/QuestLog/QuestCompare.lua`, `Features/Quests/QuestSharingResults.lua` |
+| Map visibility, partner status, and hovered party information | `Features/Locations/PlayerLocations.lua`, `Features/Locations/PlayerDetails.lua`, `Features/Party/PartyVisuals.lua`, `Features/Settings/Options.lua` |
+| Party quest focus and waypoints | `Features/Focus/PartyFocusController.lua`, `Features/Focus/PartyNavigation.lua`, `Features/Maps/PartyWaypointPins.lua` |
+| Private notes, clickable tips, and keybindings | `Features/Locations/PlayerNotes.lua`, `Features/Windows/Hints.lua`, `Bindings.xml` |
+| Settings, supported clients, localization, and release changes | `Features/Settings/Settings.lua`, TOC files, `locales/`, `release_notes.json` |
 
 Preserve the meaningful limits: other players need compatible QT versions; remote data can be stale; your own party uses Blizzard's map markers; full hovered rosters cover small parties; quest sharing follows WoW eligibility rules; notes stay local. Do not advertise synthetic scenes as proof of successful live requests or imply that every client exposes the same quest, nameplate, and navigation APIs.
 

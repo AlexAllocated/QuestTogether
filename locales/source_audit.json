@@ -1,55 +1,457 @@
 {
   "exemptions": {
-    "AddonUpdates.lua": [
-      "MACK",
-      "MHEL",
-      "QTVER",
+    "Core/Bootstrap.lua": [
+      "ALL",
+      "DEBUG",
+      "duplicate native adapter: ",
+      "duplicate native domain: ",
+      "libchev must load before Core.lua"
+    ],
+    "Core/EventHandlers.lua": [
+      "Party",
+      "QUEST",
+      "Quest log task failed: %s",
+      "objective_state questId=%s slot=%d reason=%s previous=%s current=%s highWater=%s identity=%s",
+      "quest_lifecycle questId=%s transition=acceptance_queued",
+      "quest_lifecycle questId=%s transition=accepted title=%s",
+      "quest_lifecycle questId=%s transition=removed tracked=%s",
+      "quest_lifecycle questId=%s transition=turned_in pendingRemoval=%s",
+      "unknown error"
+    ],
+    "Core/HotPathRuntime.lua": [
+      "Frame",
+      "UI restrictions cleared",
+      "invalid work mode",
+      "work_failed class=%s key=%s reason=%s error=%s"
+    ],
+    "Core/Lifecycle.lua": [
+      "Frame",
+      "Party",
+      "Skipping unavailable runtime event=%s"
+    ],
+    "Core/Runtime.lua": [
+      "Frame"
+    ],
+    "EventLocalization.lua": [
+      "Bonus Objective Completed: ",
+      "Bonus Objective Entered: ",
+      "Left Bonus Objective: ",
+      "Left World Quest: ",
+      "Quest Accepted: ",
+      "Quest Completed: ",
+      "Quest Removed: ",
+      "Quest-starting item found: ",
+      "Ready to Turn In: ",
+      "World Quest Completed: ",
+      "World Quest Entered: "
+    ],
+    "Features/Announcements/AnnouncementPresentation.lua": [
+      "Complete",
+      "Completed",
+      "In Progress",
+      "Not Started",
+      "Objectives Complete",
+      "PRIEST",
+      "Ready to Turn In",
+      "Recurringactivequesticon",
+      "Recurringavailablequesticon",
+      "Unknown",
+      "Version",
+      "Wrapperactivequesticon",
+      "Wrapperavailablequesticon",
+      "Yes"
+    ],
+    "Features/Announcements/ChatActions.lua": [
+      "CHATLINK"
+    ],
+    "Features/Announcements/ChatLog.lua": [
+      "Adopted existing QuestTogether chat window id=%s on login",
+      "Applied main chat font size=%s to QuestTogether chat frame id=%s",
+      "Closed QuestTogether chat window id=%s",
+      "Created QuestTogether chat window id=%s",
+      "Failed to close QuestTogether chat window id=%s",
+      "Ignoring QuestTogether chat window close because a visible replacement exists id=%s",
+      "Installed chat window hooks",
+      "QuestTogether chat window was closed; reverting chat log destination to main chat window",
+      "Reactivated existing QuestTogether chat window id=%s",
+      "Separate QuestTogether chat window unavailable; falling back to main chat",
+      "Tab",
+      "|cff33ff99QuestTogether|r: "
+    ],
+    "Features/Announcements/Feature.lua": [
+      "Announcements",
+      "Network",
+      "Quests"
+    ],
+    "Features/Audio/Audio.lua": [
+      "Audio",
+      "Enabled",
+      "SFX",
+      "Sound",
+      "Volume"
+    ],
+    "Features/Audio/AutoThanks.lua": [
+      "Audio",
+      "Random"
+    ],
+    "Features/Audio/Feature.lua": [
+      "Audio",
+      "Settings"
+    ],
+    "Features/Controller/Feature.lua": [
+      "Controller",
+      "Focus",
+      "Maps",
+      "Settings"
+    ],
+    "Features/Controller/GamepadActions.lua": [
+      "ADD",
+      "ARTWORK",
+      "Action description unavailable",
+      "BLEND",
+      "BOTTOMLEFT",
+      "Background",
+      "Button",
+      "CENTER",
+      "DIALOG",
+      "Decrement",
+      "Frame",
+      "GAMEPAD",
+      "HIGHLIGHT",
+      "Increment",
+      "LEFT",
+      "OVERLAY",
+      "RIGHT",
+      "TOPLEFT",
+      "TOPRIGHT",
+      "gamepad action capacity"
+    ],
+    "Features/Controller/GamepadIntegration.lua": [
+      "; reload required",
+      "After",
+      "Combat",
+      "DOWN",
+      "Finalize",
+      "Frame",
+      "LEFT",
+      "RIGHT"
+    ],
+    "Features/Controller/GamepadLauncher.lua": [
+      "/qt pql",
+      "GAMEPADLEFTMOD",
+      "GAMEPADRIGHTMOD",
+      "PADDUP",
+      "PADLTRIGGER",
+      "PADRTRIGGER",
+      "QT PQL",
+      "QT PQL ",
+      "^QT PQL [2-9]$"
+    ],
+    "Features/Controller/GamepadWindows.lua": [
+      "CENTER",
+      "DOWN",
+      "Frame"
+    ],
+    "Features/Diagnostics/Debug.lua": [
+      "ALL",
+      "Clear",
+      "Matches",
+      "QuestTogether test loader is unavailable.",
+      "QuestTogether tests are unavailable. Enable the bundled QuestTogether Tests addon and reload. ",
+      "QuestTogether tests cannot load while the UI is restricted.",
+      "QuestTogether tests cannot start while the UI is restricted.",
+      "Refresh",
+      "The test companion did not finish loading."
+    ],
+    "Features/Diagnostics/DeveloperDiagnostics.lua": [
+      "Developer request callback failed",
+      "LOC",
+      "Last",
+      "Max",
+      "QTPG",
+      "Total",
+      "WHISPER"
+    ],
+    "Features/Diagnostics/DiagnosticEvidence.lua": [
+      "QCMP QCRS QDIA",
+      "QCMP QCRS QDIA FXEND FXACK FXMISS FXSTAT ANN QTN2",
+      "active hoverFailed failed restorationPending",
+      "active loading open partial nodes",
+      "display lastFailure phase pending route retries queueSeconds age lastProgressAge failures nextAttempt",
+      "enabled available failed failure registered reloadRequired worldReady dismissalRestricted supportedClient",
+      "event witness processed part send self installed pql pot summary detail request response leaving disabled",
+      "filterRegistered filterErrors filterPassed classificationErrors filterSuppressed meshAdmissionBlocked",
+      "initialized attempts lastResult",
+      "interruptions interruptedStep slowestStep maxFrameMilliseconds maxStepMilliseconds budgetYields",
+      "members quests objectiveSnapshots pendingSummaries refreshFailures oldestSnapshotAge lastGroupMessageAge",
+      "neighbors candidates handshakeTimeouts handshakes pendingPublications",
+      "played failed suppressed",
+      "prefix event native registrations attempts",
+      "questStateByGuid questStateByUnitToken refreshPendingByUnitToken healthTintRefreshPendingByUnitToken tooltipResolveRetryCountByUnitToken bubbleStateByFrame",
+      "queued sent received receivedBytes duplicate failed throttled",
+      "receivedMessages invalidMessages duplicateMessages sentRoutes failedRoutes whisperUnavailable acceptedAnnouncements suppressedAnnouncements byScope byOption",
+      "stage failed supported",
+      "state kind reason pendingMetadata indexed total conflicts unresolvedReferences"
+    ],
+    "Features/Diagnostics/DiagnosticSession.lua": [
+      "Cause",
+      "Code",
+      "Diagnostics",
+      "Frame",
+      "PARTY",
+      "QCMP",
+      "QCRS",
+      "QDIA",
+      "Received",
+      "WHISPER",
+      "client.GetFramerate client.GetAddOnMemoryUsage runtime.slowestStep runtime.maxStepMilliseconds runtime.budgetYields runtime.interruptions frames slowFrames worstFrameMS",
+      "enabled setupPending version.addon version.library version.build version.interface version.version locale",
+      "errors mapBlocks restricted.combat restricted.encounter restricted.map restricted.chat dropped",
+      "option.audioEnabled option.audioVolume option.autoThankBuffs audio.played audio.failed audio.suppressed autoThankBuffs.pool autoThankBuffs.moving thanksCooldown",
+      "option.nameplateQuestIconEnabled option.showChatBubbles plates.questStateByUnitToken plates.bubbleStateByFrame plates.tooltipResolveRetryCountByUnitToken pendingVisualCleanup",
+      "option.sharingAudience option.announceProgress option.showProgressFor messages.acceptedAnnouncements messages.suppressedAnnouncements messages.byScope messages.byOption whisper.filterErrors",
+      "option.showPlayerLocations map.mapEligibleRecords pins.failed pins.hoverFailed pinNative.supported mapBlocks",
+      "pad.enabled pad.available pad.failed pad.registered pad.reloadRequired macro.status",
+      "quests tracked unreadableRow differentFlags chain.state chain.reason chainView.loading focus hover following flare externalRows providers providerFailures",
+      "route rosterSize incomplete sync.members sync.refreshFailures sync.pendingSummaries view.viewOrphanedLoads view.viewRemoteLoading",
+      "sendAPI registerAPI registration.prefix registration.event registration.native registration.attempts prefixCheck listener chat.InChatMessagingLockdown restricted.chat homeMS worldMS",
+      "theme scale uiWidth uiHeight transparent offscreen option.reduceMotion questFocusWindow.IsVisible partyQuestCompareWindow.IsVisible"
+    ],
+    "Features/Diagnostics/DiagnosticWizard.lua": [
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
+    "Features/Diagnostics/Feature.lua": [
+      "Diagnostics",
+      "Network"
+    ],
+    "Features/Focus/Feature.lua": [
+      "Focus",
+      "Party",
+      "Quests"
+    ],
+    "Features/Focus/PartyFocusIndicators.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "BOTTOMLEFT",
+      "Button",
+      "CENTER",
+      "CLAMPTOBLACKADDITIVE",
+      "Focus",
+      "Frame",
+      "Hide",
+      "LEFT",
+      "OVERLAY",
+      "Show",
+      "TOOLTIP",
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
+    "Features/Focus/PartyNavigation.lua": [
+      "PARTY",
+      "QFSG",
+      "QUEST",
+      "WHISPER",
+      "party_focus event=%s questID=%d"
+    ],
+    "Features/Focus/QuestFocusEditMode.lua": [
+      "CENTER",
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
+    "Features/Focus/QuestFocusPresentation.lua": [
+      "BOTTOMLEFT",
+      "LOW",
+      "TOOLTIP",
+      "TOPLEFT"
+    ],
+    "Features/Focus/QuestFocusTooltip.lua": [
+      "Hide",
+      "Show",
+      "quest tooltip hover"
+    ],
+    "Features/Focus/QuestFocusWindow.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "BORDER",
+      "BOTTOMLEFT",
+      "BOTTOMRIGHT",
+      "Button",
+      "CENTER",
+      "Completed",
+      "Frame",
+      "Hide",
+      "In progress",
+      "LEFT",
+      "LOW",
+      "Loading",
+      "MIDDLE",
+      "Missing",
+      "Not in log",
+      "OVERLAY",
+      "Ready",
+      "Show",
+      "TOP",
+      "TOPLEFT",
+      "TOPRIGHT",
+      "Unknown",
+      "quest focus progress"
+    ],
+    "Features/Focus/QuestTrackerProviders.lua": [
+      " failed",
+      "TOPLEFT",
+      "TOPRIGHT",
+      "external tracker layout"
+    ],
+    "Features/Locations/Feature.lua": [
+      "Locations",
+      "Network",
+      "Party"
+    ],
+    "Features/Locations/GeographicComms.lua": [
+      "LOC",
+      "MESH",
+      "QJST",
+      "QTCI",
+      "QTHI",
+      "QTLF",
+      "QTLQ",
+      "QTPG",
+      "QTPR",
+      "QTVR",
+      "STATE"
+    ],
+    "Features/Locations/NearbyStreams.lua": [
+      "QTCI",
+      "QTSP",
+      "QTSR",
+      "QTSX",
+      "WHISPER"
+    ],
+    "Features/Locations/PlayerDetails.lua": [
+      "Alliance",
+      "Horde",
+      "Locations",
+      "Neutral",
+      "QJST",
+      "QTCI",
+      "QTHD",
+      "QTHI",
+      "QTHQ",
+      "QTLF",
+      "QTLQ",
+      "QTPG",
       "QTVR",
       "WHISPER"
     ],
-    "Ads.lua": [
-      " This msg is a macro, but I am not a bot. Just spreading the word :)",
-      "'Where are we going?' QuestTogether shares party waypoints on your map and minimap, with a class-colored pin for each player. Pick a pin when you want to head their way!",
-      "Always asking your questing buddy 'which quest are we doing next?' QuestTogether lets you follow their quest focus and updates yours as they pick the next quest you both have!",
-      "Before you whisper someone to quest, hover their QuestTogether map dot. See their level, class, and party details when available, plus whether they're looking for company!",
-      "Big quest log, small attention span? QuestTogether's Party Quest Log has search and filters for ownership, progress, and sharing actions. Find what the group needs next.",
-      "Different alts, different moods? QuestTogether has character profiles you can copy or share. Keep one character social and another focused on party-only questing.",
-      "Ding! QuestTogether can celebrate your level-ups and react when nearby QT players level up too. A little more cheering, a little less silently grinding alone :)",
-      "Finishing quests deserves a little celebration :) QuestTogether can play completion emotes and react to nearby QT players finishing theirs. Each celebration type is optional!",
-      "Found a questing buddy on the map? QuestTogether can set a waypoint to their shared location, using TomTom when available or the game's waypoint support. Go say hello :)",
-      "Found your questing group? QuestTogether can automatically turn off Looking for Questing Partners when you join a party. Turn it back on whenever you're ready to recruit more!",
-      "Got the quest but your friend doesn't? QuestTogether's Party Quest Log shows who's missing it, with Share and Request Share buttons where the game allows it. Handy little time saver!",
-      "Like quest updates but hate burying guild chat? QuestTogether can put its logs in a separate chat tab or floating window. Keep your questing chatter where you want it!",
-      "Looking for people who actually WANT to group? QuestTogether can filter your maps to just players looking for questing partners. Less guesswork, more company :)",
-      "Love seeing your friends make progress? QuestTogether adds quest progress chat bubbles and updates so you can cheer each other on while you quest. The grind is better with company :)",
-      "No need to juggle two quest windows: QuestTogether puts a little book button beside quests you own. Open that quest straight in Blizzard's Quest Log from Party Quest Log!",
-      "Not everyone in your group has QuestTogether? It can also send your quest updates to normal party chat so those friends can keep up. You choose which updates to announce!",
-      "Over 30k downloads during beta! Check out QuestTogether if you like questing with other people. Find partners, compare your party's quests, and follow a friend's quest focus.",
-      "QuestTogether puts other QT players on your world map and minimap as class-colored dots. See who's out questing nearby, even when phase layers make the world look empty!",
-      "QuestTogether's clickable player names and map dots have shortcuts for whispering, inviting, adding friends, and comparing quests. Less menu hunting when you find a questing buddy!",
-      "Questing doesn't have to be a solo grind. QuestTogether helps you find questing partners, compare quests, and keep up with each other's progress. Come make some questing friends :)",
-      "Questing with friends on another client language? QuestTogether can display their updates using localized quest titles when available. Progress is easier to follow in your own language!",
-      "Questing with regular buddies? QuestTogether can automatically approve join requests from your character friends list. It's optional, and you stay in control of your party.",
-      "SAY",
-      "See a questing group you'd like to join? QuestTogether lets you request an invite from another QT player's menu. They get a prompt, and you still accept the normal party invite!",
-      "Someone making questing less fun? QuestTogether respects WoW's ignore list for new chat, bubbles, player dots, and icons. You decide whose company you keep.",
-      "Spot fellow QuestTogether users in the wild! QT can add its little scroll logo beside friendly player nameplates, with a gold glow when they're looking for questing partners.",
-      "Still asking 'which quests do you have?' Check out QuestTogether! Its Party Quest Log puts everyone's quests side by side so you can see what you share and who's missing out.",
-      "Waiting for everyone to finish those last few quest items? QuestTogether shows your party's objective counts and progress bars in one place. Less asking, more questing :)",
-      "Want a chat channel with other QuestTogether players? Type /qt followed by your message. Meet other questers and talk between pulls, with QT chat logs and nearby chat bubbles!",
-      "Want a cleaner map? Hide QuestTogether's player dots and keep Blizzard's party markers, or show only players looking for questing partners when you want company!",
-      "Want an easier way to find players to quest with across phase layers? Check out QuestTogether! Flag yourself as looking for questing partners and find some company for the grind.",
-      "Want company without repeatedly asking in chat? Turn on Looking for Questing Partners in QuestTogether. Your map dot gets a gold glow so other QT players can find you!",
-      "Want party updates without all the nearby chatter? QuestTogether lets you choose Party Only, or include nearby players with an adjustable announcement range. Your questing, your pace.",
-      "Want progress updates but not every quest pickup or turn-in? QuestTogether lets you toggle announcement types individually. Keep the bits you enjoy and quiet the rest!",
-      "Want to see other questers without broadcasting your own location? QuestTogether keeps location sharing and viewing separate. You choose whether your own dot is visible.",
-      "Which mobs do I still need? QuestTogether can add quest icons and optional health-bar tints to quest objectives on Blizzard nameplates. Spot the mobs you need at a glance!",
-      "Who's grouped with whom? Hover a party member's map dot in QuestTogether to highlight their nearby party dots and crown their leader. Find the whole crew at a glance!",
-      "Who's ready to turn in, and who still needs help? QuestTogether's Party Quest Log shows the whole party at a glance. Expand a quest to see everyone's objectives and progress!",
-      "YELL",
-      "You don't have to turn on every bell and whistle. QuestTogether lets you use player maps and party quest comparisons while keeping chat logs, bubbles, and celebrations quiet."
+    "Features/Locations/PlayerLocations.lua": [
+      "Alliance",
+      "Horde",
+      "LOC",
+      "Locations",
+      "Neutral"
     ],
-    "AnnouncementBubbles.lua": [
+    "Features/Locations/PlayerNotes.lua": [
+      "BACKGROUND",
+      "BOTTOM",
+      "BOTTOMLEFT",
+      "BOTTOMRIGHT",
+      "Button",
+      "Frame",
+      "LEFT",
+      "OVERLAY",
+      "RIGHT",
+      "Show",
+      "TOP",
+      "TOPLEFT"
+    ],
+    "Features/Locations/PlayerPhases.lua": [
+      "QTPH",
+      "WHISPER"
+    ],
+    "Features/Locations/PlayerPresence.lua": [
+      "QTLF",
+      "QTPR",
+      "invalid partner stream"
+    ],
+    "Features/Maps/Feature.lua": [
+      "Locations",
+      "Maps",
+      "Party",
+      "Settings"
+    ],
+    "Features/Maps/LocationPins.lua": [
+      "ADD",
+      "ARTWORK",
+      "BACKGROUND",
+      "BOTTOM",
+      "BOTTOMRIGHT",
+      "Button",
+      "CENTER",
+      "CLAMPTOBLACKADDITIVE",
+      "Hide",
+      "Maps",
+      "OVERLAY",
+      "ROUND",
+      "SQUARE",
+      "Show",
+      "TOP",
+      "TOPLEFT"
+    ],
+    "Features/Maps/LocationTargeting.lua": [
+      "/targetexact [nocombat] ",
+      "BOTTOMLEFT",
+      "Button",
+      "[combat] hide"
+    ],
+    "Features/Maps/MapOverlayControls.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "BOTTOMLEFT",
+      "BOTTOMRIGHT",
+      "Button",
+      "CENTER",
+      "Frame",
+      "Hide",
+      "OVERLAY",
+      "Show",
+      "TOPRIGHT"
+    ],
+    "Features/Maps/MapOverlayPool.lua": [
+      "BACKGROUND",
+      "CENTER",
+      "Frame",
+      "Hide",
+      "Maps",
+      "Show",
+      "TOPLEFT"
+    ],
+    "Features/Maps/PartyMapPins.lua": [
+      "Hide",
+      "Maps",
+      "Party marker replacement stopped; native markers restored where available. Reload to retry.",
+      "Party marker tooltip stopped after an unexpected UI failure; reload to retry.",
+      "Show"
+    ],
+    "Features/Maps/PartyWaypointPins.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "BOTTOMLEFT",
+      "Button",
+      "CENTER",
+      "Frame",
+      "Hide",
+      "LEFT",
+      "OVERLAY",
+      "Show",
+      "TOOLTIP",
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
+    "Features/Maps/WaypointActions.lua": [
+      "QuestTogether %.1f, %.1f"
+    ],
+    "Features/Nameplates/AnnouncementBubbles.lua": [
       "ARTWORK",
       "Alpha",
       "BACKGROUND",
@@ -68,112 +470,72 @@
       "show_suppressed unit=%s reason=restricted",
       "show_suppressed unit=player reason=own_bubble_visibility"
     ],
-    "AnnouncementPresentation.lua": [
-      "Complete",
-      "Completed",
-      "In Progress",
-      "Not Started",
-      "Objectives Complete",
-      "PRIEST",
-      "Ready to Turn In",
-      "Recurringactivequesticon",
-      "Recurringavailablequesticon",
-      "Unknown",
-      "Version",
-      "Wrapperactivequesticon",
-      "Wrapperavailablequesticon",
-      "Yes"
+    "Features/Nameplates/Feature.lua": [
+      "Announcements",
+      "Nameplates",
+      "Quests",
+      "Settings"
     ],
-    "Audio.lua": [
-      "Audio",
-      "Enabled",
-      "SFX",
-      "Sound",
-      "Volume"
-    ],
-    "AutoThanks.lua": [
-      "Random"
-    ],
-    "AutoThanksNative.lua": [
-      "HELPFUL"
-    ],
-    "ChatActions.lua": [
-      "CHATLINK"
-    ],
-    "ChatLog.lua": [
-      "Adopted existing QuestTogether chat window id=%s on login",
-      "Applied main chat font size=%s to QuestTogether chat frame id=%s",
-      "Closed QuestTogether chat window id=%s",
-      "Created QuestTogether chat window id=%s",
-      "Failed to close QuestTogether chat window id=%s",
-      "Ignoring QuestTogether chat window close because a visible replacement exists id=%s",
-      "Installed chat window hooks",
-      "QuestTogether chat window was closed; reverting chat log destination to main chat window",
-      "Reactivated existing QuestTogether chat window id=%s",
-      "Separate QuestTogether chat window unavailable; falling back to main chat",
-      "Tab",
-      "|cff33ff99QuestTogether|r: "
-    ],
-    "ChocolateBarsThemes.lua": [
-      "Birthday Cake",
-      "Brownie",
-      "Caramel Chocolate",
-      "Chocolate Cherry Float",
-      "Chocolate Orange",
-      "Chocolate Wafer",
-      "Chocolate-Dipped Pretzel",
-      "Cookies & Cream",
-      "Dark Chocolate",
-      "Espresso Truffle",
-      "Honeycomb Crunch",
-      "Macadamia",
-      "Milk Chocolate",
-      "Mint Chocolate",
-      "Neapolitan",
-      "Peanut Butter Chocolate",
-      "Peanut Butter Cups",
-      "Peppermint Bark",
-      "Pistachio Praline",
-      "Red Velvet",
-      "Ruby Chocolate",
-      "Toasted Coconut",
-      "Ube White Chocolate",
-      "White Chocolate"
-    ],
-    "Commands.lua": [
-      "/qt resetlayout - ",
-      "announcement ",
-      "devLogAllAnnouncements = ",
-      "dump "
-    ],
-    "CommercialPlayer.lua": [
+    "Features/Nameplates/NameplateDecorations.lua": [
       "ADD",
       "ARTWORK",
+      "Alpha",
       "BACKGROUND",
-      "BORDER",
       "BOTTOM",
       "BOTTOMLEFT",
       "BOTTOMRIGHT",
-      "Button",
       "CENTER",
       "Frame",
-      "HORIZONTAL",
-      "Hide",
       "LEFT",
-      "OVERLAY",
+      "LOW",
+      "QT player presence",
+      "REPEAT",
       "RIGHT",
-      "Show",
-      "Slider",
       "TOP",
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "Comms.lua": [
+    "Features/Nameplates/NameplateQuests.lua": [
+      "Creature",
+      "Vehicle",
+      "resolver_unresolved unit=%s reason=%s retry=%s"
+    ],
+    "Features/Nameplates/Nameplates.lua": [
+      "Frame",
+      "visual_cleanup deferred until restrictions end"
+    ],
+    "Features/Nameplates/PersonalBubbles.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "BORDER",
+      "BOTTOMRIGHT",
+      "CENTER",
+      "Frame",
+      "HIGH",
+      "LEFT",
+      "LOW",
+      "MIDDLE",
+      "OVERLAY",
+      "RIGHT",
+      "TOPLEFT",
+      "TOPRIGHT",
+      "playback_complete unit=%s event=%s",
+      "playback_stop unit=%s event=%s reason=%s"
+    ],
+    "Features/Network/AddonUpdates.lua": [
+      "MACK",
+      "MHEL",
+      "QTVER",
+      "QTVR",
+      "WHISPER"
+    ],
+    "Features/Network/Comms.lua": [
       " event=",
       " notice=NOT_ALLOWED_IN_CHANNEL",
       " quest=",
       "%s count=%d %s",
       "ANN",
+      "Announcements",
       "Bytes",
       "Failed to build local announcement event eventType=%s",
       "JoinPermanentChannel API unavailable",
@@ -204,7 +566,7 @@
       "scope sender=",
       "whisper failure cleanup"
     ],
-    "CommsProtocol.lua": [
+    "Features/Network/CommsProtocol.lua": [
       "ANN",
       "BYE",
       "DEVANN",
@@ -262,7 +624,7 @@
       "STATE",
       "VIP"
     ],
-    "CommsTransfer.lua": [
+    "Features/Network/CommsTransfer.lua": [
       "Count",
       "ERROR",
       "FXACK",
@@ -282,7 +644,7 @@
       "transfer dispatch",
       "transfer start"
     ],
-    "CommunicationCoordinator.lua": [
+    "Features/Network/CommunicationCoordinator.lua": [
       "ANN",
       "BYE",
       "Count",
@@ -298,6 +660,7 @@
       "Max",
       "PING",
       "PONG",
+      "Party",
       "QCMP",
       "QCRS",
       "QDIA",
@@ -325,248 +688,18 @@
       "request expiry",
       "request response"
     ],
-    "Core.lua": [
-      "ALL",
-      "DEBUG",
-      "duplicate native adapter: ",
-      "duplicate native domain: ",
-      "libchev must load before Core.lua"
-    ],
-    "Debug.lua": [
-      "ALL",
-      "Clear",
-      "Matches",
-      "QuestTogether test loader is unavailable.",
-      "QuestTogether tests are unavailable. Enable the bundled QuestTogether Tests addon and reload. ",
-      "QuestTogether tests cannot load while the UI is restricted.",
-      "QuestTogether tests cannot start while the UI is restricted.",
-      "Refresh",
-      "The test companion did not finish loading."
-    ],
-    "DeveloperAnnouncements.lua": [
+    "Features/Network/DeveloperAnnouncements.lua": [
       "DEVANN",
       "DLOC",
       "HELLO",
       "MESH",
       "WHISPER"
     ],
-    "DeveloperDiagnostics.lua": [
-      "Developer request callback failed",
-      "LOC",
-      "Last",
-      "Max",
-      "QTPG",
-      "Total",
-      "WHISPER"
+    "Features/Network/Feature.lua": [
+      "Network",
+      "Settings"
     ],
-    "DiagnosticEvidence.lua": [
-      "QCMP QCRS QDIA",
-      "QCMP QCRS QDIA FXEND FXACK FXMISS FXSTAT ANN QTN2",
-      "active hoverFailed failed restorationPending",
-      "active loading open partial nodes",
-      "display lastFailure phase pending route retries queueSeconds age lastProgressAge failures nextAttempt",
-      "enabled available failed failure registered reloadRequired worldReady dismissalRestricted supportedClient",
-      "event witness processed part send self installed pql pot summary detail request response leaving disabled",
-      "filterRegistered filterErrors filterPassed classificationErrors filterSuppressed meshAdmissionBlocked",
-      "initialized attempts lastResult",
-      "interruptions interruptedStep slowestStep maxFrameMilliseconds maxStepMilliseconds budgetYields",
-      "members quests objectiveSnapshots pendingSummaries refreshFailures oldestSnapshotAge lastGroupMessageAge",
-      "neighbors candidates handshakeTimeouts handshakes pendingPublications",
-      "played failed suppressed",
-      "prefix event native registrations attempts",
-      "questStateByGuid questStateByUnitToken refreshPendingByUnitToken healthTintRefreshPendingByUnitToken tooltipResolveRetryCountByUnitToken bubbleStateByFrame",
-      "queued sent received receivedBytes duplicate failed throttled",
-      "receivedMessages invalidMessages duplicateMessages sentRoutes failedRoutes whisperUnavailable acceptedAnnouncements suppressedAnnouncements byScope byOption",
-      "stage failed supported",
-      "state kind reason pendingMetadata indexed total conflicts unresolvedReferences"
-    ],
-    "DiagnosticSession.lua": [
-      "Cause",
-      "Code",
-      "Frame",
-      "PARTY",
-      "QCMP",
-      "QCRS",
-      "QDIA",
-      "Received",
-      "WHISPER",
-      "client.GetFramerate client.GetAddOnMemoryUsage runtime.slowestStep runtime.maxStepMilliseconds runtime.budgetYields runtime.interruptions frames slowFrames worstFrameMS",
-      "enabled setupPending version.addon version.library version.build version.interface version.version locale",
-      "errors mapBlocks restricted.combat restricted.encounter restricted.map restricted.chat dropped",
-      "option.audioEnabled option.audioVolume option.autoThankBuffs audio.played audio.failed audio.suppressed autoThankBuffs.pool autoThankBuffs.moving thanksCooldown",
-      "option.nameplateQuestIconEnabled option.showChatBubbles plates.questStateByUnitToken plates.bubbleStateByFrame plates.tooltipResolveRetryCountByUnitToken pendingVisualCleanup",
-      "option.sharingAudience option.announceProgress option.showProgressFor messages.acceptedAnnouncements messages.suppressedAnnouncements messages.byScope messages.byOption whisper.filterErrors",
-      "option.showPlayerLocations map.mapEligibleRecords pins.failed pins.hoverFailed pinNative.supported mapBlocks",
-      "pad.enabled pad.available pad.failed pad.registered pad.reloadRequired macro.status",
-      "quests tracked unreadableRow differentFlags chain.state chain.reason chainView.loading focus hover following flare externalRows providers providerFailures",
-      "route rosterSize incomplete sync.members sync.refreshFailures sync.pendingSummaries view.viewOrphanedLoads view.viewRemoteLoading",
-      "sendAPI registerAPI registration.prefix registration.event registration.native registration.attempts prefixCheck listener chat.InChatMessagingLockdown restricted.chat homeMS worldMS",
-      "theme scale uiWidth uiHeight transparent offscreen option.reduceMotion questFocusWindow.IsVisible partyQuestCompareWindow.IsVisible"
-    ],
-    "DiagnosticWizard.lua": [
-      "TOPLEFT",
-      "TOPRIGHT"
-    ],
-    "EventHandlers.lua": [
-      "QUEST",
-      "Quest log task failed: %s",
-      "objective_state questId=%s slot=%d reason=%s previous=%s current=%s highWater=%s identity=%s",
-      "quest_lifecycle questId=%s transition=acceptance_queued",
-      "quest_lifecycle questId=%s transition=accepted title=%s",
-      "quest_lifecycle questId=%s transition=removed tracked=%s",
-      "quest_lifecycle questId=%s transition=turned_in pendingRemoval=%s",
-      "unknown error"
-    ],
-    "EventLocalization.lua": [
-      "Bonus Objective Completed: ",
-      "Bonus Objective Entered: ",
-      "Left Bonus Objective: ",
-      "Left World Quest: ",
-      "Quest Accepted: ",
-      "Quest Completed: ",
-      "Quest Removed: ",
-      "Quest-starting item found: ",
-      "Ready to Turn In: ",
-      "World Quest Completed: ",
-      "World Quest Entered: "
-    ],
-    "FeatureOptions.lua": [
-      "PARTY",
-      "RAID",
-      "WHISPER",
-      "private directories"
-    ],
-    "FlareUITracker.lua": [
-      "FlareUI layout callback unavailable"
-    ],
-    "GamepadActions.lua": [
-      "ADD",
-      "ARTWORK",
-      "Action description unavailable",
-      "BLEND",
-      "BOTTOMLEFT",
-      "Background",
-      "Button",
-      "CENTER",
-      "DIALOG",
-      "Decrement",
-      "Frame",
-      "GAMEPAD",
-      "HIGHLIGHT",
-      "Increment",
-      "LEFT",
-      "OVERLAY",
-      "RIGHT",
-      "TOPLEFT",
-      "TOPRIGHT",
-      "gamepad action capacity"
-    ],
-    "GamepadIntegration.lua": [
-      "; reload required",
-      "After",
-      "Combat",
-      "DOWN",
-      "Finalize",
-      "Frame",
-      "LEFT",
-      "RIGHT"
-    ],
-    "GamepadLauncher.lua": [
-      "/qt pql",
-      "GAMEPADLEFTMOD",
-      "GAMEPADRIGHTMOD",
-      "PADDUP",
-      "PADLTRIGGER",
-      "PADRTRIGGER",
-      "QT PQL",
-      "QT PQL ",
-      "^QT PQL [2-9]$"
-    ],
-    "GamepadWindows.lua": [
-      "CENTER",
-      "DOWN",
-      "Frame"
-    ],
-    "GeographicComms.lua": [
-      "LOC",
-      "MESH",
-      "QJST",
-      "QTCI",
-      "QTHI",
-      "QTLF",
-      "QTLQ",
-      "QTPG",
-      "QTPR",
-      "QTVR",
-      "STATE"
-    ],
-    "HUDEditDialog.lua": [
-      "ARTWORK",
-      "BOTTOMLEFT",
-      "BOTTOMRIGHT",
-      "Button",
-      "DIALOG",
-      "Frame",
-      "LEFT",
-      "RIGHT",
-      "TOPLEFT",
-      "TOPRIGHT"
-    ],
-    "HotPathRuntime.lua": [
-      "Frame",
-      "UI restrictions cleared",
-      "invalid work mode",
-      "work_failed class=%s key=%s reason=%s error=%s"
-    ],
-    "Lifecycle.lua": [
-      "Frame",
-      "Skipping unavailable runtime event=%s"
-    ],
-    "LocationPins.lua": [
-      "ADD",
-      "ARTWORK",
-      "BACKGROUND",
-      "BOTTOM",
-      "BOTTOMRIGHT",
-      "Button",
-      "CENTER",
-      "CLAMPTOBLACKADDITIVE",
-      "Hide",
-      "OVERLAY",
-      "ROUND",
-      "SQUARE",
-      "Show",
-      "TOP",
-      "TOPLEFT"
-    ],
-    "LocationTargeting.lua": [
-      "/targetexact [nocombat] ",
-      "BOTTOMLEFT",
-      "Button",
-      "[combat] hide"
-    ],
-    "MapOverlayControls.lua": [
-      "ARTWORK",
-      "BACKGROUND",
-      "BOTTOMLEFT",
-      "BOTTOMRIGHT",
-      "Button",
-      "CENTER",
-      "Frame",
-      "Hide",
-      "OVERLAY",
-      "Show",
-      "TOPRIGHT"
-    ],
-    "MapOverlayPool.lua": [
-      "BACKGROUND",
-      "CENTER",
-      "Frame",
-      "Hide",
-      "Show",
-      "TOPLEFT"
-    ],
-    "MeshNetwork.lua": [
+    "Features/Network/MeshNetwork.lua": [
       "MACK",
       "MCAN",
       "MHEL",
@@ -574,7 +707,7 @@
       "Random",
       "WHISPER"
     ],
-    "MeshPublications.lua": [
+    "Features/Network/MeshPublications.lua": [
       "BYE",
       "DEVANN",
       "LOC",
@@ -589,249 +722,10 @@
       "WHISPER",
       "WHISPER:"
     ],
-    "Minimap.lua": [
-      "ADD",
-      "ARTWORK",
-      "BOTTOMLEFT",
-      "Button",
-      "CENTER",
-      "Frame",
-      "Glow",
-      "Highlight",
-      "LEFT",
-      "MEDIUM",
-      "OVERLAY",
-      "ROUND",
-      "SQUARE",
-      "TOOLTIP",
-      "TOPLEFT",
-      "TOPRIGHT"
-    ],
-    "NameplateAccess.lua": [
-      "ARTWORK"
-    ],
-    "NameplateDecorations.lua": [
-      "ADD",
-      "ARTWORK",
-      "Alpha",
-      "BACKGROUND",
-      "BOTTOM",
-      "BOTTOMLEFT",
-      "BOTTOMRIGHT",
-      "CENTER",
-      "Frame",
-      "LEFT",
-      "LOW",
-      "QT player presence",
-      "REPEAT",
-      "RIGHT",
-      "TOP",
-      "TOPLEFT",
-      "TOPRIGHT"
-    ],
-    "NameplateQuests.lua": [
-      "Creature",
-      "Vehicle",
-      "resolver_unresolved unit=%s reason=%s retry=%s"
-    ],
-    "Nameplates.lua": [
-      "Frame",
-      "visual_cleanup deferred until restrictions end"
-    ],
-    "NativeChat.lua": [
-      "CHANNEL",
-      "Frame",
-      "PARTY",
-      "SAY",
-      "YELL"
-    ],
-    "NativeQuests.lua": [
-      "ACCEPTED",
-      "BUSY",
-      "CLASS",
-      "DEAD",
-      "DECLINED",
-      "EXPANSION",
-      "INVALID",
-      "LOADING",
-      "ONQUEST",
-      "PREREQUISITE",
-      "RACE",
-      "SUCCESS",
-      "UNKNOWN",
-      "UNKNOWNOBJECT",
-      "invalid quest line",
-      "invalid quest lines"
-    ],
-    "NativeUI.lua": [
-      "Addon loading is unavailable.",
-      "QuestTogether and its test companion must be the same version.",
-      "Update",
-      "Version"
-    ],
-    "NearbyStreams.lua": [
-      "QTCI",
-      "QTSP",
-      "QTSR",
-      "QTSX",
-      "WHISPER"
-    ],
-    "NewsCommercial.lua": [
-      "BACKGROUND",
-      "BOTTOM",
-      "Button",
-      "CENTER",
-      "Frame",
-      "Hide",
-      "OVERLAY",
-      "Show",
-      "TOP",
-      "TOPLEFT"
-    ],
-    "NewsCommercialPicture.lua": [
-      "ARTWORK",
-      "BACKGROUND",
-      "CENTER",
-      "CLAMPTOBLACKADDITIVE",
-      "Frame",
-      "Hide",
-      "Show",
-      "TOPLEFT"
-    ],
-    "Options.lua": [
-      "ADD",
-      "ARTWORK",
-      "BACKGROUND",
-      "BORDER",
-      "BOTTOM",
-      "BOTTOMLEFT",
-      "BOTTOMRIGHT",
-      "Booker Bean",
-      "Button",
-      "CENTER",
-      "Cinder Kitten",
-      "Dropdown",
-      "Frame",
-      "HIGH",
-      "Husblebee",
-      "Koda Bug",
-      "LEFT",
-      "LOW",
-      "Lilly Pig",
-      "OVERLAY",
-      "Pi Floof",
-      "Piper Hippo",
-      "RIGHT",
-      "Rue Angel",
-      "Sammy Bear",
-      "TOOLTIP",
-      "TOP",
-      "TOPLEFT",
-      "TOPRIGHT",
-      "Wifebeast",
-      "player nameplate notice refresh",
-      "settings controls require explanatory tooltip text",
-      "settings scrollbar refresh"
-    ],
-    "OwnedUI.lua": [
-      "Frame",
-      "Show",
-      "owned UI frame unavailable",
-      "owned UI parent unavailable",
-      "owned UI region unavailable"
-    ],
-    "PartyFocusIndicators.lua": [
-      "ARTWORK",
-      "BACKGROUND",
-      "BOTTOMLEFT",
-      "Button",
-      "CENTER",
-      "CLAMPTOBLACKADDITIVE",
-      "Frame",
-      "Hide",
-      "LEFT",
-      "OVERLAY",
-      "Show",
-      "TOOLTIP",
-      "TOPLEFT",
-      "TOPRIGHT"
-    ],
-    "PartyJoin.lua": [
-      "PARTY",
-      "QJON",
-      "QJST",
-      "WHISPER",
-      "party join prompt"
-    ],
-    "PartyMapNative.lua": [
-      "; replacement suspended; native restoration pending"
-    ],
-    "PartyMapPins.lua": [
-      "Hide",
-      "Party marker replacement stopped; native markers restored where available. Reload to retry.",
-      "Party marker tooltip stopped after an unexpected UI failure; reload to retry.",
-      "Show"
-    ],
-    "PartyNavigation.lua": [
-      "PARTY",
-      "QFSG",
-      "QUEST",
-      "WHISPER",
-      "party_focus event=%s questID=%d"
-    ],
-    "PartyQuestProgress.lua": [
-      "Completed",
-      "Missing",
-      "Not in log",
-      "Ready"
-    ],
-    "PartyQuestSync.lua": [
-      "QCMP",
-      "QCRS"
-    ],
-    "PartyVisuals.lua": [
-      "QPGM",
-      "QPGR",
-      "QTPG",
-      "WHISPER"
-    ],
-    "PartyWaypointPins.lua": [
-      "ARTWORK",
-      "BACKGROUND",
-      "BOTTOMLEFT",
-      "Button",
-      "CENTER",
-      "Frame",
-      "Hide",
-      "LEFT",
-      "OVERLAY",
-      "Show",
-      "TOOLTIP",
-      "TOPLEFT",
-      "TOPRIGHT"
-    ],
-    "PeerState.lua": [
+    "Features/Network/PeerState.lua": [
       "QTPR"
     ],
-    "PersonalBubbles.lua": [
-      "ARTWORK",
-      "BACKGROUND",
-      "BORDER",
-      "BOTTOMRIGHT",
-      "CENTER",
-      "Frame",
-      "HIGH",
-      "LEFT",
-      "LOW",
-      "MIDDLE",
-      "OVERLAY",
-      "RIGHT",
-      "TOPLEFT",
-      "TOPRIGHT",
-      "playback_complete unit=%s event=%s",
-      "playback_stop unit=%s event=%s reason=%s"
-    ],
-    "PingCommunication.lua": [
+    "Features/Network/PingCommunication.lua": [
       "DREPORT",
       "ERROR",
       "LOC",
@@ -841,122 +735,83 @@
       "WHISPER",
       "response %.3fs"
     ],
-    "PlayerDetails.lua": [
-      "Alliance",
-      "Horde",
-      "Neutral",
+    "Features/Network/Transport.lua": [
+      " bytes=",
+      " result=",
+      "). Communication may be incomplete. Run /qt diagnostics for details.",
+      ", result=",
+      ", route=",
+      "BYE",
+      "OTHER",
+      "QCMP",
+      "QCRS",
+      "QDIA",
+      "QuestTogether: Addon message send failed (operation=",
+      "WHISPER",
+      "communication send",
+      "outbound completion",
+      "outbound queue full",
+      "wire message"
+    ],
+    "Features/Network/VIPIdentity.lua": [
+      "MESH",
+      "VIP"
+    ],
+    "Features/Party/Feature.lua": [
+      "Network",
+      "Party"
+    ],
+    "Features/Party/PartyJoin.lua": [
+      "PARTY",
+      "QJON",
       "QJST",
-      "QTCI",
-      "QTHD",
-      "QTHI",
-      "QTHQ",
-      "QTLF",
-      "QTLQ",
+      "WHISPER",
+      "party join prompt"
+    ],
+    "Features/Party/PartyQuestProgress.lua": [
+      "Completed",
+      "Missing",
+      "Not in log",
+      "Party",
+      "Ready"
+    ],
+    "Features/Party/PartyQuestSync.lua": [
+      "Party",
+      "QCMP",
+      "QCRS"
+    ],
+    "Features/Party/PartyState.lua": [
+      "Party"
+    ],
+    "Features/Party/PartyVisuals.lua": [
+      "QPGM",
+      "QPGR",
       "QTPG",
-      "QTVR",
       "WHISPER"
     ],
-    "PlayerLocations.lua": [
-      "Alliance",
-      "Horde",
-      "LOC",
-      "Neutral"
+    "Features/Party/QuestCompletion.lua": [
+      "Absent",
+      "Completed",
+      "Loading",
+      "Missing",
+      "Unknown"
     ],
-    "PlayerNotes.lua": [
-      "BACKGROUND",
-      "BOTTOM",
+    "Features/Party/RecentCompanions.lua": [
       "BOTTOMLEFT",
       "BOTTOMRIGHT",
       "Button",
-      "Frame",
-      "LEFT",
-      "OVERLAY",
-      "RIGHT",
-      "Show",
-      "TOP",
-      "TOPLEFT"
-    ],
-    "PlayerPhases.lua": [
-      "QTPH",
-      "WHISPER"
-    ],
-    "PlayerPresence.lua": [
-      "QTLF",
-      "QTPR",
-      "invalid partner stream"
-    ],
-    "PlayerTooltipPresenter.lua": [
-      "ARTWORK",
-      "Alliance",
-      "BACKGROUND",
-      "BORDER",
-      "BOTTOM",
-      "BOTTOMLEFT",
-      "BOTTOMRIGHT",
-      "CENTER",
-      "CLAMPTOBLACKADDITIVE",
-      "Frame",
-      "Hide",
-      "Horde",
-      "LEFT",
-      "MIDDLE",
-      "OVERLAY",
-      "RIGHT",
-      "Show",
-      "TOOLTIP",
-      "TOP",
-      "TOPLEFT",
-      "TOPRIGHT"
-    ],
-    "PlayerTooltips.lua": [
-      "ARTWORK",
-      "BACKGROUND",
-      "BOTTOMLEFT",
-      "Frame",
-      "Hide",
-      "LEFT",
-      "OVERLAY",
-      "Show",
-      "TOOLTIP",
-      "TOPLEFT"
-    ],
-    "PresetWindow.lua": [
-      "BACKGROUND",
-      "BOTTOMLEFT",
-      "BOTTOMRIGHT",
-      "Button",
-      "DOWN",
-      "ENTER",
-      "ESCAPE",
       "Frame",
       "HIGHLIGHT",
       "LEFT",
-      "NUMPADENTER",
       "OVERLAY",
-      "PAGEDOWN",
-      "PAGEUP",
-      "RIGHT",
-      "SPACE",
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "QuestChainGiver.lua": [
-      "ARTWORK",
-      "CENTER",
-      "Frame",
-      "LEFT",
-      "OVERLAY",
-      "RIGHT",
-      "Show",
-      "TOPLEFT"
+    "Features/QuestLog/Feature.lua": [
+      "Party",
+      "Quests"
     ],
-    "QuestChainProviders.lua": [
-      "Forever",
-      "QuestieDB map data",
-      "invalid provider ID",
-      "return "
-    ],
-    "QuestCompare.lua": [
+    "Features/QuestLog/QuestCompare.lua": [
       "Absent",
       "Awaiting confirmation",
       "Have",
@@ -972,7 +827,7 @@
       "WHISPER",
       "party compare local snapshot"
     ],
-    "QuestCompareChainPreview.lua": [
+    "Features/QuestLog/QuestCompareChainPreview.lua": [
       "Aria",
       "Borin",
       "Celia",
@@ -984,7 +839,7 @@
       "ROGUE",
       "WARRIOR"
     ],
-    "QuestCompareChains.lua": [
+    "Features/QuestLog/QuestCompareChains.lua": [
       "Absent",
       "Completed",
       "Have",
@@ -994,13 +849,13 @@
       "party compare chains",
       "party compare world resume"
     ],
-    "QuestCompareCommunication.lua": [
+    "Features/QuestLog/QuestCompareCommunication.lua": [
       "ERROR",
       "QCMP",
       "QCRS",
       "Yes"
     ],
-    "QuestCompareFilters.lua": [
+    "Features/QuestLog/QuestCompareFilters.lua": [
       "Absent",
       "Completed",
       "Have",
@@ -1008,19 +863,19 @@
       "Ready",
       "Unavailable"
     ],
-    "QuestCompareGamepad.lua": [
+    "Features/QuestLog/QuestCompareGamepad.lua": [
       "DOWN",
       "LEFT",
       "RIGHT"
     ],
-    "QuestCompareInteraction.lua": [
+    "Features/QuestLog/QuestCompareInteraction.lua": [
       "DOWN",
       "END",
       "HOME",
       "PAGEDOWN",
       "PAGEUP"
     ],
-    "QuestCompareObjectives.lua": [
+    "Features/QuestLog/QuestCompareObjectives.lua": [
       "Absent",
       "Completed",
       "Have",
@@ -1033,12 +888,12 @@
       "Unknown",
       "Update QuestTogether for objective details."
     ],
-    "QuestComparePresenter.lua": [
+    "Features/QuestLog/QuestComparePresenter.lua": [
       "duplicate PQL method: ",
       "missing PQL service: ",
       "presenter requires owned data"
     ],
-    "QuestComparePreview.lua": [
+    "Features/QuestLog/QuestComparePreview.lua": [
       "A Debt to the Innkeeper",
       "A Favor for the Herbalist",
       "A Letter for the Harbormaster",
@@ -1103,7 +958,7 @@
       "WARRIOR",
       "Wolves at the Orchard"
     ],
-    "QuestCompareWindow.lua": [
+    "Features/QuestLog/QuestCompareWindow.lua": [
       "ADD",
       "APPS",
       "ARTWORK",
@@ -1145,14 +1000,28 @@
       "party compare titles",
       "party share prompt"
     ],
-    "QuestCompletion.lua": [
-      "Absent",
-      "Completed",
-      "Loading",
-      "Missing",
-      "Unknown"
+    "Features/Quests/Feature.lua": [
+      "Quests",
+      "Settings"
     ],
-    "QuestDetails.lua": [
+    "Features/Quests/QuestChainGiver.lua": [
+      "ARTWORK",
+      "CENTER",
+      "Frame",
+      "LEFT",
+      "OVERLAY",
+      "RIGHT",
+      "Show",
+      "TOPLEFT"
+    ],
+    "Features/Quests/QuestChainProviders.lua": [
+      "Forever",
+      "QuestieDB map data",
+      "Quests",
+      "invalid provider ID",
+      "return "
+    ],
+    "Features/Quests/QuestDetails.lua": [
       "Button",
       "Frame",
       "LEFT",
@@ -1165,7 +1034,7 @@
       "quest details cache update",
       "quest details cache wait"
     ],
-    "QuestDialogs.lua": [
+    "Features/Quests/QuestDialogs.lua": [
       "BACKGROUND",
       "BOTTOMLEFT",
       "BOTTOMRIGHT",
@@ -1177,50 +1046,7 @@
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "QuestFocusEditMode.lua": [
-      "CENTER",
-      "TOPLEFT",
-      "TOPRIGHT"
-    ],
-    "QuestFocusPresentation.lua": [
-      "BOTTOMLEFT",
-      "LOW",
-      "TOOLTIP",
-      "TOPLEFT"
-    ],
-    "QuestFocusTooltip.lua": [
-      "Hide",
-      "Show",
-      "quest tooltip hover"
-    ],
-    "QuestFocusWindow.lua": [
-      "ARTWORK",
-      "BACKGROUND",
-      "BORDER",
-      "BOTTOMLEFT",
-      "BOTTOMRIGHT",
-      "Button",
-      "CENTER",
-      "Completed",
-      "Frame",
-      "Hide",
-      "In progress",
-      "LEFT",
-      "LOW",
-      "Loading",
-      "MIDDLE",
-      "Missing",
-      "Not in log",
-      "OVERLAY",
-      "Ready",
-      "Show",
-      "TOP",
-      "TOPLEFT",
-      "TOPRIGHT",
-      "Unknown",
-      "quest focus progress"
-    ],
-    "QuestObservations.lua": [
+    "Features/Quests/QuestObservations.lua": [
       " samples: ",
       "#%d title=%s header=%s questID=%s task=%s onMap=%s poi=%s",
       "QUEST",
@@ -1228,42 +1054,269 @@
       "snapshot_deferred reason=unknown_count",
       "snapshot_deferred unreadable_row=%d rows=%d generation=%d"
     ],
-    "QuestPartnerQuest.lua": [
+    "Features/Quests/QuestPartnerQuest.lua": [
       "QTLQ"
     ],
-    "QuestProgressStyle.lua": [
+    "Features/Quests/QuestStarterItems.lua": [
+      "Announcements"
+    ],
+    "Features/Quests/QuestTracking.lua": [
+      "Unknown"
+    ],
+    "Features/Quests/TaskArea.lua": [
+      "...(%d more)",
+      "DEBUG",
+      "QUEST",
+      "Unknown",
+      "task_area_deferred reason=%s generation=%d",
+      "task_area_resolve questId=%s type=%s includeWorld=%s includeBonus=%s title=%s",
+      "task_area_scan rows=%d candidates=%d",
+      "world_area_enter questId=%s title=%s",
+      "world_area_left questId=%s title=%s",
+      "world_area_state announce=%s prev=%d curr=%d current=%s"
+    ],
+    "Features/Settings/Feature.lua": [
+      "Settings"
+    ],
+    "Features/Settings/FeatureOptions.lua": [
+      "PARTY",
+      "RAID",
+      "WHISPER",
+      "private directories"
+    ],
+    "Features/Settings/Options.lua": [
+      "ADD",
       "ARTWORK",
       "BACKGROUND",
       "BORDER",
+      "BOTTOM",
       "BOTTOMLEFT",
-      "Completed",
-      "Have",
-      "Hide",
-      "Ready",
-      "Show",
-      "TOPLEFT"
-    ],
-    "QuestTrackerProviders.lua": [
-      " failed",
+      "BOTTOMRIGHT",
+      "Booker Bean",
+      "Button",
+      "CENTER",
+      "Cinder Kitten",
+      "Dropdown",
+      "Frame",
+      "HIGH",
+      "Husblebee",
+      "Koda Bug",
+      "LEFT",
+      "LOW",
+      "Lilly Pig",
+      "OVERLAY",
+      "Pi Floof",
+      "Piper Hippo",
+      "RIGHT",
+      "Rue Angel",
+      "Sammy Bear",
+      "TOOLTIP",
+      "TOP",
       "TOPLEFT",
       "TOPRIGHT",
-      "external tracker layout"
+      "Wifebeast",
+      "player nameplate notice refresh",
+      "settings controls require explanatory tooltip text",
+      "settings scrollbar refresh"
     ],
-    "QuestTracking.lua": [
-      "Unknown"
-    ],
-    "RecentCompanions.lua": [
+    "Features/Settings/PresetWindow.lua": [
+      "BACKGROUND",
       "BOTTOMLEFT",
       "BOTTOMRIGHT",
       "Button",
+      "DOWN",
+      "ENTER",
+      "ESCAPE",
       "Frame",
       "HIGHLIGHT",
       "LEFT",
+      "NUMPADENTER",
       "OVERLAY",
+      "PAGEDOWN",
+      "PAGEUP",
+      "RIGHT",
+      "SPACE",
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "ReleaseNotesWindow.lua": [
+    "Features/Settings/Settings.lua": [
+      "Character",
+      "Unknown"
+    ],
+    "Features/Settings/SettingsCatalog.lua": [
+      "ALL",
+      "CENTER",
+      "Left",
+      "Main Chat Window",
+      "Party & Nearby Players",
+      "Party Only",
+      "Prefix",
+      "Right",
+      "Separate Chat Window",
+      "Top",
+      "duplicate setting: ",
+      "setting label missing: ",
+      "setting requires a default: ",
+      "setting tooltip missing: ",
+      "unknown setting: "
+    ],
+    "Features/Settings/SettingsEffects.lua": [
+      "Applied active profile state reason=%s character=%s profile=%s",
+      "Nameplates",
+      "chat visibility",
+      "missing settings effect: ",
+      "party compare profile replacement"
+    ],
+    "Features/Windows/Ads.lua": [
+      " This msg is a macro, but I am not a bot. Just spreading the word :)",
+      "'Where are we going?' QuestTogether shares party waypoints on your map and minimap, with a class-colored pin for each player. Pick a pin when you want to head their way!",
+      "Always asking your questing buddy 'which quest are we doing next?' QuestTogether lets you follow their quest focus and updates yours as they pick the next quest you both have!",
+      "Before you whisper someone to quest, hover their QuestTogether map dot. See their level, class, and party details when available, plus whether they're looking for company!",
+      "Big quest log, small attention span? QuestTogether's Party Quest Log has search and filters for ownership, progress, and sharing actions. Find what the group needs next.",
+      "Different alts, different moods? QuestTogether has character profiles you can copy or share. Keep one character social and another focused on party-only questing.",
+      "Ding! QuestTogether can celebrate your level-ups and react when nearby QT players level up too. A little more cheering, a little less silently grinding alone :)",
+      "Finishing quests deserves a little celebration :) QuestTogether can play completion emotes and react to nearby QT players finishing theirs. Each celebration type is optional!",
+      "Found a questing buddy on the map? QuestTogether can set a waypoint to their shared location, using TomTom when available or the game's waypoint support. Go say hello :)",
+      "Found your questing group? QuestTogether can automatically turn off Looking for Questing Partners when you join a party. Turn it back on whenever you're ready to recruit more!",
+      "Got the quest but your friend doesn't? QuestTogether's Party Quest Log shows who's missing it, with Share and Request Share buttons where the game allows it. Handy little time saver!",
+      "Like quest updates but hate burying guild chat? QuestTogether can put its logs in a separate chat tab or floating window. Keep your questing chatter where you want it!",
+      "Looking for people who actually WANT to group? QuestTogether can filter your maps to just players looking for questing partners. Less guesswork, more company :)",
+      "Love seeing your friends make progress? QuestTogether adds quest progress chat bubbles and updates so you can cheer each other on while you quest. The grind is better with company :)",
+      "No need to juggle two quest windows: QuestTogether puts a little book button beside quests you own. Open that quest straight in Blizzard's Quest Log from Party Quest Log!",
+      "Not everyone in your group has QuestTogether? It can also send your quest updates to normal party chat so those friends can keep up. You choose which updates to announce!",
+      "Over 30k downloads during beta! Check out QuestTogether if you like questing with other people. Find partners, compare your party's quests, and follow a friend's quest focus.",
+      "QuestTogether puts other QT players on your world map and minimap as class-colored dots. See who's out questing nearby, even when phase layers make the world look empty!",
+      "QuestTogether's clickable player names and map dots have shortcuts for whispering, inviting, adding friends, and comparing quests. Less menu hunting when you find a questing buddy!",
+      "Questing doesn't have to be a solo grind. QuestTogether helps you find questing partners, compare quests, and keep up with each other's progress. Come make some questing friends :)",
+      "Questing with friends on another client language? QuestTogether can display their updates using localized quest titles when available. Progress is easier to follow in your own language!",
+      "Questing with regular buddies? QuestTogether can automatically approve join requests from your character friends list. It's optional, and you stay in control of your party.",
+      "SAY",
+      "See a questing group you'd like to join? QuestTogether lets you request an invite from another QT player's menu. They get a prompt, and you still accept the normal party invite!",
+      "Someone making questing less fun? QuestTogether respects WoW's ignore list for new chat, bubbles, player dots, and icons. You decide whose company you keep.",
+      "Spot fellow QuestTogether users in the wild! QT can add its little scroll logo beside friendly player nameplates, with a gold glow when they're looking for questing partners.",
+      "Still asking 'which quests do you have?' Check out QuestTogether! Its Party Quest Log puts everyone's quests side by side so you can see what you share and who's missing out.",
+      "Waiting for everyone to finish those last few quest items? QuestTogether shows your party's objective counts and progress bars in one place. Less asking, more questing :)",
+      "Want a chat channel with other QuestTogether players? Type /qt followed by your message. Meet other questers and talk between pulls, with QT chat logs and nearby chat bubbles!",
+      "Want a cleaner map? Hide QuestTogether's player dots and keep Blizzard's party markers, or show only players looking for questing partners when you want company!",
+      "Want an easier way to find players to quest with across phase layers? Check out QuestTogether! Flag yourself as looking for questing partners and find some company for the grind.",
+      "Want company without repeatedly asking in chat? Turn on Looking for Questing Partners in QuestTogether. Your map dot gets a gold glow so other QT players can find you!",
+      "Want party updates without all the nearby chatter? QuestTogether lets you choose Party Only, or include nearby players with an adjustable announcement range. Your questing, your pace.",
+      "Want progress updates but not every quest pickup or turn-in? QuestTogether lets you toggle announcement types individually. Keep the bits you enjoy and quiet the rest!",
+      "Want to see other questers without broadcasting your own location? QuestTogether keeps location sharing and viewing separate. You choose whether your own dot is visible.",
+      "Which mobs do I still need? QuestTogether can add quest icons and optional health-bar tints to quest objectives on Blizzard nameplates. Spot the mobs you need at a glance!",
+      "Who's grouped with whom? Hover a party member's map dot in QuestTogether to highlight their nearby party dots and crown their leader. Find the whole crew at a glance!",
+      "Who's ready to turn in, and who still needs help? QuestTogether's Party Quest Log shows the whole party at a glance. Expand a quest to see everyone's objectives and progress!",
+      "YELL",
+      "You don't have to turn on every bell and whistle. QuestTogether lets you use player maps and party quest comparisons while keeping chat logs, bubbles, and celebrations quiet."
+    ],
+    "Features/Windows/Commands.lua": [
+      "/qt resetlayout - ",
+      "announcement ",
+      "devLogAllAnnouncements = ",
+      "dump "
+    ],
+    "Features/Windows/CommercialPlayer.lua": [
+      "ADD",
+      "ARTWORK",
+      "BACKGROUND",
+      "BORDER",
+      "BOTTOM",
+      "BOTTOMLEFT",
+      "BOTTOMRIGHT",
+      "Button",
+      "CENTER",
+      "Frame",
+      "HORIZONTAL",
+      "Hide",
+      "LEFT",
+      "OVERLAY",
+      "RIGHT",
+      "Show",
+      "Slider",
+      "TOP",
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
+    "Features/Windows/Feature.lua": [
+      "Settings",
+      "Windows"
+    ],
+    "Features/Windows/Minimap.lua": [
+      "ADD",
+      "ARTWORK",
+      "BOTTOMLEFT",
+      "Button",
+      "CENTER",
+      "Frame",
+      "Glow",
+      "Highlight",
+      "LEFT",
+      "MEDIUM",
+      "OVERLAY",
+      "ROUND",
+      "SQUARE",
+      "TOOLTIP",
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
+    "Features/Windows/NewsCommercial.lua": [
+      "BACKGROUND",
+      "BOTTOM",
+      "Button",
+      "CENTER",
+      "Frame",
+      "Hide",
+      "OVERLAY",
+      "Show",
+      "TOP",
+      "TOPLEFT"
+    ],
+    "Features/Windows/NewsCommercialPicture.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "CENTER",
+      "CLAMPTOBLACKADDITIVE",
+      "Frame",
+      "Hide",
+      "Show",
+      "TOPLEFT"
+    ],
+    "Features/Windows/PlayerTooltipPresenter.lua": [
+      "ARTWORK",
+      "Alliance",
+      "BACKGROUND",
+      "BORDER",
+      "BOTTOM",
+      "BOTTOMLEFT",
+      "BOTTOMRIGHT",
+      "CENTER",
+      "CLAMPTOBLACKADDITIVE",
+      "Frame",
+      "Hide",
+      "Horde",
+      "LEFT",
+      "MIDDLE",
+      "OVERLAY",
+      "RIGHT",
+      "Show",
+      "TOOLTIP",
+      "TOP",
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
+    "Features/Windows/PlayerTooltips.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "BOTTOMLEFT",
+      "Frame",
+      "Hide",
+      "LEFT",
+      "OVERLAY",
+      "Show",
+      "TOOLTIP",
+      "TOPLEFT"
+    ],
+    "Features/Windows/ReleaseNotesWindow.lua": [
       "ADD",
       "ARTWORK",
       "BACKGROUND",
@@ -1298,71 +1351,7 @@
       "release notes theme",
       "release notes tip measurement unavailable"
     ],
-    "RuntimeCoordinator.lua": [
-      "Frame"
-    ],
-    "Settings.lua": [
-      "Character",
-      "Unknown"
-    ],
-    "SettingsCatalog.lua": [
-      "ALL",
-      "CENTER",
-      "Left",
-      "Main Chat Window",
-      "Party & Nearby Players",
-      "Party Only",
-      "Prefix",
-      "Right",
-      "Separate Chat Window",
-      "Top",
-      "duplicate setting: ",
-      "setting label missing: ",
-      "setting requires a default: ",
-      "setting tooltip missing: ",
-      "unknown setting: "
-    ],
-    "SettingsEffects.lua": [
-      "Applied active profile state reason=%s character=%s profile=%s",
-      "chat visibility",
-      "missing settings effect: ",
-      "party compare profile replacement"
-    ],
-    "TaskArea.lua": [
-      "...(%d more)",
-      "DEBUG",
-      "QUEST",
-      "Unknown",
-      "task_area_deferred reason=%s generation=%d",
-      "task_area_resolve questId=%s type=%s includeWorld=%s includeBonus=%s title=%s",
-      "task_area_scan rows=%d candidates=%d",
-      "world_area_enter questId=%s title=%s",
-      "world_area_left questId=%s title=%s",
-      "world_area_state announce=%s prev=%d curr=%d current=%s"
-    ],
-    "Transport.lua": [
-      " bytes=",
-      " result=",
-      "). Communication may be incomplete. Run /qt diagnostics for details.",
-      ", result=",
-      ", route=",
-      "BYE",
-      "OTHER",
-      "QCMP",
-      "QCRS",
-      "QDIA",
-      "QuestTogether: Addon message send failed (operation=",
-      "WHISPER",
-      "communication send",
-      "outbound completion",
-      "outbound queue full",
-      "wire message"
-    ],
-    "VIPIdentity.lua": [
-      "MESH",
-      "VIP"
-    ],
-    "VIPWindow.lua": [
+    "Features/Windows/VIPWindow.lua": [
       "ARTWORK",
       "BACKGROUND",
       "BOTTOMLEFT",
@@ -1375,16 +1364,113 @@
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "WaypointActions.lua": [
-      "QuestTogether %.1f, %.1f"
+    "Native/AutoThanksNative.lua": [
+      "HELPFUL"
     ],
-    "WindowLayout.lua": [
+    "Native/FlareUITracker.lua": [
+      "FlareUI layout callback unavailable"
+    ],
+    "Native/NameplateAccess.lua": [
+      "ARTWORK"
+    ],
+    "Native/NativeChat.lua": [
+      "CHANNEL",
+      "Frame",
+      "PARTY",
+      "SAY",
+      "YELL"
+    ],
+    "Native/NativeQuests.lua": [
+      "ACCEPTED",
+      "BUSY",
+      "CLASS",
+      "DEAD",
+      "DECLINED",
+      "EXPANSION",
+      "INVALID",
+      "LOADING",
+      "ONQUEST",
+      "PREREQUISITE",
+      "RACE",
+      "SUCCESS",
+      "UNKNOWN",
+      "UNKNOWNOBJECT",
+      "invalid quest line",
+      "invalid quest lines"
+    ],
+    "Native/NativeUI.lua": [
+      "Addon loading is unavailable.",
+      "QuestTogether and its test companion must be the same version.",
+      "Update",
+      "Version"
+    ],
+    "Native/PartyMapNative.lua": [
+      "; replacement suspended; native restoration pending"
+    ],
+    "UI/Components/HUDEditDialog.lua": [
+      "ARTWORK",
+      "BOTTOMLEFT",
+      "BOTTOMRIGHT",
+      "Button",
+      "DIALOG",
+      "Frame",
+      "LEFT",
+      "RIGHT",
+      "TOPLEFT",
+      "TOPRIGHT"
+    ],
+    "UI/Components/OwnedUI.lua": [
+      "Frame",
+      "Show",
+      "owned UI frame unavailable",
+      "owned UI parent unavailable",
+      "owned UI region unavailable"
+    ],
+    "UI/Components/QuestProgressStyle.lua": [
+      "ARTWORK",
+      "BACKGROUND",
+      "BORDER",
+      "BOTTOMLEFT",
+      "Completed",
+      "Have",
+      "Hide",
+      "Ready",
+      "Show",
+      "TOPLEFT"
+    ],
+    "UI/Components/WindowLayout.lua": [
       "BOTTOMLEFT",
       "CENTER",
       "ESCAPE",
       "fit windows to display"
     ],
-    "WindowTheme.lua": [
+    "UI/Themes/ChocolateBarsThemes.lua": [
+      "Birthday Cake",
+      "Brownie",
+      "Caramel Chocolate",
+      "Chocolate Cherry Float",
+      "Chocolate Orange",
+      "Chocolate Wafer",
+      "Chocolate-Dipped Pretzel",
+      "Cookies & Cream",
+      "Dark Chocolate",
+      "Espresso Truffle",
+      "Honeycomb Crunch",
+      "Macadamia",
+      "Milk Chocolate",
+      "Mint Chocolate",
+      "Neapolitan",
+      "Peanut Butter Chocolate",
+      "Peanut Butter Cups",
+      "Peppermint Bark",
+      "Pistachio Praline",
+      "Red Velvet",
+      "Ruby Chocolate",
+      "Toasted Coconut",
+      "Ube White Chocolate",
+      "White Chocolate"
+    ],
+    "UI/Themes/WindowTheme.lua": [
       "ARTWORK",
       "BACKGROUND",
       "BOTTOM",

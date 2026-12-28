@@ -67,7 +67,7 @@ Ship all three TGA files with the addon; the PNG originals support web notes.
 `PartyQuestFollowingForever.tga` uses a 2048×256 canvas for its 1198×199
 screenshot. The smaller canvas removes unused transparent padding without
 changing any screenshot pixels; its texture coordinates are defined alongside
-the other illustrations in `ReleaseNotesWindow.lua`.
+the other illustrations in `Features/Windows/ReleaseNotesWindow.lua`.
 
 `ReleaseNotes/VIPCosmetics.png` is an 800×420 montage of fresh Forever captures:
 the class-colored map star and individual VIP tooltip, the VIP minimap button,

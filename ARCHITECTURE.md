@@ -502,7 +502,7 @@ Settings; footer labels determine the minimum width before fitting to the screen
 
 ## Audio
 
-`Audio.lua` owns the only native QT audio adapters. Feature modules submit cue
+`Features/Audio/Audio.lua` owns the only native QT audio adapters. Feature modules submit cue
 keys at accepted transitions, never during repainting. All eight event cues are
 enabled in new profiles. Existing per-event and master opt-outs are preserved;
 quiet presets still disable the ordinary master option. A preview bypasses the event's enable
@@ -533,9 +533,9 @@ is still required to assess audibility and sound quality.
 ## Communication generation 3
 
 VIP cosmetics use a separate pinned issuer key in `VIPPublicKey.lua`.
-`VIPIdentity.lua` owns account-wide activation storage, incremental certificate
+`Features/Network/VIPIdentity.lua` owns account-wide activation storage, incremental certificate
 and sender/session-bound proof verification, bounded identity caches, publication
-and withdrawal. `VIPWindow.lua` owns the contact/activation UI. Neither module
+and withdrawal. `Features/Windows/VIPWindow.lua` owns the contact/activation UI. Neither module
 grants developer authority or changes diagnostic/location consent.
 `RuntimeCoordinator` advances VIP work through the communication coordinator;
 public `VIP` events use scoped mesh interests, the catalog, transport and
@@ -999,14 +999,14 @@ the major upgrade; offline results alone do not validate real delivery or coexis
 
 ## Composition and instance boundaries
 
-The TOC is the composition order. `Core.lua` establishes identity and registers
-native domains; `Lifecycle.lua` is last and starts the fully assembled addon.
+The TOC is the composition order. `Core/Bootstrap.lua` establishes identity and registers
+native domains; `Core/Lifecycle.lua` is last and starts the fully assembled addon.
 Each native domain registers its adapters once, rejecting duplicate names. The
 existing `API` facade remains the stable caller and private-fixture boundary.
 Quest tracking, announcement policy, announcement presentation, chat and waypoint
 actions have their own modules rather than accumulating in bootstrap.
 
-`HotPathState.lua` creates complete stores once per instance. A raw instance lookup
+`Core/HotPathState.lua` creates complete stores once per instance. A raw instance lookup
 prevents test fixtures from borrowing a live parent's store. Getters only select
 their domain; explicit resets cancel work and preserve visual handles until safe
 cleanup. SavedVariables migration remains in Settings.
@@ -1025,7 +1025,7 @@ part of a transaction.
 
 ## UI and client boundaries
 
-`DataBroker.lua` registers a `QuestTogether` launcher only when another addon has
+`Features/Windows/DataBroker.lua` registers a `QuestTogether` launcher only when another addon has
 already supplied LibDataBroker through LibStub. Neither library is bundled or
 declared as a required/optional TOC dependency. Login and late addon loads retry
 discovery; the existing launcher recovery events retry after restrictions.
@@ -1231,7 +1231,7 @@ network delivery or behavior with other addons. Keep those checks explicit.
 
 ## Native gamepad ownership
 
-`GamepadIntegration.lua` is the sole caller of the native wrapped registration,
+`Features/Controller/GamepadIntegration.lua` is the sole caller of the native wrapped registration,
 popup, navigation-refresh and selection APIs. It owns capability checks, input
 ownership, visual-only prompts, interface transitions, read-only selection observers
 and native retirement. Explicit WindowController policies identify participating
@@ -1245,11 +1245,11 @@ blocked actions and forbidden actions still trip the latch.
 
 Admission checks the actual API methods, trusted wrappers, ownership and required
 native values. No feature compares a client version, build or interface number.
-`ClientDiagnostics.lua` reads version/build solely for reports; missing or malformed
+`Native/ClientDiagnostics.lua` reads version/build solely for reports; missing or malformed
 build information cannot disable a working integration. Data-provider flavor and
 wire-protocol compatibility are separate contracts and remain explicit.
 
-`GamepadLauncher.lua` alone owns default normal action-bar setup. After world
+`Features/Controller/GamepadLauncher.lua` alone owns default normal action-bar setup. After world
 entry, the existing integration owner coalesces its work; there is no separate
 input listener or timer. It resolves normal page 1, slot 26 through native
 storage APIs, verifies the default trigger/D-pad mapping and an empty slot/cursor,
@@ -1269,19 +1269,19 @@ quest-book launcher recreation/binding after deleting the macro and reloading,
 plus basic PQL navigation. Button-only removal and the remaining production
 navigation cases still require live validation.
 
-`GamepadActions.lua` renders existing feature menu descriptions into bounded,
+`Features/Controller/GamepadActions.lua` renders existing feature menu descriptions into bounded,
 reused QT-owned menus. Flat native-style rows, checkmarks and submenu arrows keep
 the presentation compact; dimensions follow the contents, with paging for
 overflow. Native navigation retains input ownership, and nested Back/focus return
 uses the same guarded popup retirement as other owned windows. Menu subjects and
 manual actions are revalidated; protected targeting is excluded.
 
-`WindowTheme.lua` owns the shared visual equivalents: `CreateOwnedDropdownButton`
+`UI/Themes/WindowTheme.lua` owns the shared visual equivalents: `CreateOwnedDropdownButton`
 creates a plain QT button with Style 1 artwork for HUD options or Style 2 for
 Settings; `ApplyOwnedMenuArtwork` supplies the matching popup background.
 `UsesClassicMenuArtwork` reads the audited constant-only native style getter to
 identify the loaded artwork family, without creating a native menu or retaining
-its tables. `GamepadActions.lua` owns choice/menu interaction, native-looking
+its tables. `Features/Controller/GamepadActions.lua` owns choice/menu interaction, native-looking
 check/radio/highlight presentation and below-field dropdown placement. Setting
 help and clipped-label tooltips remain attached to the replacement receiver.
 Existing checkboxes, sliders, PQL controls, dialogs and native visual prompts are
@@ -1299,7 +1299,7 @@ accepted the revised POT Display dropdown and quick menu with Select/Back on
 states, tooltips, overflow paging and nested Back/focus return still require
 live checks; the basic confirmation does not establish every presentation case.
 
-`GamepadWindows.lua` provides explicit ordinary-window policies, virtual companion
+`Features/Controller/GamepadWindows.lua` provides explicit ordinary-window policies, virtual companion
 selection and on-demand access to existing live request records. Release notes
 alone opt in to automatic focus when their startup presentation succeeds;
 incoming requests still require deliberate opening. Their complete-content
@@ -1307,10 +1307,10 @@ ScrollFrame uses native right-stick scrolling, with an owned OnVerticalScroll
 callback synchronizing the scrollbar and stored offset. History changes park
 selection before hiding/disabling controls and refresh navigation after layout.
 
-`QuestCompareGamepad.lua` owns quest/player/control identities and virtual-list
+`Features/QuestLog/QuestCompareGamepad.lua` owns quest/player/control identities and virtual-list
 navigation. It shares existing quest geometry/actions with keyboard navigation;
-pooled frames alone never identify an action. `GamepadTracker.lua` adds native
-tracker browsing as a hover source without changing supertracking. `GamepadMap.lua`
+pooled frames alone never identify an action. `Features/Controller/GamepadTracker.lua` adds native
+tracker browsing as a hover source without changing supertracking. `Features/Controller/GamepadMap.lua`
 observes the native map crosshair using the existing presentation update, retaining
 native map input and reusing QT's tooltip and marker presentation.
 During map crosshair hover, the owned player/cluster tooltip reads the visible
@@ -1343,7 +1343,7 @@ boundaries; observer registration/recovery belongs to lifecycle and whisper admi
 
 ### Themed text contrast
 
-`WindowTheme.lua` owns text roles and semantic status palettes for QT and linked
+`UI/Themes/WindowTheme.lua` owns text roles and semantic status palettes for QT and linked
 DialogueUI light/dark surfaces. Class and quest-difficulty text use its luminance
 adjustment instead of multiplying RGB channels by arbitrary brightness factors.
 Decorative class accents remain separate from text; native dark buttons, menus

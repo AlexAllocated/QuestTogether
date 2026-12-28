@@ -117,9 +117,9 @@ class PlanTests(unittest.TestCase):
 
 class SelectionTests(unittest.TestCase):
     def test_presentation_and_auth_changes_are_distinct(self):
-        for path in ("QuestCompareWindow.lua", "PresetWindow.lua", "locales/frFR.json", "Media/QuestChain.svg", "release_notes.json"):
+        for path in ("Features/QuestLog/QuestCompareWindow.lua", "Features/Settings/PresetWindow.lua", "locales/frFR.json", "Media/QuestChain.svg", "release_notes.json"):
             self.assertEqual(validation.changed_scope([path]), {"stress": False, "tools": False})
-        for path in ("Core.lua", "Settings.lua", "Transport.lua", "VIPIdentity.lua", "Libs/Ed25519/Ed25519.lua", "scripts/network_fixture.lua", "scripts/test.lua", "unknown.dat"):
+        for path in ("Core/Bootstrap.lua", "Features/Settings/Settings.lua", "Features/Network/Transport.lua", "Features/Network/VIPIdentity.lua", "Libs/Ed25519/Ed25519.lua", "scripts/network_fixture.lua", "scripts/test.lua", "unknown.dat"):
             self.assertEqual(validation.changed_scope([path]), {"stress": True, "tools": True})
         self.assertEqual(validation.changed_scope(["scripts/release.py"]), {"stress": False, "tools": True})
         self.assertEqual(validation.changed_scope(["scripts/validate_release.py"]), {"stress": True, "tools": True})
@@ -133,7 +133,8 @@ class SelectionTests(unittest.TestCase):
             (root / "QuestTogether.toc").write_text("## Version: 1.0.0\nCore.lua\n")
             git("add", "."); git("commit", "-qm", "baseline"); git("tag", "v1.0.0")
             (root / "QuestTogether.toc").write_text("## Version: 1.1.0\nCore.lua\n")
-            (root / "PresetWindow.lua").write_text("-- fixture\n")
+            (root / "Features/Settings").mkdir(parents=True)
+            (root / "Features/Settings/PresetWindow.lua").write_text("-- fixture\n")
             git("add", "."); git("commit", "-qm", "presentation"); git("tag", "v1.1.0")
             tools = {"git": "git"}
             scope = validation.select_scope(root, tools, os.environ)

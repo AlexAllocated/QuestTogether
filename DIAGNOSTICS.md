@@ -71,9 +71,9 @@ the rolling buffer. Missing observations alone cannot prove packet loss.
 LibChev owns the reusable controls, copy surface, progress accounting,
 isolated collectors, value filtering and report size limits. Each embedding
 addon has a private namespace. See LibChev's `docs/DEBUG_CONTRACT.md`.
-QT owns the translated pages in `DiagnosticWizard.lua`, its schema and
-bounded recent history in `DiagnosticEvidence.lua`, and the consent,
-participant, timing and cleanup rules in `DiagnosticSession.lua`.
+QT owns the translated pages in `Features/Diagnostics/DiagnosticWizard.lua`, its schema and
+bounded recent history in `Features/Diagnostics/DiagnosticEvidence.lua`, and the consent,
+participant, timing and cleanup rules in `Features/Diagnostics/DiagnosticSession.lua`.
 
 QT invites only eligible current party members. Each client handles one
 wizard session at a time. Invitations are staggered within a 60-second

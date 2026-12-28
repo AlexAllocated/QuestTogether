@@ -16,7 +16,7 @@ def catalog(source):
     # Ask ChocolateBars for its own palette order and converted swatches.
     script = """
 local ns = {}
-assert(loadfile(arg[1] .. "/Palettes.lua"))("chocolatebars", ns)
+assert(loadfile(arg[1] .. "/UI/Themes/Palettes.lua"))("chocolatebars", ns)
 for _, p in ipairs(ns.ui.themeOrder) do
     local function hex(rgb)
         return string.format("%02x%02x%02x", math.floor(rgb[1]*255+.5), math.floor(rgb[2]*255+.5), math.floor(rgb[3]*255+.5))
@@ -209,7 +209,7 @@ def main():
         tint = ", ".join(f"{c/255:.5f}" for c in ink)
         entries.append(f'\t{row[0]} = {{name = {json.dumps(row[1])}, cell = {i}, dark = {str(dark).lower()}, heading = {{{tint}}}}},')
     blp(ROOT / "Media/ChocolateBarsWindows.blp", atlas, False)
-    (ROOT / "ChocolateBarsThemes.lua").write_text("-- Generated from ChocolateBars by scripts/build_chocolatebars_themes.py.\nlocal _, namespace = ...\nnamespace.chocolateBarsThemes = {\n"+"\n".join(entries)+"\n}\n")
+    (ROOT / "UI/Themes/ChocolateBarsThemes.lua").write_text("-- Generated from ChocolateBars by scripts/build_chocolatebars_themes.py.\nlocal _, namespace = ...\nnamespace.chocolateBarsThemes = {\n"+"\n".join(entries)+"\n}\n")
 
 
 if __name__ == "__main__":

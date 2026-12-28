@@ -27,8 +27,8 @@ class AddonInteropTests(unittest.TestCase):
 QuestTogether={Translate=function(s)return s end}
 local QT=QuestTogether
 dofile(root.."/Libs/Ed25519/Ed25519.lua")
-dofile(root.."/PeerState.lua")
-dofile(root.."/VIPIdentity.lua")
+dofile(root.."/Features/Network/PeerState.lua")
+dofile(root.."/Features/Network/VIPIdentity.lua")
 local function Peer(name)
     local a=setmetatable({name=name,now=100,isEnabled=true,vipStore={claim=claim},
         vipIssuerPublicKeyHex=issuerPublic,sent={}}, {__index=QT})

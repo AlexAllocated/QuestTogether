@@ -179,7 +179,7 @@ local function Harness()
 	end
 	h.qt, h.env = q, env
 	function h:reload()
-		local path = root .. "/GamepadLauncher.lua"
+		local path = root .. "/Features/Controller/GamepadLauncher.lua"
 		local chunk
 		if _VERSION == "Lua 5.1" then chunk = assert(loadfile(path)); setfenv(chunk, env)
 		else chunk = assert(loadfile(path, "t", env)) end

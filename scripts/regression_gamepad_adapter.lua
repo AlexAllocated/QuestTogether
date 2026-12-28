@@ -3,7 +3,7 @@
 -- Unlike r4's double, IsShown does not imply visibility and Hide dispatches
 -- OnHide only across a visible -> invisible transition. Native manager removal
 -- does not directly clear navigation: that work belongs to navigation OnHide.
-local fixture = "GamepadIntegration.lua"
+local fixture = "Features/Controller/GamepadIntegration.lua"
 
 local function newHarness(options)
 	options = options or {}
@@ -697,10 +697,10 @@ local function newHarness(options)
 		chunk("QuestTogether", namespace)
 	end
 	h.env = env
-	h:load("NativeAccess.lua")
-	h:load("ClientDiagnostics.lua")
-	h:load("OwnedUI.lua")
-	h:load("WindowController.lua")
+	h:load("Native/NativeAccess.lua")
+	h:load("Native/ClientDiagnostics.lua")
+	h:load("UI/Components/OwnedUI.lua")
+	h:load("UI/Components/WindowController.lua")
 	h:load()
 	h.qt = env.QuestTogether
 	h.qt:InitializeGamepadIntegration()
@@ -1192,10 +1192,10 @@ do
 		end
 		return frame
 	end
-	h:load("ChocolateBarsThemes.lua")
-	h:load("WindowTheme.lua")
-	h:load("WindowLayout.lua")
-	h:load("GamepadActions.lua")
+	h:load("UI/Themes/ChocolateBarsThemes.lua")
+	h:load("UI/Themes/WindowTheme.lua")
+	h:load("UI/Components/WindowLayout.lua")
+	h:load("Features/Controller/GamepadActions.lua")
 	local map = env.CreateFrame("Frame", nil, env.UIParent)
 	map.owned, map.children = false, {}
 	local mapControl = env.CreateFrame("Button", nil, map)
@@ -1340,7 +1340,7 @@ end
 
 do
 	local h = newHarness()
-	h:load("GamepadWindows.lua")
+	h:load("Features/Controller/GamepadWindows.lua")
 	local frame = h.env.CreateFrame("Frame", "AdapterNotes", h.env.UIParent)
 	frame.close = h.env.CreateFrame("Button", nil, frame)
 	frame.scroll = h.env.CreateFrame("ScrollFrame", nil, frame)
@@ -1369,7 +1369,7 @@ do
 end
 do
 	local h = newHarness()
-	h:load("GamepadWindows.lua")
+	h:load("Features/Controller/GamepadWindows.lua")
 	local frame = h.env.CreateFrame("Frame", "AdapterWelcome", h.env.UIParent)
 	local first = h.env.CreateFrame("Button", nil, frame)
 	local scroll = h.env.CreateFrame("ScrollFrame", nil, frame)
@@ -1526,7 +1526,7 @@ print("PASS: combat fallback queues if already restricted; other events do not d
 for _, version in ipairs({ "1.60.1", "12.1.0" }) do
 	for _, view in ipairs({ "log", "report" }) do
 		local h = newHarness({ version = version })
-		h:load("GamepadWindows.lua")
+		h:load("Features/Controller/GamepadWindows.lua")
 		h.qt.isEnabled = false
 		local frame = h.env.CreateFrame("Frame", "Debug" .. view, h.env.UIParent)
 		for _, name in ipairs({ "Close", "Scroll", "Search", "Category", "Popup" }) do

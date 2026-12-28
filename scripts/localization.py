@@ -49,7 +49,7 @@ def read(path):
     return json.loads(path.read_text(),object_pairs_hook=unique)
 def source_strings(root):
     keys=set()
-    for p in root.glob('*.lua'):
+    for p in (path for d in ('','Core','Features','Native','UI') for path in (root/d).glob('**/*.lua' if d else '*.lua')):
         if p.name in ('Tests.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua'): continue
         for m in LOOKUP.finditer(p.read_text()): keys.add(ast.literal_eval(m[1]))
     # Dynamic, canonical status identifiers are translated only at presentation.
@@ -89,7 +89,7 @@ def visible_markup_text(value):
 
 def untranslated_literals(root):
     result={}
-    for p in root.glob('*.lua'):
+    for p in (path for d in ('','Core','Features','Native','UI') for path in (root/d).glob('**/*.lua' if d else '*.lua')):
         if p.name in ('Tests.lua','Localization.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua','Diagnostics.lua'):continue
         text=p.read_text()
         localized={m.start(1) for m in LOOKUP.finditer(text)}
@@ -101,8 +101,9 @@ def untranslated_literals(root):
             if not re.search('[A-Za-z]{3}',visible):continue
             if not (visible != value or ' ' in visible or re.fullmatch('(?:[A-Z][a-z]+|[A-Z]{3,})[!:?…]?',visible)):continue
             if re.search(r'Interface\\|Fonts\\|^https?://',visible):continue
-            result.setdefault(p.name,[])
-            if value not in result[p.name]:result[p.name].append(value)
+            key=str(p.relative_to(root))
+            result.setdefault(key,[])
+            if value not in result[key]:result[key].append(value)
     return {k:sorted(v) for k,v in sorted(result.items())}
 
 def check(root,write=False):

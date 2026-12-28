@@ -47,6 +47,9 @@ def toc_version(text):
 def check_manifest(text):
     entries = [line.strip().replace("\\", "/") for line in text.splitlines()
                if line.strip() and not line.lstrip().startswith("#")]
+    # Authored release history also contains the original flat manifest.
+    aliases = {"Core/Bootstrap.lua": "Core.lua", "Features/Windows/Welcome.lua": "Welcome.lua"}
+    entries = [aliases.get(name, name) for name in entries]
     if entries.count(LUA_FILE) != 1 or entries.count("Core.lua") != 1:
         raise NotesError("QuestTogether.toc must load Core.lua and ReleaseNotes.lua exactly once")
     if entries.index(LUA_FILE) < entries.index("Core.lua"):

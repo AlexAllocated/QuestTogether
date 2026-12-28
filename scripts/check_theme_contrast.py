@@ -17,8 +17,8 @@ MEDIA = ROOT / "Media"
 PALETTES = r"""
 local ns, a = {}, {API={}}
 QuestTogether = a
-assert(loadfile("ChocolateBarsThemes.lua"))("QuestTogether", ns)
-assert(loadfile("WindowTheme.lua"))("QuestTogether", ns)
+assert(loadfile("UI/Themes/ChocolateBarsThemes.lua"))("QuestTogether", ns)
+assert(loadfile("UI/Themes/WindowTheme.lua"))("QuestTogether", ns)
 function a:GetOption(key) return self[key] end
 function a:GetClassColorCode(code) return "|cff" .. code end
 local function show(id)
