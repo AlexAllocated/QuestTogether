@@ -4415,7 +4415,7 @@ Register("stationary minimap peers follow viewer movement each frame without ext
 	end
 	Equal(a.producerTicks, 2)
 	Equal(a.badgeTicks, 2)
-	Equal(a.tooltipTicks, 2)
+	Equal(a.tooltipTicks or 0, 0) -- Chat links arm their own refresh on enter.
 	Equal(a.reads.map, mapReads + 2)
 	Equal(a.reads.minimap, miniReads + 2)
 	Equal(#a.frames, frames)

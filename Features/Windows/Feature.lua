@@ -6,7 +6,7 @@ QT:RegisterFeature({
 		a:WatchFeature(f,"UpdatePlayerTooltipBadge",.2,nil,.2)
 		a:WatchFeature(f,"UpdateChatLogPlayerTooltip",function(host,now)
 			if host.chatLogPlayerTooltipState and host.chatLogPlayerTooltipState.hovered then return now+.2 end
-		end,nil,.2)
+		end,nil,false)
 	end,
 	stop = function(a)
 		a:HideChatLogPlayerTooltip()

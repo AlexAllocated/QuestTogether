@@ -39,7 +39,12 @@ QT:RegisterFeature({
 			if surface and not surface.retired and surface.pins[1] and surface.pins[1].name then return now end
 		end)
 		a:WatchFeature(f,"UpdatePlayerLocationHover",function(host,now)
-			if host.locationPinState then return now+.05 end
+			local s = host.locationPinState
+			local map = s and s.surfaces.map
+			if s and s.locationHover or host.gamepadMap and (host.gamepadMap.cursor
+				or map and not map.retired and map.pins[1] and (map.pins[1].name or map.pins[1].cluster)) then
+				return now+.05
+			end
 		end)
 	end,
 	stop = function(a)

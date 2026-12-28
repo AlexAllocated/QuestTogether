@@ -794,6 +794,7 @@ local function AcquireTooltipHover(addon, state, pin, source, x, y)
 		anchor.isCurrent = function() return state.locationHover == hover and FreshRow(addon, anchor) ~= nil end
 	end
 	state.locationHover = hover
+	addon:WakeFeature("Maps","UpdatePlayerLocationHover")
 	return anchor
 end
 
@@ -1676,8 +1677,6 @@ local function RefreshSurface(addon, state, name, rows)
 		Call(addon, pin.frame, "SetPoint", "CENTER", surface.frame, "TOPLEFT", marker.x, -marker.y)
 		if name == "minimap" then
 			pin.minimapRow, pin.minimapX, pin.minimapY = row, marker.x, marker.y
-			addon:WakeFeature("Maps","RefreshMinimapLocationGeometry")
-			addon:WakeFeature("Maps","UpdatePlayerLocationHover")
 		end
 		addon:SetMapOverlayPinGeometry(pin, geometry, marker.x, marker.y, pin.size)
 		Call(addon, pin.frame, "Show")
@@ -1692,6 +1691,11 @@ local function RefreshSurface(addon, state, name, rows)
 	if count == 0 then
 		HideSurface(addon, state, surface)
 		return false
+	end
+	if name == "minimap" then
+		addon:WakeFeature("Maps","RefreshMinimapLocationGeometry")
+	elseif addon.gamepadMap then
+		addon:WakeFeature("Maps","UpdatePlayerLocationHover")
 	end
 	Call(addon, surface.frame, "Show")
 	return true

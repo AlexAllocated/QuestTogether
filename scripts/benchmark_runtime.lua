@@ -5,7 +5,7 @@
 -- See benchmark_runtime.sh for representative invocations. "count" times are observer-heavy.
 -- The profile clock is simulated in budget and budgetdetail modes only.
 assert(({network=true,pins=true,queue=true,focus=true,flare=true,parked=true,closed=true})[arg[1]],
-       "Choose a benchmark from run.sh")
+       "Choose a benchmark from benchmark_runtime.sh")
 local opts = arg
 arg={".","bootstrap"}
 local qt,check=assert(loadfile("scripts/test.lua"))()

@@ -11,7 +11,7 @@ local function New(a, phase)
 		profile = a.db and a.db.profile, generation = a.commsWorldGeneration, roster = a:GetPartyRosterFingerprint(),
 		answers = {}, checks = {}, events = D.history(a), before = D.snapshot(a) }
 	a.diagnosticSession = s
-	a:WakeFeature("Diagnostics","TickDiagnosticSession")
+	if phase == "consent" then a:WakeFeature("Diagnostics","TickDiagnosticSession") end
 	return s
 end
 local function AddPeer(a, s, name, slot)
@@ -327,6 +327,7 @@ function QT:StartDiagnosticChecks(category, invite)
 	if s.deadline and Now(self) >= s.deadline then self:InterruptDiagnosticSession("expired"); return false end
 	if not Current(self, s) then self:InterruptDiagnosticSession("changed"); return false end
 	s.category, s.phase, s.handler, s.runAt = category, "running", 0, Now(self)
+	self:WakeFeature("Diagnostics","TickDiagnosticSession")
 	local function Check(key, p)
 		local c = { key = key, status = "pending", peer = p }
 		s.checks[#s.checks + 1] = c
