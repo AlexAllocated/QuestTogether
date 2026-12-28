@@ -1,21 +1,21 @@
 {
-  "source_sha256": "f696845e11cc7a87fd60b9a0497f4d30ef55d05cabea9dc1965d62ae74adb9c2",
+  "source_sha256": "3b3b4efc59c94974447d2576f6e16de49b068073f6848f744d2de8ba7283bce0",
   "notes": {
-    "version": "10.11.0",
-    "welcome": "Le nouvel assistant de QuestTogether vous aide à vérifier votre installation, seul ou avec votre groupe.",
+    "version": "10.12.0",
+    "welcome": "QuestTogether sollicite moins souvent le processeur en arrière-plan. La difficulté des quêtes se distingue mieux dans tous les thèmes, même sur parchemin clair. Vos réglages sont conservés.",
     "sections": [
       {
-        "title": "En cas de problème de synchronisation",
+        "title": "Moins de vérifications en arrière-plan",
         "items": [
-          "Ouvrez Dépannage dans le menu de QT ou tapez /qt diagnostics ou /qt diag. Choisissez un sujet ou « Tout vérifier ». Pour tester la synchronisation, invitez des membres du groupe à jour. Si vous acceptez une invitation, vos résultats anonymes sont automatiquement transmis à la personne qui vous a invité.",
-          "Si l’invitation reste sans réponse, lancez le diagnostic sur chaque ordinateur. Utilisez « Copier le rapport » pour partager les résultats sans noms ni identifiants de personnage. Aucun envoi automatique au développeur."
+          "Pour le suivi des quêtes du groupe et l’envoi des messages, QT intervient quand une information change ou qu’une mise à jour est prévue. Il réutilise aussi la disposition du suivi des quêtes et limite les vérifications des marqueurs de joueurs sur la minicarte. Le gain varie selon votre configuration et la situation en jeu.",
+          "Le rapport de performances de /qt diagnostics présente désormais des mesures anonymes par fonctionnalité."
         ]
       },
       {
-        "title": "Lisibilité et manette",
+        "title": "Repérer la difficulté d’une quête",
         "items": [
-          "Le contraste du journal de quêtes, du suivi des objectifs, des notes de mise à jour et du diagnostic a été amélioré pour les thèmes QT et DialogueUI ainsi que les 25 variantes de ChocolateBars.",
-          "La navigation à la manette dans QT reste disponible lorsque WoW bloque une action particulière liée aux marqueurs de la carte."
+          "Dans le Journal de quêtes du groupe, la couleur de fond du niveau indique la difficulté selon Blizzard. Le gris, le vert, le jaune, l’orange et le rouge s’appliquent aussi aux étapes visibles des suites de quêtes. La couleur du titre s’adapte au thème. Le signe plus indique toujours qu’un groupe est conseillé.",
+          "Les états des quêtes et les barres de progression sont plus lisibles. Dans le Suivi des objectifs du groupe, le fond du titre s’adapte à la transparence choisie et disparaît si vous la réglez au maximum."
         ]
       }
     ]

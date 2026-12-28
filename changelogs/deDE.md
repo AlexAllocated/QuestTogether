@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.12.0
+
+QuestTogether arbeitet im Hintergrund sparsamer. Im Gruppenquestlog erkennst du die Schwierigkeit einer Quest jetzt auch auf hellem Pergament leichter. Deine Einstellungen bleiben erhalten.
+
+### Weniger Arbeit im Hintergrund
+
+- QT prüft den Questfortschritt der Gruppe und ausgehende Nachrichten gezielt bei Änderungen oder wenn die nächste Aktualisierung ansteht. Auch die Questverfolgung und die Spielermarkierungen auf der Minikarte benötigen weniger wiederholte Prüfungen. Wie viel CPU-Zeit das spart, hängt von deinem System und der Spielsituation ab.
+- Der Leistungsbericht unter /qt diagnostics enthält jetzt anonyme Messwerte für die einzelnen Funktionen.
+
+### Queststufen auf einen Blick
+
+- Im Gruppenquestlog und bei sichtbaren Schritten einer Questreihe zeigt die Hintergrundfarbe der Stufe Blizzards Schwierigkeitsgrad an. Die Farben reichen von Grau über Grün, Gelb und Orange bis Rot. Die Titelfarbe passt sich dem Design an. Das Pluszeichen bedeutet weiterhin, dass eine Gruppe empfohlen wird.
+- Statusanzeigen und Fortschrittsbalken heben sich deutlicher ab. Der Titel der Gruppen-Zielverfolgung erhält einen eigenen Hintergrund, der bei voller Transparenz verschwindet.
+
 ## 10.11.0
 
 Mit der neuen Fehlersuche kannst du QuestTogether allein oder mit deiner Gruppe prüfen.

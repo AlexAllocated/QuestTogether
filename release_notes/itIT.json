@@ -1,21 +1,21 @@
 {
-  "source_sha256": "f696845e11cc7a87fd60b9a0497f4d30ef55d05cabea9dc1965d62ae74adb9c2",
+  "source_sha256": "3b3b4efc59c94974447d2576f6e16de49b068073f6848f744d2de8ba7283bce0",
   "notes": {
-    "version": "10.11.0",
-    "welcome": "Il nuovo assistente di QuestTogether ti aiuta a individuare i problemi da solo o con il gruppo.",
+    "version": "10.12.0",
+    "welcome": "QuestTogether riduce le attività in background. Ora è più facile distinguere la difficoltà delle missioni con qualsiasi tema, anche su pergamena chiara. Le tue impostazioni restano invariate.",
     "sections": [
       {
-        "title": "Problemi di sincronizzazione",
+        "title": "Meno controlli in background",
         "items": [
-          "Apri Risoluzione problemi dal menu di QT o digita /qt diagnostics o /qt diag. Scegli un argomento o premi «Controlla tutto». Per verificare la sincronizzazione puoi invitare i membri del gruppo che hanno aggiornato QT. Riceverai automaticamente i risultati anonimi di chi accetta.",
-          "Se non ricevi risposta, avviate la diagnosi su ciascun computer. Con «Copia rapporto» potete condividere i risultati senza nomi né ID dei personaggi. Nessun dato viene inviato automaticamente allo sviluppatore."
+          "QT controlla i progressi del gruppo e i messaggi da inviare quando qualcosa cambia o quando è il momento di aggiornare i dati. Riutilizza la disposizione delle missioni tracciate ed evita controlli ripetuti sugli indicatori dei giocatori nella minimappa. Il risparmio di CPU varia in base al sistema e alla situazione di gioco.",
+          "Il rapporto sulle prestazioni disponibile con /qt diagnostics include ora misurazioni anonime per ogni funzione."
         ]
       },
       {
-        "title": "Leggibilità e controller",
+        "title": "La difficoltà a colpo d’occhio",
         "items": [
-          "Contrasto migliorato per registro missioni, tracciamento degli obiettivi, note della patch e diagnosi nei temi di QT e DialogueUI e in tutte le 25 varianti di ChocolateBars.",
-          "Quando WoW blocca una specifica azione dei segnaposto sulla mappa, puoi continuare a navigare in QT con il controller."
+          "Nel Registro missioni del gruppo lo sfondo del livello indica la difficoltà assegnata da Blizzard. Il grigio, il verde, il giallo, l’arancione e il rosso compaiono anche nelle tappe visibili delle serie di missioni. Il colore del titolo si adatta al tema e il segno più continua a indicare che è consigliato un gruppo.",
+          "Gli stati delle missioni e le barre di avanzamento hanno più contrasto. Lo sfondo del titolo del Tracciamento obiettivi del gruppo segue l’impostazione di trasparenza e scompare quando l’opacità è pari a zero."
         ]
       }
     ]

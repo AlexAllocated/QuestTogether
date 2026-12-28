@@ -1,21 +1,21 @@
 {
-  "source_sha256": "f696845e11cc7a87fd60b9a0497f4d30ef55d05cabea9dc1965d62ae74adb9c2",
+  "source_sha256": "3b3b4efc59c94974447d2576f6e16de49b068073f6848f744d2de8ba7283bce0",
   "notes": {
-    "version": "10.11.0",
-    "welcome": "Mit der neuen Fehlersuche kannst du QuestTogether allein oder mit deiner Gruppe prüfen.",
+    "version": "10.12.0",
+    "welcome": "QuestTogether arbeitet im Hintergrund sparsamer. Im Gruppenquestlog erkennst du die Schwierigkeit einer Quest jetzt auch auf hellem Pergament leichter. Deine Einstellungen bleiben erhalten.",
     "sections": [
       {
-        "title": "Wenn die Gruppe nicht synchron ist",
+        "title": "Weniger Arbeit im Hintergrund",
         "items": [
-          "Öffne die Fehlersuche im QT-Menü oder gib /qt diagnostics oder /qt diag ein. Wähle ein Thema oder „Alles prüfen“. Bei Gruppenproblemen kannst du Mitspieler mit der neuen Version einladen. Wer zustimmt, sendet dir automatisch anonyme Testergebnisse.",
-          "Bleibt eine Antwort aus, führt die Prüfung auf beiden Geräten getrennt durch. Mit „Bericht kopieren“ könnt ihr die Ergebnisse selbst weitergeben. Namen und Charakter-IDs fehlen im Bericht. An den Entwickler geht nichts automatisch."
+          "QT prüft den Questfortschritt der Gruppe und ausgehende Nachrichten gezielt bei Änderungen oder wenn die nächste Aktualisierung ansteht. Auch die Questverfolgung und die Spielermarkierungen auf der Minikarte benötigen weniger wiederholte Prüfungen. Wie viel CPU-Zeit das spart, hängt von deinem System und der Spielsituation ab.",
+          "Der Leistungsbericht unter /qt diagnostics enthält jetzt anonyme Messwerte für die einzelnen Funktionen."
         ]
       },
       {
-        "title": "Lesbarkeit und Controller",
+        "title": "Queststufen auf einen Blick",
         "items": [
-          "Questlog, Zielverfolgung, Patchnotes und Fehlersuche sind in den QT- und DialogueUI-Designs sowie in allen 25 ChocolateBars-Varianten besser lesbar.",
-          "Wenn WoW eine bestimmte Aktion für Kartenmarkierungen blockiert, bleibt die Controller-Navigation in QT verfügbar."
+          "Im Gruppenquestlog und bei sichtbaren Schritten einer Questreihe zeigt die Hintergrundfarbe der Stufe Blizzards Schwierigkeitsgrad an. Die Farben reichen von Grau über Grün, Gelb und Orange bis Rot. Die Titelfarbe passt sich dem Design an. Das Pluszeichen bedeutet weiterhin, dass eine Gruppe empfohlen wird.",
+          "Statusanzeigen und Fortschrittsbalken heben sich deutlicher ab. Der Titel der Gruppen-Zielverfolgung erhält einen eigenen Hintergrund, der bei voller Transparenz verschwindet."
         ]
       }
     ]

@@ -3,21 +3,21 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.11.0",
-	welcome = "QuestTogether can now help you investigate a problem on your own or test a connection with your party.",
+	version = "10.12.0",
+	welcome = "QuestTogether does less work in the background, and quest difficulty is easier to spot in every theme. Your current settings carry over.",
 	sections = {
 		{
-			title = "When someone stays on Loading",
+			title = "Less background work",
 			items = {
-				"Choose Troubleshoot from the QT button menu or type /qt diagnostics or /qt diag. Pick a topic or Check everything. For party sync, you can invite players with the updated addon. Anyone who accepts automatically sends anonymous test results back to you.",
-				"If you get no reply, run the checks separately on each computer. Use Copy report to share results without character names or IDs. Nothing goes to the developer automatically.",
+				"QT checks party quest progress and outgoing messages when something changes or an update is due. It also reuses the quest tracker layout and skips repeated checks on minimap pins. CPU savings vary with your setup and what’s happening in game.",
+				"If you notice a slowdown, run /qt diagnostics and choose the performance check. The report now includes anonymous measurements for individual features.",
 			},
 		},
 		{
-			title = "Readability and controller support",
+			title = "Quest difficulty at a glance",
 			items = {
-				"Improved contrast in the Party Quest Log, tracker, patch notes and diagnostic wizard across QT, DialogueUI and all 25 ChocolateBars flavors.",
-				"A blocked map pin action no longer switches off QT controller navigation. WoW may still report the blocked action.",
+				"Known quest levels in the Party Quest Log now appear on colored badges. Gray, green, yellow, orange and red follow Blizzard’s difficulty ratings, including on visible quest chain steps. Titles use shades suited to your theme. A plus sign still means a group is recommended.",
+				"Quest statuses and progress bars stand out more clearly. The Party Objective Tracker now gives its title a background that follows your opacity setting and disappears at zero opacity.",
 			},
 		},
 	},

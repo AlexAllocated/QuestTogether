@@ -3,6 +3,228 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.11.0",
+        "welcome": "QuestTogether can now help you investigate a problem on your own or test a connection with your party.",
+        "sections": [
+          {
+            "title": "When someone stays on Loading",
+            "items": [
+              "Choose Troubleshoot from the QT button menu or type /qt diagnostics or /qt diag. Pick a topic or Check everything. For party sync, you can invite players with the updated addon. Anyone who accepts automatically sends anonymous test results back to you.",
+              "If you get no reply, run the checks separately on each computer. Use Copy report to share results without character names or IDs. Nothing goes to the developer automatically."
+            ]
+          },
+          {
+            "title": "Readability and controller support",
+            "items": [
+              "Improved contrast in the Party Quest Log, tracker, patch notes and diagnostic wizard across QT, DialogueUI and all 25 ChocolateBars flavors.",
+              "A blocked map pin action no longer switches off QT controller navigation. WoW may still report the blocked action."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.11.0",
+        "welcome": "Mit der neuen Fehlersuche kannst du QuestTogether allein oder mit deiner Gruppe prüfen.",
+        "sections": [
+          {
+            "title": "Wenn die Gruppe nicht synchron ist",
+            "items": [
+              "Öffne die Fehlersuche im QT-Menü oder gib /qt diagnostics oder /qt diag ein. Wähle ein Thema oder „Alles prüfen“. Bei Gruppenproblemen kannst du Mitspieler mit der neuen Version einladen. Wer zustimmt, sendet dir automatisch anonyme Testergebnisse.",
+              "Bleibt eine Antwort aus, führt die Prüfung auf beiden Geräten getrennt durch. Mit „Bericht kopieren“ könnt ihr die Ergebnisse selbst weitergeben. Namen und Charakter-IDs fehlen im Bericht. An den Entwickler geht nichts automatisch."
+            ]
+          },
+          {
+            "title": "Lesbarkeit und Controller",
+            "items": [
+              "Questlog, Zielverfolgung, Patchnotes und Fehlersuche sind in den QT- und DialogueUI-Designs sowie in allen 25 ChocolateBars-Varianten besser lesbar.",
+              "Wenn WoW eine bestimmte Aktion für Kartenmarkierungen blockiert, bleibt die Controller-Navigation in QT verfügbar."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.11.0",
+        "welcome": "Le nouvel assistant de QuestTogether vous aide à vérifier votre installation, seul ou avec votre groupe.",
+        "sections": [
+          {
+            "title": "En cas de problème de synchronisation",
+            "items": [
+              "Ouvrez Dépannage dans le menu de QT ou tapez /qt diagnostics ou /qt diag. Choisissez un sujet ou « Tout vérifier ». Pour tester la synchronisation, invitez des membres du groupe à jour. Si vous acceptez une invitation, vos résultats anonymes sont automatiquement transmis à la personne qui vous a invité.",
+              "Si l’invitation reste sans réponse, lancez le diagnostic sur chaque ordinateur. Utilisez « Copier le rapport » pour partager les résultats sans noms ni identifiants de personnage. Aucun envoi automatique au développeur."
+            ]
+          },
+          {
+            "title": "Lisibilité et manette",
+            "items": [
+              "Le contraste du journal de quêtes, du suivi des objectifs, des notes de mise à jour et du diagnostic a été amélioré pour les thèmes QT et DialogueUI ainsi que les 25 variantes de ChocolateBars.",
+              "La navigation à la manette dans QT reste disponible lorsque WoW bloque une action particulière liée aux marqueurs de la carte."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.11.0",
+        "welcome": "El nuevo asistente de QuestTogether te ayuda a detectar problemas por tu cuenta o con tu grupo.",
+        "sections": [
+          {
+            "title": "Comprueba la sincronización",
+            "items": [
+              "Elige Solucionar problemas en el menú de QT o escribe /qt diagnostics o /qt diag. Selecciona un tema o pulsa «Revisar todo». Para comprobar la sincronización, invita a miembros del grupo que hayan actualizado QT. Si aceptan, recibirás sus resultados anónimos automáticamente.",
+              "Si nadie responde, ejecutad el diagnóstico en cada equipo. Con «Copiar informe» podéis compartir los resultados sin nombres ni identificadores de personajes. No se envía nada al desarrollador de forma automática."
+            ]
+          },
+          {
+            "title": "Legibilidad y mando",
+            "items": [
+              "Hemos mejorado el contraste del registro de misiones, el seguimiento, las notas del parche y el asistente en los temas de QT, DialogueUI y las 25 variantes de ChocolateBars.",
+              "El bloqueo de una acción concreta de los marcadores del mapa ya no desactiva la navegación con mando en QT."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.11.0",
+        "welcome": "QuestTogether te ayuda a encontrar problemas paso a paso, por tu cuenta o con tu grupo.",
+        "sections": [
+          {
+            "title": "Diagnóstico de sincronización",
+            "items": [
+              "En el menú de QT elige Solucionar problemas o escribe /qt diagnostics o /qt diag. Elige un tema o selecciona «Revisar todo». En la prueba de sincronización puedes invitar a miembros del grupo que hayan actualizado QT. Recibirás automáticamente los resultados anónimos de quienes acepten.",
+              "Si no llega la respuesta, hagan la prueba en cada computadora. Con «Copiar informe» pueden compartir los resultados sin nombres ni identificadores de personajes. No se manda nada al desarrollador automáticamente."
+            ]
+          },
+          {
+            "title": "Contraste y control",
+            "items": [
+              "El registro de misiones, los objetivos, las notas del parche y el asistente se leen mejor en los temas de QT y DialogueUI y en las 25 variantes de ChocolateBars.",
+              "Ahora puedes seguir navegando por QT con el control aunque WoW bloquee una acción específica de los marcadores del mapa."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.11.0",
+        "welcome": "O novo assistente do QuestTogether ajuda você a investigar problemas por conta própria ou com o grupo.",
+        "sections": [
+          {
+            "title": "Quando o grupo não sincroniza",
+            "items": [
+              "Escolha Resolver problemas no menu do QT ou digite /qt diagnostics ou /qt diag. Selecione um assunto ou use “Verificar tudo”. Para testar a sincronização, convide integrantes do grupo com o QT atualizado. Quem aceitar enviará automaticamente os resultados anônimos para você.",
+              "Se não houver resposta, façam o diagnóstico em cada computador. Usem “Copiar relatório” para compartilhar os resultados sem nomes nem IDs de personagens. Nada é enviado automaticamente ao desenvolvedor."
+            ]
+          },
+          {
+            "title": "Leitura e controle",
+            "items": [
+              "Melhoramos o contraste do registro de missões, do rastreador, das notas de atualização e do assistente nos temas do QT e do DialogueUI e nas 25 opções do ChocolateBars.",
+              "A navegação por controle no QT continua funcionando quando o WoW bloqueia uma ação específica dos marcadores do mapa."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.11.0",
+        "welcome": "Теперь в QuestTogether можно пройти диагностику самостоятельно или проверить связь с группой.",
+        "sections": [
+          {
+            "title": "Если у игроков не исчезает надпись о загрузке",
+            "items": [
+              "Выберите «Диагностика» в меню кнопки QT или введите /qt diagnostics либо /qt diag. Выберите тему или нажмите «Проверить всё». Для проверки синхронизации можно пригласить участников группы с обновлённым QT. Анонимные результаты тех, кто согласится, автоматически поступят к вам.",
+              "Если ответа нет, запустите проверку на каждом компьютере отдельно. Нажмите «Скопировать отчёт», чтобы поделиться результатами без имён и идентификаторов персонажей. Разработчику ничего не отправляется автоматически."
+            ]
+          },
+          {
+            "title": "Контрастность и геймпад",
+            "items": [
+              "Улучшена читаемость журнала заданий группы, списка целей, описания обновлений и окон диагностики в темах QT, DialogueUI и всех 25 вариантах ChocolateBars.",
+              "Если WoW блокирует определённое действие с меткой на карте, управление QT с геймпада остаётся доступным."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.11.0",
+        "welcome": "Il nuovo assistente di QuestTogether ti aiuta a individuare i problemi da solo o con il gruppo.",
+        "sections": [
+          {
+            "title": "Problemi di sincronizzazione",
+            "items": [
+              "Apri Risoluzione problemi dal menu di QT o digita /qt diagnostics o /qt diag. Scegli un argomento o premi «Controlla tutto». Per verificare la sincronizzazione puoi invitare i membri del gruppo che hanno aggiornato QT. Riceverai automaticamente i risultati anonimi di chi accetta.",
+              "Se non ricevi risposta, avviate la diagnosi su ciascun computer. Con «Copia rapporto» potete condividere i risultati senza nomi né ID dei personaggi. Nessun dato viene inviato automaticamente allo sviluppatore."
+            ]
+          },
+          {
+            "title": "Leggibilità e controller",
+            "items": [
+              "Contrasto migliorato per registro missioni, tracciamento degli obiettivi, note della patch e diagnosi nei temi di QT e DialogueUI e in tutte le 25 varianti di ChocolateBars.",
+              "Quando WoW blocca una specifica azione dei segnaposto sulla mappa, puoi continuare a navigare in QT con il controller."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.11.0",
+        "welcome": "이제 QuestTogether 진단 도우미로 혼자 문제를 살펴보거나 파티원과 함께 연결을 확인할 수 있습니다.",
+        "sections": [
+          {
+            "title": "파티원 정보가 계속 불러오는 중으로 표시될 때",
+            "items": [
+              "QT 버튼 메뉴에서 문제 해결을 선택하거나 /qt diagnostics 또는 /qt diag를 입력하세요. 원하는 항목을 고르거나 모두 확인을 누르세요. 파티 동기화 검사에는 QT를 업데이트한 파티원을 초대할 수 있습니다. 수락한 파티원의 익명 검사 결과는 초대한 사람에게 자동으로 전달됩니다.",
+              "응답이 없으면 각 컴퓨터에서 따로 검사하세요. 보고서 복사를 누르면 캐릭터 이름과 ID를 제외한 결과를 공유할 수 있습니다. 개발자에게 자동으로 전송되는 정보는 없습니다."
+            ]
+          },
+          {
+            "title": "가독성 및 컨트롤러",
+            "items": [
+              "QT와 DialogueUI 테마, ChocolateBars의 25가지 테마 모두에서 파티 퀘스트 목록, 목표 추적기, 패치 노트 및 진단 도우미의 대비를 개선했습니다.",
+              "WoW가 특정 지도 핀 동작을 차단하더라도 QT에서 컨트롤러로 계속 탐색할 수 있습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.11.0",
+        "welcome": "现在可以使用 QuestTogether 的诊断向导独自排查问题，也可以与队友一起测试连接。",
+        "sections": [
+          {
+            "title": "队友信息一直显示加载中",
+            "items": [
+              "从 QT 按钮菜单选择“问题排查”，或输入 /qt diagnostics 或 /qt diag。可以选择一项，也可以点“全面检查”。检查队伍同步时，你可以邀请已更新 QT 的队友。同意参加的队友会自动将匿名测试结果发回给你。",
+              "如果收不到回复，请在各自的电脑上单独运行诊断。点击“复制报告”即可自行分享结果。报告不含角色名称或 ID，也不会自动发给开发者。"
+            ]
+          },
+          {
+            "title": "文字对比度与手柄",
+            "items": [
+              "改善了队伍任务日志、目标追踪器、更新说明和诊断向导的文字对比度，涵盖 QT、DialogueUI 以及 ChocolateBars 的全部 25 种主题。",
+              "即使魔兽世界阻止了某项地图标记操作，你仍可使用手柄在 QT 中导航。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.11.0",
+        "welcome": "現在可以透過 QuestTogether 的診斷精靈自行排查問題，或和隊友一起測試連線。",
+        "sections": [
+          {
+            "title": "隊友資訊一直顯示載入中",
+            "items": [
+              "在 QT 按鈕選單中選取「疑難排解」，或輸入 /qt diagnostics 或 /qt diag。選擇想檢查的項目，或按「全部檢查」。測試隊伍同步時，可以邀請已更新 QT 的隊友。同意參加的隊友會自動將匿名測試結果傳回給你。",
+              "如果沒收到回覆，請在各自的電腦上分別執行診斷。按「複製報告」即可自行分享結果。報告不含角色名稱或 ID，也不會自動傳送給開發者。"
+            ]
+          },
+          {
+            "title": "文字對比與控制器",
+            "items": [
+              "改善了隊伍任務日誌、目標追蹤器、更新說明與診斷精靈的文字對比，涵蓋 QT、DialogueUI 及 ChocolateBars 全部 25 種主題。",
+              "即使遊戲封鎖了特定的地圖標記操作，仍可繼續使用控制器操作 QT。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.10.8",
         "welcome": "The Party Quest Log can now recover when player names arrive late or a comparison gets interrupted.",
         "sections": [

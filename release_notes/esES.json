@@ -1,21 +1,21 @@
 {
-  "source_sha256": "f696845e11cc7a87fd60b9a0497f4d30ef55d05cabea9dc1965d62ae74adb9c2",
+  "source_sha256": "3b3b4efc59c94974447d2576f6e16de49b068073f6848f744d2de8ba7283bce0",
   "notes": {
-    "version": "10.11.0",
-    "welcome": "El nuevo asistente de QuestTogether te ayuda a detectar problemas por tu cuenta o con tu grupo.",
+    "version": "10.12.0",
+    "welcome": "QuestTogether reduce el trabajo en segundo plano y facilita distinguir la dificultad de las misiones en todos los temas. Se mantienen tus ajustes.",
     "sections": [
       {
-        "title": "Comprueba la sincronización",
+        "title": "Menos comprobaciones en segundo plano",
         "items": [
-          "Elige Solucionar problemas en el menú de QT o escribe /qt diagnostics o /qt diag. Selecciona un tema o pulsa «Revisar todo». Para comprobar la sincronización, invita a miembros del grupo que hayan actualizado QT. Si aceptan, recibirás sus resultados anónimos automáticamente.",
-          "Si nadie responde, ejecutad el diagnóstico en cada equipo. Con «Copiar informe» podéis compartir los resultados sin nombres ni identificadores de personajes. No se envía nada al desarrollador de forma automática."
+          "QT revisa el progreso del grupo y los mensajes pendientes cuando hay cambios o toca actualizarlos. También aprovecha la distribución del seguimiento de misiones y evita repetir comprobaciones de los marcadores de jugadores del minimapa. El ahorro de CPU depende de tu equipo y de lo que ocurra en el juego.",
+          "El informe de rendimiento de /qt diagnostics incluye ahora mediciones anónimas de cada función."
         ]
       },
       {
-        "title": "Legibilidad y mando",
+        "title": "La dificultad de un vistazo",
         "items": [
-          "Hemos mejorado el contraste del registro de misiones, el seguimiento, las notas del parche y el asistente en los temas de QT, DialogueUI y las 25 variantes de ChocolateBars.",
-          "El bloqueo de una acción concreta de los marcadores del mapa ya no desactiva la navegación con mando en QT."
+          "En el Registro de misiones del grupo, el fondo del nivel usa los colores de dificultad de Blizzard. Verás gris, verde, amarillo, naranja o rojo también en los pasos visibles de las cadenas de misiones. El color del título se adapta al tema y el signo más sigue indicando que se recomienda ir en grupo.",
+          "Los estados de las misiones y las barras de progreso tienen más contraste. El fondo del título del Seguimiento de objetivos del grupo respeta la transparencia elegida y desaparece al poner la opacidad al mínimo."
         ]
       }
     ]

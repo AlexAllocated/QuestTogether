@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.12.0
+
+Ahora es más fácil reconocer la dificultad de las misiones con cualquier tema. QuestTogether también hace menos trabajo en segundo plano y conserva tu configuración.
+
+### Menos trabajo mientras juegas
+
+- QT revisa el progreso de las misiones del grupo y los mensajes por enviar cuando hay cambios o cuando llega el momento de actualizarlos. También reutiliza la distribución del seguimiento de misiones y hace menos comprobaciones de los marcadores de jugadores en el minimapa. El ahorro de CPU varía según tu equipo y la actividad en el juego.
+- Con /qt diagnostics puedes generar un informe de rendimiento que ahora incluye mediciones anónimas por función.
+
+### Colores más fáciles de distinguir
+
+- En el Registro de misiones del grupo, el nivel de cada misión lleva un fondo gris, verde, amarillo, naranja o rojo según la dificultad que indica Blizzard. Esto también se aplica a las etapas visibles de las cadenas de misiones. El título cambia de color según el tema y el signo más sigue indicando que se recomienda ir en grupo.
+- Mejoramos el contraste de los estados y las barras de progreso. El fondo del título del Seguimiento de objetivos del grupo se ajusta a la transparencia que elijas y desaparece si bajas la opacidad al mínimo.
+
 ## 10.11.0
 
 QuestTogether te ayuda a encontrar problemas paso a paso, por tu cuenta o con tu grupo.

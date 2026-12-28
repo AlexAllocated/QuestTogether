@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.12.0
+
+QuestTogether sollicite moins souvent le processeur en arrière-plan. La difficulté des quêtes se distingue mieux dans tous les thèmes, même sur parchemin clair. Vos réglages sont conservés.
+
+### Moins de vérifications en arrière-plan
+
+- Pour le suivi des quêtes du groupe et l’envoi des messages, QT intervient quand une information change ou qu’une mise à jour est prévue. Il réutilise aussi la disposition du suivi des quêtes et limite les vérifications des marqueurs de joueurs sur la minicarte. Le gain varie selon votre configuration et la situation en jeu.
+- Le rapport de performances de /qt diagnostics présente désormais des mesures anonymes par fonctionnalité.
+
+### Repérer la difficulté d’une quête
+
+- Dans le Journal de quêtes du groupe, la couleur de fond du niveau indique la difficulté selon Blizzard. Le gris, le vert, le jaune, l’orange et le rouge s’appliquent aussi aux étapes visibles des suites de quêtes. La couleur du titre s’adapte au thème. Le signe plus indique toujours qu’un groupe est conseillé.
+- Les états des quêtes et les barres de progression sont plus lisibles. Dans le Suivi des objectifs du groupe, le fond du titre s’adapte à la transparence choisie et disparaît si vous la réglez au maximum.
+
 ## 10.11.0
 
 Le nouvel assistant de QuestTogether vous aide à vérifier votre installation, seul ou avec votre groupe.
