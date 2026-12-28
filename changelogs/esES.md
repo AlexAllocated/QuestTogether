@@ -4,17 +4,11 @@
 
 ## 10.13.0
 
-Los temas de ChocolateBars dejan más espacio para tus misiones. También puedes ver cómo funciona el addon desde QuestTogether.
+Si estrenas los dos addons a la vez, verás las pantallas de bienvenida una detrás de otra.
 
-### Un marco más fino para los 25 sabores
+### Configuración inicial
 
-- Las ventanas lucen un borde metalizado más fino. Las escenas a todo color de las notas del parche y el registro de misiones del grupo solo aparecen si hay espacio libre entre el texto y los botones.
-- Activa ChocolateBars y elígelo en «Apariencia y accesibilidad» para usar el sabor global de tus barras.
-
-### Localiza ambos addons
-
-- En los ajustes, abre «Más addons de Chev» para ver el vídeo de ChocolateBars o copiar su enlace de CurseForge, incluso si no lo tienes instalado.
-- En la lista de addons de WoW, busca los dos pergaminos de QuestTogether y el sello dorado con una marca de verificación de QuestTogether Tests.
+- Primero eliges cómo configurar QuestTogether. Cuando termines, ChocolateBars te dejará elegir un estilo a partir de la versión 1.16.0. Si ya usabas QuestTogether, conservarás tus ajustes al actualizar.
 
 ## 10.12.0
 

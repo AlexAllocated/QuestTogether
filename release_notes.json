@@ -1,19 +1,11 @@
 {
   "version": "10.13.0",
-  "welcome": "ChocolateBars themes give your quests more room. Curious about the addon? You can preview it right in QuestTogether.",
+  "welcome": "Setting up both addons for the first time? You’ll see one welcome window at a time.",
   "sections": [
     {
-      "title": "A lighter touch for all 25 flavors",
+      "title": "First-time setup",
       "items": [
-        "Finer foil borders frame each window. Full-color scenes in Patch Notes and the Party Quest Log now appear only where there’s room, clear of text and buttons.",
-        "With ChocolateBars enabled, choose ChocolateBars under Appearance & Accessibility to match your global flavor."
-      ]
-    },
-    {
-      "title": "Find both addons",
-      "items": [
-        "Open More Addons by Chev in settings to watch the ChocolateBars video or copy its CurseForge link. You can preview it without installing ChocolateBars.",
-        "Look for the paired scrolls beside QuestTogether in WoW’s AddOn List. A gold checkmark seal identifies QuestTogether Tests."
+        "With ChocolateBars 1.16.0 or later, choose your QuestTogether preset first. The ChocolateBars style picker opens afterward. Updating keeps your current settings."
       ]
     }
   ]
