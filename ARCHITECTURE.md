@@ -1,7 +1,33 @@
 # QuestTogether architecture
 
-This is the tracked contract for addon changes. Keep it alongside the code;
-private `.local` notes are historical context, not the source of truth.
+Start with the [feature guide](docs/FEATURES.md) and [performance review](docs/PERFORMANCE.md). The live TOC is the load manifest. Each `Features/<Name>/Feature.lua` is the entry point for one lifetime and its subscriptions. Domain files in that directory implement the commands, projections, external effects and views.
+
+## Runtime contract
+
+1. `Core/Bootstrap.lua` composes one instance. `Native/` owns guarded adapters. `Core/EventHandlers.lua` and public entry points deliver native, network and user inputs to the appropriate owner. Registration stays side-effect free until startup.
+2. Validate input and commit through the owner. Settings transactions revoke access synchronously. Quest commits publish the new snapshot revision. The party owns remote data for as long as membership permits. Closing a view releases only its subscriptions.
+3. The private LibChev runtime coalesces keyed work and schedules affected consumers in dependency order. New work queued from a callback runs on a later drain. A listener reached twice on the same notification path cannot repeat indefinitely. Step budgets are cooperative. Long native operations cannot be preempted.
+4. `Core/Runtime.lua` arms a cancellable native timer for distant deadlines and a frame callback for near deadlines, frame sampling or active geometry. Without a cancellable timer it checks the clock on a frame callback. `WatchFeature` registers a named effect with a next-deadline function or an external reconciliation interval. A nil deadline parks the effect until `WakeFeature`. A guard alone skips the body and leaves the schedule intact.
+5. Stop cancels pending timers, jobs and subscriptions. Scope cleanup restores owned UI and unregisters external resources in reverse order. World, session and request generations independently guard late replies. The host retains public API compatibility. Mutable addon-level indices used by existing services are internal to their declared owner.
+
+| Feature | Input and ownership | Visible effect or retirement |
+| --- | --- | --- |
+| Settings | Validated profile and effective policy changes | Revoke first, publish affected topics together |
+| Network | Session, ingress, mesh interests, requests and transport credit | Resume unfinished work, retire unavailable routes and expire ownership |
+| Party | Roster, quest summaries, objective entries, refresh deadlines | Reuse cached data for both quest views and invalidate on membership change |
+| Quests | Local log snapshot, chains and starter items | Publish a committed revision and track native data deadlines |
+| QuestLog | Snapshot, party progress and view lifetime | Queue a render only for an active comparison |
+| Focus | Shared quest data, follow intent and tracker geometry | Reuse tracker rows, follow visible blocks and retire borrowed tooltip state |
+| Locations | Position, visibility evidence, presence and stream leases | Bound discovery, publish eligible position changes and prune expired data |
+| Maps | Location, roster and settings changes | Separate membership checks from active pin geometry and hover work |
+| Announcements | Quest and network signals | Order the announcement channel and resolve pending loot |
+| Nameplates | Unit lifecycle, quest and appearance changes | Update affected unit presentations and release reused plates |
+| Audio | Preferences and playback or thank-you triggers | Process pending work and clear it on stop |
+| Windows | Tooltip visibility and owned UI lifetimes | Arm chat tooltip updates on link entry and stop on departure |
+| Controller | Navigation policy and map or tracker context | Refresh relevant surfaces and retire unavailable controls |
+| Diagnostics | Opt-in session and aggregate metrics | Sample during a test and stop on results or cancellation |
+
+`scripts/check_features.py` enforces the graph and the explicit exceptions in `scripts/feature_policy.json`. The existing safety checks in `scripts/check_architecture.py` cover additional addon-specific boundaries. The sections below describe the domain contracts these owners preserve.
 
 ## Ownership
 
@@ -14,7 +40,7 @@ private `.local` notes are historical context, not the source of truth.
 | Settings / SettingsEffects | Profile storage and migrations, validated atomic edits, ordered revocation and effect dispatch | Duplicated option definitions or widget construction |
 | Presets / PresetWindow | Ordinary option bundles, account first-run/default selection and an owned chooser | Runtime feature policy keyed to preset names or profile reset |
 | FeatureOptions | Shared presentation and sharing predicates, public-channel retirement | Preset-specific runtime behavior or another network controller |
-| RuntimeCoordinator | The enabled addon's periodic lifetime and feature tick order | Individual feature caches or wire codecs |
+| Core/Runtime | Feature lifetimes, deadlines, cancellation and budget accounting | Individual feature caches or wire codecs |
 | Audio | Cue catalog, per-profile sound preferences, bounded suppression and QT-owned playback handles | Shared game sound settings, other addons' sounds or a delayed notification queue |
 | AutoThanks / AutoThanksNative | Readable local buff observations, bounded gratitude delay/cooldowns and directed native emotes | Network-triggered reactions, target selection, combat-log access or foreign aura storage |
 | QuestStarterItems / QuestStarterItemsNative | Explicit self-loot observations, bounded bag-data retries and native quest-starter classification | Inventory-change announcements, quest acceptance or a maintained item database |
@@ -95,7 +121,7 @@ private `.local` notes are historical context, not the source of truth.
   Background detail acquisition progressively warms every member's log; visible
   quests take priority, then unsampled quests (shared quests first). Background
   repair has a 120-second cadence; visible detail uses 30 seconds, with a five-second
-  minimum between attempts. RuntimeCoordinator is the only periodic owner.
+  minimum between attempts. The Party feature owns the next refresh deadline.
   Background summary/history/detail requests serialize per peer and party detail
   starts are paced to at most two per second. Explicit Refresh replaces a pending
   summary and can pass other pending reads, with repeated refreshes coalesced to
@@ -185,7 +211,7 @@ private `.local` notes are historical context, not the source of truth.
 
 - Native tracker party-focus markers use `GetPartyQuestFocusID` for up to four
   other members of the current small party, independent of following and POT
-  visibility. `RuntimeCoordinator` samples those rows and refreshes geometry;
+  visibility. `Focus` samples those rows and refreshes geometry;
   the marker view reacquires visible native quest blocks through the read-only
   `GetExistingBlock` lookup. Each member gets a clickable class-colored dot to
   the left of Blizzard's quest-focus button, with a tooltip identifying whose
@@ -275,7 +301,7 @@ private `.local` notes are historical context, not the source of truth.
   display offsets connected to accepted coordinates, never new location observations.
   Hiding/changing the map, geometry or membership, disabling clustering, profile changes
   and Find on Map retire expansion. Minimap pins remain individual.
-  The runtime coordinator follows world-map canvas geometry each frame. Same-map
+  The Maps feature follows world-map canvas geometry each frame. Same-map
   zoom and pan only reposition admitted player and waypoint markers; peer queries,
   clustering and communication retain their sampling cadence. Map-level changes
   rebuild the map overlays immediately, and unavailable geometry hides old markers
@@ -379,7 +405,7 @@ private `.local` notes are historical context, not the source of truth.
   result. They never change a particular QT request to accepted. QT's own
   request responses may include an optional, validated failure reason code.
 - Active player hovers immediately display cached metadata and register an
-  interest. `RuntimeCoordinator` renews or retries deduplicated metadata and
+  interest. `Locations` renews or retries deduplicated metadata and
   full small-party roster requests; rendering does not pump requests. Hidden,
   replaced, ignored or departed hover targets retire the interest. Full rosters
   cover parties of up to five; raids retain the existing size-only summary.
@@ -522,7 +548,7 @@ There is no notification backlog. Prompt identities suppress redraws, accepted
 waypoint geometry suppresses heartbeats, and objective cues require fresh party
 events. Older useful quest observations still update the domain cache silently.
 Disable, profile changes and world departure retire audio state and stop only
-QT's handle. RuntimeCoordinator handles ongoing mute/lifetime checks.
+QT's handle. Audio handles ongoing mute/lifetime checks.
 
 Live tests detach audio state and use owned playback recorders. Production
 adapters also refuse native play/stop calls while tests run. Package verification
@@ -537,7 +563,7 @@ VIP cosmetics use a separate pinned issuer key in `VIPPublicKey.lua`.
 and sender/session-bound proof verification, bounded identity caches, publication
 and withdrawal. `Features/Windows/VIPWindow.lua` owns the contact/activation UI. Neither module
 grants developer authority or changes diagnostic/location consent.
-`RuntimeCoordinator` advances VIP work through the communication coordinator;
+`Network` advances VIP work through the communication coordinator;
 public `VIP` events use scoped mesh interests, the catalog, transport and
 fragment assembly. Presentation queries `IsVerifiedVIP`, with developer artwork
 taking precedence; minimap rendering never changes the shared proof. The identity
@@ -578,7 +604,7 @@ The former `QuestTogether3` global membership is retired on reload. Existing
 protocol-3 clients can still meet through regional directories, social contacts
 and remembered peers, but clients using different global directories do not
 share that one discovery source. Display-list indices and native channel IDs remain distinct.
-Membership is resolved by name. RuntimeCoordinator paces QT-last channel ordering
+Membership is resolved by name. Announcements paces QT-last channel ordering
 through a guarded native adapter: chat destinations are bound to channel names
 before Blizzard's secure-dispatched reorder helper moves the full channel metadata.
 QT never directly rewrites ChatTypeInfo. New directory joins wait ten seconds
@@ -863,9 +889,11 @@ only to decode it again for scheduling or privacy. A logical submission preserve
 one envelope identity across audience fan-out. Native sender identity is
 authoritative; conflicting payload identities are rejected.
 
-`RuntimeCoordinator` alone advances periodic network work. Authentication,
-request deadlines, transfer progression and transport drain advance each frame;
-feature sampling uses deliberate cadences. Geographic interest policy retains at
+`Network` advances communication on ingress, submission, available credit,
+retry or expiry. Authentication and unfinished budget slices can wake the next
+frame. A 200 ms upper bound reconciles mesh and outstanding request state.
+Credit-starved queues retain a send deadline. Native submission rechecks
+current policy and eligibility. Geographic interest policy retains at
 most the current and viewed zone subscriptions, with four-second view dwell.
 Both zones advertise mesh interests and supply directory membership. Public
 state coalesces into windows of at least 5 seconds; events become eligible

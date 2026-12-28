@@ -93,6 +93,13 @@ def untranslated_literals(root):
         if p.name in ('Tests.lua','Localization.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua','Diagnostics.lua'):continue
         text=p.read_text()
         localized={m.start(1) for m in LOOKUP.finditer(text)}
+        # The registration name, dependencies and selector sources are graph keys.
+        # Continue auditing ordinary display literals in the same module.
+        if p.name == 'Feature.lua':
+            from check_features import ENTRY
+            for entry in ENTRY.finditer(text):
+                localized.update(m.start() for m in TOKENS.finditer(text,entry.start(),entry.end()))
+            localized.update(m.start(1) for m in re.finditer(r':(?:Select|On|WakeFeature|FeatureChanged)\(\s*("[A-Za-z0-9]+")',text))
         for m in TOKENS.finditer(text):
             raw=m[0]
             if raw[0] not in ('"', "'") or m.start() in localized:continue

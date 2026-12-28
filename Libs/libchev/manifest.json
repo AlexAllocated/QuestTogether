@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository": "https://github.com/AlexAllocated/libchev",
-  "revision": "f010061762c9f61375b6c2ea57ca407b38e1a67e",
+  "revision": "3e158b0e0d672430090b58027884013b019ce001",
   "version": "1.7.0",
   "files": {
     "libchev.lua": "f1289a242eb4b21a789630cd83d72353f15a91f518b8f70160d78f6ee53e118f",

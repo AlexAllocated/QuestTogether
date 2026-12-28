@@ -69,3 +69,12 @@ API utility is separate paid tooling and is not part of the release-note workflo
   output or error popups. Record caught failures through the diagnostic helpers;
   do not forward them to the native error handler. Keep ordinary announcements,
   help, and action confirmations separate from diagnostics.
+
+## Building reactive features
+
+- Start with `docs/FEATURES.md`. Use `python3 scripts/new_feature.py Name --depends Owner` for a new feature. Keep its entry in `Features/Name/Feature.lua` and declare direct dependencies there. Add only the state, selector, effect or view files it actually needs. Register them in the TOC.
+- Each state item has one writer. Use a private store and expose commands and read-only projections. Publish a changed topic from its owner. Subscribe to direct inputs and repaint just the affected controls. Keep configuration changes atomic. Preserve the synchronous boundaries for native input, secure actions, privacy and cancellation.
+- Use the embedded LibChev runtime for subscriptions and deferred work. Use a stable job key, the earliest relevant deadline and an explicit wake when work appears. Park when inactive. Bind external resources to the feature lifetime with `Own`. Never add an independent ticker, a blanket refresh pass or a client-build gate.
+- Put new native access in `Native/` and capability-check it. Update `scripts/feature_policy.json` for new owned state. Document and test any necessary new driver exception with its precise start and stop conditions. Never increase a count simply to get a check to pass.
+- Run `python3 scripts/check_features.py` and `python3 scripts/test_features.py` as part of local validation. Exercise the affected feature, cancellation, isolated instances, profile changes, and a repeated-event workload. Verify packaging and keep live results separate.
+- Make shared runtime changes in canonical LibChev first, test them and vendor the same immutable commit into each consumer. Keep the namespace, store, clock and callback lifetimes local to each addon.

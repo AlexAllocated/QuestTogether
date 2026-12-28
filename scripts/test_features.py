@@ -34,3 +34,32 @@ for filename, text, expected in (
     else:
         raise AssertionError(filename)
 print("Feature guard negative fixtures passed")
+
+# Validate the scaffold against the actual manifest without editing a linked addon.
+import shutil
+import tempfile
+from pathlib import Path
+from new_feature import create
+
+with tempfile.TemporaryDirectory() as temp:
+    root = Path(temp)
+    toc = 'QuestTogether.toc' if qt else 'chocolatebars.toc'
+    for filename in [toc, 'scripts/feature_policy.json'] + [
+            line.strip().replace(chr(92), '/') for line in (ROOT/toc).read_text().splitlines()
+            if line.strip().endswith('.lua')]:
+        dest = root/filename
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT/filename, dest)
+    count = check(root)
+    create(root, 'ExampleFeature', [owner])
+    assert check(root)==count+1
+    before = (root/toc).read_bytes()
+    for name, dependencies in [('ExampleFeature', []), ('InvalidName', ['Unknown']), ('../Escape', [])]:
+        try:
+            create(root, name, dependencies)
+        except (ValueError, FileExistsError):
+            pass
+        else:
+            raise AssertionError(name)
+        assert (root/toc).read_bytes()==before
+print('Feature scaffold and manifest checks passed')

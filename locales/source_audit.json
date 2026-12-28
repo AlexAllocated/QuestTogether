@@ -5,7 +5,7 @@
       "DEBUG",
       "duplicate native adapter: ",
       "duplicate native domain: ",
-      "libchev must load before Core.lua"
+      "libchev must load before Core/Bootstrap.lua"
     ],
     "Core/EventHandlers.lua": [
       "Party",
@@ -78,11 +78,6 @@
       "Tab",
       "|cff33ff99QuestTogether|r: "
     ],
-    "Features/Announcements/Feature.lua": [
-      "Announcements",
-      "Network",
-      "Quests"
-    ],
     "Features/Audio/Audio.lua": [
       "Audio",
       "Enabled",
@@ -93,16 +88,6 @@
     "Features/Audio/AutoThanks.lua": [
       "Audio",
       "Random"
-    ],
-    "Features/Audio/Feature.lua": [
-      "Audio",
-      "Settings"
-    ],
-    "Features/Controller/Feature.lua": [
-      "Controller",
-      "Focus",
-      "Maps",
-      "Settings"
     ],
     "Features/Controller/GamepadActions.lua": [
       "ADD",
@@ -221,15 +206,6 @@
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "Features/Diagnostics/Feature.lua": [
-      "Diagnostics",
-      "Network"
-    ],
-    "Features/Focus/Feature.lua": [
-      "Focus",
-      "Party",
-      "Quests"
-    ],
     "Features/Focus/PartyFocusIndicators.lua": [
       "ARTWORK",
       "BACKGROUND",
@@ -303,11 +279,6 @@
       "TOPRIGHT",
       "external tracker layout"
     ],
-    "Features/Locations/Feature.lua": [
-      "Locations",
-      "Network",
-      "Party"
-    ],
     "Features/Locations/GeographicComms.lua": [
       "LOC",
       "MESH",
@@ -373,12 +344,6 @@
       "QTLF",
       "QTPR",
       "invalid partner stream"
-    ],
-    "Features/Maps/Feature.lua": [
-      "Locations",
-      "Maps",
-      "Party",
-      "Settings"
     ],
     "Features/Maps/LocationPins.lua": [
       "ADD",
@@ -470,12 +435,6 @@
       "show_suppressed unit=%s reason=restricted",
       "show_suppressed unit=player reason=own_bubble_visibility"
     ],
-    "Features/Nameplates/Feature.lua": [
-      "Announcements",
-      "Nameplates",
-      "Quests",
-      "Settings"
-    ],
     "Features/Nameplates/NameplateDecorations.lua": [
       "ADD",
       "ARTWORK",
@@ -535,7 +494,6 @@
       " quest=",
       "%s count=%d %s",
       "ANN",
-      "Announcements",
       "Bytes",
       "Failed to build local announcement event eventType=%s",
       "JoinPermanentChannel API unavailable",
@@ -545,6 +503,7 @@
       "Leaving peer directory name=%s",
       "MESH",
       "Native reorder requires verification; further changes wait for safe recovery.",
+      "Network",
       "OTHER",
       "PARTY",
       "PublishAnnouncementEvent dropped eventType=%s due to empty payload",
@@ -658,9 +617,9 @@
       "Last",
       "MESH",
       "Max",
+      "Network",
       "PING",
       "PONG",
-      "Party",
       "QCMP",
       "QCRS",
       "QDIA",
@@ -694,10 +653,6 @@
       "HELLO",
       "MESH",
       "WHISPER"
-    ],
-    "Features/Network/Feature.lua": [
-      "Network",
-      "Settings"
     ],
     "Features/Network/MeshNetwork.lua": [
       "MACK",
@@ -757,10 +712,6 @@
       "MESH",
       "VIP"
     ],
-    "Features/Party/Feature.lua": [
-      "Network",
-      "Party"
-    ],
     "Features/Party/PartyJoin.lua": [
       "PARTY",
       "QJON",
@@ -806,10 +757,6 @@
       "OVERLAY",
       "TOPLEFT",
       "TOPRIGHT"
-    ],
-    "Features/QuestLog/Feature.lua": [
-      "Party",
-      "Quests"
     ],
     "Features/QuestLog/QuestCompare.lua": [
       "Absent",
@@ -1000,10 +947,6 @@
       "party compare titles",
       "party share prompt"
     ],
-    "Features/Quests/Feature.lua": [
-      "Quests",
-      "Settings"
-    ],
     "Features/Quests/QuestChainGiver.lua": [
       "ARTWORK",
       "CENTER",
@@ -1058,7 +1001,7 @@
       "QTLQ"
     ],
     "Features/Quests/QuestStarterItems.lua": [
-      "Announcements"
+      "Quests"
     ],
     "Features/Quests/QuestTracking.lua": [
       "Unknown"
@@ -1074,9 +1017,6 @@
       "world_area_enter questId=%s title=%s",
       "world_area_left questId=%s title=%s",
       "world_area_state announce=%s prev=%d curr=%d current=%s"
-    ],
-    "Features/Settings/Feature.lua": [
-      "Settings"
     ],
     "Features/Settings/FeatureOptions.lua": [
       "PARTY",
@@ -1163,6 +1103,7 @@
     "Features/Settings/SettingsEffects.lua": [
       "Applied active profile state reason=%s character=%s profile=%s",
       "Nameplates",
+      "Settings",
       "chat visibility",
       "missing settings effect: ",
       "party compare profile replacement"
@@ -1236,10 +1177,6 @@
       "TOP",
       "TOPLEFT",
       "TOPRIGHT"
-    ],
-    "Features/Windows/Feature.lua": [
-      "Settings",
-      "Windows"
     ],
     "Features/Windows/Minimap.lua": [
       "ADD",
