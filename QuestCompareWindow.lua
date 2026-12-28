@@ -377,7 +377,7 @@ end
 
 local function DrawCompareRows(self, frame, session, rows, width, actionX)
 	local theme = self:GetScrollWindowTheme()
-	local dark, colors = theme.dark, theme.status
+	local dark, colors = theme.dark, theme.listStatus
 	local followTarget = self.GetPartyQuestFollowTarget and self:GetPartyQuestFollowTarget()
 	local focusIDs = {}
 	for i, member in ipairs(session.members) do
@@ -403,6 +403,8 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			row:Show()
 			row.clip:Show()
 			row:SetWidth(width)
+			local surface = theme.listSurface
+			row.readableSurface:SetColorTexture(surface[1], surface[2], surface[3], theme.listSurfaceAlpha)
 			row.keyboardStripe:SetColorTexture(unpack(theme.connector))
 			if Selectable(data) and frame.keyboardSession == session and session.keyboardRowId == RowID(data) then
 				row.keyboardHighlight:Show()
@@ -490,7 +492,7 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 				ColorPanel(row.background, r, g, b, 0.08)
 			else
 				if expanded then
-					row.accent:SetColorTexture(0.46, 0.30, 0.08, 1)
+					row.accent:SetColorTexture(unpack(theme.connector))
 					row.accent:Show()
 				else
 					row.accent:Hide()
@@ -502,14 +504,14 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 						or data.chainInstanceId and .16 or (chainRow and .20 or (slot.index % 2 == 0 and .14 or .02))
 				)
 			end
-			Style.LayoutProgressBar(row, data, dark, 64 + groupIndent, 22 + top, actionX - 80 - groupIndent)
+			Style.LayoutProgressBar(row, data, dark, 64 + groupIndent, 22 + top, actionX - 80 - groupIndent, theme)
 			if data.kind == "member" then
-				row.title:SetTextColor(self:GetWindowClassTextColor(data.classFile))
+				row.title:SetTextColor(self:GetWindowClassTextColor(data.classFile, dark, true))
 			elseif data.kind == "chainStep" and data.spoilerHidden then
 				row.title:SetTextColor(unpack(theme.unreached))
 			elseif questRow and data.questDifficultyColor then
 				local color = data.questDifficultyColor
-				row.title:SetTextColor(self:GetWindowTextColor(color.r, color.g, color.b))
+				row.title:SetTextColor(self:GetWindowQuestDifficultyColor(color.r, color.g, color.b))
 			else
 				row.title:SetTextColor(unpack(theme.body))
 			end
@@ -1550,6 +1552,8 @@ function Presenter:CreatePartyQuestCompareWindow()
 			row.clip = clip
 			clip:SetScrollChild(row)
 			row:SetSize(QUEST_WIDTH + ACTION_WIDTH, ROW_HEIGHT)
+			row.readableSurface = row:CreateTexture(nil, "BACKGROUND", nil, -2)
+			row.readableSurface:SetAllPoints()
 			row.paper = row:CreateTexture(nil, "BACKGROUND", nil, -1)
 			row.panelEdges = {}
 			for edge = 1, 4 do
@@ -2039,8 +2043,8 @@ function Presenter:RenderPartyQuestCompare()
 		local header = frame.headers[i]
 		local isLeader = member.name == leaderName and not column.collapsed
 		if isLeader then frame.headerCrowns[i]:Show() else frame.headerCrowns[i]:Hide() end
-		local r, g, b = self:GetWindowClassColor(member.classFile)
-		header:SetTextColor(self:GetWindowClassTextColor(member.classFile))
+		local r, g, b = self:GetWindowClassTextColor(member.classFile, dark, true)
+		header:SetTextColor(r, g, b)
 		frame.headerAccents[i]:SetColorTexture(r, g, b, 1)
 		frame.headerAccents[i]:Show()
 		header:ClearAllPoints()
@@ -2145,9 +2149,11 @@ function Presenter:RenderPartyQuestCompare()
 		LayoutPanel(button.paper, frame.content, "BACKGROUND", 0, ColumnLeft(frame, i), 0, columnWidth, 46, true, false)
 		LayoutPanel(button.hover, frame.content, "BORDER", 0, ColumnLeft(frame, i), 0, columnWidth, 46, true, false)
 		local cr, cg, cb = self:GetWindowClassFill(member.classFile, dark)
-		ColorPanel(button.paper, cr, cg, cb, .30)
+		local surface = theme.listSurface
+		ColorPanel(button.paper, surface[1] + (cr - surface[1]) * .20,
+			surface[2] + (cg - surface[2]) * .20, surface[3] + (cb - surface[3]) * .20, 1)
 		ColorPanel(button.hover, cr, cg, cb, .46)
-		local ar, ag, ab = self:GetWindowClassTextColor(member.classFile)
+		local ar, ag, ab = self:GetWindowClassTextColor(member.classFile, dark, true)
 		for _, strip in ipairs(button.arrow) do
 			strip:SetColorTexture(ar, ag, ab, 1)
 		end
