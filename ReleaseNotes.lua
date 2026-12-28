@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.12.0",
+	version = "10.13.0",
 	welcome = "ChocolateBars themes give your quests more room. Curious about the addon? You can preview it right in QuestTogether.",
 	sections = {
 		{

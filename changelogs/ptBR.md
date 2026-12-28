@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.12.0
+## 10.13.0
 
 Os temas do ChocolateBars dão mais espaço às suas missões. Agora você pode conhecer o addon em vídeo sem sair do QuestTogether.
 
@@ -15,6 +15,20 @@ Os temas do ChocolateBars dão mais espaço às suas missões. Agora você pode 
 
 - Nas configurações, abra “Mais addons do Chev” para assistir ao vídeo do ChocolateBars ou copiar o link do CurseForge, mesmo sem instalar o addon.
 - Na lista de addons do WoW, procure os dois pergaminhos do QuestTogether e o selo dourado com uma marca de verificação do QuestTogether Tests.
+
+## 10.12.0
+
+O QuestTogether faz menos verificações em segundo plano. Ficou mais fácil identificar a dificuldade das missões em todos os temas, inclusive nos claros. Suas configurações foram mantidas.
+
+### Menos trabalho em segundo plano
+
+- O QT verifica o progresso do grupo e as mensagens a enviar quando há mudanças ou chega a hora de atualizar os dados. Também reaproveita a disposição do rastreador de missões e evita verificações repetidas dos marcadores de jogadores no minimapa. A economia de CPU varia conforme o computador e a atividade no jogo.
+- O relatório de desempenho de /qt diagnostics agora inclui medições anônimas por recurso.
+
+### Dificuldade das missões em destaque
+
+- No Registro de missões do grupo, o nível aparece com fundo cinza, verde, amarelo, laranja ou vermelho conforme a dificuldade definida pela Blizzard. As etapas visíveis das sequências de missões usam as mesmas cores. A cor do título se adapta ao tema, e o sinal de mais continua indicando que é recomendável fazer a missão em grupo.
+- Os estados das missões e as barras de progresso ganharam contraste. O fundo do título do Rastreador de objetivos do grupo acompanha o ajuste de transparência e desaparece quando a opacidade chega a zero.
 
 ## 10.11.0
 

@@ -2,7 +2,7 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.12.0
+## 10.13.0
 
 Die Designs von ChocolateBars lassen deinen Quests mehr Platz. Eine Vorschau des Addons findest du direkt in QuestTogether.
 
@@ -15,6 +15,20 @@ Die Designs von ChocolateBars lassen deinen Quests mehr Platz. Eine Vorschau des
 
 - Unter „Weitere Addons von Chev“ in den Einstellungen kannst du das Video zu ChocolateBars ansehen und den CurseForge-Link kopieren. Das geht auch ohne installiertes ChocolateBars.
 - In der Addonliste von WoW erkennst du QuestTogether an zwei Schriftrollen und QuestTogether Tests an einem goldenen Siegel mit Häkchen.
+
+## 10.12.0
+
+QuestTogether arbeitet im Hintergrund sparsamer. Im Gruppenquestlog erkennst du die Schwierigkeit einer Quest jetzt auch auf hellem Pergament leichter. Deine Einstellungen bleiben erhalten.
+
+### Weniger Arbeit im Hintergrund
+
+- QT prüft den Questfortschritt der Gruppe und ausgehende Nachrichten gezielt bei Änderungen oder wenn die nächste Aktualisierung ansteht. Auch die Questverfolgung und die Spielermarkierungen auf der Minikarte benötigen weniger wiederholte Prüfungen. Wie viel CPU-Zeit das spart, hängt von deinem System und der Spielsituation ab.
+- Der Leistungsbericht unter /qt diagnostics enthält jetzt anonyme Messwerte für die einzelnen Funktionen.
+
+### Queststufen auf einen Blick
+
+- Im Gruppenquestlog und bei sichtbaren Schritten einer Questreihe zeigt die Hintergrundfarbe der Stufe Blizzards Schwierigkeitsgrad an. Die Farben reichen von Grau über Grün, Gelb und Orange bis Rot. Die Titelfarbe passt sich dem Design an. Das Pluszeichen bedeutet weiterhin, dass eine Gruppe empfohlen wird.
+- Statusanzeigen und Fortschrittsbalken heben sich deutlicher ab. Der Titel der Gruppen-Zielverfolgung erhält einen eigenen Hintergrund, der bei voller Transparenz verschwindet.
 
 ## 10.11.0
 

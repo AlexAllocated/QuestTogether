@@ -3,6 +3,228 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether does less work in the background, and quest difficulty is easier to spot in every theme. Your current settings carry over.",
+        "sections": [
+          {
+            "title": "Less background work",
+            "items": [
+              "QT checks party quest progress and outgoing messages when something changes or an update is due. It also reuses the quest tracker layout and skips repeated checks on minimap pins. CPU savings vary with your setup and what’s happening in game.",
+              "If you notice a slowdown, run /qt diagnostics and choose the performance check. The report now includes anonymous measurements for individual features."
+            ]
+          },
+          {
+            "title": "Quest difficulty at a glance",
+            "items": [
+              "Known quest levels in the Party Quest Log now appear on colored badges. Gray, green, yellow, orange and red follow Blizzard’s difficulty ratings, including on visible quest chain steps. Titles use shades suited to your theme. A plus sign still means a group is recommended.",
+              "Quest statuses and progress bars stand out more clearly. The Party Objective Tracker now gives its title a background that follows your opacity setting and disappears at zero opacity."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether arbeitet im Hintergrund sparsamer. Im Gruppenquestlog erkennst du die Schwierigkeit einer Quest jetzt auch auf hellem Pergament leichter. Deine Einstellungen bleiben erhalten.",
+        "sections": [
+          {
+            "title": "Weniger Arbeit im Hintergrund",
+            "items": [
+              "QT prüft den Questfortschritt der Gruppe und ausgehende Nachrichten gezielt bei Änderungen oder wenn die nächste Aktualisierung ansteht. Auch die Questverfolgung und die Spielermarkierungen auf der Minikarte benötigen weniger wiederholte Prüfungen. Wie viel CPU-Zeit das spart, hängt von deinem System und der Spielsituation ab.",
+              "Der Leistungsbericht unter /qt diagnostics enthält jetzt anonyme Messwerte für die einzelnen Funktionen."
+            ]
+          },
+          {
+            "title": "Queststufen auf einen Blick",
+            "items": [
+              "Im Gruppenquestlog und bei sichtbaren Schritten einer Questreihe zeigt die Hintergrundfarbe der Stufe Blizzards Schwierigkeitsgrad an. Die Farben reichen von Grau über Grün, Gelb und Orange bis Rot. Die Titelfarbe passt sich dem Design an. Das Pluszeichen bedeutet weiterhin, dass eine Gruppe empfohlen wird.",
+              "Statusanzeigen und Fortschrittsbalken heben sich deutlicher ab. Der Titel der Gruppen-Zielverfolgung erhält einen eigenen Hintergrund, der bei voller Transparenz verschwindet."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether sollicite moins souvent le processeur en arrière-plan. La difficulté des quêtes se distingue mieux dans tous les thèmes, même sur parchemin clair. Vos réglages sont conservés.",
+        "sections": [
+          {
+            "title": "Moins de vérifications en arrière-plan",
+            "items": [
+              "Pour le suivi des quêtes du groupe et l’envoi des messages, QT intervient quand une information change ou qu’une mise à jour est prévue. Il réutilise aussi la disposition du suivi des quêtes et limite les vérifications des marqueurs de joueurs sur la minicarte. Le gain varie selon votre configuration et la situation en jeu.",
+              "Le rapport de performances de /qt diagnostics présente désormais des mesures anonymes par fonctionnalité."
+            ]
+          },
+          {
+            "title": "Repérer la difficulté d’une quête",
+            "items": [
+              "Dans le Journal de quêtes du groupe, la couleur de fond du niveau indique la difficulté selon Blizzard. Le gris, le vert, le jaune, l’orange et le rouge s’appliquent aussi aux étapes visibles des suites de quêtes. La couleur du titre s’adapte au thème. Le signe plus indique toujours qu’un groupe est conseillé.",
+              "Les états des quêtes et les barres de progression sont plus lisibles. Dans le Suivi des objectifs du groupe, le fond du titre s’adapte à la transparence choisie et disparaît si vous la réglez au maximum."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether reduce el trabajo en segundo plano y facilita distinguir la dificultad de las misiones en todos los temas. Se mantienen tus ajustes.",
+        "sections": [
+          {
+            "title": "Menos comprobaciones en segundo plano",
+            "items": [
+              "QT revisa el progreso del grupo y los mensajes pendientes cuando hay cambios o toca actualizarlos. También aprovecha la distribución del seguimiento de misiones y evita repetir comprobaciones de los marcadores de jugadores del minimapa. El ahorro de CPU depende de tu equipo y de lo que ocurra en el juego.",
+              "El informe de rendimiento de /qt diagnostics incluye ahora mediciones anónimas de cada función."
+            ]
+          },
+          {
+            "title": "La dificultad de un vistazo",
+            "items": [
+              "En el Registro de misiones del grupo, el fondo del nivel usa los colores de dificultad de Blizzard. Verás gris, verde, amarillo, naranja o rojo también en los pasos visibles de las cadenas de misiones. El color del título se adapta al tema y el signo más sigue indicando que se recomienda ir en grupo.",
+              "Los estados de las misiones y las barras de progreso tienen más contraste. El fondo del título del Seguimiento de objetivos del grupo respeta la transparencia elegida y desaparece al poner la opacidad al mínimo."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.12.0",
+        "welcome": "Ahora es más fácil reconocer la dificultad de las misiones con cualquier tema. QuestTogether también hace menos trabajo en segundo plano y conserva tu configuración.",
+        "sections": [
+          {
+            "title": "Menos trabajo mientras juegas",
+            "items": [
+              "QT revisa el progreso de las misiones del grupo y los mensajes por enviar cuando hay cambios o cuando llega el momento de actualizarlos. También reutiliza la distribución del seguimiento de misiones y hace menos comprobaciones de los marcadores de jugadores en el minimapa. El ahorro de CPU varía según tu equipo y la actividad en el juego.",
+              "Con /qt diagnostics puedes generar un informe de rendimiento que ahora incluye mediciones anónimas por función."
+            ]
+          },
+          {
+            "title": "Colores más fáciles de distinguir",
+            "items": [
+              "En el Registro de misiones del grupo, el nivel de cada misión lleva un fondo gris, verde, amarillo, naranja o rojo según la dificultad que indica Blizzard. Esto también se aplica a las etapas visibles de las cadenas de misiones. El título cambia de color según el tema y el signo más sigue indicando que se recomienda ir en grupo.",
+              "Mejoramos el contraste de los estados y las barras de progreso. El fondo del título del Seguimiento de objetivos del grupo se ajusta a la transparencia que elijas y desaparece si bajas la opacidad al mínimo."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.12.0",
+        "welcome": "O QuestTogether faz menos verificações em segundo plano. Ficou mais fácil identificar a dificuldade das missões em todos os temas, inclusive nos claros. Suas configurações foram mantidas.",
+        "sections": [
+          {
+            "title": "Menos trabalho em segundo plano",
+            "items": [
+              "O QT verifica o progresso do grupo e as mensagens a enviar quando há mudanças ou chega a hora de atualizar os dados. Também reaproveita a disposição do rastreador de missões e evita verificações repetidas dos marcadores de jogadores no minimapa. A economia de CPU varia conforme o computador e a atividade no jogo.",
+              "O relatório de desempenho de /qt diagnostics agora inclui medições anônimas por recurso."
+            ]
+          },
+          {
+            "title": "Dificuldade das missões em destaque",
+            "items": [
+              "No Registro de missões do grupo, o nível aparece com fundo cinza, verde, amarelo, laranja ou vermelho conforme a dificuldade definida pela Blizzard. As etapas visíveis das sequências de missões usam as mesmas cores. A cor do título se adapta ao tema, e o sinal de mais continua indicando que é recomendável fazer a missão em grupo.",
+              "Os estados das missões e as barras de progresso ganharam contraste. O fundo do título do Rastreador de objetivos do grupo acompanha o ajuste de transparência e desaparece quando a opacidade chega a zero."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether реже выполняет фоновые проверки. Теперь в любой теме легче различить сложность заданий, в том числе на светлом пергаменте. Ваши настройки сохранены.",
+        "sections": [
+          {
+            "title": "Меньше фоновых проверок",
+            "items": [
+              "QT проверяет прогресс группы и очередь исходящих сообщений при изменениях и по расписанию. Аддон сохраняет расположение заданий в списке отслеживания и реже проверяет метки игроков на миникарте. Снижение нагрузки на процессор зависит от компьютера и ситуации в игре.",
+              "В отчёте о производительности, который можно получить командой /qt diagnostics, появились анонимные показатели по отдельным функциям."
+            ]
+          },
+          {
+            "title": "Сложность заданий видна сразу",
+            "items": [
+              "В журнале заданий группы у номера уровня теперь цветной фон. Серый, зелёный, жёлтый, оранжевый и красный соответствуют сложности по шкале Blizzard. Так же отмечены видимые этапы цепочек заданий. Цвет названия зависит от темы, а плюс по-прежнему означает, что задание рекомендуется выполнять в группе.",
+              "Надписи о состоянии заданий и полосы прогресса стали контрастнее. В окне «Отслеживание целей группы» фон заголовка меняется вместе с настройкой прозрачности и исчезает при полной прозрачности."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether riduce le attività in background. Ora è più facile distinguere la difficoltà delle missioni con qualsiasi tema, anche su pergamena chiara. Le tue impostazioni restano invariate.",
+        "sections": [
+          {
+            "title": "Meno controlli in background",
+            "items": [
+              "QT controlla i progressi del gruppo e i messaggi da inviare quando qualcosa cambia o quando è il momento di aggiornare i dati. Riutilizza la disposizione delle missioni tracciate ed evita controlli ripetuti sugli indicatori dei giocatori nella minimappa. Il risparmio di CPU varia in base al sistema e alla situazione di gioco.",
+              "Il rapporto sulle prestazioni disponibile con /qt diagnostics include ora misurazioni anonime per ogni funzione."
+            ]
+          },
+          {
+            "title": "La difficoltà a colpo d’occhio",
+            "items": [
+              "Nel Registro missioni del gruppo lo sfondo del livello indica la difficoltà assegnata da Blizzard. Il grigio, il verde, il giallo, l’arancione e il rosso compaiono anche nelle tappe visibili delle serie di missioni. Il colore del titolo si adatta al tema e il segno più continua a indicare che è consigliato un gruppo.",
+              "Gli stati delle missioni e le barre di avanzamento hanno più contrasto. Lo sfondo del titolo del Tracciamento obiettivi del gruppo segue l’impostazione di trasparenza e scompare quando l’opacità è pari a zero."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether가 백그라운드에서 반복하는 작업을 줄였습니다. 밝은 양피지를 비롯한 모든 테마에서 퀘스트 난이도를 더 쉽게 구분할 수 있습니다. 기존 설정은 그대로 유지됩니다.",
+        "sections": [
+          {
+            "title": "백그라운드 작업 감소",
+            "items": [
+              "파티 퀘스트 진행 상황과 보낼 메시지는 변경 사항이 생기거나 갱신할 때가 되면 확인합니다. 퀘스트 추적기의 기존 배치를 재사용하고 미니맵의 플레이어 표시도 불필요하게 다시 확인하지 않습니다. CPU 사용량이 줄어드는 정도는 컴퓨터 사양과 게임 상황에 따라 달라집니다.",
+              "/qt diagnostics 명령어로 성능 보고서를 만들면 기능별 익명 측정값을 확인할 수 있습니다."
+            ]
+          },
+          {
+            "title": "한눈에 보이는 퀘스트 난이도",
+            "items": [
+              "파티 퀘스트 목록에서 레벨 숫자의 배경색은 블리자드의 난이도 기준에 따라 회색, 녹색, 노란색, 주황색, 빨간색으로 표시됩니다. 연계 퀘스트에서 공개된 단계에도 같은 색상이 적용됩니다. 제목 색상은 테마에 맞춰 바뀌며 더하기 기호는 이전처럼 파티 권장 퀘스트를 뜻합니다.",
+              "퀘스트 상태와 진행 막대가 더 선명해졌습니다. 파티 목표 추적기의 제목 배경은 투명도 설정을 따르며 완전히 투명하게 설정하면 사라집니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether 减少了后台重复检查。现在无论使用哪种主题，即使是浅色羊皮纸，也能更轻松地分辨任务难度。原有设置保持不变。",
+        "sections": [
+          {
+            "title": "减少后台开销",
+            "items": [
+              "当数据发生变化或到了更新时间，QT 才会检查队伍任务进度和待发消息。插件还会复用任务追踪器的布局，减少对小地图玩家标记的重复检查。实际节省的 CPU 时间取决于电脑配置和游戏场景。",
+              "使用 /qt diagnostics 生成性能报告时，现在可以看到按功能分类的匿名测量数据。"
+            ]
+          },
+          {
+            "title": "一眼看清任务难度",
+            "items": [
+              "队伍任务日志为等级数字加上了底色。灰、绿、黄、橙、红对应暴雪划分的任务难度，任务链中已显示的步骤也采用同样的配色。任务标题颜色会随主题调整，加号仍表示建议组队完成。",
+              "任务状态文字和进度条的对比度更高了。小队目标追踪器的标题底色会随透明度设置变化，设为完全透明时底色消失。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.12.0",
+        "welcome": "QuestTogether 減少了在背景重複執行的工作。現在使用任何佈景主題都更容易看出任務難度，淺色羊皮紙上也一樣。原有設定會保留。",
+        "sections": [
+          {
+            "title": "減少背景工作",
+            "items": [
+              "QT 會在資料變動或需要更新時，檢查隊伍任務進度和待傳送的訊息。任務追蹤器會沿用現有的版面配置，也減少了對小地圖玩家標記的重複檢查。實際減輕的 CPU 負擔會因電腦配備和遊戲情況而異。",
+              "輸入 /qt diagnostics 產生效能報告，就能查看依功能分類的匿名測量結果。"
+            ]
+          },
+          {
+            "title": "輕鬆辨識任務難度",
+            "items": [
+              "隊伍任務日誌中的等級數字現在有了底色，依照暴雪的難度分級顯示為灰、綠、黃、橘或紅色。任務串中已顯示的步驟也採用相同配色。標題顏色會配合佈景主題調整，加號依然表示建議組隊完成。",
+              "任務狀態文字和進度條的對比更清楚了。隊伍目標追蹤器的標題底色會配合透明度設定調整，設為完全透明時便會消失。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.11.0",
         "welcome": "QuestTogether can now help you investigate a problem on your own or test a connection with your party.",
         "sections": [
