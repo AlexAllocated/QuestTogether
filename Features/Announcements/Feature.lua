@@ -3,6 +3,8 @@ local QT = _G.QuestTogether
 QT:RegisterFeature({
 	name = "Announcements", depends = { "Network", "Quests" },
 	start = function(f, a)
+		f:On("Network","channelOrder",function() a:WakeFeature("Announcements","UpdateAnnouncementChannelOrder") end)
+		f:On("Quests","starterLoot",function() a:WakeFeature("Announcements","UpdateQuestStarterItems") end)
 		a:WatchFeature(f,"UpdateAnnouncementChannelOrder",function(host,now)
 			local s=host.chatChannelOrderState
 			return math.max(now+.2,s and s.nextAt or 0)

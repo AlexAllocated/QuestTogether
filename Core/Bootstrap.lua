@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 -- Addon identity and composition. Domain services own behavior and state.
 local addonName, addonTable = ...
-local LibChev = assert(addonTable and addonTable.LibChev, "libchev must load before Core.lua")
+local LibChev = assert(addonTable and addonTable.LibChev, "libchev must load before Core/Bootstrap.lua")
 
 -- Reuse an existing global table if it already exists (for safety), otherwise use the loader table.
 local QuestTogether = _G.QuestTogether or addonTable or {}

@@ -1370,7 +1370,7 @@ function QT:ResumeCommunicationSession()
 	local s = self:InitializeCommunications()
 	s.departing, s.runtimeStep = nil, nil
 	self:WakeCommunication()
-	self:FeatureChanged("Party","roster")
+	self:FeatureChanged("Network","resumed")
 	s.startedAt = Now(self)
 	self:ResumeTransportSession()
 	self:InitializeMeshNetwork()

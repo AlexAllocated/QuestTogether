@@ -232,7 +232,7 @@ function QuestTogether:ApplySettingsTransaction(changed, context)
 		)
 	then
 		if rawget(self,"runtimeCoordinatorState") and self:GetFeature("Nameplates") then
-			self:FeatureChanged("Nameplates","appearance")
+			self:FeatureChanged("Settings","nameplates")
 		else
 			Invoke(self, "RefreshNameplateAugmentation")
 		end

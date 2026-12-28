@@ -13,6 +13,8 @@ for snippet, expected in (
     ('if clientBuild >= 123 then paint() end', 'version gate'),
     ('C_ChatInfo.SendAddonMessage(prefix)', 'native call'),
     (state, 'cannot mutate'),
+    ('a:FeatureChanged("Diagnostics","status")', 'cannot publish'),
+    ('a:WakeFeature("Diagnostics","test")', 'undeclared effect dependency'),
 ):
     try:
         check(overrides={path: source+'\n'+snippet})

@@ -491,7 +491,7 @@ function QT:UpdatePartyQuestProgress()
 		local due = math.max(r.nextRequest or 0, r.lastRequest and r.lastRequest + 5 or 0)
 		if not next(r.listeners) then due = (r.detachedAt or now) + 120.01 end
 		if r.updatedAt and not r.stale then due = math.min(due, r.updatedAt + 150) end
-		if not owner or not valid[owner] or viewed or r.requestId or r.requesting then
+		if not owner or not valid[owner] or r.requestId or r.requesting or (viewed and now >= due) then
 			records[#records+1] = r
 		elseif now >= due then
 			-- Only the highest-priority due background interest per member

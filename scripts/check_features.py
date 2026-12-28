@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ENTRY = re.compile(r'(?:RegisterFeature|registerFeature)\s*\(\s*\{\s*name\s*=\s*"([A-Za-z0-9]+)"\s*,\s*depends\s*=\s*\{([^}]*)\}')
 WATCH = re.compile(r':(?:On|Select)\(\s*"([A-Za-z0-9]+)"')
 WRITE = re.compile(r'\b(?:H|QT|self|addon|a|host)\.([A-Za-z_]+)(?:\.\w+|\[[^\]]+\])*\s*=(?!=)')
-GATE = re.compile(r'\b(?:clientBuild|clientVersion|interfaceVersion|WOW_PROJECT_VERSION|buildNumber|interfaceNumber)\b\s*(?:[<>~]=?|==)|\bGetBuildInfo\s*\(')
+GATE = re.compile(r'\b(?:clientBuild|clientVersion|interfaceVersion|WOW_PROJECT_VERSION|buildNumber|interfaceNumber)\b\s*(?:[<>~]=?|==)')
+BUILD_READ = re.compile(r"\bGetBuildInfo\s*\(")
 NATIVE = re.compile(r'\b(?:C_(?:ChatInfo|QuestLog|SuperTrack|Map|UnitAuras|Spell|ActionBar|Item)\.\w+|SetOverrideBinding\w*|ClearOverrideBindings|SendAddonMessage|RegisterAddonMessagePrefix|UnitGUID|UnitName|UnitFullName|GetRealmName|GetQuestLogTitle|GetQuestLogLeaderBoard)\s*\(')
 TIMER = re.compile(r"""\b(?:C_Timer\.(?:After|NewTimer|NewTicker)|API\.(?:Delay|NewTimer|NewTicker))\s*\(|:SetScript\(\s*["']OnUpdate["']\s*,\s*(?!\s*nil\b)""")
 RESOURCE = re.compile(r':(?:RegisterEvent|RegisterCallback|RegisterUnitEvent|SetScript)\s*\(')
@@ -54,7 +55,7 @@ def check(root=ROOT, overrides=None):
                     errors.append(path+' cannot mutate '+state+' owned by '+expected)
                 if state.endswith('State') and not expected:
                     errors.append(path+' undeclared state owner for '+state)
-        if GATE.search(code) and path not in policy['diagnosticAdapters']:
+        if GATE.search(code) or (BUILD_READ.search(code) and path not in policy['diagnosticAdapters']):
             errors.append(path+' version gate or misplaced build read')
         if len(TIMER.findall(code))>policy['drivers'].get(path,{}).get('count',0):
             errors.append(path+' unmanaged timer or frame update')
@@ -69,7 +70,13 @@ def check(root=ROOT, overrides=None):
         elif owner not in seen:
             for dep in graph[owner]: visit(dep,stack+[owner])
             seen.add(owner)
-    for owner in graph: visit(owner,[])
+    for owner in graph:
+        visit(owner,[])
+        if len(graph[owner])!=len(set(graph[owner])):
+            errors.append(owner+' duplicate dependency')
+    for path,driver in policy['drivers'].items():
+        if path not in files or not driver.get('reason'):
+            errors.append(path+' invalid runtime exception')
     for path,text in files.items():
         if not path.startswith('Features/'): continue
         owner=path.split('/')[1]
@@ -78,7 +85,12 @@ def check(root=ROOT, overrides=None):
             if source!=owner and source not in graph.get(owner,[]):
                 errors.append(path+' undeclared subscription to '+source)
         for source in re.findall(r'(?:WakeFeature|FeatureChanged|H\.signal|H\.defer)\(\s*"(\w+)"',text):
-            if source not in graph: errors.append(path+' unknown feature '+source)
+            if source not in graph:
+                errors.append(path+' unknown feature '+source)
+            elif source!=owner and source not in graph.get(owner,[]):
+                errors.append(path+' undeclared effect dependency '+source)
+        for source in re.findall(r'(?:FeatureChanged|H\.signal)\(\s*"(\w+)"',text):
+            if source!=owner: errors.append(path+' cannot publish for '+source)
     if errors: raise ValueError('\n'.join(sorted(set(errors))))
     return len(graph)
 

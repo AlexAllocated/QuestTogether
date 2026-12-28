@@ -21,11 +21,13 @@ QT:RegisterFeature({
 		a:WatchFeature(f,"UpdatePartyQuestProgress",function(host,now)
 			if next(rawget(host,"partyQuestProgress") or {}) then return host.partyProgressDue or now+.2 end
 		end,nil,.2)
-		f:On("Party","roster",function()
+		local function reconcile()
 			a:WakeFeature("Party","UpdatePartyQuestSync")
 			a:WakeFeature("Party","UpdatePartyQuestProgress")
 			a:WakeFeature("Party","RecoverPartyRoster")
-		end)
+		end
+		f:On("Party","roster",reconcile)
+		f:On("Network","resumed",reconcile)
 	end,
 	stop = function(a)
 		a:ResetPartyQuestSync()

@@ -24,7 +24,7 @@ function QT:CHAT_MSG_LOOT(_, text, _, _, _, _, _, _, _, _, _, _, guid)
 	for item, expiry in pairs(state.seen) do if now >= expiry then state.seen[item] = nil end end
 	if state.seen[id] or state.pending[id] or Count(state.pending) >= LIMIT or Count(state.seen) >= 64 then return end
 	state.pending[id] = now + LIFETIME
-	self:WakeFeature("Announcements","UpdateQuestStarterItems")
+	self:FeatureChanged("Quests","starterLoot")
 	state.seen[id] = now + 30
 	self.API.RequestQuestStarterItem(id)
 end

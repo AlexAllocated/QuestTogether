@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository": "https://github.com/AlexAllocated/libchev",
-  "revision": "9acbcb5c9a2cf94f9694231145b29efa303604ef",
+  "revision": "f010061762c9f61375b6c2ea57ca407b38e1a67e",
   "version": "1.7.0",
   "files": {
     "libchev.lua": "f1289a242eb4b21a789630cd83d72353f15a91f518b8f70160d78f6ee53e118f",
@@ -11,6 +11,6 @@
     "SelfTests.lua": "c8ae60a12c0431b10526a56c47c00e99d4923b24cedf3634dbbf2a09d1136632",
     "LICENSE": "d1bc39a4c90fbac0fc97b6a98786200011eab7ff77a29c2274603ae4e12fe03b",
     "DiagnosticWizard.lua": "944f343c4b0f349651e10dc3e1fe46a7c496576aedabc5eed8fb0fadfdd599fd",
-    "Runtime.lua": "cd3e6e07d7d1b319007849130520492322a07a2b3ef0477cce94411c0caa7b61"
+    "Runtime.lua": "bb18e436c0e09433e30fc9c41895805616aabd5656756e4881aadbe53c1891a8"
   }
 }
