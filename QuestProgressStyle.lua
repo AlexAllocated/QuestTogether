@@ -225,7 +225,7 @@ local function LayoutDetailsPanel(row, width, details, first, last, expanded, da
 	return top, bottom
 end
 
-local function LayoutProgressBar(row, data, dark, x, y, width)
+local function LayoutProgressBar(row, data, dark, x, y, width, listTheme)
 	if data.fraction then
 		local barWidth = width
 		row.progressTrack:ClearAllPoints()
@@ -233,15 +233,23 @@ local function LayoutProgressBar(row, data, dark, x, y, width)
 		row.progressFill:ClearAllPoints()
 		row.progressFill:SetPoint("TOPLEFT", x, -y)
 		row.progressTrack:SetWidth(barWidth)
-		row.progressTrack:SetColorTexture(
-			dark and 0.75 or 0.3,
-			dark and 0.78 or 0.2,
-			dark and 0.8 or 0.08,
-			dark and 0.22 or 0.15
-		)
+		if listTheme then
+			local track = listTheme.listProgressTrack
+			row.progressTrack:SetColorTexture(track[1], track[2], track[3], 1)
+		else
+			row.progressTrack:SetColorTexture(
+				dark and 0.75 or 0.3,
+				dark and 0.78 or 0.2,
+				dark and 0.8 or 0.08,
+				dark and 0.22 or 0.15
+			)
+		end
 		row.progressTrack:Show()
 		row.progressFill:SetWidth(math.max(1, barWidth * data.fraction))
-		if dark then
+		if listTheme then
+			local fill = listTheme.listStatus[data.complete and "Ready" or "Missing"]
+			row.progressFill:SetColorTexture(fill[1], fill[2], fill[3], 1)
+		elseif dark then
 			row.progressFill:SetColorTexture(
 				data.complete and 0.40 or 0.86,
 				data.complete and 0.90 or 0.65,
