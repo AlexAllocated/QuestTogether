@@ -134,15 +134,28 @@ function QT:GetPresetSettingDetails(id)
 	end
 	return groups
 end
-function QT:GetMatchingPreset()
-	for _, entry in ipairs(definitions) do
-		local matches = true
-		for key, value in pairs(self:GetPresetValues(entry.id)) do
-			if self:GetOption(key) ~= value then matches = false; break end
-		end
-		if matches then return entry.id, entry.title end
+function QT:GetPresetChooser()
+	local chooser = rawget(self, "presetChooser")
+	if not chooser then
+		chooser = self.LibChev.NewPresetChooser({
+			definitions = self:GetPresetDefinitions(), default = "full", custom = L("Custom"),
+			values = function(id) return self:GetPresetValues(id) end,
+			read = function(key) return self:GetOption(key) end,
+			pending = function() return self:IsWelcomeSetupPending() end,
+			available = function() return not self:IsRuntimeRestricted() end,
+			ready = function(frame)
+				return not self:IsWorkBlocked("foreign_frame_mutation") and self.LibChev.CanMutateOwnedRegion(frame)
+					and frame:IsShown() and frame.profile == self.db.profile
+			end,
+			open = function() return self:OpenPresetWindow() end,
+			commit = function(id, future) return self:ApplyPreset(id, future) end,
+		})
+		self.presetChooser = chooser
 	end
-	return nil, L("Custom")
+	return chooser
+end
+function QT:GetMatchingPreset()
+	return self:GetPresetChooser():Match()
 end
 function QT:CreateDefaultProfile()
 	local profile = self:DeepCopy(self.DEFAULTS.profile)

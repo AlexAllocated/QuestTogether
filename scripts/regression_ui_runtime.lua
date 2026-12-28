@@ -59,6 +59,7 @@ QT:RegisterTest("welcome cards apply once keyboard chooses presets and closing m
 	function a:RefreshOptionsWindow() end
 	function a:OnLogin() self.logins = (self.logins or 0) + 1 end
 	function a:GetAddonVersion() return "10.1.0" end
+	assert(a:IsPresetSetupActive(), "companion must wait even before setup opens")
 	assert(a:OpenPresetWindow())
 	local frame = a.presetWindow
 	assert(frame.selected == "full" and #frame.cards == 4 and frame.future:GetChecked())
@@ -69,7 +70,9 @@ QT:RegisterTest("welcome cards apply once keyboard chooses presets and closing m
 	key(frame, "ENTER")
 	assert(not frame:IsShown() and a:GetMatchingPreset() == "kid" and a.logins == 1)
 	assert(a:GetOption("autoThankBuffs") and a:GetOption("emoteOnQuestCompletion"))
+	assert(not a:IsPresetSetupActive())
 	assert(a:OpenPresetWindow())
+	assert(a:IsPresetSetupActive(), "manual setup also occupies the screen")
 	frame.cards[1]:Click()
 	frame.close:Click()
 	assert(a:GetMatchingPreset() == "kid" and not frame:IsShown())

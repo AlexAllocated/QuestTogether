@@ -3,26 +3,21 @@
 -- uses the same settings transaction as individually editing its options.
 local QT = _G.QuestTogether
 local L = QT.Translate
-local function Ready(a, frame)
-	return not a:IsWorkBlocked("foreign_frame_mutation") and a.LibChev.CanMutateOwnedRegion(frame)
-		and frame:IsShown() and frame.profile == a.db.profile
-end
 function QT:ClosePresetWindow(applied)
 	local frame = rawget(self, "presetWindow")
 	if not frame then return end
-	if not applied and self:IsWelcomeSetupPending() then
-		if self:IsRuntimeRestricted() then
-			frame.finishDefault = true
+	if not applied and not self:GetPresetChooser():Dismiss(frame) then
+		if frame.finishDefault then
 			self:HideOwnedUI(frame)
 			self:InitializePresetWelcome()
-			return
 		end
-		if not self:ApplyPreset("full", true) then return end
+		return
 	end
 	self:DismissManagedWindow(frame, "close")
 end
 function QT:OpenPresetWindow()
 	if self:IsWorkBlocked("foreign_frame_mutation") or not self:CanPresentReleaseNotes() then return false end
+	local chooser = self:GetPresetChooser()
 	local frame = rawget(self, "presetWindow")
 	if not frame then
 		frame = self:CreateScrollDialog(760, 730, L("Welcome to QuestTogether"))
@@ -57,7 +52,7 @@ function QT:OpenPresetWindow()
 		frame.scrollBar:SetPoint("TOPLEFT", frame.scroll, "TOPRIGHT", 8, 0)
 		frame.scroll:SetScript("OnVerticalScroll", function(_, value) SyncScroll(value) end)
 		frame.scroll:SetScript("OnMouseWheel", function(_, delta)
-			if Ready(self, frame) then Scroll((frame.scrollOffset or 0) - (self:SafeToNumber(delta) or 0) * 36) end
+			if chooser.policy.ready(frame) then Scroll((frame.scrollOffset or 0) - (self:SafeToNumber(delta) or 0) * 36) end
 		end)
 		local function Reveal(card)
 			local offset, top = frame.scrollOffset or 0, card.listTop or 0
@@ -66,18 +61,9 @@ function QT:OpenPresetWindow()
 				Scroll(top + card:GetHeight() - frame.scroll:GetHeight())
 			end
 		end
-		local function Details(card, open)
-			if not Ready(self, frame) then return end
-			frame.expandedPreset = open and card.id or nil
-			frame:LayoutManagedWindow()
-			Scroll(card.listTop)
-			self:RefreshGamepadNavigation(frame, card.expand)
-		end
-		frame.cards = {}
 		local guarded = {}
-		for index, preset in ipairs(self:GetPresetDefinitions()) do
+		local function CreateCard(preset)
 			local card = self:CreateOwnedUIFrame(self.CreateOwnedWindowFrame, "Button", frame.content)
-			card.id, card.baseTitle, card.summary = preset.id, preset.title, preset.description
 			card.fill = card:CreateTexture(nil, "BACKGROUND"); card.fill:SetAllPoints()
 			card.hoverFill = card:CreateTexture(nil, "HIGHLIGHT")
 			card.hoverFill:SetAllPoints()
@@ -91,19 +77,23 @@ function QT:OpenPresetWindow()
 			card.expand = self:CreateOwnedUIFrame(self.CreateOwnedWindowFrame, "Button", card, "UIPanelButtonTemplate")
 			card.expand:SetSize(190, 24)
 			card.expand:SetPoint("BOTTOMLEFT", 16, 10)
-			card.expand:SetScript("OnClick", function() Details(card, frame.expandedPreset ~= card.id) end)
 			self:AttachSettingsTooltip(card, preset.title, preset.scenario .. "\n\n" .. L("Select this preset to prepare it. Your settings change only when you press Apply preset or Start questing."))
 			self:AttachSettingsTooltip(card.expand, L("Settings"), L("Inspect every setting this preset applies. Expanding or closing this list does not select or apply the preset."))
 			card.details = self:CreateOwnedUIFrame(self.CreateOwnedWindowFrame, "Frame", frame.content)
 			card.details.fill = card.details:CreateTexture(nil, "BACKGROUND"); card.details.fill:SetAllPoints()
 			card.details.fill:SetColorTexture(0.5, 0.5, 0.5, 0.06)
 			card.details:Hide()
-			card:SetScript("OnClick", function()
-				if Ready(self, frame) then frame.selected = card.id; frame:LayoutManagedWindow() end
-			end)
-			frame.cards[index] = card
 			guarded[#guarded + 1], guarded[#guarded + 2] = card, card.expand
+			return card
 		end
+		chooser:BindCards(frame, {
+			create = CreateCard, reveal = Reveal,
+			layout = function() frame:LayoutManagedWindow() end,
+			details = function(card)
+				Scroll(card.listTop)
+				self:RefreshGamepadNavigation(frame, card.expand)
+			end,
+		})
 		frame.future = self:CreateOwnedUIFrame(self.CreateOwnedWindowFrame, "CheckButton", frame, "UICheckButtonTemplate")
 		frame.future:SetSize(26, 26)
 		frame.future.label = Label(frame.future, "GameFontHighlight", L("Use this preset for new characters"))
@@ -122,7 +112,7 @@ function QT:OpenPresetWindow()
 		self:AttachSettingsTooltip(frame.apply, L("Apply preset"),
 			L("Apply the selected feature settings to your current profile. Layouts, bindings and personal data are kept. The checkbox above controls the default for future characters."))
 		frame.apply:SetScript("OnClick", function()
-			if Ready(self, frame) and self:ApplyPreset(frame.selected, frame.future:GetChecked() == true) then
+			if chooser:Apply(frame, frame.future:GetChecked() == true) then
 				self:ClosePresetWindow(true)
 			end
 		end)
@@ -196,15 +186,12 @@ function QT:OpenPresetWindow()
 		self:GuardGamepadWindowActions(frame, guarded)
 		local inherited = frame:GetScript("OnKeyDown")
 		frame:SetScript("OnKeyDown", function(_, key)
-			if not Ready(self, frame) or (self.API.IsPartyQuestKeyboardInputBlocked and self.API.IsPartyQuestKeyboardInputBlocked(frame)) then return end
+			if not chooser.policy.ready(frame) or (self.API.IsPartyQuestKeyboardInputBlocked and self.API.IsPartyQuestKeyboardInputBlocked(frame)) then return end
 			frame:SetPropagateKeyboardInput(true)
 			if key == "ESCAPE" then if inherited then inherited(frame, key) end; return end
-			local index = 1
-			for i, card in ipairs(frame.cards) do if card.id == frame.selected then index = i; break end end
-			if key == "UP" or key == "DOWN" then
-				index = math.max(1, math.min(#frame.cards, index + (key == "UP" and -1 or 1)))
-				frame.selected = frame.cards[index].id; frame:LayoutManagedWindow(); Reveal(frame.cards[index])
-			elseif key == "RIGHT" or key == "LEFT" then Details(frame.cards[index], key == "RIGHT")
+			if chooser:Navigate(frame, key) then
+				frame:SetPropagateKeyboardInput(false)
+				return
 			elseif key == "PAGEUP" or key == "PAGEDOWN" then
 				Scroll((frame.scrollOffset or 0) + (key == "PAGEUP" and -1 or 1) * frame.scroll:GetHeight() * 0.8)
 			elseif key == "SPACE" then
@@ -222,11 +209,11 @@ function QT:OpenPresetWindow()
 			end,
 		})
 	end
-	frame.profile, frame.finishDefault, frame.expandedPreset, frame.scrollOffset = self.db.profile, nil, nil, 0
-	frame.selected = self:IsWelcomeSetupPending() and "full" or self:GetMatchingPreset() or "full"
-	frame.future:SetChecked(self:IsWelcomeSetupPending())
-	frame.future:SetEnabled(not self:IsWelcomeSetupPending())
-	frame.apply:SetText(self:IsWelcomeSetupPending() and L("Start questing") or L("Apply preset"))
+	local first = chooser:Begin(frame, self.db.profile)
+	frame.scrollOffset = 0
+	frame.future:SetChecked(first)
+	frame.future:SetEnabled(not first)
+	frame.apply:SetText(first and L("Start questing") or L("Apply preset"))
 	frame:LayoutManagedWindow(); frame:Show(); frame:Raise()
 	if self:IsNativeGamepadMode() then self:MarkGamepadContainer(frame.content) end
 	self:PresentStandardGamepadWindow(frame, "welcome", function() self:ClosePresetWindow() end,
@@ -237,16 +224,14 @@ function QT:InitializePresetWelcome(deferred)
 	if not self:IsWelcomeSetupPending() then return false end
 	local wake = rawget(self, "presetWakeFrame")
 	if not wake then wake = self:CreateReleaseNotesWakeFrame(); self.presetWakeFrame = wake end
+	local chooser = self:GetPresetChooser()
 	local elapsed = 0
 	local function Try()
 		if not self:IsWelcomeSetupPending() then
 			wake:SetScript("OnUpdate", nil); wake:UnregisterAllEvents(); return
 		end
-		if self:IsRuntimeRestricted() or self.isLoggingOut or not self.hasLoggedIn then return end
-		local frame = rawget(self, "presetWindow")
-		local ok, result
-		if frame and frame.finishDefault then ok, result = pcall(self.ApplyPreset, self, "full", true)
-		else ok, result = pcall(self.OpenPresetWindow, self) end
+		if self.isLoggingOut or not self.hasLoggedIn then return end
+		local ok, result = pcall(chooser.Welcome, chooser, rawget(self, "presetWindow"))
 		if not ok or result or not self:IsWelcomeSetupPending() then
 			wake:SetScript("OnUpdate", nil); wake:UnregisterAllEvents()
 			if not ok then self:RecordDiagnosticError("welcome", result) end
@@ -257,4 +242,12 @@ function QT:InitializePresetWelcome(deferred)
 	wake:SetScript("OnUpdate", function(_, dt) elapsed = elapsed + dt; if elapsed >= 0.5 then elapsed = 0; Try() end end)
 	if not deferred then Try() end
 	return true
+end
+
+-- Companion addons can defer their own setup without reading QT's profile
+-- or holding a reference to the welcome dialog.
+function QT:IsPresetSetupActive()
+	if self:IsWelcomeSetupPending() then return true end
+	local frame = rawget(self, "presetWindow")
+	return frame ~= nil and self.LibChev.CanMutateOwnedRegion(frame) and frame:IsShown()
 end
