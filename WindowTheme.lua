@@ -37,20 +37,24 @@ local DIALOGUE_DARK = {
 -- on parchment. Keep hue while lifting dark text or deepening light text.
 -- Allow for compressed artwork, row tint and focus (dark <= .095, light >= .26).
 local ON_DARK_MIN, ON_LIGHT_MAX = .62, .018
+-- PQL supplies a controlled reading surface beneath its semantic colors.
+-- Ordinary parchment labels and the transparent HUD retain their existing bounds.
+local LIST_DARK_MIN, LIST_LIGHT_MAX = .43, .09
 local function Linear(value)
 	return value <= 0.04045 and value / 12.92 or ((value + 0.055) / 1.055) ^ 2.4
 end
 local function SRGB(value)
 	return value <= 0.0031308 and value * 12.92 or 1.055 * value ^ (1 / 2.4) - 0.055
 end
-local function TextColor(r, g, b, dark)
+local function TextColor(r, g, b, dark, onList)
 	local red, green, blue = Linear(r), Linear(g), Linear(b)
 	local luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
-	if dark and luminance < ON_DARK_MIN then
-		local mix = (ON_DARK_MIN - luminance) / (1 - luminance)
+	local darkMin, lightMax = onList and LIST_DARK_MIN or ON_DARK_MIN, onList and LIST_LIGHT_MAX or ON_LIGHT_MAX
+	if dark and luminance < darkMin then
+		local mix = (darkMin - luminance) / (1 - luminance)
 		return SRGB(red + (1 - red) * mix), SRGB(green + (1 - green) * mix), SRGB(blue + (1 - blue) * mix)
-	elseif not dark and luminance > ON_LIGHT_MAX then
-		local scale = ON_LIGHT_MAX / luminance
+	elseif not dark and luminance > lightMax then
+		local scale = lightMax / luminance
 		return SRGB(red * scale), SRGB(green * scale), SRGB(blue * scale)
 	end
 	return r, g, b
@@ -70,6 +74,38 @@ local function Palette(dark)
 	return source
 end
 local lightStatus, darkStatus = Palette(false), Palette(true)
+
+local function HexRGB(hex)
+	return {tonumber(hex:sub(1, 2), 16) / 255, tonumber(hex:sub(3, 4), 16) / 255, tonumber(hex:sub(5, 6), 16) / 255}
+end
+
+-- Explicit quest hues, not five near-black (or near-white) versions of the
+-- native colors. The client still owns the difficulty classification.
+local function DifficultyPalette(dark)
+	local hex = dark and {
+		VeryHard = "ff9494", Hard = "ffb04c", Normal = "f5e15c", Easy = "84da91", Trivial = "bfc5cc",
+	} or {
+		VeryHard = "a01e28", Hard = "824000", Normal = "695200", Easy = "17602b", Trivial = "505050",
+	}
+	for key, value in pairs(hex) do hex[key] = HexRGB(value) end
+	return hex
+end
+local lightDifficulty, darkDifficulty = DifficultyPalette(false), DifficultyPalette(true)
+
+local function DifficultyRole(r, g, b)
+	local high, low = math.max(r, g, b), math.min(r, g, b)
+	if high - low <= math.max(.10, high * .15) then return "Trivial" end
+	-- Recognize the conventional red/orange/yellow/green families without
+	-- hardcoding level deltas or assuming identical RGB values on each client.
+	if r >= g and r >= b and b <= r * .5 then
+		if g <= r * .33 then return "VeryHard" end
+		if g >= r * .82 then return "Normal" end
+		if b <= g then return "Hard" end
+	elseif g > r and g > b and b <= g * .85 then
+		return "Easy"
+	end
+end
+
 local function FinishTheme(theme)
 	for _, role in ipairs({ "heading", "body", "muted" }) do
 		local rgb = theme[role]
@@ -77,6 +113,18 @@ local function FinishTheme(theme)
 	end
 	theme.status = theme.dark and darkStatus or lightStatus
 	theme.unreached = { TextColor(.5, .5, .5, theme.dark) }
+	theme.difficulty = theme.dark and darkDifficulty or lightDifficulty
+	local difficulty = theme.difficulty
+	theme.listStatus = {
+		Have = theme.body, Ready = difficulty.Easy, Completed = difficulty.Easy,
+		Missing = difficulty.Hard, Unavailable = difficulty.VeryHard,
+		Unknown = difficulty.Trivial, Absent = difficulty.Trivial, Loading = difficulty.Trivial,
+	}
+	-- Keep wrapper/parchment artwork visible around the list and faintly
+	-- through its rows; bound the background even over the printed etching.
+	theme.listSurface = theme.dark and {.09, .11, .14} or {.99, .96, .90}
+	theme.listSurfaceAlpha = .90
+	theme.listProgressTrack = theme.dark and {.20, .23, .27} or {.81, .76, .66}
 	-- Paint selection underneath labels. Keep the brightest class colors in
 	-- accents only, even when hover and keyboard focus coincide.
 	theme.rowTint = theme.dark and { .08, .05, .03 } or { 1, .94, .79 }
@@ -113,9 +161,18 @@ function QuestTogether:GetWindowTextColor(r, g, b, dark)
 	return TextColor(r, g, b, dark)
 end
 
-function QuestTogether:GetWindowClassTextColor(classFile, dark)
+function QuestTogether:GetWindowClassTextColor(classFile, dark, onList)
 	local r, g, b = self:GetWindowClassColor(classFile, 1)
-	return self:GetWindowTextColor(r, g, b, dark)
+	if dark == nil then dark = self:GetScrollWindowTheme().dark end
+	return TextColor(r, g, b, dark, onList)
+end
+
+function QuestTogether:GetWindowQuestDifficultyColor(r, g, b)
+	local theme = self:GetScrollWindowTheme()
+	local role = DifficultyRole(r, g, b)
+	-- Preserve unexpected/custom client hues rather than invent a difficulty.
+	if role then return unpack(theme.difficulty[role]) end
+	return TextColor(r, g, b, theme.dark, true)
 end
 
 function QuestTogether:GetScrollWindowTheme()
