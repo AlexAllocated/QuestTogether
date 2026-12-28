@@ -518,7 +518,7 @@ QT:RegisterTest("chain UI shows cached quest levels and difficulty colors while 
 		local root, future = assert(Row(frame, "quest:1")), assert(Row(frame, "chain:fixture:quest:2"))
 		Equal(root.title:GetText(), "[21+] Known quest")
 		root:RunScript("OnEnter"); Equal(a.tooltip[1], "[21+] Known quest")
-		local r, g = a:GetWindowTextColor(1, 0.5, 0.25)
+		local r, g = a:GetWindowQuestDifficultyColor(1, 0.5, 0.25)
 		Equal(root.title.textColor[1], r); Equal(root.title.textColor[2], g)
 		Equal(future.title:GetText(), "[22] Quest name hidden")
 		Equal(future.title.textColor[1], a:GetScrollWindowTheme().unreached[1])
@@ -531,7 +531,7 @@ QT:RegisterTest("chain UI shows cached quest levels and difficulty colors while 
 		a:ScrollPartyQuestCompareToRow(frame, "chain:fixture:quest:30")
 		a:ScrollPartyQuestCompareToRow(frame, "quest:1")
 		root = assert(Row(frame, "quest:1"))
-		local r, g = a:GetWindowTextColor(1, 0.5, 0.25)
+		local r, g = a:GetWindowQuestDifficultyColor(1, 0.5, 0.25)
 		Equal(root.title.textColor[1], r); Equal(root.title.textColor[2], g)
 	end
 	Equal(a.invalidCalls, nil)
