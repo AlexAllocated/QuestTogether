@@ -10,16 +10,60 @@ local function ObjectiveDetail(row)
 end
 local function RowID(row) return QuestTogether:GetPartyQuestRowIdentity(row) end
 local function Selectable(row) return QuestTogether:IsPartyQuestSelectableRow(row) end
+local function QuestLevel(row)
+	return tostring(row.questLevel or "?") .. (row.questGroupRecommended and "+" or "")
+end
 local function QuestTitle(row)
 	if row.kind and row.kind ~= "chainStep" then return row.title or "" end
-	return "[" .. tostring(row.questLevel or "?") .. (row.questGroupRecommended and "+" or "") .. "] " .. (row.title or "")
+	return "[" .. QuestLevel(row) .. "] " .. (row.title or "")
 end
-local function LayoutChainSection(row, data, previous, following, width, indent, dark)
+-- Use the same title inset for ordinary quests and indented steps. Keep
+-- bracketed levels in plain-text menus, tooltips and unclassified rows.
+local function LayoutQuestTitle(addon, row, data, theme, questRow, indent, top)
+	local hidden = data.kind == "chainStep" and data.spoilerHidden
+	local color = questRow and not hidden and data.questDifficultyColor
+	local ink, fill
+	if color and data.questLevel then ink, fill = addon:GetWindowQuestDifficulty(color, theme) end
+	if fill then
+		local level = QuestLevel(data)
+		local width = 32 + math.max(0, #level - 3) * 9
+		row.levelEdge:ClearAllPoints()
+		row.levelEdge:SetPoint("TOPLEFT", indent, 1 - top)
+		row.levelEdge:SetSize(width, 18)
+		row.levelEdge:SetColorTexture(unpack(theme.levelInk))
+		row.levelFill:SetColorTexture(unpack(fill))
+		row.level:SetTextColor(unpack(theme.levelInk))
+		row.level:SetText(level)
+		row.title:SetText(data.title or "")
+		indent = indent + width + 6
+	else
+		row.title:SetText(QuestTitle(data))
+	end
+	row.levelEdge:SetShown(fill ~= nil)
+	row.levelFill:SetShown(fill ~= nil)
+	row.level:SetShown(fill ~= nil)
+	if data.kind == "member" then
+		row.title:SetTextColor(addon:GetWindowClassTextColor(data.classFile, theme.dark))
+	elseif hidden then
+		row.title:SetTextColor(unpack(theme.unreached))
+	elseif ink then
+		row.title:SetTextColor(unpack(ink))
+	elseif color then
+		row.title:SetTextColor(addon:GetWindowTextColor(color.r, color.g, color.b, theme.dark))
+	else
+		row.title:SetTextColor(unpack(theme.body))
+	end
+	row.title:ClearAllPoints()
+	row.title:SetPoint("TOPLEFT", indent, -top)
+	return indent
+end
+
+local function LayoutChainSection(row, data, previous, following, width, indent, theme)
 	for _, edge in ipairs(row.chainEdges) do edge:Hide() end
 	local instance = data.chainInstanceId
 	if not instance then return end
 	local left, right, height = 4 + indent, width - 2, row:GetHeight()
-	local r, g, b = dark and 0.78 or 0.48, dark and 0.62 or 0.32, dark and 0.30 or 0.12
+	local r, g, b = unpack(theme.connector)
 	local function Edge(index, x, y, w, h)
 		local edge = row.chainEdges[index]
 		edge:ClearAllPoints(); edge:SetPoint("TOPLEFT", x, y)
@@ -433,16 +477,14 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			local first = not ObjectiveDetail(previous) or previous.questId ~= data.questId
 			local last = not ObjectiveDetail(following) or following.questId ~= data.questId
 			local top, bottom = LayoutDetailsPanel(row, width, ObjectiveDetail(data), first, last, expanded, dark)
-			LayoutChainSection(row, data, previous, following, width, groupIndent, dark)
+			LayoutChainSection(row, data, previous, following, width, groupIndent, theme)
 			row.expander:SetTextColor(unpack(theme.heading))
 			row.expander:SetText((not data.kind or data.kind == "chainGroup") and (expanded and "-" or "+") or "")
 			row.expander:ClearAllPoints(); row.expander:SetPoint("TOPLEFT", 6 + groupIndent, -8)
-			row.title:SetText(QuestTitle(data))
 			ShowPanel(row.hover, false)
 			local focus = theme.focusTint
 			ColorPanel(row.hover, focus[1], focus[2], focus[3], .22)
 			row.keyboardHighlight:SetColorTexture(focus[1], focus[2], focus[3], .24)
-			row.title:ClearAllPoints()
 			local indent = data.kind == "objective" and 64 or data.kind == "member" and 48
 				or (data.kind == "chainStep" or data.chainAnchor) and 40 + math.min(8, data.depth or 0) * 14 or 28
 			indent = indent + groupIndent
@@ -462,9 +504,9 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 			local journalVisible = questRow and own and own.entries[data.questId] ~= nil
 			local titleTop = data.kind == "member" and (data.hint and data.hint ~= "" and 9 or 4)
 				or data.kind == "objective" and 3 or 5
-			row.title:SetPoint("TOPLEFT", indent, -titleTop - top)
+			local titleX = LayoutQuestTitle(self, row, data, theme, questRow, indent, titleTop + top)
 			local controlsWidth = chainVisible and (journalVisible and 64 or 38) or journalVisible and 38 or 8
-			row.title:SetWidth(questRow and math.max(80, QUEST_WIDTH - indent - controlsWidth) or (actionX - indent - 16))
+			row.title:SetWidth(questRow and math.max(80, QUEST_WIDTH - titleX - controlsWidth) or (actionX - indent - 16))
 			row.chain:ClearAllPoints()
 			row.chain:SetPoint("TOPLEFT", QUEST_WIDTH - (journalVisible and 58 or 32), -4)
 			if data.chainExpanded then row.chainIcon:SetVertexColor(unpack(theme.heading))
@@ -490,7 +532,7 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 				ColorPanel(row.background, r, g, b, 0.08)
 			else
 				if expanded then
-					row.accent:SetColorTexture(0.46, 0.30, 0.08, 1)
+					row.accent:SetColorTexture(unpack(theme.connector))
 					row.accent:Show()
 				else
 					row.accent:Hide()
@@ -503,16 +545,6 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 				)
 			end
 			Style.LayoutProgressBar(row, data, dark, 64 + groupIndent, 22 + top, actionX - 80 - groupIndent)
-			if data.kind == "member" then
-				row.title:SetTextColor(self:GetWindowClassTextColor(data.classFile))
-			elseif data.kind == "chainStep" and data.spoilerHidden then
-				row.title:SetTextColor(unpack(theme.unreached))
-			elseif questRow and data.questDifficultyColor then
-				local color = data.questDifficultyColor
-				row.title:SetTextColor(self:GetWindowTextColor(color.r, color.g, color.b))
-			else
-				row.title:SetTextColor(unpack(theme.body))
-			end
 			for j, status in ipairs(data.cells) do
 				if not row.cells[j] then
 					row.cells[j] =
@@ -1560,7 +1592,13 @@ function Presenter:CreatePartyQuestCompareWindow()
 			row.background:SetAllPoints()
 			ColorPanel(row.background, 1, 1, 1, i % 2 == 0 and 0.055 or 0.015)
 			row.expander = Label(row, 6, -8, 18, "", "GameFontNormalLarge")
-			row.expander:SetTextColor(0.4, 0.25, 0.08)
+			row.levelEdge = row:CreateTexture(nil, "ARTWORK", nil, 1)
+			row.levelFill = row:CreateTexture(nil, "ARTWORK", nil, 2)
+			row.levelFill:SetPoint("TOPLEFT", row.levelEdge, "TOPLEFT", 1, -1)
+			row.levelFill:SetPoint("BOTTOMRIGHT", row.levelEdge, "BOTTOMRIGHT", -1, 1)
+			row.level = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+			row.level:SetPoint("CENTER", row.levelEdge, "CENTER")
+			row.level:SetShadowColor(0, 0, 0, 0)
 			row.title = Label(row, 28, -5, QUEST_WIDTH - 36, "", "GameFontHighlightLarge")
 			row.partySummary = Label(row, 28, -25, QUEST_WIDTH - 36, "", "GameFontHighlight")
 			row.partySummary:SetMaxLines(1)
@@ -2039,8 +2077,8 @@ function Presenter:RenderPartyQuestCompare()
 		local header = frame.headers[i]
 		local isLeader = member.name == leaderName and not column.collapsed
 		if isLeader then frame.headerCrowns[i]:Show() else frame.headerCrowns[i]:Hide() end
-		local r, g, b = self:GetWindowClassColor(member.classFile)
-		header:SetTextColor(self:GetWindowClassTextColor(member.classFile))
+		local r, g, b = self:GetWindowClassTextColor(member.classFile, dark)
+		header:SetTextColor(r, g, b)
 		frame.headerAccents[i]:SetColorTexture(r, g, b, 1)
 		frame.headerAccents[i]:Show()
 		header:ClearAllPoints()
@@ -2147,9 +2185,8 @@ function Presenter:RenderPartyQuestCompare()
 		local cr, cg, cb = self:GetWindowClassFill(member.classFile, dark)
 		ColorPanel(button.paper, cr, cg, cb, .30)
 		ColorPanel(button.hover, cr, cg, cb, .46)
-		local ar, ag, ab = self:GetWindowClassTextColor(member.classFile)
 		for _, strip in ipairs(button.arrow) do
-			strip:SetColorTexture(ar, ag, ab, 1)
+			strip:SetColorTexture(r, g, b, 1)
 		end
 		if clickable then
 			button:Show()

@@ -1128,6 +1128,11 @@ QT:RegisterTest("theme text keeps contrast across parchment charcoal and semanti
 	local colors = { {1, 0, 0}, {1, .5, 0}, {1, 1, 0}, {0, 1, 0}, {.5, .5, .5},
 		{.25, .78, .92}, {.96, .55, .73}, {.22, .44, .87}, {1, 1, 1}, {0, 0, 0} }
 	function a:GetClassColorCode(code) return "|cff" .. code end
+	-- Blizzard QuestDifficultyColors, in increasing difficulty order.
+	local tiers = {
+		{ "trivial", .5, .5, .5 }, { "standard", .25, .75, .25 }, { "difficult", 1, .82, 0 },
+		{ "verydifficult", 1, .5, .25 }, { "impossible", 1, .1, .1 },
+	}
 	local modes = { "qtLight", "qtDark", "dialogueLight", "dialogueDark" }
 	-- The companion runs in its own namespace. Exercise every linked flavor
 	-- through the same option and capability callback as a live theme change.
@@ -1162,6 +1167,18 @@ QT:RegisterTest("theme text keeps contrast across parchment charcoal and semanti
 			assert(theme.dark and bg <= .095 or not theme.dark and bg >= .26)
 		end
 		for _, rgb in pairs(theme.status) do Check(rgb, theme.dark) end
+		local fills = {}
+		for index, tier in ipairs(tiers) do
+			local name, r, g, b = unpack(tier)
+			local ink, fill = a:GetWindowQuestDifficulty({r=r, g=g, b=b}, theme)
+			assert(ink and ink == theme.difficulty[name], "wrong difficulty: " .. name)
+			assert((Luminance(fill) + .05) / (Luminance(theme.levelInk) + .05) >= 4.5)
+			for _, other in ipairs(fills) do
+				local distance = math.max(math.abs(other[1] - fill[1]), math.abs(other[2] - fill[2]), math.abs(other[3] - fill[3]))
+				assert(distance >= .22, "level colors too similar: " .. name)
+			end
+			fills[index] = fill
+		end
 		for _, rgb in ipairs(colors) do
 			Check({ a:GetWindowTextColor(unpack(rgb)) }, theme.dark)
 		end

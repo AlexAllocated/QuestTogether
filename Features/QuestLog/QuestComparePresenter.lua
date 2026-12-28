@@ -54,6 +54,7 @@ local serviceMethods = {
 	"ApplyWindowThemeBackground",
 	"CreateWindowThemeBackground",
 	"GetWindowClassColor",
+	"GetWindowQuestDifficulty",
 	"GetWindowClassFill",
 	"GetWindowClassTextColor",
 	"GetWindowTextColor",

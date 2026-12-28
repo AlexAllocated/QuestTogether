@@ -500,6 +500,7 @@ end)
 
 QT:RegisterTest("chain UI shows cached quest levels and difficulty colors while future titles stay muted", function()
 	local a, frame = Open()
+	local color = { r = 1, g = 0.5, b = 0.25 }
 	local build = a.BuildPartyQuestCompareDisplayRows
 	function a:BuildPartyQuestCompareDisplayRows(roots)
 		local rows = build(self, roots)
@@ -507,7 +508,7 @@ QT:RegisterTest("chain UI shows cached quest levels and difficulty colors while 
 			if data.questId then
 				data.questLevel = 20 + data.questId
 				data.questGroupRecommended = data.questId == 1
-				data.questDifficultyColor = { r = 1, g = 0.5, b = 0.25 }
+				data.questDifficultyColor = color
 			end
 		end
 		return rows
@@ -516,10 +517,22 @@ QT:RegisterTest("chain UI shows cached quest levels and difficulty colors while 
 		a.options.lightMode = light
 		a:RenderPartyQuestCompare()
 		local root, future = assert(Row(frame, "quest:1")), assert(Row(frame, "chain:fixture:quest:2"))
-		Equal(root.title:GetText(), "[21+] Known quest")
+		local step = assert(Row(frame, "chain:fixture:quest:1"))
+		local theme = a:GetScrollWindowTheme()
+		local ink, fill = a:GetWindowQuestDifficulty(color, theme)
+		Equal(ink, theme.difficulty.verydifficult)
+		for _, row in ipairs({root, step}) do
+			Equal(row.title:GetText(), "Known quest")
+			Equal(row.level:GetText(), "21+")
+			assert(row.level:IsShown() and row.levelFill:IsShown() and row.levelEdge:IsShown())
+			for i = 1, 3 do
+				Equal(row.title.textColor[i], ink[i])
+				Equal(row.levelFill.textureColor[i], fill[i])
+				Equal(row.level.textColor[i], theme.levelInk[i])
+			end
+		end
 		root:RunScript("OnEnter"); Equal(a.tooltip[1], "[21+] Known quest")
-		local r, g = a:GetWindowTextColor(1, 0.5, 0.25)
-		Equal(root.title.textColor[1], r); Equal(root.title.textColor[2], g)
+		assert(not future.level:IsShown() and not future.levelFill:IsShown() and not future.levelEdge:IsShown())
 		Equal(future.title:GetText(), "[22] Quest name hidden")
 		Equal(future.title.textColor[1], a:GetScrollWindowTheme().unreached[1])
 		Equal(future.title.textColor[1], future.title.textColor[2])
@@ -531,9 +544,17 @@ QT:RegisterTest("chain UI shows cached quest levels and difficulty colors while 
 		a:ScrollPartyQuestCompareToRow(frame, "chain:fixture:quest:30")
 		a:ScrollPartyQuestCompareToRow(frame, "quest:1")
 		root = assert(Row(frame, "quest:1"))
-		local r, g = a:GetWindowTextColor(1, 0.5, 0.25)
-		Equal(root.title.textColor[1], r); Equal(root.title.textColor[2], g)
+		Equal(root.title.textColor[1], ink[1]); Equal(root.title.textColor[2], ink[2])
+		Equal(root.level:GetText(), "21+")
+		assert(root.level:IsShown() and root.levelFill:IsShown())
 	end
+	-- An unrecognized client color retains the original bracketed level.
+	color = {r = .1, g = .2, b = .9}
+	a:RenderPartyQuestCompare()
+	local root = assert(Row(frame, "quest:1"))
+	assert(not root.level:IsShown() and not root.levelFill:IsShown() and not root.levelEdge:IsShown())
+	Equal(root.title:GetText(), "[21+] Known quest")
+	Equal(root.title.textColor[1], (a:GetWindowTextColor(color.r, color.g, color.b)))
 	Equal(a.invalidCalls, nil)
 end)
 

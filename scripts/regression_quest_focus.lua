@@ -268,6 +268,33 @@ QT:RegisterTest(
 		Equal(next(a.partyQuestProgress), nil)
 	end
 )
+QT:RegisterTest("tracker heading protects wrapped text across linked artwork and clears at zero opacity", function()
+	local a = Fixture()
+	local flavor = "chocolate"
+	a.API.GetChocolateBarsFlavor = function() return flavor end
+	a.API.GetDialogueUITheme = function() return 1 end
+	a:SetOption("useChocolateBarsTheme", true)
+	a:UpdateQuestFocusWindow()
+	a:Drain()
+	local frame = a.questFocusWindow
+	local paper = frame.headingPaper
+	local parts = paper.panelParts
+	assert(paper.textureColor[1] < .25 and paper.textureColor[4] > .7)
+	function frame.heading:GetStringHeight() return 36 end
+	flavor = "white"
+	a:QueueQuestFocusRefresh()
+	a:Drain()
+	assert(paper.textureColor[1] > .9 and frame.heading.textColor[1] < .5)
+	Equal(paper:GetHeight(), 48)
+	a:SetOptions({useChocolateBarsTheme=false, useDialogueUITheme=true})
+	a:Drain()
+	Equal(paper.panelParts, parts)
+	assert(paper.textureColor[1] > .9 and paper.textureColor[4] > 0)
+	a:SetOption("questFocusOpacity", 0)
+	a:Drain()
+	Equal(paper.textureColor[4], 0)
+	Equal(parts[3].vertexColor[4], 0)
+end)
 QT:RegisterTest("focus HUD edit layout restores per profile and opacity affects only rounded background", function()
 	local a = Fixture()
 	a:UpdateQuestFocusWindow()
@@ -347,6 +374,7 @@ QT:RegisterTest("focus HUD edit layout restores per profile and opacity affects 
 		a:SetOption("questFocusOpacity", 0)
 		a:Drain()
 		Equal(frame.background[1].textureColor[4], 0)
+		Equal(frame.headingPaper.textureColor[4], 0)
 		local tintAlpha = frame.rows[1].background.textureColor[4]
 		Equal(tintAlpha, 0.08)
 		local paperAlpha = frame.rows[1].paper.textureColor[4]
@@ -360,6 +388,10 @@ QT:RegisterTest("focus HUD edit layout restores per profile and opacity affects 
 			a:Drain()
 			Equal(frame.background[1].textureColor[4], sample[1] / 100)
 			Equal(frame.rows[1].background.textureColor[4], sample[2])
+			local ink, backing, alpha = a:GetQuestTrackerHeadingStyle(a:GetScrollWindowTheme(), sample[1] / 100)
+			Equal(frame.heading.textColor[1], ink[1])
+			Equal(frame.headingPaper.textureColor[1], backing[1])
+			Equal(frame.headingPaper.textureColor[4], alpha)
 		end
 	end
 	a.manager:Hide()

@@ -55,19 +55,51 @@ local function TextColor(r, g, b, dark)
 	end
 	return r, g, b
 end
+local function RGB(hex)
+	return { math.floor(hex / 65536) / 255, math.floor(hex / 256) % 256 / 255, (hex % 256) / 255 }
+end
+
+-- Title ink is specific to the stock under the quest column. The brighter
+-- level fill has its own opaque ink and edge, independent of the stock. Both
+-- are precomputed so scrolling never has to adjust individual colors.
+local function DifficultyPalette(gray, green, gold, orange, red)
+	return { trivial = RGB(gray), standard = RGB(green), difficult = RGB(gold),
+		verydifficult = RGB(orange), impossible = RGB(red) }
+end
+local levelInk = RGB(0x151217)
+local levelFill = DifficultyPalette(0xb4bdcc, 0x56dd7b, 0xffdf28, 0xff912a, 0xff5054)
+local lightTitles = DifficultyPalette(0x414453, 0x005422, 0x5d4c00, 0x823400, 0x99002d)
+local darkTitles = DifficultyPalette(0xb6bed2, 0x65eb87, 0xffe53d, 0xffa437, 0xff7f91)
+local parchmentTitles = DifficultyPalette(0x252630, 0x00351a, 0x392f00, 0x501d00, 0x610024)
+local lightBarTitles = DifficultyPalette(0x292b37, 0x00401f, 0x443900, 0x632600, 0x730026)
+local darkBarTitles = DifficultyPalette(0xc4cada, 0x65eb87, 0xffe84d, 0xffc073, 0xffaebd)
+
+-- Follow the client's color, including scaling and trivial ranges. Leave
+-- unfamiliar colors to the normal contrast treatment rather than guessing a tier.
+function QuestTogether:GetWindowQuestDifficulty(color, theme)
+	local r, g, b = color.r, color.g, color.b
+	local tier
+	if math.abs(r - .5) < .08 and math.max(r, g, b) - math.min(r, g, b) < .04 then
+		tier = "trivial"
+	elseif g > .55 and g - r > .25 and math.abs(r - b) < .08 then
+		tier = "standard"
+	elseif r > .9 and b < .35 then
+		if g < .3 then tier = "impossible"
+		elseif g < .7 then tier = "verydifficult"
+		else tier = "difficult" end
+	end
+	return theme.difficulty[tier], levelFill[tier]
+end
+
 local function Palette(dark)
-	local source = dark and {
-		Have = { .90, .90, .88 }, Completed = { .40, .90, .48 },
-		Ready = { .40, .90, .48 }, Missing = { 1, .68, .30 },
-		Unavailable = { 1, .55, .55 }, Unknown = { .78, .79, .81 },
-	} or {
-		Have = { .20, .15, .09 }, Completed = { .06, .28, .12 },
-		Ready = { .06, .28, .12 }, Missing = { .40, .19, .02 },
-		Unavailable = { .48, .10, .13 }, Unknown = { .25, .22, .18 },
+	local ready = RGB(dark and 0x58eb91 or 0x002b15)
+	local unknown = RGB(dark and 0xcdd2de or 0x202432)
+	return {
+		Have = RGB(dark and 0xe6e6e0 or 0x191713), Completed = ready, Ready = ready,
+		Missing = RGB(dark and 0xffca56 or 0x401800),
+		Unavailable = RGB(dark and 0xffbed1 or 0x500020),
+		Unknown = unknown, Absent = unknown, Loading = unknown,
 	}
-	for key, rgb in pairs(source) do source[key] = { TextColor(rgb[1], rgb[2], rgb[3], dark) } end
-	source.Absent, source.Loading = source.Unknown, source.Unknown
-	return source
 end
 local lightStatus, darkStatus = Palette(false), Palette(true)
 local function FinishTheme(theme)
@@ -76,6 +108,14 @@ local function FinishTheme(theme)
 		theme[role] = { TextColor(rgb[1], rgb[2], rgb[3], theme.dark) }
 	end
 	theme.status = theme.dark and darkStatus or lightStatus
+	theme.levelInk = levelInk
+	if theme.cell then
+		theme.difficulty = theme.dark and darkBarTitles or lightBarTitles
+	elseif theme == DIALOGUE_LIGHT then
+		theme.difficulty = parchmentTitles
+	else
+		theme.difficulty = theme.dark and darkTitles or lightTitles
+	end
 	theme.unreached = { TextColor(.5, .5, .5, theme.dark) }
 	-- Paint selection underneath labels. Keep the brightest class colors in
 	-- accents only, even when hover and keyboard focus coincide.
@@ -128,6 +168,18 @@ function QuestTogether:GetScrollWindowTheme()
 		if id == 2 then return DIALOGUE_DARK end
 	end
 	return self:GetOption("lightMode") == true and LIGHT or DARK
+end
+
+-- The compact tracker can place its second line directly over the wrapper
+-- seam. Give the title the same inset as the details, with only as much
+-- backing as the stock needs. Fully transparent mode keeps just the shadow.
+local hudGold, hudShade, hudPaper = { 1, .85, .55 }, RGB(0x121317), RGB(0xffefcc)
+function QuestTogether:GetQuestTrackerHeadingStyle(theme, opacity)
+	local bright = theme.dark or opacity < .65
+	local ink = bright and (not theme.dark or not theme.cell) and hudGold or theme.heading
+	local backing = theme.cell and .76 or theme.artwork and .44 or (1 - opacity)
+	if not theme.dark and bright then backing = .76 end
+	return ink, bright and hudShade or hudPaper, math.min(backing, opacity * 1.2), bright
 end
 
 function QuestTogether:GetWindowThemeChoice()
@@ -672,7 +724,7 @@ end
 -- Decorative class accents retain their native tint. Text has its own contrast treatment.
 function QuestTogether:GetWindowClassColor(classFile, lightBrightness)
 	local code = self:GetClassColorCode(classFile)
-	local brightness = self:GetScrollWindowTheme().dark and 1 or lightBrightness or 0.48
+	local brightness = (lightBrightness == 1 or self:GetScrollWindowTheme().dark) and 1 or lightBrightness or 0.48
 	return tonumber(code:sub(5, 6), 16) / 255 * brightness,
 		tonumber(code:sub(7, 8), 16) / 255 * brightness,
 		tonumber(code:sub(9, 10), 16) / 255 * brightness

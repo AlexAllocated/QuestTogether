@@ -478,6 +478,14 @@ function QT:GetQuestFocusTitle(state)
 	return L("Party Objective Tracker")
 end
 
+local function LayoutHeadingPaper(frame, top)
+	local paper = frame.headingPaper
+	local width, height = frame:GetWidth() - 12, top - 10
+	if paper.panelWidth == width and paper.panelHeight == height then return end
+	Style.LayoutPanel(paper, frame.panel, "BORDER", 0, 6, 6, width, height, true, true)
+	paper.panelWidth, paper.panelHeight = width, height
+end
+
 function QT:CreateQuestFocusWindow()
 	local frame = self:CreateOwnedUIFrame(self.CreateOwnedWindowFrame, "Frame", self:GetOwnedUIParent())
 	frame:Hide()
@@ -498,6 +506,8 @@ function QT:CreateQuestFocusWindow()
 	frame.panel:EnableMouse(false)
 	frame.background = self:CreateRoundedWindowBackground(frame.panel)
 	self:CreateWindowThemeBackground(frame.panel)
+	frame.headingPaper = frame.panel:CreateTexture(nil, "BORDER")
+	LayoutHeadingPaper(frame, 40)
 	frame.heading = frame.panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
 	frame.heading:SetPoint("TOPLEFT", 12, -12)
 	frame.heading:SetJustifyH("LEFT")
@@ -667,10 +677,13 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	local function Usable(region)
 		return self.LibChev.CanMutateOwnedRegion(region)
 	end
-	for _, region in ipairs({ frame, frame.panel, frame.body, frame.viewport, frame.heading, frame.grip }) do
+	for _, region in ipairs({ frame, frame.panel, frame.body, frame.viewport, frame.heading, frame.headingPaper, frame.grip }) do
 		if not Usable(region) then
 			return
 		end
+	end
+	for _, part in ipairs(frame.headingPaper.panelParts) do
+		if not Usable(part) then return end
 	end
 	for _, region in ipairs(frame.rows) do
 		if not CanUseDetailRow(self, region) then
@@ -684,27 +697,27 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	end
 	state.dirty, state.restrictedPresentation = false, restricted == true
 	local theme = self:GetScrollWindowTheme()
+	local opacity = self:GetQuestFocusOpacity() / 100
 	self:ColorRoundedWindowBackground(
 		frame.background,
 		theme.dark and theme.tint or { 0.94, 0.88, 0.73 },
-		self:GetQuestFocusOpacity() / 100
+		opacity
 	)
-	self:ApplyWindowThemeBackground(frame.panel, frame.background, theme, self:GetQuestFocusOpacity() / 100)
+	self:ApplyWindowThemeBackground(frame.panel, frame.background, theme, opacity)
 	frame.heading:SetWidth(frame:GetWidth() - 24)
 	if not restricted then
 		state.title = self:GetQuestFocusTitle(state)
 	end
 	frame.heading:SetText(state.title or L("Party Objective Tracker"))
 	-- Transparent HUD text sits over the world, even with the light theme.
-	local opacity = self:GetQuestFocusOpacity() / 100
-	local brightText = theme.dark or opacity < 0.65
-	local titleColor = theme.heading
-	if brightText and (not theme.cell or not theme.dark) then titleColor = { 1, 0.85, 0.55 } end
+	local titleColor, backing, alpha, brightText = self:GetQuestTrackerHeadingStyle(theme, opacity)
 	frame.heading:SetTextColor(unpack(titleColor))
 	local shadow, strength = brightText and 0 or 1, brightText and 1 or (1 - opacity)
 	frame.heading:SetShadowColor(shadow, shadow, shadow, strength)
 	frame.heading:SetShadowOffset(1, -1)
 	local top = math.max(18, math.min(36, frame.heading:GetStringHeight())) + 22
+	LayoutHeadingPaper(frame, top)
+	Style.ColorPanel(frame.headingPaper, backing[1], backing[2], backing[3], alpha)
 	local bottom = theme.artwork and not theme.dark and 28 or 12
 	frame.viewport:SetPoint("TOPLEFT", frame.panel, "TOPLEFT", 12, -top)
 	if not restricted then

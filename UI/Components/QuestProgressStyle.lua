@@ -241,15 +241,14 @@ local function LayoutProgressBar(row, data, dark, x, y, width)
 		)
 		row.progressTrack:Show()
 		row.progressFill:SetWidth(math.max(1, barWidth * data.fraction))
+		-- Only the track inherits the surface under it. A translucent fill
+		-- loses its edge twice over the world behind a partially opaque HUD.
 		if dark then
-			row.progressFill:SetColorTexture(
-				data.complete and 0.40 or 0.86,
-				data.complete and 0.90 or 0.65,
-				data.complete and 0.48 or 0.32,
-				0.9
-			)
+			if data.complete then row.progressFill:SetColorTexture(.38, .91, .57, 1)
+			else row.progressFill:SetColorTexture(1, .75, .27, 1) end
 		else
-			row.progressFill:SetColorTexture(data.complete and 0.12 or 0.50, data.complete and 0.38 or 0.32, 0.12, 0.85)
+			if data.complete then row.progressFill:SetColorTexture(0, .32, .16, 1)
+			else row.progressFill:SetColorTexture(.49, .21, 0, 1) end
 		end
 		if data.fraction > 0 then
 			row.progressFill:Show()
