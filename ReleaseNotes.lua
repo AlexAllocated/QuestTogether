@@ -3,7 +3,7 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.13.0",
+	version = "10.13.1",
 	welcome = "Setting up both addons for the first time? You’ll see one welcome window at a time.",
 	sections = {
 		{

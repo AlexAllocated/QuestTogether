@@ -2,13 +2,27 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.13.0
+## 10.13.1
 
 第一次同時使用這兩個插件時，歡迎視窗會依序開啟。
 
 ### 初次設定
 
 - 請先選擇 QuestTogether 的預設組合。從 1.16.0 版起，ChocolateBars 會等你設定好 QuestTogether，再讓你挑選樣式。更新時會保留原有設定。
+
+## 10.13.0
+
+ChocolateBars 主題為任務內容留出更多空間。現在也能直接在 QuestTogether 裡觀看 ChocolateBars 的介紹影片。
+
+### 25 種口味，邊框更細緻
+
+- 視窗換上更纖細的金屬箔邊框。更新說明和隊伍任務日誌只會在文字與按鈕之間有足夠空間時顯示全彩插畫。
+- 啟用 ChocolateBars 後，在「外觀與無障礙」選擇 ChocolateBars，視窗就會套用快捷列的全域口味設定。
+
+### 找到兩款插件
+
+- 在設定中開啟「Chev 的其他插件」，就能觀看 ChocolateBars 的介紹影片或複製 CurseForge 連結，無須先安裝 ChocolateBars。
+- 在魔獸世界的插件清單中，兩張卷軸代表 QuestTogether，帶有勾號的金色印章代表 QuestTogether Tests。
 
 ## 10.12.0
 

@@ -2,13 +2,27 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.13.0
+## 10.13.1
 
 首次同时使用两个插件时，欢迎窗口会依次打开。
 
 ### 初次设置
 
 - 请先选择 QuestTogether 预设。从 1.16.0 版起，ChocolateBars 会等你完成这一步后再显示样式选择窗口。更新插件会保留现有设置。
+
+## 10.13.0
+
+ChocolateBars 主题为任务内容留出了更多空间。现在就能在 QuestTogether 里观看 ChocolateBars 的介绍视频。
+
+### 25 种口味，边框更精致
+
+- 窗口换上了更纤细的金属箔边框。更新说明和队伍任务日志中，只有文字与按钮之间留有足够的空间时才会显示全彩插画。
+- 启用 ChocolateBars 后，在“外观与无障碍”中选择 ChocolateBars，窗口就会跟随动作条的全局口味设置。
+
+### 轻松找到两款插件
+
+- 在设置中打开“Chev 的更多插件”，即可观看 ChocolateBars 的介绍视频或复制 CurseForge 链接，无需先安装 ChocolateBars。
+- 在魔兽世界的插件列表里，双卷轴代表 QuestTogether，带对勾的金色印章代表 QuestTogether Tests。
 
 ## 10.12.0
 

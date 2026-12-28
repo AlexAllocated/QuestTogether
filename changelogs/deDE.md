@@ -2,13 +2,27 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.13.0
+## 10.13.1
 
 Wenn du beide Addons zum ersten Mal einrichtest, öffnen sich die Fenster jetzt nacheinander.
 
 ### Erste Schritte
 
 - Zuerst wählst du deine Voreinstellung für QuestTogether. Danach fragt dich ChocolateBars ab Version 1.16.0 nach deinem bevorzugten Stil. Beim Update bleiben deine Einstellungen erhalten.
+
+## 10.13.0
+
+Die Designs von ChocolateBars lassen deinen Quests mehr Platz. Eine Vorschau des Addons findest du direkt in QuestTogether.
+
+### Feinere Rahmen für alle 25 Sorten
+
+- Schmale Folienränder zieren die Fenster. In den Patchnotes und im Gruppenquestlog erscheinen die farbigen Illustrationen nur dort, wo genug Platz zwischen Text und Schaltflächen bleibt.
+- Aktiviere ChocolateBars und wähle unter „Darstellung & Barrierefreiheit“ die Option „ChocolateBars“. So übernimmt QuestTogether die global gewählte Sorte.
+
+### Beide Addons im Blick
+
+- Unter „Weitere Addons von Chev“ in den Einstellungen kannst du das Video zu ChocolateBars ansehen und den CurseForge-Link kopieren. Das geht auch ohne installiertes ChocolateBars.
+- In der Addonliste von WoW erkennst du QuestTogether an zwei Schriftrollen und QuestTogether Tests an einem goldenen Siegel mit Häkchen.
 
 ## 10.12.0
 

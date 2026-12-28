@@ -2,13 +2,27 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
-## 10.13.0
+## 10.13.1
 
 두 애드온을 모두 처음 사용하면 환영 창이 하나씩 열립니다.
 
 ### 처음 설정할 때
 
 - 먼저 QuestTogether에서 프리셋을 선택하세요. ChocolateBars 1.16.0부터는 QuestTogether 설정을 마친 뒤에 스타일 선택 창이 열립니다. 업데이트해도 기존 설정은 그대로 유지됩니다.
+
+## 10.13.0
+
+ChocolateBars 테마에서 퀘스트를 볼 공간이 넓어졌습니다. QuestTogether에서 바로 ChocolateBars 소개 영상도 볼 수 있습니다.
+
+### 25가지 맛에 어울리는 얇은 테두리
+
+- 창의 은박 테두리를 더 가늘게 다듬었습니다. 패치 노트와 파티 퀘스트 목록에는 글과 버튼 사이에 여유가 있을 때만 컬러 삽화가 나타납니다.
+- ChocolateBars를 활성화한 뒤 ‘화면 및 접근성’에서 ChocolateBars를 선택하면 단축바의 전역 설정에서 고른 맛이 적용됩니다.
+
+### 두 애드온 찾기
+
+- 설정에서 ‘Chev의 다른 애드온’을 열면 ChocolateBars를 설치하지 않아도 소개 영상을 보거나 CurseForge 링크를 복사할 수 있습니다.
+- WoW 애드온 목록에서 두루마리 두 개는 QuestTogether를, 체크 표시가 있는 금색 인장은 QuestTogether Tests를 나타냅니다.
 
 ## 10.12.0
 
