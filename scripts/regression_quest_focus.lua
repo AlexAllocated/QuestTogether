@@ -279,6 +279,8 @@ QT:RegisterTest("tracker heading protects wrapped text across linked artwork and
 	local frame = a.questFocusWindow
 	local paper = frame.headingPaper
 	local parts = paper.panelParts
+	assert(not frame.panel.windowThemeBackground.etching)
+	Equal(frame.heading:GetWidth(), frame:GetWidth() - 44)
 	assert(paper.textureColor[1] < .25 and paper.textureColor[4] > .7)
 	function frame.heading:GetStringHeight() return 36 end
 	flavor = "white"
@@ -289,6 +291,7 @@ QT:RegisterTest("tracker heading protects wrapped text across linked artwork and
 	a:SetOptions({useChocolateBarsTheme=false, useDialogueUITheme=true})
 	a:Drain()
 	Equal(paper.panelParts, parts)
+	Equal(frame.heading:GetWidth(), frame:GetWidth() - 24)
 	assert(paper.textureColor[1] > .9 and paper.textureColor[4] > 0)
 	a:SetOption("questFocusOpacity", 0)
 	a:Drain()

@@ -2698,6 +2698,9 @@ function QuestTogether:InitializeOptionsWindow()
 	ui:Action("vip", L("How to become a VIP"),
 		L("Learn about VIP rewards, contact @chevcast, and activate your cosmetics."),
 		function() QuestTogether:OpenVIPWindow() end)
+	ui:Action("moreAddons", L("More Addons by Chev"),
+		L("Explore ChocolateBars, watch the video and get the CurseForge link."),
+		function() self:OpenMoreAddons() end)
 
 	self.optionsFrame, self.homeControls = frame, ui
 	frame:SetScript("OnShow", function() self:RefreshHomeWindow() end)

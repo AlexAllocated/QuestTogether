@@ -2,7 +2,9 @@
 
 Release ZIPs must include all addon-owned runtime textures:
 
-- `Media/QuestTogetherIcon.tga` — scroll logo used by buttons, player plates, and tooltips.
+- `Media/QuestTogetherIcon.tga` — scroll logo used by the AddOn List, buttons, player plates, and tooltips.
+- `Media/QuestTogetherTestsIcon.tga` — scroll with a gold checkmark seal for the Tests companion. Rebuild with `python3 scripts/build_minimap_icon.py --tests`.
+- `Media/ChocolateBarsIcon.tga` — a local copy of the ChocolateBars project’s `Media/AddonIcon.tga` for the settings showcase. Keep it available when ChocolateBars is absent.
 - `Media/QuestTogetherTipIcon.tga` — QT scroll paired with a large gold bulb for tips. Build with `python3 scripts/build_minimap_icon.py --tip`; this also generates the matching PNG for web/Discord notes and the SVG preview from the original emblem.
 - `Media/QuestTogetherPartnerIcon.tga` — static gold-glow scroll for LFQP announcements; build with `python3 scripts/build_minimap_icon.py --glow`.
 - `Media/QuestTogetherDeveloperIcon.tga` — rear scroll and gold gear for verified developer chat prefixes. Build with `python3 scripts/build_minimap_icon.py --developer`; `--developer-glow` builds `QuestTogetherDeveloperPartnerIcon.tga` for LFQP. Both commands also produce PNG and SVG previews.

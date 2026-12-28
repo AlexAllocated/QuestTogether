@@ -1432,12 +1432,20 @@ QuestTogether:RegisterTest("open Party Quest Log preview follows ChocolateBars w
 	local log, session = preview.partyQuestCompareWindow, preview.partyQuestCompareSession
 	local artwork = log.windowThemeBackground
 	Equal(artwork.theme.name, "Espresso Truffle")
+	log:SetHeight(500)
+	assert(not artwork.etching or not artwork.etching:IsShown(), "full quest list must have a clean background")
 	preview:SetPartyQuestCompareFilter("search", "Defias")
+	log:SetHeight(690)
+	local picture = artwork.etching
+	assert(picture:IsShown() and picture.texCoords[1] == artwork.theme.scene[1])
+	local y = select(5, picture:GetPoint())
+	assert(y >= 40 and log:GetHeight() - y - picture.height >= artwork.contentEnd)
 	a:RefreshLinkedWindowThemeTracking()
 	flavor = "peanutbutter"
 	local watcher = a.linkedWindowThemeWatcher
 	watcher:GetScript("OnUpdate")(watcher, .2)
 	Equal(artwork.theme.name, "Peanut Butter Chocolate")
+	assert(picture:IsShown() and picture.texCoords[1] == artwork.theme.scene[1])
 	Equal(preview.partyQuestCompareSession, session)
 	Equal(log.search:GetText(), "Defias")
 	assert(log:IsShown() and log.windowThemeBackground == artwork)

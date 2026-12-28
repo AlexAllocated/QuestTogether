@@ -3,6 +3,9 @@ local QuestTogether = _G.QuestTogether
 local L = QuestTogether.Translate
 QuestTogether.SCROLL_DIALOG_INSET = 48
 QuestTogether.WINDOW_ACTION_BOTTOM = 64
+local SCENE_HEIGHT, SCENE_PADDING = 102, 8
+QuestTogether.WINDOW_SCENE_MIN_SPACE = 72 + 2 * SCENE_PADDING
+QuestTogether.WINDOW_SCENE_SPACE = SCENE_HEIGHT + 2 * SCENE_PADDING
 local TEXTURE = "Interface\\AddOns\\QuestTogether\\Media\\QuestCompareScroll"
 local DARK = {
 	dark = true,
@@ -133,12 +136,15 @@ for _, theme in pairs(chocolateThemes) do
 	theme.texture, theme.tint = TEXTURE, base.tint
 	theme.artwork = "Interface\\AddOns\\QuestTogether\\Media\\ChocolateBarsWindows.blp"
 	local x, y = (theme.cell % 8) * 256, math.floor(theme.cell / 8) * 256
-	theme.xs = {(x+.5)/2048, (x+80)/2048, (x+176)/2048, (x+255.5)/2048}
-	theme.ys = {(y+.5)/2048, (y+72)/2048, (y+176)/2048, (y+255.5)/2048}
-	-- The lower half of the sheet holds the ink separately so it keeps its
-	-- proportions when the window is resized or used on the compact tracker.
-	local printY = y + 1024
-	theme.etchingCoords = {theme.xs[1], theme.xs[4], (printY+.5)/2048, (printY+159.5)/2048}
+	-- The 384px original omits 128 uniform pixels on each axis.
+	theme.xs = {(x+.5)/2048, (x+120)/2048, (x+136)/2048, (x+255.5)/2048}
+	theme.ys = {(y+.5)/2048, (y+108)/2048, (y+136)/2048, (y+255.5)/2048}
+	-- Fixed-aspect scenes below the frames, small foil marks beside the last
+	-- frame. Half texel insets keep filtering inside the chosen flavor.
+	local sx, sy = (theme.cell % 5) * 408, 1024 + math.floor(theme.cell / 5) * 204
+	local mx, my = 256 + math.floor(theme.cell / 4) * 256, 768 + (theme.cell % 4) * 64
+	theme.scene = {(sx+.5)/2048, (sx+407.5)/2048, (sy+.5)/2048, (sy+203.5)/2048}
+	theme.mark = {(mx+.5)/2048, (mx+255.5)/2048, (my+.5)/2048, (my+63.5)/2048}
 	FinishTheme(theme)
 	theme.connector = theme.heading
 end
@@ -268,26 +274,58 @@ function QuestTogether:CreateWindowThemeBackground(frame)
 			piece:Hide()
 		end
 	end
+	-- Windows explicitly offer unused space, measured from the top of the
+	-- window to the last content edge and from the bottom to the controls.
+	-- A compact footer is a separate opt-in. Never use text as a backdrop.
+	local function LayoutPrint()
+		local theme, illustration = pieces.theme, pieces.etching
+		if not (theme and theme.cell) then return end
+		if not (pieces.contentEnd or pieces.footer) then
+			if illustration then illustration:Hide() end
+			return
+		end
+		local width, height = frame:GetWidth(), frame:GetHeight()
+		local gap = pieces.contentEnd and height - pieces.contentEnd - pieces.actionArea or 0
+		local coords, w, h, y
+		if gap >= QuestTogether.WINDOW_SCENE_MIN_SPACE and width >= 240 then
+			h = math.min(SCENE_HEIGHT, gap - 2 * SCENE_PADDING)
+			coords, w, y = theme.scene, h * 2, pieces.actionArea + (gap - h) / 2
+		elseif pieces.footer and pieces.footer >= 56 and height >= 152 and width >= 160 then
+			coords, w, h, y = theme.mark, 128, 32, (pieces.footer - 32) / 2
+		else
+			if illustration then illustration:Hide() end
+			return
+		end
+		if not illustration then
+			illustration = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
+			illustration:SetTexture(theme.artwork)
+			pieces.etching = illustration
+		end
+		illustration:SetAlpha(pieces.printOpacity)
+		illustration:SetTexCoord(unpack(coords))
+		illustration:ClearAllPoints()
+		illustration:SetPoint("BOTTOM", frame, "BOTTOM", 0, math.floor(y + .5))
+		illustration:SetSize(w, h)
+		illustration:Show()
+	end
+	function pieces.SetPrintArea(contentEnd, actionArea, footer)
+		if contentEnd == pieces.contentEnd and actionArea == pieces.actionArea and footer == pieces.footer then return end
+		pieces.contentEnd, pieces.actionArea, pieces.footer = contentEnd, actionArea, footer
+		LayoutPrint()
+	end
 	local function Layout()
 		if not QuestTogether.LibChev.CanMutateOwnedRegion(frame) then return end
 		local theme = pieces.theme
 		if not theme then return end
 		local sideInset, topInset, bottomInset, cornerX, cornerY
 		if theme.cell then
-			sideInset, topInset, bottomInset, cornerX, cornerY = 8, 9, 35, 70, 62
+			sideInset, topInset, bottomInset, cornerX, cornerY = 8, 9, 8, 70, 62
 		else
 			local _, scale = self.API.GetDialogueUITheme()
 			scale = scale or 546.13 / 1024 * 1.1
 			sideInset, topInset, bottomInset, cornerX, cornerY = 48*scale, 48*scale, 24*scale, 160*scale, 160*scale
 		end
-		if theme.cell and pieces.etching then
-			local width, height = frame:GetWidth(), frame:GetHeight()
-			local printWidth = math.max(0, math.min(360, width * .52, (height - 65) * 256/160))
-			pieces.etching:ClearAllPoints()
-			pieces.etching:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, 22)
-			pieces.etching:SetSize(printWidth, printWidth * 160/256)
-			pieces.etching:SetShown(printWidth >= 72)
-		end
+		LayoutPrint()
 		local edgeX = math.min(cornerX, (frame:GetWidth() + 2 * sideInset) / 2)
 		local edgeY = math.min(cornerY, (frame:GetHeight() + topInset + bottomInset) / 2)
 		for row = 1, 3 do
@@ -327,12 +365,7 @@ function QuestTogether:ApplyWindowThemeBackground(frame, originals, theme, opaci
 	if not pieces and theme.artwork then pieces = self:CreateWindowThemeBackground(frame) end
 	if pieces then pieces.theme = theme.artwork and theme or nil end
 	if pieces and theme.cell then
-		if not pieces.etching then
-			pieces.etching = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
-		end
-		pieces.etching:SetTexture(theme.artwork)
-		pieces.etching:SetTexCoord(unpack(theme.etchingCoords))
-		pieces.etching:SetAlpha(opacity or 1)
+		pieces.printOpacity = opacity or 1
 	elseif pieces and pieces.etching then
 		pieces.etching:Hide()
 	end
@@ -348,6 +381,7 @@ function QuestTogether:ApplyWindowThemeBackground(frame, originals, theme, opaci
 		else piece:Hide() end
 	end
 	for _, original in ipairs(originals) do original:SetShown(not theme.artwork) end
+	if theme.cell then return pieces end
 end
 
 function QuestTogether:UsesClassicMenuArtwork()
@@ -556,7 +590,8 @@ end
 function QuestTogether:ApplyScrollDialogTheme(frame)
 	if self:IsWorkBlocked("foreign_frame_mutation") or not self.LibChev.CanMutateOwnedRegion(frame) then return false end
 	local theme = self:GetScrollWindowTheme()
-	self:ApplyWindowThemeBackground(frame, frame.scrollPieces or {}, theme)
+	local paper = self:ApplyWindowThemeBackground(frame, frame.scrollPieces or {}, theme)
+	if paper then paper.SetPrintArea(nil, nil, frame.contentBottom) end
 	for _, piece in ipairs(frame.scrollPieces or {}) do
 		if self.LibChev.CanMutateOwnedRegion(piece) then piece:SetVertexColor(unpack(theme.tint)) end
 	end

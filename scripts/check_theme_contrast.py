@@ -40,6 +40,10 @@ local function show(id)
         emit(code, {a:GetWindowClassTextColor(code)})
     end
     emit("connector", t.connector)
+    if t.cell then
+        emit("art_scene", t.scene)
+        emit("art_mark", t.mark)
+    end
     emit("levelInk", t.levelInk)
     for _,pct in ipairs({65,75,90,100}) do
         local color, back, alpha = a:GetQuestTrackerHeadingStyle(t, pct/100)
@@ -111,13 +115,36 @@ def blend(base, overlay, alpha):
     return tuple(x + (y - x) * alpha for x, y in zip(base, overlay))
 
 
+def check_prints(atlas, themes):
+    """Check the actual Lua UVs against the compressed file WoW will load."""
+    if atlas.size != (2048, 2048):
+        raise ValueError("Unexpected ChocolateBars atlas dimensions")
+    seen = set()
+    for (key, _, cell), theme in themes.items():
+        if cell < 0:
+            continue
+        for role, size in (("art_scene", (408, 204)), ("art_mark", (256, 64))):
+            left, right, top, bottom = (int(v * 2048) for v in theme[role])
+            box = (left, top, right + 1, bottom + 1)
+            if box in seen or min(box) < 0 or max(box) > 2048:
+                raise ValueError(f"{key} {role} has invalid or duplicate coordinates")
+            seen.add(box)
+            alpha = atlas.crop(box).getchannel("A")
+            # Ignore tiny antialiasing values when checking for bleed at edges.
+            edges = alpha.point(lambda v: 255 if v > 24 else 0).getbbox()
+            if alpha.size != size or not edges or min(edges[:2]) < 1 or any(
+                edge >= limit for edge, limit in zip(edges[2:], size)
+            ):
+                raise ValueError(f"{key} {role} is missing, clipped or the wrong size")
+
+
 def artwork(key, cell, theme, atlas, dialogue_ui):
     if cell >= 0:
         x, y = cell % 8 * 256, cell // 8 * 256
-        # The print in the lower half of the sheet overlays the center stock.
-        stock = Image.new("RGBA", (256, 160), atlas.getpixel((x + 128, y + 125)))
-        stock.alpha_composite(atlas.crop((x, y + 1024, x + 256, y + 1184)))
-        return colors(atlas.crop((x+45, y+21, x+174, y+49))), colors(stock)
+        # Illustrations now have a reserved area. Sample the entire usable
+        # width, including the header gradient, body shading and side folds.
+        return (colors(atlas.crop((x+48, y+27, x+208, y+74))),
+                colors(atlas.crop((x+33, y+96, x+223, y+205))))
     if key.startswith("QT_"):
         paper = Image.open(MEDIA / "QuestCompareScroll.tga").crop((43, 39, 980, 468))
         return colors(paper, theme["tint"]), colors(paper, theme["tint"])
@@ -130,7 +157,7 @@ def tracker_heading(key, cell, theme, atlas, dialogue_ui, dark):
     # seam, well outside the flat area used for a large window's title.
     if cell >= 0:
         x, y = cell % 8 * 256, cell // 8 * 256
-        pixels = colors(atlas.crop((x+22, y+24, x+234, y+67)))
+        pixels = colors(atlas.crop((x+33, y+36, x+223, y+101)))
     elif key.startswith("QT_"):
         pixels = [theme["tint"] if dark else (.94, .88, .73)]
     else:
@@ -175,7 +202,7 @@ def measure(theme, dark, title, body, *, plain=False):
     extreme = min if dark else max
     ink = extreme(luminance(v) for k, v in theme.items()
                   if k not in {"rowTint", "focusTint", "classFill", "tint", "levelInk", "connector"}
-                  and not k.startswith(("bar_", "quest_", "level_", "hud_")))
+                  and not k.startswith(("bar_", "quest_", "level_", "hud_", "art_")))
     quest = extreme(luminance(theme["quest_" + k]) for k in TIERS)
     connector = luminance(theme["connector"])
     edge = luminance(theme["levelInk"])
@@ -232,6 +259,7 @@ LIMITS = dict(text=4.5, titles=4.5, digits=4.5, accents=3, bars=3, tracker=4.5,
 def check(dialogue_ui):
     atlas = Image.open(MEDIA / "ChocolateBarsWindows.blp").convert("RGBA")
     themes = palettes()
+    check_prints(atlas, themes)
     checked, failures = [], []
     print(f"{'theme':<22}" + "".join(f"{k:>10}" for k in LIMITS))
     for (key, dark, cell), theme in sorted(themes.items()):

@@ -38,7 +38,7 @@ Addon.LibChev.UsePatchNotes(Addon, {
 	end,
 })
 
-local chocolateBarsURL = "https://www.curseforge.com/wow/addons/chocolatebars"
+local chocolateBarsURL = Addon.LibChev.AddonURL("chocolatebars")
 
 local function ChocolateBarsCommercial()
 	return {

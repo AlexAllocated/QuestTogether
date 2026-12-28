@@ -696,6 +696,14 @@ assert(startupTips:GetChecked() == true, "the home checkbox must refresh from th
 print("Startup tip opt-out and profile refresh passed")
 
 local home = QuestTogether.homeControls
+do
+	local original, opens = QuestTogether.OpenMoreAddons, 0
+	function QuestTogether:OpenMoreAddons() opens = opens + 1 end
+	assert(home.moreAddons.text == "More Addons by Chev" and not QuestTogether.moreAddonsWindow)
+	home.moreAddons.scripts.OnClick(home.moreAddons)
+	assert(opens == 1)
+	QuestTogether.OpenMoreAddons = original
+end
 local launchers = QuestTogether.launcherSettingsControls
 local broker = QuestTogether.dataBrokerControls
 local appearance = QuestTogether.accessibilityControls

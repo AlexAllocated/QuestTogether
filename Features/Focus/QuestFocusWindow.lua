@@ -478,12 +478,12 @@ function QT:GetQuestFocusTitle(state)
 	return L("Party Objective Tracker")
 end
 
-local function LayoutHeadingPaper(frame, top)
+local function LayoutHeadingPaper(frame, top, inset)
 	local paper = frame.headingPaper
-	local width, height = frame:GetWidth() - 12, top - 10
-	if paper.panelWidth == width and paper.panelHeight == height then return end
-	Style.LayoutPanel(paper, frame.panel, "BORDER", 0, 6, 6, width, height, true, true)
-	paper.panelWidth, paper.panelHeight = width, height
+	local width, height = frame:GetWidth() - 2 * inset, top - 10
+	if paper.panelWidth == width and paper.panelHeight == height and paper.inset == inset then return end
+	Style.LayoutPanel(paper, frame.panel, "BORDER", 0, inset, 6, width, height, true, true)
+	paper.panelWidth, paper.panelHeight, paper.inset = width, height, inset
 end
 
 function QT:CreateQuestFocusWindow()
@@ -507,7 +507,7 @@ function QT:CreateQuestFocusWindow()
 	frame.background = self:CreateRoundedWindowBackground(frame.panel)
 	self:CreateWindowThemeBackground(frame.panel)
 	frame.headingPaper = frame.panel:CreateTexture(nil, "BORDER")
-	LayoutHeadingPaper(frame, 40)
+	LayoutHeadingPaper(frame, 40, 6)
 	frame.heading = frame.panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
 	frame.heading:SetPoint("TOPLEFT", 12, -12)
 	frame.heading:SetJustifyH("LEFT")
@@ -704,7 +704,14 @@ function QT:RenderQuestFocusWindow(state, restricted)
 		opacity
 	)
 	self:ApplyWindowThemeBackground(frame.panel, frame.background, theme, opacity)
-	frame.heading:SetWidth(frame:GetWidth() - 24)
+	-- Leave the foil ends of the ChocolateBars band clear, including when
+	-- the quest title wraps. Plain and transparent trackers keep their width.
+	local inset = theme.cell and opacity > 0 and 16 or 6
+	if frame.headingPaper.inset ~= inset then
+		frame.heading:ClearAllPoints()
+		frame.heading:SetPoint("TOPLEFT", inset + 6, -12)
+	end
+	frame.heading:SetWidth(frame:GetWidth() - 2 * (inset + 6))
 	if not restricted then
 		state.title = self:GetQuestFocusTitle(state)
 	end
@@ -716,7 +723,7 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	frame.heading:SetShadowColor(shadow, shadow, shadow, strength)
 	frame.heading:SetShadowOffset(1, -1)
 	local top = math.max(18, math.min(36, frame.heading:GetStringHeight())) + 22
-	LayoutHeadingPaper(frame, top)
+	LayoutHeadingPaper(frame, top, inset)
 	Style.ColorPanel(frame.headingPaper, backing[1], backing[2], backing[3], alpha)
 	local bottom = theme.artwork and not theme.dark and 28 or 12
 	frame.viewport:SetPoint("TOPLEFT", frame.panel, "TOPLEFT", 12, -top)

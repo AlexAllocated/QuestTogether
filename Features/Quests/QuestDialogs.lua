@@ -97,7 +97,7 @@ local function ShowThemeNotice(self, chocolate)
 	if self:IsWorkBlocked("foreign_frame_mutation") then return false end
 	local key = chocolate and "chocolateBarsThemeNotice" or "dialogueUIThemeNotice"
 	local title = chocolate and L("ChocolateBars theme") or L("DialogueUI theme")
-	local url = chocolate and "https://www.curseforge.com/wow/addons/chocolatebars" or "https://www.curseforge.com/wow/addons/dialogueui"
+	local url = chocolate and self.LibChev.AddonURL("chocolatebars") or "https://www.curseforge.com/wow/addons/dialogueui"
 	local frame = rawget(self, key)
 	if not frame then
 		frame = self:CreateScrollDialog(660, 310, title)

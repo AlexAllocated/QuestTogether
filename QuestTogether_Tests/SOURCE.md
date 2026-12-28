@@ -55,12 +55,13 @@ cannot provide that published mapping.
 
 | Output | Editable inputs and generator |
 | --- | --- |
-| Scroll logo and badge textures | `logo.svg`, marker SVGs under `Media/`, `scripts/build_minimap_icon.py` |
+| Scroll logo, Tests checkmark seal and badge textures | `logo.svg`, marker SVGs under `Media/`, `scripts/build_minimap_icon.py` |
 | Chat bubble | `Media/ChatBubbleIcon.svg`, `scripts/build_chat_icon.py` |
 | Party markers, follower chevrons and quest-chain icon | Matching `Media/*.svg`, `scripts/build_party_icons.py` |
 | Panel corners | `Media/PanelCornerFill.svg`, `Media/PanelCornerBorder.svg`, `scripts/build_panel_corners.py` |
 | Party Quest Log scroll | `Media/QuestCompareScroll.svg`, `scripts/build_compare_scroll.py` |
-| ChocolateBars window skins | `scripts/build_chocolatebars_themes.py` takes a [ChocolateBars source checkout](https://github.com/AlexAllocated/chocolatebars/tree/934aa34578d35430b5bce49434c7508cb754d73a) as its argument. It combines the original wrapper plates, key molds and flavor illustrations into the window atlas using Lua 5.1, Pillow and rsvg-convert. |
+| ChocolateBars settings showcase | Original `Media/AddonIcon.tga` in the ChocolateBars checkout below, shipped unchanged as `Media/ChocolateBarsIcon.tga`. |
+| ChocolateBars window skins | Run `python3 scripts/build_chocolatebars_themes.py ../chocolatebars` with the [ChocolateBars source checkout](https://github.com/AlexAllocated/chocolatebars/tree/8d8f98c69c218ecf57e1b72fb237f8accb5f5495). The generator combines `scripts/art/ChocolateWindow.svg`, the flavor palettes, cover scenes and compact wrapper symbols using Lua 5.1, Pillow and rsvg-convert. `python3 scripts/check_theme_contrast.py` checks the packed atlas against QT's live theme colors. |
 | Focus and minimap rings | `scripts/build_focus_ring.py`, `scripts/build_minimap_ring.py` |
 | Minimap button variants | Base logo textures and `scripts/build_minimap_buttons.py` |
 | Party waypoint | `Media/PartyWaypoint.svg`; conversion commands in `Media/README.md` |

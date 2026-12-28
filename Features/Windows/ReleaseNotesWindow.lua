@@ -491,7 +491,11 @@ end
 
 local function ApplyTheme(addon, frame)
 	local theme = addon:GetScrollWindowTheme()
-	addon:ApplyWindowThemeBackground(frame, frame.parchmentPieces, theme)
+	local paper = addon:ApplyWindowThemeBackground(frame, frame.parchmentPieces, theme)
+	if paper then
+		if frame.inCinema then paper.SetPrintArea(nil, nil, nil)
+		else paper.SetPrintArea(frame.notesEnd, CONTENT_BOTTOM, ACTION_BOTTOM) end
+	end
 	for _, piece in ipairs(frame.parchmentPieces) do
 		Call(addon, piece, "SetVertexColor", unpack(theme.tint))
 	end
@@ -714,6 +718,7 @@ local function RenderCommercial(addon, frame, width, maxHeight, scale, preserve,
 		addon:SetNewsCommercialLocale(frame.commercialStage, frame.notes.commercialLocale)
 	end
 	frame.inCinema = true
+	if frame.windowThemeBackground then frame.windowThemeBackground.SetPrintArea(nil, nil, nil) end
 	local poster = frame.commercialChrome.showPoster
 	-- Older news windows may have saved a widescreen rectangle. Keep its
 	-- usable footprint while fitting the film aperture to the current picture.
@@ -1046,10 +1051,16 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 		Call(addon, row, "Hide")
 	end
 	local contentHeight = math.max(1, offset)
-	local height = math.min(
-		maximumHeight,
-		math.max(320, frame.userHeight or math.min(announcement and 720 or 650, contentHeight + contentTop + CONTENT_BOTTOM))
-	)
+	-- Only use spare room within the normal size limit. A scene must
+	-- never introduce scrolling or override a player's saved size.
+	frame.notesEnd = not history and not announcement and contentTop + contentHeight or nil
+	local naturalHeight = contentTop + contentHeight + CONTENT_BOTTOM
+	local limit = math.min(maximumHeight, announcement and 720 or 650)
+	if frame.notesEnd and not frame.userHeight and limit - naturalHeight >= QuestTogether.WINDOW_SCENE_MIN_SPACE
+		and addon:GetScrollWindowTheme().cell then
+		naturalHeight = naturalHeight + QuestTogether.WINDOW_SCENE_SPACE
+	end
+	local height = math.min(maximumHeight, math.max(320, frame.userHeight or math.min(limit, naturalHeight)))
 	local viewportHeight = height - contentTop - CONTENT_BOTTOM
 	Call(addon, frame, "SetSize", width, height)
 	Call(addon, frame.scroll, "SetSize", contentWidth, viewportHeight)

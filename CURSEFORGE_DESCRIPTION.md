@@ -18,6 +18,8 @@ Install QuestTogether and have your questing partners install it too. Shared QT 
 
 To set your preferences, type **`/qt`**. Review **What to Announce** and **Where to Announce** to choose which updates appear and how they are displayed. **Player Locations** controls public location sharing and which players you see on maps.
 
+Under **Quick links**, choose **More Addons by Chev** to see ChocolateBars in action. You can watch the video or select the CurseForge link without installing ChocolateBars. When both addons are loaded, choose **ChocolateBars** in **Appearance & Accessibility** to match your QT windows to your selected flavor.
+
 **Minimap controls**
 
 - **Left-click the QT icon:** open **Party Quest Log**.

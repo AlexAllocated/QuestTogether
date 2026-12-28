@@ -1024,6 +1024,15 @@
       "WHISPER",
       "private directories"
     ],
+    "Features/Settings/MoreAddons.lua": [
+      "BACKGROUND",
+      "BOTTOMLEFT",
+      "Button",
+      "CENTER",
+      "LEFT",
+      "MIDDLE",
+      "OVERLAY"
+    ],
     "Features/Settings/Options.lua": [
       "ADD",
       "ARTWORK",

@@ -596,6 +596,42 @@ Register("client locale renders current notes and window navigation", function()
 	Equal(#a.releaseNotesWindow.tipExamples, count)
 end, { locale = "client" })
 
+Register("ChocolateBars scenes stay between the last note and the actions and yield to long pages", function()
+	local a = Fixture()
+	a.options.useChocolateBarsTheme = true
+	a.API = setmetatable({GetChocolateBarsFlavor = function() return "smores" end}, {__index = a.API})
+	local function show(items)
+		assert(a:RenderReleaseNotesWindow(Notes(items), "6.2.3", false))
+		return a.releaseNotesWindow
+	end
+	local f = show(2)
+	local theme, picture = a:GetScrollWindowTheme(), f.windowThemeBackground.etching
+	local function checkScene()
+		local point, target, _, x, y = picture:GetPoint()
+		assert(picture:IsShown() and picture.texCoords[3] == theme.scene[3])
+		assert(point == "BOTTOM" and target == f and x == 0)
+		assert(picture.width == 2 * picture.height and picture.width <= 204)
+		assert(y >= a.WINDOW_ACTION_BOTTOM + 40 and f.height - y - picture.height >= f.notesEnd + 7)
+		assert(f.maximumScroll == 0)
+	end
+	checkScene()
+	f.userHeight = 650
+	show(1)
+	checkScene()
+	show(50)
+	assert(f.maximumScroll > 0 and picture:IsShown() and picture.texCoords[3] == theme.mark[3])
+	assert(select(5, picture:GetPoint()) + picture.height < a.WINDOW_ACTION_BOTTOM)
+	f.userHeight = 320
+	show(4)
+	assert(f.height == 320 and picture.texCoords[3] == theme.mark[3])
+	f.userHeight = 650
+	show(1)
+	checkScene()
+	a.options.useChocolateBarsTheme = false
+	show(1)
+	assert(not picture:IsShown())
+end)
+
 Register("release notes share the scroll theme without resetting browsing or acknowledging versions", function()
 	local a = Fixture()
 	local notes = Notes(40)
@@ -1561,4 +1597,41 @@ Register("commercial holds the opening credit until ready and preserves each tex
 		end
 	end
 end)
+
+Register("More Addons opens a localized ChocolateBars card and previews without acknowledging news", function()
+	local a, loaded = Fixture(), false
+	a.hasLoggedIn = true
+	a.db = {global = {hideSelfPromotions = true, releaseNotesSeenVersion = "10.7.1"}}
+	function a:GetAddonVersion() return "10.12.0" end
+	a.API = setmetatable({
+		IsAddOnLoaded = function(id) Equal(id, "chocolatebars"); return loaded end,
+		GetTime = function() return 0 end,
+		PlayAudioFile = function() error("a preview must wait for Play") end,
+	}, {__index = QuestTogether.API})
+	assert(not rawget(a, "moreAddonsWindow"))
+	assert(a:OpenMoreAddons())
+	local f = a.moreAddonsWindow
+	local card = f.card
+	assert(f:IsVisible() and not card.status:IsShown() and not card.link:HasFocus())
+	Equal(f.title.text, QuestTogether.Translate("More Addons by Chev"))
+	Equal(card.title.text, "ChocolateBars")
+	Equal(card.link.text, "https://www.curseforge.com/wow/addons/chocolatebars")
+	assert(card.icon.texture:find("QuestTogether", 1, true))
+	f.copy:Click()
+	assert(card.link:HasFocus())
+	f.close:Click()
+	assert(not f:IsShown() and not card.link:HasFocus())
+	loaded = true
+	a.options.lightMode = true
+	assert(a:OpenMoreAddons() and a.moreAddonsWindow == f)
+	assert(card.status:IsShown() and card.status.text:find("/chocolatebars", 1, true))
+	Equal(card.subtitle.textColor[1], a:GetScrollWindowTheme().body[1])
+	f.video:Click()
+	assert(not f:IsShown() and a.releaseNotesWindow.commercialChrome.launch:IsVisible())
+	assert(not a.releaseNotesWindow.commercialStage.playing)
+	assert(a.db.global.hideSelfPromotions and not a.db.global.seenLoginAnnouncements)
+	Equal(a.db.global.releaseNotesSeenVersion, "10.7.1")
+	a.blocked = true
+	assert(not a:OpenMoreAddons())
+end, { locale = "client" })
 _G.QuestTogether:RecordTestModule("scripts/regression_release_notes_window.lua")

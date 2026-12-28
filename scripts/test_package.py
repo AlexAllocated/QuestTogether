@@ -104,6 +104,14 @@ class PackagingTests(unittest.TestCase):
         generated = installed[destination + "/QuestTogether_Tests.toc"].decode()
         package.check_source_companion(lambda name: (ROOT / name).read_bytes(), canonical)
         self.assertEqual(package.version_from_toc(generated), package.version_from_toc(canonical))
+        for addon, icon in (("QuestTogether", "QuestTogetherIcon.tga"),
+                            (destination, "QuestTogetherTestsIcon.tga")):
+            toc = installed[f"{addon}/{addon}.toc"].decode()
+            texture = f"QuestTogether/Media/{icon}"
+            self.assertEqual(re.findall(r"(?m)^## IconTexture: (.+)$", toc.replace("\\", "/")),
+                             ["Interface/AddOns/" + texture])
+            self.assertEqual(installed[texture][12:17], b"\x80\x00\x80\x00\x20")  # 128x128 RGBA
+        self.assertFalse(any("QuestTogetherDev/" in name for name in installed))
         references = [line.strip().replace("\\", "/") for line in generated.splitlines()
                       if line.strip() and not line.lstrip().startswith("#")]
         entries = package.validate_test_manifest(canonical, (ROOT / "QuestTogether.toc").read_text())

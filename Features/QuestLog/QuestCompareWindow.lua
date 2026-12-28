@@ -4,6 +4,7 @@ local Presenter = {}
 local VISIBLE_ROWS, ROW_HEIGHT = 11, 42
 local MEMBER_ROW_HEIGHT, OBJECTIVE_ROW_HEIGHT = 24, 26
 local DETAIL_BOTTOM_PADDING = 10
+local ROWS_BOTTOM = 40 -- Room for the horizontal bar and resize grip.
 local CHAIN_GROUP_INDENT, CHAIN_GROUP_RAIL_X = 18, 16
 local function ObjectiveDetail(row)
 	return row and (row.kind == "member" or row.kind == "objective")
@@ -818,6 +819,11 @@ local function ScrollCompare(self, frame, session, pixels, force)
 			keys[#keys + 1] = index
 		end
 			y = y + height
+	end
+	-- The measured row heights include wrapping, expansions and animated
+	-- collapse. Only the empty part above the horizontal bar is available.
+	if frame.questPaper then
+		frame.questPaper.SetPrintArea(frame.rowsTop + y, ROWS_BOTTOM)
 	end
 	if frame.keyboardSession == session then
 		local selected = self:GetPartyQuestKeyboardTarget(frame.navigationRows, session.keyboardRowId or session.keyboardQuestId)
@@ -1803,7 +1809,8 @@ function Presenter:CreatePartyQuestCompareWindow()
 	function frame:Layout()
 		local w, h = self:GetWidth(), self:GetHeight()
 		local noticeHeight = self.chainProviderNotice:IsShown() and 78 or 0
-		local rowsHeight = math.max(42, h - 234 - noticeHeight)
+		self.rowsTop = 194 + noticeHeight
+		local rowsHeight = math.max(42, h - self.rowsTop - ROWS_BOTTOM)
 		self.title:SetWidth(w - 100)
 		self.summary:SetWidth(w - 40)
 		self.search:SetWidth(math.max(100, math.min(300, w - 500)))
@@ -1818,7 +1825,7 @@ function Presenter:CreatePartyQuestCompareWindow()
 		self.viewport:ClearAllPoints()
 		self.viewport:SetPoint("TOPLEFT", 20, -140 - noticeHeight)
 		self.vertical:ClearAllPoints()
-		self.vertical:SetPoint("TOPRIGHT", -18, -194 - noticeHeight)
+		self.vertical:SetPoint("TOPRIGHT", -18, -self.rowsTop)
 		self.viewport:SetSize(w - 62, rowsHeight + 54)
 		self.content:SetHeight(rowsHeight + 54)
 		self.rowsViewport:SetHeight(rowsHeight)
@@ -1998,7 +2005,12 @@ function Presenter:RenderPartyQuestCompare()
 	local theme = self:GetScrollWindowTheme()
 	local dark = theme.dark
 	frame.parchment:SetVertexColor(unpack(theme.tint))
-	self:ApplyWindowThemeBackground(frame, {frame.parchment}, theme)
+	local paper = self:ApplyWindowThemeBackground(frame, {frame.parchment}, theme)
+	if frame.questPaper ~= paper then
+		frame.questPaper = paper
+		frame.close:ClearAllPoints()
+		frame.close:SetPoint("TOPRIGHT", paper and -16 or 2, paper and -8 or 1)
+	end
 	frame.title:SetTextColor(unpack(theme.heading))
 	for _, label in ipairs({
 		frame.summary,

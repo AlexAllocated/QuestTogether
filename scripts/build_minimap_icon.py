@@ -39,6 +39,16 @@ def rear_scroll_icon(scrolls):
     return icon
 
 
+def tests_icon(scrolls):
+    """Keep the seal and check readable at the AddOn List's small icon size."""
+    icon = rear_scroll_icon(scrolls)
+    element(icon, "circle", cx="78", cy="77", r="43", fill="#D9A62A", stroke="#222B30",
+            **{"stroke-width": "7"})
+    element(icon, "path", d="M55 77 L71 93 L101 61", fill="none", stroke="#222B30",
+            **{"stroke-width": "11", "stroke-linejoin": "round", "stroke-linecap": "round"})
+    return icon
+
+
 def tip_icon(scrolls):
     """Pair the original rear scroll with a large gold tip bulb."""
     icon = rear_scroll_icon(scrolls)
@@ -99,6 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     variant = parser.add_mutually_exclusive_group()
     variant.add_argument("--glow", action="store_true", help="Render the LFQP announcement variant")
+    variant.add_argument("--tests", action="store_true", help="Render the Tests companion checkmark seal")
     variant.add_argument("--tip", action="store_true", help="Render the scroll and gold tip bulb (TGA, PNG and SVG)")
     variant.add_argument("--developer", action="store_true", help="Render the scroll and gold developer gear (TGA, PNG and SVG)")
     variant.add_argument("--developer-glow", action="store_true", help="Render the LFQP developer gear (TGA, PNG and SVG)")
@@ -110,6 +121,8 @@ def main():
         name = "QuestTogetherDeveloperPartnerIcon.tga" if args.developer_glow else "QuestTogetherDeveloperIcon.tga"
     if args.vip or args.vip_glow:
         name = "QuestTogetherVIPPartnerIcon.tga" if args.vip_glow else "QuestTogetherVIPIcon.tga"
+    if args.tests:
+        name = "QuestTogetherTestsIcon.tga"
     output = ROOT / "Media" / name
     source = ET.parse(ROOT / "logo.svg")
     scrolls = source.find(f".//{{{SVG_NS}}}g[@id='quest-scrolls']")
@@ -146,7 +159,9 @@ def main():
         icon.append(halo)
         icon.append(contour)
     icon.append(emblem)
-    if args.tip:
+    if args.tests:
+        icon = tests_icon(scrolls)
+    elif args.tip:
         icon = tip_icon(scrolls)
     elif args.developer or args.developer_glow:
         icon = scroll_badge_icon(scrolls, "DeveloperGear", args.developer_glow)
@@ -176,7 +191,7 @@ def main():
         ):
             raise SystemExit("Expected an uncompressed 128x128 32-bit TGA with 8-bit alpha")
         output.write_bytes(data)
-        if args.tip or args.developer or args.developer_glow or args.vip or args.vip_glow:
+        if args.tests or args.tip or args.developer or args.developer_glow or args.vip or args.vip_glow:
             ET.ElementTree(icon).write(output.with_suffix(".svg"), encoding="utf-8", xml_declaration=True)
             subprocess.run([
                 "magick", str(tga), "-strip", "-define", "png:exclude-chunks=date,time",

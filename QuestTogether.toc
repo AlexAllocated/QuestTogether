@@ -6,7 +6,7 @@
 ## Interface-Mists: 50504
 ## Interface-Titan: 38001, 38002
 ## Title: QuestTogether
-## IconTexture: Interface\GossipFrame\AvailableQuestIcon
+## IconTexture: Interface\AddOns\QuestTogether\Media\QuestTogetherIcon.tga
 ## Version: 10.12.0
 ## Notes: Quest progress chat bubbles and logs for party and nearby players.
 ## Notes-deDE: Chatblasen und Protokolle zum Questfortschritt für Gruppenmitglieder und Spieler in der Nähe.
@@ -28,6 +28,7 @@
 
 Libs/libchev/libchev.lua
 Libs/libchev/Runtime.lua
+Libs/libchev/AddonShowcase.lua
 Libs/libchev/Debug.lua
 Libs/libchev/DebugWindow.lua
 Libs/libchev/ReportWindow.lua
@@ -194,6 +195,7 @@ Features/Diagnostics/Feature.lua
 Features/Controller/Feature.lua
 Features/Nameplates/Feature.lua
 Core/EventHandlers.lua
+Features/Settings/MoreAddons.lua
 Features/Settings/Options.lua
 Features/Diagnostics/Diagnostics.lua
 Features/Diagnostics/DiagnosticEvidence.lua
