@@ -16,7 +16,7 @@ end
 function QT:HideQuestTogetherMapControl()
 	local state = rawget(self, "mapDataControlState")
 	if not state then return end
-	state.hovered = nil
+	state.hovered, state.shown = nil, nil
 	self:HidePlayerTooltipPresentation(state.tip)
 	self:HideOwnedUI(state.button)
 end
@@ -204,6 +204,7 @@ local function Refresh(a)
 	Call(a, state.hiddenMark, "SetFrameLevel", controlLevel + 1)
 	Call(a, state.hiddenMark, a:IsQuestTogetherMapDataShown("map") and "Hide" or "Show")
 	Call(a, state.button, "Show")
+	state.shown = true
 	if state.hovered then Tooltip(a, state) end
 	return true
 end

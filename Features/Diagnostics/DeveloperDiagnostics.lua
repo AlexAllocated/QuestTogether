@@ -650,7 +650,10 @@ function QT:RetireDeveloperLocationPeer(name)
 	end
 end
 
+function QT:ResetDeveloperRequests()
+	self.developerRequestState = nil
+end
 function QT:ResetDeveloperDiagnostics()
 	self.developerPlayerData = nil
-	self.developerRequestState = nil
+	self:ResetDeveloperRequests()
 end

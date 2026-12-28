@@ -185,6 +185,7 @@ function QT:AcceptAutoThanksResurrection()
 		local now = Number(self, Call(self, "GetTime"))
 		if now then
 			s.resurrection.accepted = true
+			self:WakeFeature("Audio","UpdateAutoThanks",now+.2)
 			s.resurrection.expires = math.min(s.resurrection.expires, now + 15)
 		end
 	end

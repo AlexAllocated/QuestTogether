@@ -1177,4 +1177,42 @@ QT:RegisterTest("communication budget identifies an interrupted owner without re
 	Equal(a:GetCommunicationMetrics().runtimeInterruptedStep, "UpdateMeshNetwork")
 end)
 
+QT:RegisterTest("runtime parks its driver and preempts a later native timer",function()
+	local net=QT:CreateTestNetwork({fps=60})
+	local a=net:AddPeer("Sleep-Realm")
+	local last
+	a.API.NewRuntimeTimer=function(delay,fn)
+		last={delay=delay,run=fn,Cancel=function(t) t.cancelled=true end}
+		return last
+	end
+	net:StartPeer(a)
+	local rt=a.runtimeCoordinatorState.runtime
+	local frame=a.runtimeCoordinatorFrame
+	for _,scope in ipairs(rt.order) do
+		for key in pairs(scope.jobs) do scope:Cancel(key) end
+	end
+	local calls=0
+	local function step() calls=calls+1 end
+	local owner=a:GetFeature("Party")
+	owner:After("later",10,step)
+	local obsolete=last
+	assert(obsolete.delay==10 and not frame.scripts.OnUpdate)
+	owner:After("soon",1,step)
+	assert(obsolete.cancelled and last.delay==1 and not frame.scripts.OnUpdate)
+	a.now=a.now+1
+	obsolete.run()
+	Equal(calls,0)
+	last.run()
+	Equal(calls,1)
+	Equal(last.delay,9)
+	owner:After("paint",0,step)
+	assert(last.cancelled and frame.scripts.OnUpdate)
+	frame.scripts.OnUpdate(frame,0)
+	Equal(calls,2)
+	a:ResetRuntimeCoordinator()
+	assert(last.cancelled)
+	last.run()
+	Equal(calls,2)
+end,{offline=true})
+
 _G.QuestTogether:RecordTestModule("scripts/regression_network_v2.lua")

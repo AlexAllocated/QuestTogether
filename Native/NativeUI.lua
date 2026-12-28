@@ -72,6 +72,7 @@ local function InspectProviderCallback(result, inspectKey, registry, event, prov
 end
 
 QuestTogether:RegisterNativeAPI("ui", {
+	NewRuntimeTimer = C_Timer and C_Timer.NewTimer,
 	Delay = function(seconds, callback)
 		C_Timer.After(seconds, callback)
 	end,

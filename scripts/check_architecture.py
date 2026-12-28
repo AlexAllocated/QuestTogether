@@ -135,6 +135,8 @@ def check(root=ROOT, source_overrides=None):
     for name in combined:
         if not (root / name).is_file(): errors.append("missing live module: " + name)
     if errors: raise ValueError("\n".join(errors))
+    from check_features import check as check_features
+    check_features(root)
     return len(toc)
 
 if __name__ == "__main__":

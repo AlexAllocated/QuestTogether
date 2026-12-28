@@ -362,8 +362,8 @@ class PackagingTests(unittest.TestCase):
                 entries = {name: source.read(name) for name in source.namelist()}
             for mutation in ("corrupt", "missing", "extra", "path_alias", "main_root", "test_root", "parent_collision", "test_bindings"):
                 changed = dict(entries)
-                if mutation == "corrupt": changed["QuestTogether/Core.lua"] += b"--bad"
-                elif mutation == "missing": del changed["QuestTogether/Core.lua"]
+                if mutation == "corrupt": changed["QuestTogether/Core/Bootstrap.lua"] += b"--bad"
+                elif mutation == "missing": del changed["QuestTogether/Core/Bootstrap.lua"]
                 elif mutation == "extra": changed["QuestTogether/private-key"] = b"unexpected"
                 elif mutation == "path_alias": changed["QuestTogether/../escape"] = b"unexpected"
                 elif mutation == "test_bindings":
@@ -388,9 +388,9 @@ class PackagingTests(unittest.TestCase):
         for call in ("pcall(a.API.SendAddonMessage, prefix, wire)",
                      "self.API.SendAddonMessage(prefix, wire)",
                      "local send = other.API.SendAddonMessage"):
-            source = (ROOT / "NearbyStreams.lua").read_text() + "\n" + call
+            source = (ROOT / "Features/Locations/NearbyStreams.lua").read_text() + "\n" + call
             with self.assertRaisesRegex(ValueError, "native addon sends belong to Transport"):
-                check_architecture.check(ROOT, {"NearbyStreams.lua": source})
+                check_architecture.check(ROOT, {"Features/Locations/NearbyStreams.lua": source})
 
     def test_architecture_guard_catches_retired_network_ownership(self):
         for call, expected in (
@@ -398,12 +398,12 @@ class PackagingTests(unittest.TestCase):
             ("self:SerializeWireMessage(record)", "retired communication paths"),
             ("function QT:EncodeCommRecord(op, record) end", "wire schemas"),
         ):
-            source = (ROOT / "NearbyStreams.lua").read_text() + "\n" + call
+            source = (ROOT / "Features/Locations/NearbyStreams.lua").read_text() + "\n" + call
             with self.assertRaisesRegex(ValueError, expected):
-                check_architecture.check(ROOT, {"NearbyStreams.lua": source})
-        source = (ROOT / "CommsTransfer.lua").read_text() + "\nself.API.Delay(1, pump)"
+                check_architecture.check(ROOT, {"Features/Locations/NearbyStreams.lua": source})
+        source = (ROOT / "Features/Network/CommsTransfer.lua").read_text() + "\nself.API.Delay(1, pump)"
         with self.assertRaisesRegex(ValueError, "network progression"):
-            check_architecture.check(ROOT, {"CommsTransfer.lua": source})
+            check_architecture.check(ROOT, {"Features/Network/CommsTransfer.lua": source})
 
     def test_manifest_rejects_duplicates_offline_tools_and_traversal(self):
         for text in ("Core.lua\ncore.lua", "scripts/test.lua", "scripts/offline_numeric_tests.lua", "../Core.lua", "/Core.lua"):

@@ -1302,7 +1302,8 @@
       "TOOLTIP",
       "TOP",
       "TOPLEFT",
-      "TOPRIGHT"
+      "TOPRIGHT",
+      "Windows"
     ],
     "Features/Windows/PlayerTooltips.lua": [
       "ARTWORK",

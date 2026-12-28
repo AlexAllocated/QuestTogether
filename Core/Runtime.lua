@@ -107,10 +107,32 @@ function QT:InitializeRuntimeCoordinator()
 		state.metrics.budgetYields = runtime.yields
 		if start then state.metrics.maxFrameMilliseconds=math.max(state.metrics.maxFrameMilliseconds or 0,profile()-start) end
 	end
+	-- Suspend between deadlines on clients with cancellable timers. Stay on
+	-- the frame clock for motion, sampling and work due by the next paint.
 	local function arm(at)
+		if state.timer then state.timer:Cancel(); state.timer=nil end
 		if not current() then return end
-		if at and not state.awake then frame:SetScript("OnUpdate",update); state.awake=true
-		elseif not at and state.awake then frame:SetScript("OnUpdate",nil); state.awake=nil end
+		local timer=self.API.NewRuntimeTimer
+		local session=rawget(self,"diagnosticSession")
+		local delay=at and at-self.API.GetTime()
+		local sleep=delay and delay>.025 and timer and not (session and session.phase=="running")
+		if at and not sleep and not state.awake then
+			frame:SetScript("OnUpdate",update)
+			state.awake=true
+		elseif (not at or sleep) and state.awake then
+			frame:SetScript("OnUpdate",nil)
+			state.awake=nil
+		end
+		if sleep then
+			local handle
+			handle=timer(delay,function()
+				if not current() or state.timer~=handle then return end
+				state.timer=nil
+				-- Early native wakes can precede the sampled frame clock.
+				if self.API.GetTime()<at then arm(at) else update(frame,0) end
+			end)
+			state.timer=handle
+		end
 	end
 	state.runtime = self.LibChev.NewRuntime({
 		now=self.API.GetTime, wake=arm, budget=2,

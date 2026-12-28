@@ -818,6 +818,7 @@ function QuestTogether:ShowChatLogPlayerTooltip(frame, link, text)
 	state.hovered =
 		{ frame = frame, name = name, questID = questID, tipAction = tipAction, title = self:SafeTrimString(text, ""), chatLink = true }
 	self:UpdateChatLogPlayerTooltip()
+	self:WakeFeature("Windows","UpdateChatLogPlayerTooltip",self.API.GetTime()+.2)
 	return state.hovered ~= nil
 end
 

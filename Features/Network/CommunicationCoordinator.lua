@@ -1280,7 +1280,8 @@ function QT:NextCommunicationDeadline(now)
 	local publication, vip = self.meshPublicationState, self.vipState
 	if publication and #publication.jobs>0 or vip and (vip.localJob or vip.signing or #vip.jobs>0) then return now end
 	local mesh = self.meshNetworkState
-	local due = math.min(now+.2,mesh and mesh.nextTick or now+.2,s.replyDue or now+.2)
+	local due = math.min(now+.2, s.replyDue or now+.2)
+	if mesh and mesh.nextTick and mesh.nextTick>now then due=math.min(due,mesh.nextTick) end
 	local tx = self:GetTransportState()
 	if tx and tx.sendDue then due=math.min(due,tx.sendDue) end
 	return due
@@ -1359,7 +1360,7 @@ function QT:EndCommunicationSession(preserveVerifiedPeers)
 	end
 	self:EndTransportSession()
 	self.pingReplyState = nil
-	self.developerRequestState = nil
+	self:ResetDeveloperRequests()
 	self.questCompareResponseCache = nil
 	for _, request in pairs(requests) do
 		ExpireRequest(self, request, "cancelled")

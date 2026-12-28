@@ -1,0 +1,164 @@
+{
+  "diagnosticAdapters": [
+    "Native/ClientDiagnostics.lua",
+    "Features/Diagnostics/Diagnostics.lua",
+    "Features/Diagnostics/DiagnosticEvidence.lua"
+  ],
+  "drivers": {
+    "Core/EventHandlers.lua": {
+      "count": 1,
+      "reason": "Settle same-frame quest removal and turn-in ordering"
+    },
+    "Core/HotPathRuntime.lua": {
+      "count": 2,
+      "reason": "Deferred restricted UI and frame-budgeted paint queue"
+    },
+    "Core/Lifecycle.lua": {
+      "count": 1,
+      "reason": "First quest scan needs a post-login native update"
+    },
+    "Core/Runtime.lua": {
+      "count": 1,
+      "reason": "Only scheduler driver, armed for outstanding work"
+    },
+    "Features/Announcements/ChatLog.lua": {
+      "count": 1,
+      "reason": "Observe final chat tab state after Blizzard scripts"
+    },
+    "Features/Controller/GamepadIntegration.lua": {
+      "count": 1,
+      "reason": "Defer native controller navigation after input dispatch"
+    },
+    "Features/Diagnostics/DiagnosticWizard.lua": {
+      "count": 1,
+      "reason": "Visible wizard progress and frame sampling"
+    },
+    "Features/Diagnostics/Diagnostics.lua": {
+      "count": 1,
+      "reason": "Interactive diagnostic run"
+    },
+    "Features/Focus/QuestFocusPresentation.lua": {
+      "count": 2,
+      "reason": "Active tooltip movement and fading"
+    },
+    "Features/Maps/LocationTargeting.lua": {
+      "count": 1,
+      "reason": "Mouse targeting during placement"
+    },
+    "Features/QuestLog/QuestCompare.lua": {
+      "count": 3,
+      "reason": "Share request lifetime and cooldown"
+    },
+    "Features/QuestLog/QuestCompareGamepad.lua": {
+      "count": 2,
+      "reason": "Park and restore selection after native focus dispatch"
+    },
+    "Features/QuestLog/QuestComparePreview.lua": {
+      "count": 1,
+      "reason": "Visible preview interaction"
+    },
+    "Features/QuestLog/QuestCompareWindow.lua": {
+      "count": 5,
+      "reason": "Visible input, scrolling and expansion animation"
+    },
+    "Features/Settings/Options.lua": {
+      "count": 2,
+      "reason": "Visible previews and control input"
+    },
+    "Features/Settings/PresetWindow.lua": {
+      "count": 1,
+      "reason": "Startup only until preset window can be shown"
+    },
+    "Features/Windows/Minimap.lua": {
+      "count": 2,
+      "reason": "Hover and launcher drag input"
+    },
+    "Native/NativeUI.lua": {
+      "count": 1,
+      "reason": "Native delay adapter"
+    },
+    "UI/Components/OwnedUI.lua": {
+      "count": 1,
+      "reason": "Active owned region animation"
+    },
+    "UI/Themes/WindowTheme.lua": {
+      "count": 2,
+      "reason": "Active theme changes and optional skin discovery"
+    }
+  },
+  "native": {
+    "Features/Announcements/ChatActions.lua": [
+      "UnitName"
+    ],
+    "Features/Locations/PlayerPhases.lua": [
+      "UnitGUID"
+    ],
+    "Features/Network/Comms.lua": [
+      "GetRealmName",
+      "UnitFullName"
+    ],
+    "Features/Party/PartyState.lua": [
+      "GetRealmName",
+      "UnitFullName",
+      "UnitName"
+    ],
+    "Features/Party/RecentCompanions.lua": [
+      "GetRealmName"
+    ],
+    "Features/Settings/Settings.lua": [
+      "GetRealmName",
+      "UnitFullName"
+    ]
+  },
+  "states": {
+    "addonUpdateState": "Network",
+    "addonWhisperState": "Network",
+    "audioState": "Audio",
+    "autoThanksState": "Audio",
+    "chatChannelJoinState": "Network",
+    "chatChannelOrderState": "Network",
+    "chatLogPlayerTooltipState": "Windows",
+    "commTransferState": "Network",
+    "communicationState": "Network",
+    "dataBrokerState": "Windows",
+    "developerAnnouncementState": "Network",
+    "developerRequestState": "Diagnostics",
+    "diagnosticSession": "Diagnostics",
+    "geographicCommsState": "Locations",
+    "locationPinState": "Maps",
+    "locationTargetState": "Maps",
+    "mapDataControlState": "Maps",
+    "mapOverlayFocusState": "Maps",
+    "meshNetworkState": "Network",
+    "meshPublicationState": "Network",
+    "minimapDragState": "Windows",
+    "nearbyStreamState": "Locations",
+    "objectiveAnnouncementState": "Announcements",
+    "partyChatReminderState": "Party",
+    "partyFocusIndicatorState": "Focus",
+    "partyJoinState": "Party",
+    "partyMapPinState": "Maps",
+    "partyNavigationState": "Focus",
+    "partyQuestCompareSession": "QuestLog",
+    "partyQuestProgress": "Party",
+    "partyQuestShareState": "QuestLog",
+    "partyQuestSyncState": "Party",
+    "partyVisualState": "Party",
+    "partyWaypointPinState": "Maps",
+    "peerSnapshotState": "Network",
+    "pingReplyState": "Network",
+    "playerDetailsState": "Locations",
+    "playerLocationState": "Locations",
+    "playerPhaseState": "Locations",
+    "profileUIState": "Settings",
+    "qtPlayerPresenceState": "Locations",
+    "questChainGiverState": "Quests",
+    "questChainProviderState": "Quests",
+    "questFocusState": "Focus",
+    "questStarterItems": "Quests",
+    "questTrackerProviderState": "Focus",
+    "runtimeUIWorkState": "QuestLog",
+    "transportState": "Network",
+    "vipState": "Network"
+  }
+}
