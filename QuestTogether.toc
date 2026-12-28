@@ -27,6 +27,7 @@
 ## X-License: GPL-3.0-only
 
 Libs/libchev/libchev.lua
+Libs/libchev/Runtime.lua
 Libs/libchev/Debug.lua
 Libs/libchev/DebugWindow.lua
 Libs/libchev/ReportWindow.lua
@@ -178,6 +179,20 @@ NearbyStreams.lua
 PlayerDetails.lua
 PlayerPhases.lua
 RuntimeCoordinator.lua
+Features/Settings/Feature.lua
+Features/Network/Feature.lua
+Features/Party/Feature.lua
+Features/Quests/Feature.lua
+Features/QuestLog/Feature.lua
+Features/Focus/Feature.lua
+Features/Locations/Feature.lua
+Features/Maps/Feature.lua
+Features/Announcements/Feature.lua
+Features/Audio/Feature.lua
+Features/Windows/Feature.lua
+Features/Diagnostics/Feature.lua
+Features/Controller/Feature.lua
+Features/Nameplates/Feature.lua
 EventHandlers.lua
 Options.lua
 Diagnostics.lua

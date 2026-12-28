@@ -11,6 +11,7 @@ local function New(a, phase)
 		profile = a.db and a.db.profile, generation = a.commsWorldGeneration, roster = a:GetPartyRosterFingerprint(),
 		answers = {}, checks = {}, events = D.history(a), before = D.snapshot(a) }
 	a.diagnosticSession = s
+	a:WakeFeature("Diagnostics","TickDiagnosticSession")
 	return s
 end
 local function AddPeer(a, s, name, slot)
@@ -394,7 +395,13 @@ local function Progress(a, s, p, now)
 	local ready = f.party and f.whisper and f.bulk and f.summary and f.objective
 		and f.partyReceived and f.whisperReceived and f.bulkReceived
 	if s.helper and not p.resultSent and (ready or now >= p.deadline - 10) then
-		p.resultSent = true
+		p.resultSent = now
+		Send(a, s, p, "result", true, Pack(a, s, p))
+	elseif s.helper and p.resultSent and not p.delivered and not p.resultRetried
+		and now >= p.resultSent + 6 and now < p.deadline and f.resultW then
+		-- A locally accepted fragment can still hit the receiver's assembly cap.
+		-- Allow one repeat within the original consent window.
+		p.resultRetried = true
 		Send(a, s, p, "result", true, Pack(a, s, p))
 	end
 	local confirmed = s.helper and p.delivered or p.remote
@@ -413,6 +420,8 @@ local function FillPerformance(a, s, target)
 	target.frames, target.slowFrames = D.scalar(m.frames), D.scalar(m.slow)
 	target.worstFrameMS = D.scalar(m.max * 1000)
 	target.seconds = D.scalar(Now(a) - s.runAt)
+	local runtime = a.runtimeCoordinatorState and a.runtimeCoordinatorState.runtime
+	if runtime then runtime:Metrics(target,"feature.",D.scalar) end
 	for key, v in pairs(m.steps) do target["peak." .. key] = D.scalar(v) end
 end
 function QT:FinishDiagnosticChecks(reason)

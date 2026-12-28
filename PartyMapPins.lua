@@ -139,6 +139,7 @@ local function Refresh(a)
 end
 
 function QT:RefreshPartyMapPins()
+	self:WakeFeature("Maps","RetireUnavailablePartyMapPins")
 	local ok, shown = pcall(Refresh, self)
 	if not ok then
 		local state = rawget(self, "partyMapPinState")

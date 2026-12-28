@@ -105,9 +105,11 @@ function QT:SuspendAutoThanks()
 	local s = rawget(self, "autoThanksState")
 	if s then
 		ClearObservation(s)
+		self:WakeFeature("Audio","UpdateAutoThanks",self.API.GetTime()+.2)
 	end
 end
 function QT:PLAYER_REGEN_DISABLED()
+	self:UpdateQTAudio()
 	self:DismissManagedWindowsForCombat()
 end
 function QT:InitializeAutoThanks()
@@ -117,6 +119,7 @@ function QT:InitializeAutoThanks()
 	end
 	self.autoThanksState = { profile = self.db and self.db.profile, pending = {}, cooldowns = {}, dirty = true }
 	Call(self, "InstallAutoThanksResurrectionHooks")
+	self:WakeFeature("Audio","UpdateAutoThanks",self.API.GetTime()+.2)
 	return true
 end
 function QT:UNIT_AURA(_, unit)
@@ -129,6 +132,7 @@ function QT:UNIT_AURA(_, unit)
 			ClearObservation(s)
 		else
 			s.dirty = true
+			self:WakeFeature("Audio","UpdateAutoThanks",self.API.GetTime()+.2)
 		end
 	end
 end
@@ -154,6 +158,7 @@ function QT:QueueAutoThanksHelp(source)
 		pending = { id = 0, ids = {}, guid = key,
 			due = now + Random(self, 2000, 4000) / 1000, expires = now + EXPIRY }
 		s.pending[key] = pending
+		self:WakeFeature("Audio","UpdateAutoThanks",self.API.GetTime()+.2)
 	end
 	pending.help = { name = name, guid = guid }
 end

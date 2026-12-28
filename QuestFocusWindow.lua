@@ -165,7 +165,7 @@ function QT:FindQuestTrackerBlockAtCursor(foci, modules, worldFrame)
 end
 
 function QT:GetHoveredTrackerQuestID()
-	self:RefreshExternalQuestTrackerRows()
+	self:EnsureTrackerLayout()
 	if self:IsWorkBlocked("foreign_frame_mutation") then
 		return nil
 	end
@@ -173,6 +173,7 @@ function QT:GetHoveredTrackerQuestID()
 	if not ok or not self:CanAccessTable(foci) or not self:CanAccessTable(modules) then
 		return nil
 	end
+	for _,frame in ipairs(foci) do self:RefreshRecycledTrackerRow(frame) end
 	if self.GetGamepadTrackerQuestHover then
 		local id, block, native, ownsHover, external = self:GetGamepadTrackerQuestHover(modules)
 		if ownsHover then return id, block, native, external end

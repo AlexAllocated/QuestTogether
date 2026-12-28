@@ -139,6 +139,7 @@ function QT:SetPlayerDetailsInterest(owner, sender, isCurrent)
 		return false
 	end
 	s.interests[owner] = interest
+	self:WakeFeature("Locations","UpdatePlayerDetailsInterests",self.API.GetTime()+.2)
 	RefreshInterest(self, name)
 	return true
 end

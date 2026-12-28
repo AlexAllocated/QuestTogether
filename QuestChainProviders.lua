@@ -421,6 +421,7 @@ local function ReadNativeMetadata(addon, state, id, snapshot)
 	end
 	if info.loading and not state.nativeDeadline then
 		state.nativeDeadline = addon:GetPartyQuestCompareTime() + 5
+		if addon.WakeFeature then addon:WakeFeature("Quests","UpdateNativeQuestLineWait",state.nativeDeadline) end
 	end
 	if info.loading and ID(mapID) and not state.requestedMaps[mapID] then
 		state.requestedMaps[mapID] = true
@@ -556,6 +557,7 @@ function QT:OnQuestChainDataEvent(event, questID, success)
 		if state.nativeRefreshWaiting then return end
 		state.nativeRefreshWaiting = true
 		state.nativeDeadline = state.nativeDeadline or self:GetPartyQuestCompareTime() + 5
+		if self.WakeFeature then self:WakeFeature("Quests","UpdateNativeQuestLineWait",state.nativeDeadline) end
 		for id in pairs(state.requested) do state.nativeDataUpdated[id] = nil end
 		Schedule(self, state, "native_refresh", function()
 			local mapID = SafeCall(self.API.GetBestMapForUnit, "player")

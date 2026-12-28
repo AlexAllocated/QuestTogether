@@ -199,6 +199,7 @@ function QuestTogether:RefreshPartyRoster()
 		local delay = math.min(30, (self.partyRosterRetryDelay or 0.5) * 2)
 		self.partyRosterRetryDelay = delay
 		self.partyRosterRetryAt = self.partyRosterRetryAt or self.API.GetTime() + delay
+		self:WakeFeature("Party","RecoverPartyRoster",self.partyRosterRetryAt)
 	else
 		self.partyRosterRetryAt, self.partyRosterRetryDelay = nil, nil
 	end

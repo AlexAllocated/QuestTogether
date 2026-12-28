@@ -973,6 +973,7 @@ function QuestTogether:InvalidateAnnouncementChannelOrder()
 	local state = rawget(self, "chatChannelOrderState")
 	if not state then return end
 	state.dirty = true
+	self:WakeFeature("Announcements","UpdateAnnouncementChannelOrder")
 	if not state.recoveryPending then state.lastResult, state.lastStage = "pending", "channel_change" end
 	-- Channel events can fire synchronously inside a native swap. Wake an idle
 	-- check without ever bypassing the current attempt's one-second floor.

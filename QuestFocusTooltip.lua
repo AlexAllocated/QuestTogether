@@ -54,8 +54,10 @@ function QT:InstallExternalQuestFocusTooltipObserver()
 				or self:IsQuestTrackerHiddenWhileSolo() then return end
 			local mode = self:GetQuestTrackerMode()
 			if mode ~= "hover" and mode ~= "both" then return end
-			self:RefreshExternalQuestTrackerRows()
 			local owner = Read(self, tooltip, "GetOwner")
+			if not self:MightOwnTrackerTooltip(owner) then return end
+			self:EnsureTrackerLayout()
+			self:RefreshRecycledTrackerRow(owner)
 			local _, _, _, _, row = self:ResolveExternalQuestTrackerHover(owner)
 			if row then
 				-- Render through the existing owner before the client paints this

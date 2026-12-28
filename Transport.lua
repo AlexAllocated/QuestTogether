@@ -529,6 +529,8 @@ function QT:QueueTransportWire(wire, context, route, options)
 		s.inFlight.cancelReason = "superseded"
 	end
 	s.queue[#s.queue + 1] = row
+	s.sendDue = nil
+	self:WakeCommunication()
 	s.metrics.highWater = math.max(s.metrics.highWater or 0, #s.queue)
 	Count(s, "queued")
 	self:RecordCommsTraffic("queued", wire)
@@ -549,14 +551,14 @@ local function SelectClass(a, s, now, cursor, lastFlow, eligible, reserveTurn, f
 		for _, row in ipairs(s.queue) do
 			local flow = flowKey and flowKey(row) or row.flow
 			local trackable, trackingReason = true, nil
-			if row.priority == class then
+			if row.priority == class and eligible(row) then
 				trackable, trackingReason = WhisperTrackable(a, row.route)
 				if not trackable and row.correlationBlocked ~= trackingReason then
 					RecordTrackingBlock(s, trackingReason)
 				end
 				row.correlationBlocked = not trackable and trackingReason or nil
 			end
-			if row.priority == class and trackable and eligible(row) and not seen[flow] then
+			if row.priority == class and eligible(row) and trackable and not seen[flow] then
 				seen[flow] = true
 				flows[#flows + 1] = row
 			end
@@ -596,7 +598,7 @@ local function Select(a, s, now)
 	-- private traffic can still use the shared budget while mesh credit grows.
 	s.meshLastFlow = s.meshLastFlow or {}
 	local mesh, meshSlot = SelectClass(a, s, now, s.meshClassCursor, s.meshLastFlow, function(row)
-		return row.meshTraffic
+		return row.meshTraffic and s.meshTokens >= 1
 	end, true)
 	local row, slot = SelectClass(a, s, now, s.sendClassCursor, s.lastFlow, function(candidate)
 		-- A mesh turn cannot block private traffic while its smaller budget
@@ -612,6 +614,7 @@ function QT:DrainTransport()
 	if not s or s.draining or not self.isEnabled or self.isLoggingOut or s.departing then
 		return
 	end
+	if #s.queue == 0 then s.sendDue = nil; Refill(s, now); return end
 	s.draining = true
 	local snapshot = {}
 	for _, row in ipairs(s.queue) do
@@ -705,6 +708,20 @@ function QT:DrainTransport()
 		s.metrics.maxQueueWait = math.max(s.metrics.maxQueueWait or 0, now - row.createdAt)
 		Complete(s, row, sent, reason, code)
 	end
+	-- Predict the next possible send without executing policy predicates.
+	-- Credit is still charged and eligibility checked only at native submission.
+	local due
+	for _, item in ipairs(s.queue) do
+		local cost = Cost(self, item.wire)
+		local wait = math.max(0, (1-s.tokens)/s.packetRate, (cost-s.byteTokens)/BYTE_RATE)
+		if item.meshTraffic then
+			wait = math.max(wait, (1-s.meshTokens)/MESH_PACKET_RATE, (cost-s.meshByteTokens)/MESH_BYTE_RATE)
+		end
+		local at = math.max(s.tokenAt + wait, item.retryAt or 0, s.blockedUntil or 0)
+		if item.correlationBlocked or ChatRestricted(self) then at = math.max(at, now + 0.2) end
+		due = math.min(due or item.expires, item.expires, at)
+	end
+	s.sendDue = due
 	s.draining = nil
 	Flush(self, s)
 end

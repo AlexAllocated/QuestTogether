@@ -194,7 +194,10 @@ function QT:ResetPartyQuestFocusIndicators()
 end
 
 function QT:UpdatePartyQuestFocusIndicators()
-	self:RefreshExternalQuestTrackerRows()
+	-- Other providers may only publish new marker geometry through getRows().
+	local trackers=rawget(self,"questTrackerProviderState")
+	if trackers and #trackers.order>0 and not trackers.flareAPI then self:RefreshExternalQuestTrackerRows()
+	else self:EnsureTrackerLayout() end
 	if not self.isEnabled or self.isLoggingOut or self:IsWorkBlocked("foreign_frame_mutation") then
 		self:ResetPartyQuestFocusIndicators()
 		return
@@ -207,6 +210,7 @@ function QT:UpdatePartyQuestFocusIndicators()
 		self.partyFocusIndicatorState = state
 	end
 	state.rows = rows
+	self:WakeFeature("Focus","RefreshPartyQuestFocusIndicatorGeometry")
 	self:RefreshPartyQuestFocusIndicatorGeometry()
 end
 
@@ -224,9 +228,11 @@ function QT:RefreshPartyQuestFocusIndicatorGeometry()
 		self:ResetPartyQuestFocusIndicators()
 		return
 	end
-	local modules, geometry, slots = self:GetPartyQuestFocusTrackerModules(), {}, {}
+	local modules = self:GetPartyQuestFocusTrackerModules()
+	local geometry,slots,active = state.geometry or {},state.slots or {},state.active or {}
+	state.geometry,state.slots,state.active = geometry,slots,active
+	wipe(geometry); wipe(slots); wipe(active)
 	local followTarget = self:GetPartyQuestFollowTarget()
-	local active = {}
 	for index, row in ipairs(state.rows) do
 		if self:GetPartyQuestFocusID(row.name) == row.questID then
 			active[index] = true

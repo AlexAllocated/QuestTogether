@@ -1676,6 +1676,8 @@ local function RefreshSurface(addon, state, name, rows)
 		Call(addon, pin.frame, "SetPoint", "CENTER", surface.frame, "TOPLEFT", marker.x, -marker.y)
 		if name == "minimap" then
 			pin.minimapRow, pin.minimapX, pin.minimapY = row, marker.x, marker.y
+			addon:WakeFeature("Maps","RefreshMinimapLocationGeometry")
+			addon:WakeFeature("Maps","UpdatePlayerLocationHover")
 		end
 		addon:SetMapOverlayPinGeometry(pin, geometry, marker.x, marker.y, pin.size)
 		Call(addon, pin.frame, "Show")
@@ -1707,8 +1709,10 @@ function QuestTogether:RefreshPlayerLocationPins(onlySurface)
 	local rows = { map = {}, minimap = {} }
 	local surfaces = mapOnly and { "map" } or { "map", "minimap" }
 	for _, surface in ipairs(surfaces) do
-		local ok, result = pcall(self.GetVisiblePlayerLocations, self, surface)
-		rows[surface] = ok and self:CanAccessTable(result) and result or {}
+		if surface ~= "map" or Native(self,self.API.IsWorldMapVisible) ~= false then
+			local ok, result = pcall(self.GetVisiblePlayerLocations, self, surface)
+			rows[surface] = ok and self:CanAccessTable(result) and result or {}
+		end
 	end
 	local selected = self:GetSelectedPlayerMapLocation()
 	-- Most updates have no visible peers. Avoid creating UI or querying native
@@ -1755,6 +1759,21 @@ local function CurrentMinimapPin(addon, state, surface, pin, name, generation)
 		and addon.isEnabled and not addon.isLoggingOut and addon:GetOption("showPlayerLocations") == true
 end
 
+-- Pins have already been admitted with canonical names. Re-evaluate
+-- membership on replacement, roster/policy changes and the next sample.
+function QuestTogether:GetMinimapObservation(pin)
+	local model = rawget(self,"playerLocationState")
+	local row = model and model.peers[pin.name]
+	local now = self.API.GetTime()
+	if not row or row.mask < 2 or now < row.receivedAt or now-row.receivedAt >= (row.lifetime or 120) then return end
+	if row ~= pin.checkedRow or self.locationPolicyRevision ~= pin.policyRevision or now >= (pin.recheck or 0) then
+		pin.allowed = self:ShouldShowPlayerLocation(pin.name)
+		pin.policyRevision,pin.checkedRow,pin.recheck = self.locationPolicyRevision,row,now+.2
+	elseif not (self.registeredRuntimeEvents and self.registeredRuntimeEvents.IGNORELIST_UPDATE)
+		and self:IsIgnoredPlayerName(pin.name) then return end
+	if pin.allowed then return row end
+end
+
 function QuestTogether:RefreshMinimapLocationGeometry()
 	local state = rawget(self, "locationPinState")
 	local surface = state and state.surfaces.minimap
@@ -1783,10 +1802,11 @@ function QuestTogether:RefreshMinimapLocationGeometry()
 					-- and recheck authorization before each presentation update.
 					if not self:IsPlayerLocationHiddenForDeveloper(pin.name) then row = nil end
 				else
-					row = self:GetFreshPlayerLocation(pin.name, "minimap")
-					if row then row = self:GetNearbyStreamPosition(row, true) end
+					row = self:GetMinimapObservation(pin)
+					if row then row = self:GetNearbyStreamPosition(row, true, true) end
 				end
-				local eligible = row and self:ShouldShowPlayerLocation(name) and self.LibChev.CanMutateOwnedRegion(pin.frame)
+				local eligible = row and (not row.developerOnly or self:ShouldShowPlayerLocation(name))
+					and self.LibChev.CanMutateOwnedRegion(pin.frame)
 				if not CurrentMinimapPin(self, state, surface, pin, name, generation) then return end
 				if not eligible then
 					pin.minimapX, pin.minimapY = nil, nil

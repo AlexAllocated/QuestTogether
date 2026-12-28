@@ -414,6 +414,7 @@ local function QueueHash(a, s, entry)
 		return Hex(a.Ed25519.Hash(text, coroutine.yield))
 	end)
 	s.jobs[#s.jobs + 1] = entry
+	a:WakeCommunication()
 	Count(s, "hashQueued")
 	return true
 end

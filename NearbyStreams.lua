@@ -163,14 +163,14 @@ local function SameMetadata(row, copy)
 	return true
 end
 
-function QT:GetNearbyStreamPosition(row, smooth)
+function QT:GetNearbyStreamPosition(row, smooth, admitted)
 	local s = rawget(self, "nearbyStreamState")
 	local peer = s and s.wanted[row.name]
 	if not peer then
 		return row
 	end
 	local now = Now(self)
-	if not Enabled(self) or not BasePeer(self, row.name, now) then
+	if not Enabled(self) or (not admitted and not BasePeer(self, row.name, now)) then
 		peer.presentationSource, peer.presentation = nil, nil
 		return row
 	end

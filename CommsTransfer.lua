@@ -485,6 +485,7 @@ function QT:QueueCommTransfer(frames, context, route, options)
 		probes = 0,
 	}
 	state.outgoing[#state.outgoing + 1], state.bytes = job, state.bytes + bytes
+	self:WakeCommunication()
 	Count(state, "queued")
 	-- Publish the replacement before invoking external completion code. A hook
 	-- may reset the runtime or enqueue a still newer value under the same key.
@@ -870,6 +871,7 @@ function QT:UpdateCommTransfers()
 							return
 						end
 						job.inFlight = nil
+						self:WakeCommunication()
 						if not sent and result ~= "ambiguous" then
 							RetireOut(self, state, job, result)
 							return

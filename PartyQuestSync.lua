@@ -37,6 +37,11 @@ local function Current(a, state, member)
 		and a:IsGroupedSender(member.name) and not a:IsIgnoredPlayerName(member.name)
 end
 local function Notify(a)
+	if a:GetFeature("Party") then
+		a:FeatureChanged("Party","progress")
+		a:WakeFeature("Party","UpdatePartyQuestSync",Now(a)+.2)
+		return
+	end
 	if a.QueuePartyQuestCompareRender then a:QueuePartyQuestCompareRender() end
 	if a.QueueQuestFocusRefresh then a:QueueQuestFocusRefresh() end
 end
@@ -56,7 +61,9 @@ local function RefreshFailed(a, member, reason)
 	member.failures = math.min(6, (member.failures or 0) + 1)
 	local delay = math.min(60, 3 * 2 ^ (member.failures - 1))
 	member.nextRequest = member.forceRefresh and 0 or Now(a) + delay + (member.slot or 1) * 0.3
-	if member.failures == 2 and not a.partyRosterRetryAt then a.partyRosterRetryAt = Now(a) + 1 end
+	if member.failures == 2 and not a.partyRosterRetryAt then a.partyRosterRetryAt = Now(a) + 1
+		a:WakeFeature("Party","RecoverPartyRoster",a.partyRosterRetryAt)
+	end
 	if not member.sampledAt then member.state = reason == "timeout" and "timeout" or "unavailable" end
 	Notify(a)
 end
@@ -103,6 +110,7 @@ local function ApplyEvent(a, member, event)
 end
 
 local function SyncDetails(a, state, member)
+	member.detailsSynced = member.supportsObjectives == true
 	for id in pairs(member.detailTokens) do
 		if not member.entries[id] or not member.supportsObjectives then
 			member.detailTokens[id], member.objectiveDetails[id] = nil, nil
@@ -335,7 +343,7 @@ function QT:UpdatePartyQuestSync()
 			state.members[name] = member
 		end
 		member.slot = index
-		SyncDetails(self, state, member)
+		if member.supportsObjectives and not member.detailsSynced then SyncDetails(self, state, member) end
 		self:RefreshPartyQuestSyncMember(name)
 	end
 	self:ReconcilePartyQuestCompareSources()

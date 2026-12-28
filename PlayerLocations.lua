@@ -177,6 +177,7 @@ function QT:RestorePlayerLocationCache()
 				data.cached = true
 				data.lifetime = math.min(expires - wall, RELOAD_CACHE_LIFETIME - (wall - sampled))
 				state.peers[name] = data
+	self:FeatureChanged("Locations","position")
 				count = count + 1
 				self:RestorePlayerPartyCacheEntry(name, row.party, now, wall)
 				self:RestorePlayerAddonVersionCacheEntry(name, row.addonVersion, now, wall)

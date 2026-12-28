@@ -1,52 +1,72 @@
--- One addon-owned periodic lifetime; individual feature stores do not own the clock.
+-- The single host driver knows about time, budgets and lifetimes. Features
+-- own their subscriptions and decide whether a deadline needs another turn.
 local QT = _G.QuestTogether
-local UPDATE_INTERVAL = 0.2
--- One owner for periodic publication. Share this tick's addon-owned location
--- sample with nearby streams; never retain it across frames or privacy changes.
-function QT:UpdatePlayerCommunications()
-	local reception = self.groupReception
-	if reception and reception.retryAt and self.API.GetTime() >= reception.retryAt then self:CheckGroupReception() end
-	if self.partyRosterRetryAt then self:RecoverPartyRoster() end
-	self:UpdatePlayerDetailsInterests()
-	self:UpdatePartyQuestSync()
-	if rawget(self, "diagnosticSession") then self:TickDiagnosticSession() end
-	self:UpdatePartyQuestCompareFreshness()
-	if self.questChainProviderState then self:UpdateNativeQuestLineWait() end
-	self:UpdateQuestFocusWindow()
-	self:UpdatePartyQuestProgress()
-	if self.UpdatePartyQuestCompletion then self:UpdatePartyQuestCompletion() end
-	self:UpdatePlayerPhaseObservations()
-	if self.UpdateQTPlayerPresence then
-		self:UpdateQTPlayerPresence()
+local definitions = {}
+function QT:RegisterFeature(definition)
+	if definition.stop then
+		local start=definition.start
+		definition.start=function(scope,host)
+			scope:Own(function() definition.stop(host) end)
+			start(scope,host)
+		end
 	end
-	local sample
-	if rawget(self, "geographicCommsState") then
-		sample = self:UpdateGeographicComms()
-	else
-		self:BroadcastPlayerLocation()
-	end
-	self:UpdateNearbyStreams(sample)
+	definitions[#definitions+1] = definition
 end
 
--- Keep camera transforms responsive and paced observations ordered, but resume
--- the remaining owners next frame once the shared callback has used its slice.
-local FRAME_UPDATES = {
-	"UpdateCommunicationRuntime", "RefreshWorldMapOverlayGeometry",
-	"RetireUnavailablePartyMapPins", "RefreshMinimapLocationGeometry",
-	"UpdatePlayerLocationHover", "RefreshPartyQuestFocusIndicatorGeometry",
-}
-local PACED_UPDATES = {
-	"UpdateAnnouncementChannelOrder", "UpdateQTAudio", "UpdateAutoThanks",
-	"UpdateQuestStarterItems", "UpdatePartyNavigation", "UpdatePartyQuestFocusIndicators",
-	"RefreshQuestTogetherMapControl", "RefreshPartyWaypointPins", "UpdatePlayerCommunications",
-	"PrunePlayerLocations", "RefreshPlayerLocationPins", "RefreshPartyMapPins",
-	"UpdatePartyMapHover", "UpdatePlayerTooltipBadge", "UpdateChatLogPlayerTooltip",
-}
-local OPTIONAL_UPDATES = { RetireUnavailablePartyMapPins = true, RefreshPartyMapPins = true, UpdatePartyMapHover = true }
-local FRAME_BUDGET_MS = 2
+function QT:GetFeature(name)
+	local state = rawget(self, "runtimeCoordinatorState")
+	local runtime = state and state.runtime
+	if runtime and not runtime.stopped then return runtime.features[name] end
+end
+
+function QT:FeatureChanged(name, topic)
+	local scope = self:GetFeature(name)
+	if scope then scope:Changed(topic) end
+end
+
+function QT:WakeFeature(feature, key, at)
+	local scope = self:GetFeature(feature)
+	local run = scope and scope.effects[key]
+	if run then scope:At(key, at or 0, run) end
+end
+
+-- An interval is a reconciliation bound for an external source. A function
+-- returns the next absolute deadline, or nil to wait exclusively for a signal.
+function QT:WatchFeature(scope, key, interval, active, initial)
+	local state = self.runtimeCoordinatorState
+	local function run(f, now)
+		if rawget(self,"runtimeCoordinatorState") ~= state or not self.isEnabled then return end
+		local shouldRun = not active or active(self)
+		if shouldRun then
+			local profile = self.API.ProfileMilliseconds
+			local started = profile and profile()
+			self[key](self)
+			if started then
+				local duration = math.max(0, profile()-started)
+				local session = rawget(self,"diagnosticSession")
+				if session and session.sample and session.phase=="running" then
+					local steps = session.sample.steps
+					steps[key] = math.max(steps[key] or 0, duration)
+				end
+				if duration > (state.metrics.maxStepMilliseconds or 0) then
+					state.metrics.maxStepMilliseconds, state.metrics.slowestStep = duration,key
+				end
+			end
+		end
+		if rawget(self,"runtimeCoordinatorState") ~= state then return end
+		local at
+		if type(interval)=="function" then at=interval(self,now)
+		elseif interval then at=now+interval end
+		if at then f:At(key,at,run) end
+	end
+	scope.effects = scope.effects or {}
+	scope.effects[key] = run
+	if initial ~= false then scope:At(key,self.API.GetTime()+(initial or 0),run) end
+	return run
+end
 
 function QT:GetRuntimeCoordinatorMetrics()
-	local state = rawget(self, "runtimeCoordinatorState")
+	local state = rawget(self,"runtimeCoordinatorState")
 	return state and state.metrics or {}
 end
 
@@ -55,101 +75,70 @@ function QT:CreateRuntimeCoordinatorFrame()
 end
 
 function QT:InitializeRuntimeCoordinator()
-	if not self.isEnabled or not self.hasLoggedIn then
-		return false
-	end
+	if not self.isEnabled or not self.hasLoggedIn then return false end
+	local previous = rawget(self,"runtimeCoordinatorState")
+	if previous and previous.runtime then previous.runtime:Stop() end
 	self:InitializeDeveloperAnnouncements()
-	local state = { elapsed = 0, nextStep = 1, metrics = {} }
+	local frame = rawget(self,"runtimeCoordinatorFrame") or self:CreateRuntimeCoordinatorFrame()
+	if not self.LibChev.CanMutateOwnedRegion(frame) then return false end
+	self.runtimeCoordinatorFrame = frame
+	local state = { metrics={}, last=self.API.GetTime() }
 	self.runtimeCoordinatorState = state
-	local frame = rawget(self, "runtimeCoordinatorFrame")
-	if not frame then
-		frame = self:CreateRuntimeCoordinatorFrame()
-		self.runtimeCoordinatorFrame = frame
-	end
-	if not self.LibChev.CanMutateOwnedRegion(frame) then
-		return false
-	end
-	frame:SetScript("OnUpdate", function(_, delta)
-		if rawget(self, "runtimeCoordinatorState") ~= state or not self.isEnabled then return end
-		if state.activeStep then
-			state.metrics.interruptedStep = state.activeStep
-			state.metrics.interruptions = (state.metrics.interruptions or 0) + 1
-			state.activeStep = nil
-		end
-		local elapsed = self:SafeToNumber(delta) or 0
-		local session = rawget(self, "diagnosticSession")
-		if session and session.sample and session.phase == "running" then
+	local function current() return rawget(self,"runtimeCoordinatorState")==state and self.isEnabled end
+	local function update(_,delta)
+		if not current() then return end
+		local runtime = state.runtime
+		local now = self.API.GetTime()
+		-- First paint can share the initialization timestamp. Honor the
+		-- elapsed frame even if the native clock is still on that sample.
+		if state.last == now and delta and delta>=.2 then now=now+delta end
+		state.last=now
+		local session = rawget(self,"diagnosticSession")
+		if session and session.sample and session.phase=="running" then
+			local elapsed = self:SafeToNumber(delta) or 0
 			local sample = session.sample
-			sample.frames, sample.max = sample.frames + 1, math.max(sample.max, elapsed)
-			if elapsed >= .05 then sample.slow = sample.slow + 1 end
+			sample.frames,sample.max = sample.frames+1,math.max(sample.max,elapsed)
+			if elapsed>=.05 then sample.slow=sample.slow+1 end
 		end
-		if elapsed >= 0 and elapsed <= 1000 then state.elapsed = math.min(UPDATE_INTERVAL, state.elapsed + elapsed) end
-		local profile = self.API.ProfileMilliseconds
-		local started = profile and profile()
-		for _ = 1, #FRAME_UPDATES + #PACED_UPDATES do
-			if rawget(self, "runtimeCoordinatorState") ~= state or not self.isEnabled then return end
-			local updates = state.paced and PACED_UPDATES or FRAME_UPDATES
-			local name = updates[state.nextStep]
-			local before = started and profile()
-			state.nextStep = state.nextStep + 1
-			local complete = false
-			if state.nextStep > #updates then
-				state.nextStep = 1
-				if not state.paced and state.elapsed >= UPDATE_INTERVAL then
-					state.paced, state.elapsed = true, 0
-				else
-					state.paced, complete = nil, true
-				end
-			end
-			state.activeStep = name
-			if not OPTIONAL_UPDATES[name] or self[name] then self[name](self) end
-			state.activeStep = nil
-			if rawget(self, "runtimeCoordinatorState") ~= state or not self.isEnabled then return end
-			local finished = started and profile()
-			if before and finished then
-				local duration = math.max(0, finished - before)
-				if session and session.sample and session.phase == "running" then
-					local timings = session.sample.steps
-					timings[name] = math.max(timings[name] or 0, duration)
-				end
-				if duration > (state.metrics.maxStepMilliseconds or 0) then
-					state.metrics.maxStepMilliseconds, state.metrics.slowestStep = duration, name
-				end
-			end
-			if finished then
-				state.metrics.maxFrameMilliseconds = math.max(state.metrics.maxFrameMilliseconds or 0, finished - started)
-			end
-			if complete then return end
-			if finished and (finished < started or finished - started >= FRAME_BUDGET_MS) then
-				state.metrics.budgetYields = (state.metrics.budgetYields or 0) + 1
-				return
-			end
-		end
-	end)
-	-- First update uses the same paced path as recovery and movement.
+		if not runtime or not runtime:NextDue() or runtime:NextDue()>now then return end
+		local profile=self.API.ProfileMilliseconds
+		local start=profile and profile()
+		runtime:Flush(now)
+		state.metrics.budgetYields = runtime.yields
+		if start then state.metrics.maxFrameMilliseconds=math.max(state.metrics.maxFrameMilliseconds or 0,profile()-start) end
+	end
+	local function arm(at)
+		if not current() then return end
+		if at and not state.awake then frame:SetScript("OnUpdate",update); state.awake=true
+		elseif not at and state.awake then frame:SetScript("OnUpdate",nil); state.awake=nil end
+	end
+	state.runtime = self.LibChev.NewRuntime({
+		now=self.API.GetTime, wake=arm, budget=2,
+		profile=function() return self.API.ProfileMilliseconds and self.API.ProfileMilliseconds() end,
+		error=function(feature,err,key)
+			state.metrics.interruptedStep = type(key)=="string" and key or feature
+			state.metrics.interruptions = (state.metrics.interruptions or 0)+1
+			self:RecordDiagnosticError(feature,err)
+			-- A transient API error must not permanently disarm a recurring owner.
+			if current() and type(key)=="string" then self:WakeFeature(feature,key,self.API.GetTime()+1) end
+		end,
+	},definitions,self)
 	return true
 end
 
 function QT:ResetRuntimeCoordinator()
-	self:ResetAutoThanks()
-	if self.HidePartyMapPins then self:HidePartyMapPins() end
-	self:HideQuestTogetherMapControl()
-	self:ResetPartyNavigation()
-	self:ResetPartyQuestFocusIndicators()
-	self:ResetQuestFocusWindow()
-	self:ResetPartyQuestSync()
-	self.questFocusEditing, self.questFocusEditBaseline = nil, nil
-	self:ResetPartyQuestProgress()
-	self:HideChatLogPlayerTooltip()
-	self:HidePlayerTooltipBadge()
+	local state = rawget(self, "runtimeCoordinatorState")
+	if state and state.runtime then state.runtime:Stop() end
+	if not state or not state.runtime then
+		-- A partial enable can own native resources before the host is armed.
+		for i=#definitions,1,-1 do
+			local stop=definitions[i].stop
+			if stop then stop(self) end
+		end
+	end
 	self.runtimeCoordinatorState = nil
-	self:ResetNearbyStreams()
-	self:ResetPlayerPhases()
 	local frame = rawget(self, "runtimeCoordinatorFrame")
 	if frame and self.LibChev.CanMutateOwnedRegion(frame) then
 		frame:SetScript("OnUpdate", nil)
-	end
-	if self.HidePlayerLocationPins then
-		self:HidePlayerLocationPins()
 	end
 end

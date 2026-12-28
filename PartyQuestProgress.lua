@@ -54,6 +54,8 @@ local function Retire(a, r)
 	r.state, r.events, r.clocks, r.listeners = "unknown", {}, {}, {}
 end
 local function Notify(a, r)
+	a.partyProgressDue = nil
+	a:WakeFeature("Party","UpdatePartyQuestProgress",Now(a)+.2)
 	for owner, listener in pairs(r.listeners) do
 		if Listening(a, r, listener) then
 			listener.callback(r, owner)
@@ -69,6 +71,8 @@ end
 -- an ANN (for example when acceptance was dropped). Unchanged summary fields
 -- retain accepted objective progress, but cannot certify an older pending reply.
 function QT:ReconcilePartyQuestProgress(member, entries)
+	self:WakeFeature("Party","UpdatePartyQuestProgress",Now(self)+.2)
+	self.partyProgressDue = nil
 	for _, r in pairs(rawget(self, "partyQuestProgress") or {}) do
 		if r.partyOwner == member then
 			local entry = entries[r.questId]
@@ -360,9 +364,11 @@ function QT:AcquirePartyQuestProgress(name, id, owner, callback, requiresGroup, 
 		store[key] = r
 	end
 	r.partyOwner = r.partyOwner or partyOwner
+	self:WakeFeature("Party","UpdatePartyQuestProgress",Now(self)+.2)
 	if r.partyOwner and r.partyOwner.entries[id] and r.hasEntry and not r.entry then
 		r.hasEntry, r.state, r.notice, r.nextRequest = false, "loading", nil, 0
 	end
+	self.partyProgressDue = nil
 	r.listeners[owner] = { callback = callback, requiresGroup = requiresGroup == true, current = isCurrent,
 		background = options and options.background == true }
 	if not (options and options.background) then
@@ -391,6 +397,8 @@ function QT:HasPendingPartyQuestProgress(owner)
 end
 
 function QT:ReleasePartyQuestProgress(owner, questId)
+	self:WakeFeature("Party","UpdatePartyQuestProgress",Now(self)+.2)
+	self.partyProgressDue = nil
 	for key, r in pairs(rawget(self, "partyQuestProgress") or {}) do
 		if not questId or r.questId == questId then
 			r.listeners[owner] = nil
@@ -459,12 +467,11 @@ function QT:ObservePartyQuestProgress(event, sender, context)
 	return true
 end
 function QT:UpdatePartyQuestProgress()
-	local records = {}
+	local now = Now(self)
+	if self.partyProgressDue and now < self.partyProgressDue and now >= self.partyProgressCheck then return end
+	local records, candidates, valid = {}, {}, {}
 	local own = self:GetQuestSnapshotByQuestID()
-	for _, r in pairs(rawget(self, "partyQuestProgress") or {}) do
-		records[#records + 1] = r
-	end
-	table.sort(records, function(a, b)
+	local function HigherPriority(a, b)
 		local av, bv = Viewed(self, a), Viewed(self, b)
 		if av ~= bv then return av end
 		local au, bu = a.hasEntry ~= true, b.hasEntry ~= true
@@ -474,7 +481,35 @@ function QT:UpdatePartyQuestProgress()
 		local an, bn = a.nextRequest or 0, b.nextRequest or 0
 		if an ~= bn then return an < bn end
 		return a.key < b.key
-	end)
+	end
+	self.partyProgressDue, self.partyProgressCheck = now + 150, now
+	for _, r in pairs(rawget(self, "partyQuestProgress") or {}) do
+		-- Group ownership is stable between roster changes. Check each member once.
+		local owner = r.partyOwner
+		if owner and valid[owner] == nil then valid[owner] = PartyOwned(self, r) == true end
+		local viewed = Viewed(self, r)
+		local due = math.max(r.nextRequest or 0, r.lastRequest and r.lastRequest + 5 or 0)
+		if not next(r.listeners) then due = (r.detachedAt or now) + 120.01 end
+		if r.updatedAt and not r.stale then due = math.min(due, r.updatedAt + 150) end
+		if not owner or not valid[owner] or viewed or r.requestId or r.requesting then
+			records[#records+1] = r
+		elseif now >= due then
+			-- Only the highest-priority due background interest per member
+			-- can claim its lane. Expirations still run for every due record.
+			local prev = candidates[owner]
+			if not next(r.listeners) or (r.updatedAt and not r.stale and now-r.updatedAt>=150) then
+				records[#records+1] = r
+			elseif not prev or HigherPriority(r,prev) then
+				candidates[owner] = r
+			end
+		elseif self.partyProgressDue then
+			self.partyProgressDue = math.min(self.partyProgressDue,due)
+		end
+	end
+	for _,r in pairs(candidates) do records[#records+1] = r end
+	if #records == 0 then return end
+	self.partyProgressDue = nil
+	table.sort(records, HigherPriority)
 	for _, r in ipairs(records) do
 		if not Current(self, r) or (not next(r.listeners) and not r.requestId and not r.requesting
 			and Now(self) - (r.detachedAt or Now(self)) > 120) then
@@ -492,6 +527,7 @@ function QT:UpdatePartyQuestProgress()
 	end
 end
 function QT:ResetPartyQuestProgress()
+	self.partyProgressDue = nil
 	for _, r in pairs(rawget(self, "partyQuestProgress") or {}) do
 		Retire(self, r)
 	end

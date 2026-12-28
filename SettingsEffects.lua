@@ -111,6 +111,8 @@ function QuestTogether:ApplySettingsTransaction(changed, context)
 	end
 	-- Revocation must happen before any restart or asynchronous effect.
 	self:ApplyFeaturePolicies(changed, all)
+	self.locationPolicyRevision = (self.locationPolicyRevision or 0) + 1
+	if self.CommitFeatureSettings then self:CommitFeatureSettings(changed,all) end
 	if Has("autoThankBuffs") then
 		Invoke(self, "InitializeAutoThanks")
 	end
@@ -229,7 +231,11 @@ function QuestTogether:ApplySettingsTransaction(changed, context)
 			"nameplateQuestHealthColor"
 		)
 	then
-		Invoke(self, "RefreshNameplateAugmentation")
+		if rawget(self,"runtimeCoordinatorState") and self:GetFeature("Nameplates") then
+			self:FeatureChanged("Nameplates","appearance")
+		else
+			Invoke(self, "RefreshNameplateAugmentation")
+		end
 	end
 	local audioChanged = all
 	for key in pairs(changed) do

@@ -577,7 +577,7 @@ QT:RegisterTest("network runtime discovers local peers through real producers an
 	end
 end, { offline = true })
 
-QT:RegisterTest("network runtime progresses communications each frame while pacing observations", function()
+QT:RegisterTest("network runtime sleeps between deadlines while pacing observations", function()
 	local net = QT:CreateTestNetwork({ fps = 60 })
 	local peer = net:AddPeer("Runtime-Realm")
 	local networkTicks, observations = 0, 0
@@ -594,13 +594,14 @@ QT:RegisterTest("network runtime progresses communications each frame while paci
 	for _ = 1, 30 do
 		net:Step()
 	end
-	Equal(networkTicks, 30)
+	assert(networkTicks>0 and networkTicks<10)
+	local beforeReset = networkTicks
 	Equal(observations, 2)
 	local oldFrame = peer.runtimeCoordinatorFrame
 	local oldUpdate = oldFrame.scripts.OnUpdate
 	peer:ResetRuntimeCoordinator()
 	oldUpdate(oldFrame, 1)
-	Equal(networkTicks, 30)
+	Equal(networkTicks, beforeReset)
 end)
 
 QT:RegisterTest("network v3 rejects legacy prefixes and legacy bodies without side effects", function()
@@ -1088,19 +1089,20 @@ QT:RegisterTest("runtime budget fairly resumes visual and paced owners without c
 	net:StartPeer(a)
 	local ms, calls, order = 0, {}, {}
 	a.API.ProfileMilliseconds = function() return ms end
-	local names = { "UpdateCommunicationRuntime", "RefreshWorldMapOverlayGeometry",
-		"RetireUnavailablePartyMapPins", "RefreshMinimapLocationGeometry", "UpdatePlayerLocationHover",
-		"RefreshPartyQuestFocusIndicatorGeometry", "UpdateAnnouncementChannelOrder", "UpdateQTAudio",
-		"UpdateAutoThanks", "UpdateQuestStarterItems", "UpdatePartyNavigation", "UpdatePartyQuestFocusIndicators",
-		"RefreshQuestTogetherMapControl", "RefreshPartyWaypointPins", "UpdatePlayerCommunications",
-		"PrunePlayerLocations", "RefreshPlayerLocationPins", "RefreshPartyMapPins", "UpdatePartyMapHover",
-		"UpdatePlayerTooltipBadge", "UpdateChatLogPlayerTooltip" }
-	for _, name in ipairs(names) do
+	local runtime = a.runtimeCoordinatorState.runtime
+	for _, scope in ipairs(runtime.order) do
+		for key in pairs(scope.jobs) do scope:Cancel(key) end
+	end
+	local names = { "UpdateQTAudio", "UpdatePartyNavigation", "RefreshWorldMapOverlayGeometry" }
+	local owners = { "Audio", "Focus", "Maps" }
+	for i, name in ipairs(names) do
+		a:WatchFeature(runtime.features[owners[i]],name,.2)
 		a[name] = function() ms = ms + 3; calls[name] = (calls[name] or 0) + 1; order[#order + 1] = name end
 	end
 	local frame = a.runtimeCoordinatorFrame
 	local tick = frame.scripts.OnUpdate
 	for i = 1, #names * 2 do
+		a.now=a.now+5
 		tick(frame, 5) -- A long hitch must not trigger multiple catch-up passes.
 		Equal(#order, i)
 		Equal(order[i], names[(i - 1) % #names + 1])
@@ -1150,12 +1152,12 @@ QT:RegisterTest("runtime budget records interrupted owners and resumes after the
 	local a = net:AddPeer("RuntimeBudget-Realm")
 	net:StartPeer(a)
 	local state, frame = a.runtimeCoordinatorState, a.runtimeCoordinatorFrame
-	state.nextStep, state.elapsed = 6, 0
+	local resumed = false
 	function a:RefreshPartyQuestFocusIndicatorGeometry() error("simulated interruption") end
-	assert(not pcall(frame.scripts.OnUpdate, frame, 0))
-	Equal(state.nextStep, 1)
-	function a:UpdateCommunicationRuntime() self.runtimeCoordinatorState = nil end
+	local focus=a:GetFeature("Focus")
+	focus:At("following", a.now, function() resumed=true end)
 	frame.scripts.OnUpdate(frame, 0)
+	assert(resumed)
 	Equal(state.metrics.interruptions, 1)
 	Equal(state.metrics.interruptedStep, "RefreshPartyQuestFocusIndicatorGeometry")
 end)

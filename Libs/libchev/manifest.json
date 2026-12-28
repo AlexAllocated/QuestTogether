@@ -1,15 +1,16 @@
 {
   "schema": 1,
   "repository": "https://github.com/AlexAllocated/libchev",
-  "revision": "d80a56a368944f9a4a2203c41b91366e28682d0a",
-  "version": "1.6.0",
+  "revision": "9acbcb5c9a2cf94f9694231145b29efa303604ef",
+  "version": "1.7.0",
   "files": {
-    "libchev.lua": "926b83a72302477f8c6616760f422282f387d4f7b8e3553138d8cc49f5f8b1ba",
+    "libchev.lua": "f1289a242eb4b21a789630cd83d72353f15a91f518b8f70160d78f6ee53e118f",
     "Debug.lua": "65350fb267c31fa7f2cd1d1e2299f649496eec04a4311d4c3bf3541bc681b98f",
     "DebugWindow.lua": "06b5ce9fed1bb63efc3de454f18079eb6e58604d01b52f747ddd89d12ae90bf4",
     "ReportWindow.lua": "5811fe7555031a8614e29f1e21d5aa761deb70c5d2c4a92f3c42444e2c5cd1a8",
     "SelfTests.lua": "c8ae60a12c0431b10526a56c47c00e99d4923b24cedf3634dbbf2a09d1136632",
     "LICENSE": "d1bc39a4c90fbac0fc97b6a98786200011eab7ff77a29c2274603ae4e12fe03b",
-    "DiagnosticWizard.lua": "944f343c4b0f349651e10dc3e1fe46a7c496576aedabc5eed8fb0fadfdd599fd"
+    "DiagnosticWizard.lua": "944f343c4b0f349651e10dc3e1fe46a7c496576aedabc5eed8fb0fadfdd599fd",
+    "Runtime.lua": "cd3e6e07d7d1b319007849130520492322a07a2b3ef0477cce94411c0caa7b61"
   }
 }

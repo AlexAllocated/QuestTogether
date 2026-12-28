@@ -68,6 +68,7 @@ end
 function QT:RequestQuestTrackerProviderRefresh(name)
 	local state = rawget(self, "questTrackerProviderState")
 	if not state or (name and not state.providers[name]) then return false end
+	state.validUntil = nil
 	if self.isEnabled and not self.isLoggingOut then
 		self:ScheduleRuntimeWork("external_quest_trackers", "quest_focus_render", function()
 			if not self.isEnabled or self.isLoggingOut then return end
@@ -83,6 +84,47 @@ function QT:IsExternalQuestTrackerRowCurrent(row)
 	local state = rawget(self, "questTrackerProviderState")
 	return state and state.providers[row.provider.name] == row.provider and Active(self, row.provider)
 		and Visible(self, row.frame) and self:NormalizeQuestID(Call(self, row.provider, "getQuestID", row.frame)) == row.questID
+end
+
+-- A layout callback invalidates immediately. The deadline covers providers
+-- which recycle rows without a notification. Still validate each hit live.
+function QT:EnsureTrackerLayout()
+	local state=rawget(self,"questTrackerProviderState")
+	if not state then return end
+	self:DiscoverFlareUIQuestTracker()
+	local now=self.API.GetTime()
+	if state.validUntil and now>=state.sampledAt and now<state.validUntil then return end
+	self:RefreshExternalQuestTrackerRows()
+end
+
+function QT:RefreshRecycledTrackerRow(frame)
+	local state=rawget(self,"questTrackerProviderState")
+	if not state or not state.flareAPI or not self:CanAccessForeignFrame(frame,true) then return end
+	local proxy=self:GetAccessibleFrameMember(frame,"line")
+	local part=proxy or frame
+	local id=self:NormalizeQuestID(self:GetAccessibleFrameMember(part,"questID"))
+	local kind=self:GetAccessibleFrameMember(part,"kind")
+	if kind~="title" and kind~="objective" then id=nil end
+	if state.parts and state.parts[part] ~= id then
+		self:RefreshExternalQuestTrackerRows()
+	end
+end
+
+function QT:MightOwnTrackerTooltip(frame)
+	local state=rawget(self,"questTrackerProviderState")
+	if not state or not frame or not self:CanAccessForeignFrame(frame,true) then return false end
+	for _,name in ipairs(state.order) do
+		local provider=state.providers[name]
+		local target=Call(self,provider,"getHoverFrame",frame) or frame
+		if state.parts and state.parts[target] then return true end
+		if self:NormalizeQuestID(Call(self,provider,"getQuestID",target)) then return true end
+		for _=1,16 do
+			target=self:ReadQuestTrackerFrame(target,"GetParent")
+			if not self:CanAccessForeignFrame(target,true) then break end
+			if state.parts and state.parts[target] then return true end
+		end
+	end
+	return false
 end
 
 function QT:RefreshExternalQuestTrackerRows()
@@ -118,7 +160,12 @@ function QT:RefreshExternalQuestTrackerRows()
 			end
 		end
 	end
-	state.rows = rows
+	state.rows,state.parts = rows,{}
+	for _,row in ipairs(rows) do
+		for _,part in ipairs(row.frames) do state.parts[part]=row.questID end
+	end
+	state.sampledAt=self.API.GetTime()
+	state.validUntil=state.sampledAt+.2
 	self:InstallExternalQuestFocusTooltipObserver()
 end
 

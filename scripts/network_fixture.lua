@@ -217,6 +217,7 @@ function QT:CreateTestNetwork(options)
 			end
 			table.sort(actor.partyMemberOrder)
 			actor.partyRosterFingerprint = table.concat(actor.partyMemberOrder, "|")
+			actor:FeatureChanged("Party","roster")
 		end
 	end
 	function network:SetQuestLog(peer, rows)

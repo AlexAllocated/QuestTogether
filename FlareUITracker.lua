@@ -18,7 +18,10 @@ function QT:DiscoverFlareUIQuestTracker()
 	local getRows, active = self:GetAccessibleFrameMember(api, "GetRows"), self:GetAccessibleFrameMember(api, "IsActive")
 	if type(getRows) ~= "function" or type(active) ~= "function" then return end
 	local function Read(frame, key) return self:GetAccessibleFrameMember(frame, key) end
-	local function QuestID(frame) return self:NormalizeQuestID(Read(frame, "questID")) end
+	local function QuestID(frame)
+		local kind=Read(frame,"kind")
+		if kind=="title" or kind=="objective" then return self:NormalizeQuestID(Read(frame,"questID")) end
+	end
 	local registered = self:RegisterQuestTrackerProvider({
 		name = "FlareUI",
 		isActive = function() return active(api) end,

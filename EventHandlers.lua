@@ -514,6 +514,9 @@ function QuestTogether:ResolvePendingQuestRemoval(questId)
 end
 
 function QuestTogether:HandleGroupRosterChanged(reason)
+	self.locationPolicyRevision = (self.locationPolicyRevision or 0) + 1
+	self.partyProgressDue = nil
+	self:FeatureChanged("Party","roster")
 	-- Native party tokens may be reused immediately. Retire cosmetic identity
 	-- before the next paced roster sample rather than showing the old VIP star.
 	if self.HidePartyMapPins then self:HidePartyMapPins() end
@@ -917,6 +920,9 @@ function QuestTogether:GROUP_ROSTER_UPDATE()
 end
 
 function QuestTogether:IGNORELIST_UPDATE()
+	self:FeatureChanged("Party","roster")
+	self.partyProgressDue = nil
+	self.locationPolicyRevision = (self.locationPolicyRevision or 0) + 1
 	if self.CancelIgnoredDeveloperRequests then self:CancelIgnoredDeveloperRequests() end
 	if self.CancelIgnoredDeveloperAnnouncements then self:CancelIgnoredDeveloperAnnouncements() end
 	if self.PrunePartyJoin then self:PrunePartyJoin() end

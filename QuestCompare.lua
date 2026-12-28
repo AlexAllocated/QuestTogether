@@ -269,6 +269,7 @@ function QuestTogether:RefreshPartyQuestCompare(preferredName, targetName, condi
 	}
 	local preserveColumns = previous and previous.mode == session.mode and previous.targetName == targetName
 	self.partyQuestCompareSession = session
+	self:FeatureChanged("QuestLog","open")
 	local names = { ownName }
 	if targetName then
 		names[#names + 1] = targetName

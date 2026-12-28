@@ -3,11 +3,11 @@
 local QT = _G.QuestTogether
 local Equal = QT.LibChev.AssertEqual
 
-local function Await(net, seconds, predicate, message)
+local function Await(net, seconds, predicate, message, everyFrame)
 	local deadline = net.now + seconds
 	while net.now < deadline do
 		if predicate() then return end
-		net:Advance(0.5)
+		if everyFrame then net:Step() else net:Advance(0.5) end
 	end
 	assert(predicate(), message)
 end
@@ -511,7 +511,7 @@ QT:RegisterTest("party sync lifetime changes reject callbacks from retired summa
 			member = viewer:GetPartyQuestSyncMember(remote.name)
 			pending = member and member.requestId and viewer:GetPendingQuestCompare(member.requestId)
 			return pending ~= nil
-		end, "initial summary request must exist before lifetime changes")
+		end, "initial summary request must exist before lifetime changes", true)
 		assert(viewer:RefreshPartyQuestSyncMember(remote.name, true))
 		pending = assert(viewer:GetPendingQuestCompare(member.requestId))
 		assert(not viewer:RefreshPartyQuestSyncMember(remote.name, true))

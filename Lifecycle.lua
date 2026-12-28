@@ -105,6 +105,7 @@ function QuestTogether:CheckGroupReception(initial)
 	if state.prefix == "failed" or state.event == "failed" then
 		state.attempts = state.attempts + 1
 		state.retryAt = now + math.min(60, 2 ^ math.min(state.attempts, 6))
+		self:WakeFeature("Party","CheckGroupReception",state.retryAt)
 	else
 		state.attempts, state.retryAt = 0, nil
 	end

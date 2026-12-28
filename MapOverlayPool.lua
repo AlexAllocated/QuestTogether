@@ -205,6 +205,7 @@ end
 -- Features describe only current owned frames. The pool owns priority, shared
 -- darkening and frame levels; it never needs player, party or waypoint data.
 function QT:SetMapOverlayFocus(surface, geometry, focus)
+	self:WakeFeature("Maps","RefreshWorldMapOverlayGeometry")
 	if not surface or surface.name ~= "map" then return end
 	if not focus and not surface.mapFocus then
 		-- Reapply another feature's hover, or finish restoring a shade/host

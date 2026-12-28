@@ -294,8 +294,9 @@ function QT:CacheCommResponse(context, wire, route, options)
 	s.replyBytes = s.replyBytes or 0
 	local now = Now(self)
 	local count = 0
+	local sweep = not s.replyDue or now >= s.replyDue
 	for key, row in pairs(s.replies) do
-		if now >= row.expires or not Predicate(self, row.isCurrent) then
+		if now >= row.expires or (sweep and not Predicate(self, row.isCurrent)) then
 			self:ReleaseCommResponseBytes(row.reservation)
 			s.replies[key] = nil
 			s.replyBytes = s.replyBytes - #row.wire
@@ -334,6 +335,7 @@ function QT:CacheCommResponse(context, wire, route, options)
 		replays = 0,
 		reservation = reservation,
 	}
+	s.replyDue = math.min(s.replyDue or now+1,expires)
 	s.replyBytes = s.replyBytes + #wire
 end
 function QT:ReplayCommResponses(sender, id)
@@ -1099,6 +1101,7 @@ local function AdmitIncoming(a, wire, distribution, sender)
 		return false
 	end
 	s.ingressPackets, s.ingressBytes = packets + 1, bytes + #wire
+	if packets == 0 then a:WakeCommunication() end
 	if not reserved then
 		s.ingressPublicPackets, s.ingressPublicBytes = publicPackets + 1, publicBytes + #wire
 	end
@@ -1253,13 +1256,34 @@ local function MaintainRequests(self, s, now)
 	end
 end
 local function MaintainReplies(self, s, now)
+	if s.replyDue and now < s.replyDue then return end
+	s.replyDue = nil
 	for key, row in pairs(s.replies or {}) do
 		if now >= row.expires or not Predicate(self, row.isCurrent) then
 			self:ReleaseCommResponseBytes(row.reservation)
 			s.replies[key] = nil
 			s.replyBytes = s.replyBytes - #row.wire
+		else
+			s.replyDue = math.min(s.replyDue or now+1,row.expires)
 		end
 	end
+end
+
+-- A frame allowance is reset on the wake after ingress. Idle time never
+-- accrues credit. Transfer completion and new sends explicitly wake the pump.
+function QT:NextCommunicationDeadline(now)
+	local s = rawget(self,"communicationState")
+	if not s or not Current(self,s) then return end
+	if s.runtimeStep and s.runtimeStep ~= 1 then return now end
+	local verification = rawget(self,"developerRequestState")
+	if verification and #verification.jobs>0 then return now end
+	local publication, vip = self.meshPublicationState, self.vipState
+	if publication and #publication.jobs>0 or vip and (vip.localJob or vip.signing or #vip.jobs>0) then return now end
+	local mesh = self.meshNetworkState
+	local due = math.min(now+.2,mesh and mesh.nextTick or now+.2,s.replyDue or now+.2)
+	local tx = self:GetTransportState()
+	if tx and tx.sendDue then due=math.min(due,tx.sendDue) end
+	return due
 end
 -- Resume between independent owners instead of charging every maintenance pass
 -- to the same frame. The cursor belongs to this communication session; world
@@ -1292,7 +1316,10 @@ function QT:UpdateCommunicationRuntime()
 		-- scheduler to itself on every subsequent frame.
 		s.runtimeStep = index % #RUNTIME_STEPS + 1
 		s.runtimeActiveStep = type(step) == "string" and step or (index == 6 and "requests" or "replies")
-		if type(step) == "function" then step(self, s, now)
+		local tx = step=="DrainTransport" and self:GetTransportState()
+		if tx and tx.sendDue and now < tx.sendDue and now >= tx.tokenAt then
+			-- Native submission always revalidates the live row at the deadline.
+		elseif type(step) == "function" then step(self, s, now)
 		elseif step ~= "UpdateCommunicationRequests" or self[step] then self[step](self, now) end
 		s.runtimeActiveStep = nil
 		if not Current(self, s) or s.generation ~= generation then return end
@@ -1341,6 +1368,8 @@ end
 function QT:ResumeCommunicationSession()
 	local s = self:InitializeCommunications()
 	s.departing, s.runtimeStep = nil, nil
+	self:WakeCommunication()
+	self:FeatureChanged("Party","roster")
 	s.startedAt = Now(self)
 	self:ResumeTransportSession()
 	self:InitializeMeshNetwork()

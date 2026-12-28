@@ -240,6 +240,7 @@ function QuestTogether:RebuildQuestSnapshotStore()
 	end
 	snapshotState.lastUnreadableRow = nil
 	snapshotState.generation = (snapshotState.generation or 0) + 1
+	if self.commitQuestRevision then self.commitQuestRevision(snapshotState.generation) end
 	if self.OnQuestObservationsCommitted then
 		self:OnQuestObservationsCommitted(snapshotState)
 	end
