@@ -6,17 +6,17 @@
 
 ## 10.12.0
 
-QuestTogether does less work in the background, and quest difficulty is easier to spot in every theme. Your current settings carry over.
+ChocolateBars themes give your quests more room. Curious about the addon? You can preview it right in QuestTogether.
 
-### Less background work
+### A lighter touch for all 25 flavors
 
-- QT checks party quest progress and outgoing messages when something changes or an update is due. It also reuses the quest tracker layout and skips repeated checks on minimap pins. CPU savings vary with your setup and what’s happening in game.
-- If you notice a slowdown, run /qt diagnostics and choose the performance check. The report now includes anonymous measurements for individual features.
+- Finer foil borders frame each window. Full-color scenes in Patch Notes and the Party Quest Log now appear only where there’s room, clear of text and buttons.
+- With ChocolateBars enabled, choose ChocolateBars under Appearance & Accessibility to match your global flavor.
 
-### Quest difficulty at a glance
+### Find both addons
 
-- Known quest levels in the Party Quest Log now appear on colored badges. Gray, green, yellow, orange and red follow Blizzard’s difficulty ratings, including on visible quest chain steps. Titles use shades suited to your theme. A plus sign still means a group is recommended.
-- Quest statuses and progress bars stand out more clearly. The Party Objective Tracker now gives its title a background that follows your opacity setting and disappears at zero opacity.
+- Open More Addons by Chev in settings to watch the ChocolateBars video or copy its CurseForge link. You can preview it without installing ChocolateBars.
+- Look for the paired scrolls beside QuestTogether in WoW’s AddOn List. A gold checkmark seal identifies QuestTogether Tests.
 
 ## 10.11.0
 

@@ -4,17 +4,17 @@
 
 ## 10.12.0
 
-QuestTogether riduce le attività in background. Ora è più facile distinguere la difficoltà delle missioni con qualsiasi tema, anche su pergamena chiara. Le tue impostazioni restano invariate.
+I temi di ChocolateBars lasciano più spazio alle missioni. Puoi anche scoprire l’addon in video direttamente da QuestTogether.
 
-### Meno controlli in background
+### Cornici più sottili per tutti i 25 gusti
 
-- QT controlla i progressi del gruppo e i messaggi da inviare quando qualcosa cambia o quando è il momento di aggiornare i dati. Riutilizza la disposizione delle missioni tracciate ed evita controlli ripetuti sugli indicatori dei giocatori nella minimappa. Il risparmio di CPU varia in base al sistema e alla situazione di gioco.
-- Il rapporto sulle prestazioni disponibile con /qt diagnostics include ora misurazioni anonime per ogni funzione.
+- Le finestre hanno un bordo metallizzato più sottile. Nelle note della patch e nel registro missioni del gruppo le scene a colori compaiono solo se c’è spazio libero tra testo e pulsanti.
+- Attiva ChocolateBars e selezionalo in “Aspetto e accessibilità” per usare il gusto globale delle tue barre.
 
-### La difficoltà a colpo d’occhio
+### Trova entrambi gli addon
 
-- Nel Registro missioni del gruppo lo sfondo del livello indica la difficoltà assegnata da Blizzard. Il grigio, il verde, il giallo, l’arancione e il rosso compaiono anche nelle tappe visibili delle serie di missioni. Il colore del titolo si adatta al tema e il segno più continua a indicare che è consigliato un gruppo.
-- Gli stati delle missioni e le barre di avanzamento hanno più contrasto. Lo sfondo del titolo del Tracciamento obiettivi del gruppo segue l’impostazione di trasparenza e scompare quando l’opacità è pari a zero.
+- Apri “Altri addon di Chev” nelle impostazioni per guardare il video di ChocolateBars o copiare il link a CurseForge. Puoi farlo anche senza installare ChocolateBars.
+- Nell’elenco degli addon di WoW riconoscerai QuestTogether dalle due pergamene e QuestTogether Tests dal sigillo dorato con un segno di spunta.
 
 ## 10.11.0
 

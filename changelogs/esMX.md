@@ -4,17 +4,17 @@
 
 ## 10.12.0
 
-Ahora es más fácil reconocer la dificultad de las misiones con cualquier tema. QuestTogether también hace menos trabajo en segundo plano y conserva tu configuración.
+Los temas de ChocolateBars les dan más espacio a tus misiones. Puedes conocer el addon en video desde QuestTogether.
 
-### Menos trabajo mientras juegas
+### Un nuevo marco para los 25 sabores
 
-- QT revisa el progreso de las misiones del grupo y los mensajes por enviar cuando hay cambios o cuando llega el momento de actualizarlos. También reutiliza la distribución del seguimiento de misiones y hace menos comprobaciones de los marcadores de jugadores en el minimapa. El ahorro de CPU varía según tu equipo y la actividad en el juego.
-- Con /qt diagnostics puedes generar un informe de rendimiento que ahora incluye mediciones anónimas por función.
+- Cada ventana tiene un borde metálico más delgado. En las notas del parche y el registro de misiones del grupo, las ilustraciones a color solo aparecen si hay suficiente espacio entre el texto y los botones.
+- Con ChocolateBars activado, elige ChocolateBars en «Apariencia y accesibilidad» para usar el sabor global de tus barras.
 
-### Colores más fáciles de distinguir
+### Encuentra ambos addons
 
-- En el Registro de misiones del grupo, el nivel de cada misión lleva un fondo gris, verde, amarillo, naranja o rojo según la dificultad que indica Blizzard. Esto también se aplica a las etapas visibles de las cadenas de misiones. El título cambia de color según el tema y el signo más sigue indicando que se recomienda ir en grupo.
-- Mejoramos el contraste de los estados y las barras de progreso. El fondo del título del Seguimiento de objetivos del grupo se ajusta a la transparencia que elijas y desaparece si bajas la opacidad al mínimo.
+- Abre «Más addons de Chev» en la configuración para ver el video de ChocolateBars o copiar el enlace de CurseForge. Puedes hacerlo sin instalar ChocolateBars.
+- En la lista de addons de WoW, los dos pergaminos identifican a QuestTogether y el sello dorado con una palomita identifica a QuestTogether Tests.
 
 ## 10.11.0
 

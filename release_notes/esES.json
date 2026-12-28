@@ -1,21 +1,21 @@
 {
-  "source_sha256": "3b3b4efc59c94974447d2576f6e16de49b068073f6848f744d2de8ba7283bce0",
+  "source_sha256": "f065be49fbcc7af4048aba68946d918dcdae7d3fc821d1a2a68d4003bf949edc",
   "notes": {
     "version": "10.12.0",
-    "welcome": "QuestTogether reduce el trabajo en segundo plano y facilita distinguir la dificultad de las misiones en todos los temas. Se mantienen tus ajustes.",
+    "welcome": "Los temas de ChocolateBars dejan más espacio para tus misiones. También puedes ver cómo funciona el addon desde QuestTogether.",
     "sections": [
       {
-        "title": "Menos comprobaciones en segundo plano",
+        "title": "Un marco más fino para los 25 sabores",
         "items": [
-          "QT revisa el progreso del grupo y los mensajes pendientes cuando hay cambios o toca actualizarlos. También aprovecha la distribución del seguimiento de misiones y evita repetir comprobaciones de los marcadores de jugadores del minimapa. El ahorro de CPU depende de tu equipo y de lo que ocurra en el juego.",
-          "El informe de rendimiento de /qt diagnostics incluye ahora mediciones anónimas de cada función."
+          "Las ventanas lucen un borde metalizado más fino. Las escenas a todo color de las notas del parche y el registro de misiones del grupo solo aparecen si hay espacio libre entre el texto y los botones.",
+          "Activa ChocolateBars y elígelo en «Apariencia y accesibilidad» para usar el sabor global de tus barras."
         ]
       },
       {
-        "title": "La dificultad de un vistazo",
+        "title": "Localiza ambos addons",
         "items": [
-          "En el Registro de misiones del grupo, el fondo del nivel usa los colores de dificultad de Blizzard. Verás gris, verde, amarillo, naranja o rojo también en los pasos visibles de las cadenas de misiones. El color del título se adapta al tema y el signo más sigue indicando que se recomienda ir en grupo.",
-          "Los estados de las misiones y las barras de progreso tienen más contraste. El fondo del título del Seguimiento de objetivos del grupo respeta la transparencia elegida y desaparece al poner la opacidad al mínimo."
+          "En los ajustes, abre «Más addons de Chev» para ver el vídeo de ChocolateBars o copiar su enlace de CurseForge, incluso si no lo tienes instalado.",
+          "En la lista de addons de WoW, busca los dos pergaminos de QuestTogether y el sello dorado con una marca de verificación de QuestTogether Tests."
         ]
       }
     ]
