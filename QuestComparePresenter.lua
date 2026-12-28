@@ -57,6 +57,7 @@ local serviceMethods = {
 	"GetWindowClassFill",
 	"GetWindowClassTextColor",
 	"GetWindowTextColor",
+	"GetWindowQuestDifficultyColor",
 	"GetWindowController",
 	"HasPendingPartyQuestProgress",
 	"HideOwnedUI",
