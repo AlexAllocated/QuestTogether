@@ -1220,6 +1220,8 @@ function QuestTogether:TryEvaluateQuestObjectiveViaTooltip(unitToken, unitFrame,
 		return false, false, unitGuid
 	end
 
+	local metrics = self:GetNameplateStateStore()
+	metrics.liveScans = (metrics.liveScans or 0) + 1
 	local resolvedAnyTooltipLines = false
 	local hasCompletedObjective = false
 	local canConfirmCompletion = true
@@ -1297,6 +1299,8 @@ function QuestTogether:TryResolveNameplateQuestObjectiveState(unitToken, unitFra
 	if unitGuid then
 		hasCachedQuestState, cachedQuestState = self:TryGetReusableCachedNameplateQuestState(unitToken, unitGuid)
 		if hasCachedQuestState and (cachedQuestState or not allowLiveScan) then
+			local metrics = self:GetNameplateStateStore()
+			metrics.cacheServed = (metrics.cacheServed or 0) + 1
 			return true, cachedQuestState, unitGuid
 		end
 	end

@@ -311,6 +311,8 @@ local function CaptureMap(a, out)
 end
 local function CapturePlates(a, out)
 	local plates = a:EnsureRuntimeStateStore().nameplate
+	out["plates.liveScans"] = plates.liveScans or 0
+	out["plates.cacheServed"] = plates.cacheServed or 0
 	for key in ("questStateByGuid questStateByUnitToken refreshPendingByUnitToken healthTintRefreshPendingByUnitToken tooltipResolveRetryCountByUnitToken bubbleStateByFrame"):gmatch("%S+") do
 		out["plates." .. key] = Count(plates[key])
 	end

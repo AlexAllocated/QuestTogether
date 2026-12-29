@@ -890,12 +890,96 @@ AuditCase("negotiates batches and preserves the single-detail lane for legacy cl
 	end
 end)
 
+AuditCase("conditional renewal rereads changed counters and reuses identical rows", function()
+	local net, peers = Party(2, 4)
+	local a,b = unpack(peers)
+	local original, reused, changed = b.Respond, false, false
+	local read = b.ReadQuestCompareObjectives
+	function b:ReadQuestCompareObjectives(id)
+		local values = read(self, id)
+		if changed and id == 2 then values[1].current = 9 end
+		return values
+	end
+	function b:Respond(op, data, ...)
+		if op == "QCRS" and data.packedObjectives == "====" then reused = true end
+		return original(self,op,data,...)
+	end
+	Await(net, 25, function() return Ready(a,b.name,4) end, "baseline missing")
+	local r = Detail(a,b.name,2)
+	local initial = r.snapshotAt
+	Await(net, 150, function() return reused and r.snapshotAt > initial end, "missed conditional read")
+	changed = true
+	Await(net, 150, function() return r.objectives[1].current == 9 end, "missed changed row")
+	assert(Detail(a,b.name,1).objectives[1].current == 2)
+end)
+
+AuditCase("in-flight batch respects newer events, active readers and retired membership", function()
+	for _, retire in ipairs({false,true}) do
+		local net, peers = Party(2, 6)
+		local a,b = unpack(peers)
+		local receive, owner, checked = a.HandleQuestCompareResponse, {}, false
+		function a:HandleQuestCompareResponse(data, sender)
+			if checked or not data.packedObjectives then return receive(self,data,sender) end
+			local request = self:GetPendingQuestCompare(data.requestId).batch
+			local eventId, activeId = request.ids[2], request.ids[3]
+			local observed = Detail(self,sender,eventId)
+			if retire then
+				self:ResetPartyQuestSync()
+				local accepted = receive(self,data,sender)
+				assert(not accepted and not observed.objectives)
+				checked = true
+				return accepted
+			end
+			assert(self:ObservePartyQuestProgress({
+				questId=eventId, eventType="QUEST_PROGRESS", occurredAt=b.API.GetServerTime(),
+				eventFacts=b:BuildAnnouncementFacts("QUEST_PROGRESS",1,"item",false,7,10),
+				text="Supplies collected: 7/10",
+			},sender,{session="newer",sequence=5}))
+			local active = self:AcquirePartyQuestProgress(sender,activeId,owner,function() end,true)
+			local accepted = receive(self,data,sender)
+			assert(accepted and observed.objectives[1].current == 7 and not active.snapshotAt)
+			checked = true
+			return accepted
+		end
+		Await(net, 20, function() return checked end, "batch not checked")
+		a:ReleasePartyQuestProgress(owner)
+	end
+end)
+
+AuditCase("stable objective patch leaves unrelated rows intact and falls back on layout changes", function()
+	local net, peers = Party(2,2)
+	local a,b = unpack(peers)
+	Await(net, 20, function() return Ready(a,b.name,2) end, "missing details")
+	local detail, member = Detail(a,b.name,1)
+	local session = {byName={[b.name]=member}}
+	local rows = {}
+	a:AppendPartyQuestObjectiveRows(rows,member,1)
+	a:AppendPartyQuestObjectiveRows(rows,member,2)
+	local other, previous = rows[4], rows[2]
+	local frame = {displayRows=rows,visibleRows={},displaySession=session}
+	a.partyQuestCompareWindow = frame
+	local dirty = {[1]={[b.name]=member}}
+	detail.objectives[1].current = 8
+	assert(a:PatchPartyQuestDetails(session,dirty))
+	assert(rows[4] == other and rows[2] ~= previous and rows[2].fraction == .8)
+	detail.stale = true
+	assert(not a:PatchPartyQuestDetails(session,dirty) and rows[2].fraction == .8)
+	local projected = {entries={},objectiveDetails={[1]={stale=true,summaryEntry={isComplete=true},
+		partyOwner={sampledAt=1,entries={}}}}}
+	local _,_,stale,status = a:GetPartyQuestEvidence(projected,1)
+	assert(stale and status == "Unknown")
+	a.partyQuestCompareWindow = nil
+end)
+
 AuditCase("optional batch rejects mismatched revisions, scope and malformed rows", function()
 	local net, peers = Party(2, 1)
 	local a = peers[1]
 	local data = {partyOnly=true,background=true,objectiveQuestId=1,detailBatch="abc:1,2"}
 	local ids,revision = a:ParseObjectiveBatch(data)
 	assert(revision == "abc" and ids[2] == 2)
+	data.knownCounterVersion = -1
+	assert(not a:ParseObjectiveBatch(data))
+	data.knownCounterVersion = nil
 	data.background = nil
 	assert(not a:ParseObjectiveBatch(data))
 	data.background = true

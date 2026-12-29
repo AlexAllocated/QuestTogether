@@ -18,8 +18,16 @@ From the addon root, run `python3 scripts/new_feature.py ExampleFeature`. For a 
 4. The scheduler owns its jobs and subscriptions. Use `f:Own(cleanup)` for additional resources such as borrowed callbacks, handles and methods on the host. Check session or profile identity before committing external replies. Preserve immediate restrictions, input and revocations even if a view updates later.
 5. Keep provider integrations, database migrations and rendering separate. Put shared visual controls under `UI/Components` and theme data under `UI/Themes`. No feature reaches into another addon's runtime.
 
+## Party state and views
+
+Party owns summary replacement, entry changes and detail installation in \`Features/Party/QuestState.lua\`. Treat the record returned by \`GetPartyQuestSyncMember\` as borrowed. Use the owner's commands for changes. A summary revision covers ownership, title, readiness and shareability. The separate per-quest detail revision covers counters. A counter notification never certifies a whole quest log.
+
+Use \`AcquirePartyQuestProgress\` and \`ReleasePartyQuestProgress\` with a view-owned lifetime. Render via \`GetPartyQuestEvidence\` so expiry, recovery and readiness agree between the log and tracker. A changed counter queues the affected member and quest. A changed layout, ownership or session requires a full render. An unmounted view must leave the party's background interest intact.
+
+Only a group peer advertising support gets batched background requests. Interactive reads retain their own lane. Request and reply carry a matching summary revision. The sender reads each native counter and stores at most one bounded encoding per quest for the lifetime of that revision. A short unchanged marker requires an exact match older than or equal to the request's lowest certified counter version. Missing or changed rows use full data. Unreturned rows remain eligible. Recheck generation, event order, membership and view interest before applying results.
+
 ## Review and test
 
-Run `python3 scripts/check_features.py` and `python3 scripts/test_features.py`. The release validator runs both checks. The policy lists named state owners, audited native calls and the bounded frame work that must remain synchronous. The source checks recognize conventional declarations and direct writes. Review aliases, mutable references and dynamically dispatched calls by hand.
+Run `python3 scripts/check_features.py` and `python3 scripts/test_features.py`. The release validator runs both checks. The policy lists named state owners, audited native calls and the bounded frame work that must remain synchronous. Checks combine declarations with Lua 5.1 bytecode for undeclared globals, simple record aliases, member queries and direct writes. Review indirect table escapes and dynamic dispatch by hand. Add new platform globals to the policy only after verifying the adapter and a negative test.
 
 Prove the effect occurs on a real change, coalesces under a burst, stops on hide or disable and ignores a callback from an earlier lifetime. Exercise a second instance. Use the private packaging tools after manifest changes. See [performance measurements](PERFORMANCE.md) for repeatable workloads and the limits of offline evidence.

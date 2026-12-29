@@ -228,29 +228,30 @@ end
 
 function Presenter:AppendPartyQuestObjectiveRows(rows, member, questId)
 	local detail, entry, stale, notice = QT.GetPartyQuestEvidence(self, member, questId)
-	if stale then
-		-- An expired counter cannot override a newer certified Ready summary.
-	elseif detail and detail.notice and detail.notice ~= "Not in log" then
-		notice = detail.notice
-	elseif entry and entry.isComplete == true then
-		notice = "Ready"
-	elseif member.state ~= "ready" and not (detail and detail.state == "ready") then
-		notice = member.state == "loading" and "Loading" or "Unknown"
-	elseif detail and detail.state == "unknown" then
-		notice = "Unknown"
-	elseif not entry and not (detail and detail.objectives) then
-		local absence = self:GetPartyQuestAbsenceState(member, questId)
-		notice = absence == "Absent" and "Not in log" or absence
-	elseif not member.isLocal and not member.supportsObjectives then
-		notice = "Update QuestTogether for objective details."
-	elseif not detail or detail.questId ~= questId or detail.state == "loading" then
-		notice = "Loading"
-	elseif detail.state ~= "ready" then
-		notice = "Unknown"
-	elseif not detail.objectives or #detail.objectives == 0 then
-		-- Delivery/talk quests can be ready without any objective counters.
-		-- Status comes from the quest snapshot, never from an empty detail list.
-		notice = entry and (entry.isComplete and "Ready" or "In progress") or "No objective details available."
+	-- Expired evidence already carries its authoritative summary status.
+	if not stale then
+		if detail and detail.notice and detail.notice ~= "Not in log" then
+			notice = detail.notice
+		elseif entry and entry.isComplete == true then
+			notice = "Ready"
+		elseif member.state ~= "ready" and not (detail and detail.state == "ready") then
+			notice = member.state == "loading" and "Loading" or "Unknown"
+		elseif detail and detail.state == "unknown" then
+			notice = "Unknown"
+		elseif not entry and not (detail and detail.objectives) then
+			local absence = self:GetPartyQuestAbsenceState(member, questId)
+			notice = absence == "Absent" and "Not in log" or absence
+		elseif not member.isLocal and not member.supportsObjectives then
+			notice = "Update QuestTogether for objective details."
+		elseif not detail or detail.questId ~= questId or detail.state == "loading" then
+			notice = "Loading"
+		elseif detail.state ~= "ready" then
+			notice = "Unknown"
+		elseif not detail.objectives or #detail.objectives == 0 then
+			-- Delivery/talk quests can be ready without any objective counters.
+			-- Status comes from the quest snapshot, never from an empty detail list.
+			notice = entry and (entry.isComplete and "Ready" or "In progress") or "No objective details available."
+		end
 	end
 	rows[#rows + 1] = {
 		questId = questId,

@@ -11,6 +11,7 @@
       "Party",
       "QUEST",
       "Quest log task failed: %s",
+      "Windows",
       "objective_state questId=%s slot=%d reason=%s previous=%s current=%s highWater=%s identity=%s",
       "quest_lifecycle questId=%s transition=acceptance_queued",
       "quest_lifecycle questId=%s transition=accepted title=%s",
@@ -163,12 +164,12 @@
       "active hoverFailed failed restorationPending",
       "active loading open partial nodes",
       "display lastFailure phase pending route retries queueSeconds age lastProgressAge failures nextAttempt",
-      "enabled available failed failure registered reloadRequired worldReady dismissalRestricted supportedClient",
-      "event witness processed part send self installed pql pot summary detail request response leaving disabled",
+      "enabled available failed failure blockedDuring registered reloadRequired worldReady dismissalRestricted supportedClient",
+      "event witness processed part send self installed pql pqlDetail pot summary detail request response leaving disabled",
       "filterRegistered filterErrors filterPassed classificationErrors filterSuppressed meshAdmissionBlocked",
       "initialized attempts lastResult",
       "interruptions interruptedStep slowestStep maxFrameMilliseconds maxStepMilliseconds budgetYields",
-      "members quests objectiveSnapshots pendingSummaries refreshFailures oldestSnapshotAge lastGroupMessageAge",
+      "members quests objectiveSnapshots freshDetails staleDetails counterlessDetails oldestDetailWait pendingSummaries refreshFailures oldestSnapshotAge lastGroupMessageAge",
       "neighbors candidates handshakeTimeouts handshakes pendingPublications",
       "played failed suppressed",
       "prefix event native registrations attempts",
@@ -747,6 +748,10 @@
       "Missing",
       "Unknown"
     ],
+    "Features/Party/QuestState.lua": [
+      "Ready",
+      "Unknown"
+    ],
     "Features/Party/RecentCompanions.lua": [
       "BOTTOMLEFT",
       "BOTTOMRIGHT",
@@ -927,6 +932,7 @@
       "HOME",
       "Have",
       "LEFT",
+      "Loading",
       "MEDIUM",
       "MENU",
       "MIDDLE",

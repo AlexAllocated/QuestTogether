@@ -243,6 +243,7 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 				Notify(self)
 				return
 			end
+			local recovered = member.stale
 			member.failures, member.stale = 0, nil
 			self:SetPartyQuestMemberSnapshot(member, entries, revision, Now(self))
 			self:TraceDiagnostic("installed", member.name, "QCRS", nil, Count(entries))
@@ -265,7 +266,7 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 			-- Refresh can arrive while this older snapshot is already in flight.
 			-- Completing it must not postpone the explicitly requested baseline.
 			member.events, member.nextRequest = {}, member.forceRefresh and 0 or Now(self) + REFRESH_SECONDS
-			if self.ReconcilePartyQuestProgress then self:ReconcilePartyQuestProgress(member, member.entries) end
+			if self.ReconcilePartyQuestProgress then self:ReconcilePartyQuestProgress(member, member.entries, recovered) end
 			SyncDetails(self, state, member)
 			local session = rawget(self, "partyQuestCompareSession")
 			if session and session.byName[member.name] == member then self:LoadPartyQuestObjectives(member) end
@@ -352,6 +353,7 @@ function QT:UpdatePartyQuestSync()
 		member.slot = index
 		if member.sampledAt and not member.stale and member.lastError and Now(self) - member.sampledAt >= 150 then
 			member.stale, member.state = true, "unavailable"
+			self:NotifyPartyQuestExpiry(member)
 			Notify(self)
 		end
 		if member.supportsObjectives and not member.detailsSynced then SyncDetails(self, state, member) end

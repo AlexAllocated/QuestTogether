@@ -2,6 +2,7 @@
 -- Incoming events are applied before display filters. Paced snapshots warm the
 -- cache and repair missed updates even when neither quest view is open.
 local QT = _G.QuestTogether
+QT.PARTY_DETAIL_BATCH_LIMIT = 20
 local progress = { QUEST_PROGRESS = true, WORLD_QUEST_PROGRESS = true, BONUS_OBJECTIVE_PROGRESS = true }
 local completed = { QUEST_COMPLETED = true, WORLD_QUEST_COMPLETED = true, BONUS_OBJECTIVE_COMPLETED = true }
 local function Now(a)
@@ -69,7 +70,7 @@ end
 -- A complete log supersedes overlapping detail requests without relying on
 -- an ANN (for example when acceptance was dropped). Unchanged summary fields
 -- retain accepted objective progress, but cannot certify an older pending reply.
-function QT:ReconcilePartyQuestProgress(member, entries)
+function QT:ReconcilePartyQuestProgress(member, entries, recovered)
 	self:WakeFeature("Party","UpdatePartyQuestProgress",Now(self)+.2)
 	self.partyProgressDue = nil
 	for _, r in pairs(rawget(self, "partyQuestProgress") or {}) do
@@ -98,7 +99,7 @@ function QT:ReconcilePartyQuestProgress(member, entries)
 			end
 			if first and entry and not r.entry then r.entry = entry end
 			r.summaryEntry, r.hasSummary = entry, true
-			if reset or first or pending then Notify(self, r) end
+			if reset or first or pending or (recovered and Viewed(self, r)) then Notify(self, r) end
 			if not entry then
 				r.updatedAt, r.stale = Now(self), nil
 				-- An event may have created background interest before the first
@@ -202,6 +203,14 @@ local function Interrupt(a, r, reason)
 	Notify(a, r)
 end
 
+-- Summary expiry changes the meaning of still-current counters. Inform only
+-- active views, without invalidating or replaying the underlying observations.
+function QT:NotifyPartyQuestExpiry(member)
+	for _, r in pairs(member.objectiveDetails) do
+		if Viewed(self, r) then Notify(self, r) end
+	end
+end
+
 function QT:InvalidatePartyQuestProgress(member)
 	for _, r in pairs(rawget(self, "partyQuestProgress") or {}) do
 		if r.partyOwner == member then
@@ -273,12 +282,29 @@ local function ExtraInterests(a, r, now)
 	local own = a:GetQuestSnapshotByQuestID()
 	table.sort(due, function(x, y) return Prefer(a, own, now, x, y, true) end)
 	local batch, ids = {}, { r.questId }
-	for i = 1, math.min(15, #due) do
+	local bytes = #owner.revision + 1 + #tostring(r.questId)
+	for i = 1, math.min(QT.PARTY_DETAIL_BATCH_LIMIT - 1, #due) do
 		local other = due[i]
+		bytes = bytes + 1 + #tostring(other.questId)
+		if bytes > 240 then break end
 		ids[i+1] = other.questId
 		batch[i] = { record = other, generation = other.generation, serial = other.serial, sampledAt = owner.sampledAt }
 	end
-	return batch, { ids = ids, entries = owner.entries, revision = owner.revision,
+	-- A conditional read is safe only for a complete set of certified rows.
+	-- Keep the immutable inputs until delivery, even if live events arrive.
+	local prior, version = {}, nil
+	for _, id in ipairs(ids) do
+		local detail = owner.objectiveDetails[id]
+		local entry = detail and detail.entry
+		if not entry or entry.counterRevision ~= owner.revision or not entry.counterVersion
+			or entry.objectives ~= detail.objectives then
+			prior, version = nil, nil
+			break
+		end
+		prior[id] = entry
+		version = math.min(version or entry.counterVersion, entry.counterVersion)
+	end
+	return batch, { ids = ids, entries = owner.entries, revision = owner.revision, prior = prior, version = version,
 		wire = owner.revision .. ":" .. table.concat(ids, ",") }
 end
 
@@ -368,7 +394,7 @@ function QT:RequestPartyQuestProgress(r)
 				local other = slot.record
 				if slot.entry and Current(self, other) and other.partyOwner == r.partyOwner
 					and other.generation == slot.generation and other.serial == slot.serial
-					and other.partyOwner.sampledAt == slot.sampledAt and other.listeners[other.partyOwner]
+					and other.partyOwner and other.partyOwner.sampledAt == slot.sampledAt and other.listeners[other.partyOwner]
 					and not (other.requestId or other.requesting or Viewed(self, other)) then
 					Install(self, other, slot.entry, slot.serial)
 				end
@@ -411,7 +437,7 @@ function QT:AcquirePartyQuestProgress(name, id, owner, callback, requiresGroup, 
 					and (not oldest or (cached.updatedAt or 0) < (oldest.updatedAt or 0)) then oldest = cached end
 			end
 		end
-		-- A full party log is at most100 quests. Leave a little room for absent
+		-- A full party log is at most 100 quests. Leave a little room for absent
 		-- quests hovered in POT, without allowing arbitrary incoming IDs to grow memory.
 		if count >= 128 then
 			if not oldest then return end
@@ -454,7 +480,8 @@ function QT:AcquirePartyQuestProgress(name, id, owner, callback, requiresGroup, 
 		r.lastViewed = Now(self)
 		-- A newly visible record gets the faster repair cadence without replacing
 		-- a pending request or throwing away its last successful snapshot.
-		if r.lastRequest then r.nextRequest = math.min(r.nextRequest or 0, r.lastRequest + 30) end
+		local lastRead = math.max(r.snapshotAt or 0, r.lastRequest or 0)
+		if lastRead > 0 then r.nextRequest = math.min(r.nextRequest or 0, lastRead + 30) end
 		-- A caller testing a fresh read can join an outstanding request or
 		-- bring the next one forward. Retain the visible value, normal
 		-- per-peer pacing, and the five-second minimum between requests.
@@ -585,7 +612,7 @@ function QT:UpdatePartyQuestProgress()
 	-- Request completions, interest changes and roster events wake directly.
 	-- A parked lane only needs its next pace boundary or a stall watchdog.
 	local pace = self.partyQuestProgressNextRequest or 0
-	self.partyProgressDue = math.min(self.partyProgressDue, now + 1, pace > now and pace or now + .5)
+	self.partyProgressDue = math.min(self.partyProgressDue or now, now + 1, pace > now and pace or now + .5)
 	table.sort(records, HigherPriority)
 	for _, r in ipairs(records) do
 		if not Current(self, r) or (not next(r.listeners) and not r.requestId and not r.requesting

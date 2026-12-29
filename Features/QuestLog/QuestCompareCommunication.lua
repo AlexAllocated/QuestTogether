@@ -489,6 +489,7 @@ function QuestTogether:RequestQuestCompare(speakerName, receiver)
 		targetName = target,
 		objectiveQuestId = pending.objectiveQuestId,
 		detailBatch = pending.batch and pending.batch.wire,
+		knownCounterVersion = pending.batch and pending.batch.version,
 		knownRevision = pending.knownRevision,
 		partyOnly = pending.requiresGroup == true,
 		historyQuestIds = pending.historyQuestIds,
@@ -595,8 +596,8 @@ function QuestTogether:ProgressQuestCompareResponses(now)
 				entries, reason = self:BuildRevisionedQuestCompareEntries(job.data.objectiveQuestId, requireCurrentTick)
 			end
 			if entries then
-				local packed, count
-				if job.batchIds then packed, count = self:BuildObjectiveBatch(job, entries) end
+				local packed, count, version
+				if job.batchIds then packed, count, version = self:BuildObjectiveBatch(job, entries) end
 				local unchanged = entries.revision ~= nil and entries.revision == job.data.knownRevision
 				local response = {
 					requestId = job.data.requestId,
@@ -612,7 +613,7 @@ function QuestTogether:ProgressQuestCompareResponses(now)
 					supportsDetailBatch = job.requiresGroup and not job.data.objectiveQuestId and not job.historyStates or nil,
 				}
 				if packed then
-					response.packedObjectives, response.count = packed, count
+					response.packedObjectives, response.count, response.counterVersion = packed, count, version
 					response.entries, response.revision = nil, job.batchRevision
 				end
 				job.expiresAt = job.startedAt + 600

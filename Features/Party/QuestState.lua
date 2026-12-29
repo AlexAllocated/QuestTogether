@@ -53,7 +53,8 @@ function QT:GetPartyQuestEvidence(member, id)
 	local expired = member.stale or owner.retired or owner.stale
 	if expired then return detail, entry, true, "Unknown" end
 	if detail and detail.stale then
-		local summary = owner.sampledAt and owner.entries[id] or detail.summaryEntry
+		local summary = detail.summaryEntry
+		if owner.sampledAt then summary = owner.entries[id] end
 		return detail, entry, true, summary and summary.isComplete and "Ready" or "Unknown"
 	end
 	return detail, entry, false
