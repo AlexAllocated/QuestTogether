@@ -209,7 +209,9 @@ class ReleaseTests(unittest.TestCase):
         result.code = 200
         return result
 
-    def invoke(self, *arguments):
+    def invoke(self, *arguments, review="unchanged"):
+        if review and "--check" not in arguments:
+            arguments += ("--tip-review", review)
         self.created = False
         output, errors = io.StringIO(), io.StringIO()
         with patch.object(release, "run", side_effect=self.fake_process), \
@@ -250,6 +252,14 @@ class ReleaseTests(unittest.TestCase):
             elif len(command) > 1 and command[1] == "scripts/discord_changelog.py":
                 stages.append("announce")
         return stages
+
+    def test_direct_publisher_requires_a_tip_decision(self):
+        for command in [("--tag", "v1.2.4"), ("--bump", "patch")]:
+            result, message = self.invoke(*command, review=None)
+            self.assertEqual(result, 1, message)
+            self.assertIn("--tip-review", message)
+        self.assertEqual(self.stages(), [])
+        self.assertEqual(self.api_calls, [])
 
     def test_check_has_no_files_refs_credentials_or_network_side_effects(self):
         self.write_notes("1.2.3", "Compare eligible quests with a selected player.")

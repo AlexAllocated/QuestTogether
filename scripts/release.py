@@ -25,6 +25,7 @@ import discord_changelog as discord
 import package
 import curseforge_upload as curseforge
 import validate_release
+from deploy import TIP_REVIEW, check_tip_review
 
 
 class ReleaseError(ValueError):
@@ -359,8 +360,10 @@ def main(argv=None):
     parser.add_argument("--lua51")
     parser.add_argument("--lua52", help=argparse.SUPPRESS)
     parser.add_argument("--python", default=sys.executable)
+    parser.add_argument("--tip-review", **TIP_REVIEW)
     args = parser.parse_args(argv)
     try:
+        check_tip_review(args)
         root = args.root.resolve()
         repository = discord.repository_name(args.repository)
         if args.branch:

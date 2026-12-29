@@ -1,5 +1,9 @@
 # QuestTogether contributor instructions
 
+## Player tips before publication
+
+Before every release, including patches and prereleases, compare the actual changes since the previous release with `Features/Windows/Hints.lua`. Look for useful shortcuts, easily missed options and advice that has gone stale. Add or revise tips where useful, preserve existing IDs, localize all eleven languages and test the rotation. Skip filler. Follow `RELEASING.md` to record the review with `--tip-review updated` or `--tip-review unchanged`. Explain the decision briefly in the release handoff.
+
 ## Release-note authoring
 
 - Author English and every supported language with the local subscription

@@ -41,6 +41,7 @@ if "--check" in sys.argv:
         sys.exit(7)
     print("offline preflight passed", flush=True)
     sys.exit(0)
+assert sys.argv[sys.argv.index("--tip-review") + 1] in ("updated", "unchanged")
 output = root / ".local"
 output.mkdir(exist_ok=True)
 events = output / "fixture-events.json"
@@ -136,7 +137,9 @@ class DeployTests(unittest.TestCase):
             options.update(stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         return REAL_SUBPROCESS_RUN(command, **options)
 
-    def invoke(self, *arguments):
+    def invoke(self, *arguments, review="updated"):
+        if review and "--check" not in arguments and ("--tag" in arguments or "--bump" in arguments):
+            arguments += ("--tip-review", review)
         output, errors = io.StringIO(), io.StringIO()
         def executable(value, label):
             self.assertNotEqual(label, "Lua 5.2", "new deployments must not require Lua 5.2")
@@ -168,6 +171,14 @@ class DeployTests(unittest.TestCase):
             result = deploy.worker(self.job())
         self.service_active = False
         return result
+
+    def test_new_deployments_require_a_tip_decision_before_preparation(self):
+        for command in [("--tag", "v1.2.3"), ("--bump", "patch")]:
+            result, message = self.invoke(*command, review=None)
+            self.assertEqual(result, 1, message)
+            self.assertIn("--tip-review", message)
+        self.assertEqual(self.calls, [])
+        self.assertFalse((self.root / ".local").exists())
 
     def test_check_has_no_files_refs_service_or_credential_side_effects(self):
         before = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
@@ -210,6 +221,7 @@ class DeployTests(unittest.TestCase):
         state = self.state()
         snapshot = job / "checkout"
         self.assertEqual(state["status"], "queued")
+        self.assertEqual(state["tip_review"], "updated")
         self.assertEqual(state["commit"], self.sha)
         self.assertEqual(state["attempt"], 1)
         self.assertIsNone(state["lua52"])
@@ -237,6 +249,7 @@ class DeployTests(unittest.TestCase):
         self.assertEqual(events[0]["commit"], self.sha)
         self.assertEqual(events[0]["content"], "exact tagged payload\n")
         self.assertIn("v1.2.3", events[0]["arguments"])
+        self.assertIn("updated", events[0]["arguments"])
         self.assertNotIn("--lua52", events[0]["arguments"])
         self.assertEqual(self.git("rev-parse", "HEAD"), later_commit)
         self.assertEqual(self.git("status", "--porcelain"), "")
@@ -380,6 +393,8 @@ class DeployTests(unittest.TestCase):
         self.assertEqual(self.git("tag", "--list"), "v1.2.3")
         events = json.loads((job / "checkout/.local/fixture-events.json").read_text())
         self.assertEqual([event["commit"] for event in events], [self.sha, self.sha])
+        for event in events:
+            self.assertIn("updated", event["arguments"])
         launch_count = len(self.launches())
         with patch.dict(os.environ, {"GH_TOKEN": "", "DISCORD_BOT_TOKEN": ""}):
             result, message = self.invoke("--resume")

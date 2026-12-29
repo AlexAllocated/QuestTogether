@@ -26,6 +26,8 @@ import tempfile
 sys.dont_write_bytecode = True
 
 DEFAULT_REPOSITORY = "AlexAllocated/QuestTogether"
+TIP_REVIEW = dict(choices=("updated", "unchanged"),
+                  help="outcome of reviewing the release against Features/Windows/Hints.lua")
 ACTIVE_STATES = {"queued", "running"}
 SERVICE_ENVIRONMENT = (
     "HOME", "PATH", "LANG", "LC_ALL", "XDG_RUNTIME_DIR", "XDG_CONFIG_HOME",
@@ -37,6 +39,15 @@ SERVICE_ENVIRONMENT = (
 
 class DeployError(ValueError):
     pass
+
+
+def check_tip_review(args):
+    if not args.check and not args.tip_review:
+        raise DeployError(
+            "Review changes since the last release against Features/Windows/Hints.lua. "
+            "Add or revise useful player tips, then pass --tip-review updated "
+            "or --tip-review unchanged if the current tips still cover the changes."
+        )
 
 
 def now():
@@ -330,6 +341,7 @@ def print_job(job, state):
 
 
 def start(args):
+    check_tip_review(args)
     root = args.root.resolve()
     repository = repository_name(args.repository or DEFAULT_REPOSITORY)
     origin = check_origin(root, repository)
@@ -376,7 +388,7 @@ def start(args):
                                   + " or resume it with --resume " + identifier)
             job.mkdir(mode=0o700)
             state = dict(schema=1, id=identifier, tag=tag, commit=commit, tag_object=tag_object,
-                         branch=branch, repository=repository, origin=origin,
+                         branch=branch, repository=repository, origin=origin, tip_review=args.tip_review,
                          source_root=str(root), status="prepared", attempt=0, unit=None,
                          created=now(), exit_code=None, error=None, **interpreters)
             save_state(job, state)
@@ -492,10 +504,12 @@ def worker(job):
                        "--lua51", state["lua51"]]
             if state.get("lua52"):
                 command += ["--lua52", state["lua52"]]
-            # Older prepared tags lack this option. The checked-out branch is
-            # still original, so their existing publisher derives it correctly.
-            if '"--branch"' in (snapshot / "scripts/release.py").read_text():
+            # An adopted tag may predate one or both publisher options.
+            publisher = (snapshot / "scripts/release.py").read_text()
+            if '"--branch"' in publisher:
                 command += ["--branch", state["branch"]]
+            if '"--tip-review"' in publisher:
+                command += ["--tip-review", state["tip_review"]]
             secrets = [os.environ[name] for name in ("GH_TOKEN", "GITHUB_TOKEN", "DISCORD_BOT_TOKEN", "CURSEFORGE_API_TOKEN")
                        if os.environ.get(name)]
             with (job / "deploy.log").open("a", encoding="utf-8", buffering=1) as log:
@@ -557,6 +571,7 @@ def main(argv=None):
     parser.add_argument("--repository")
     parser.add_argument("--channel", choices=("stable", "alpha", "beta"), default="stable")
     parser.add_argument("--reuse-notes", action="store_true")
+    parser.add_argument("--tip-review", **TIP_REVIEW)
     parser.add_argument("--check", action="store_true", help="preflight only; no writes or service")
     parser.add_argument("--receipt", type=Path, help="reuse only a matching successful validation receipt")
     parser.add_argument("--python")
@@ -566,6 +581,8 @@ def main(argv=None):
     try:
         if not args.bump and (args.reuse_notes or args.channel != "stable"):
             raise DeployError("--channel and --reuse-notes apply only to --bump")
+        if args.tip_review and not (args.bump or args.tag):
+            raise DeployError("--tip-review applies only to new deployments. A resume keeps the original review.")
         if args.check and not (args.bump or args.tag):
             raise DeployError("--check requires --bump or --tag")
         if args.receipt and not (args.tag or args.resume):

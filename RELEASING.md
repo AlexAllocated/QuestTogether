@@ -18,6 +18,22 @@ When correcting older notes, compare the published tags to identify the actual
 patch changes, update every locale in `changelogs/history.json`, then regenerate
 the in-game history and repository changelogs with `check_release_notes.py --write`.
 
+## Review player tips
+
+Before every release, including patches and prereleases, compare the actual
+changes since the previous release with `Features/Windows/Hints.lua` and the
+[tip coverage guide](HINTS.md). Look for shortcuts, settings or workflows
+players could miss, and revise stale advice. These are the rotating chat tips,
+separate from tips in release notes. Preserve stable IDs and avoid duplicates.
+When changing tips, update the coverage guide and all eleven languages, then
+run the localization and hint checks described in the guide.
+
+For a new deployment or direct publication, pass `--tip-review updated` if
+the tips changed or `--tip-review unchanged` if the review found no useful
+change. This applies even if reusing notes or adopting an existing tag.
+The decision stays in the local deployment record. Preflight (`--check`)
+needs no decision and `--resume` keeps the original one.
+
 ## Prepare the notes
 
 Run the automated authoring workflow locally with a saved ChatGPT login in the
@@ -267,10 +283,10 @@ acknowledgement. The tracked record lets local validation and Discord validate
 that one release normally; it does not waive freshness for subsequent releases. New prose still
 uses the normal workflow. This tooling metadata is not included in addon ZIPs.
 
-After the release has been explicitly authorized, omit `--check`:
+After explicit release authorization, omit `--check` and supply the outcome of the tip review. This example assumes the tips changed.
 
 ```sh
-python3 scripts/deploy.py --bump minor
+python3 scripts/deploy.py --bump minor --tip-review updated
 ```
 
 The launcher prepares the release locally, starts a detached systemd user
@@ -340,10 +356,10 @@ python3 scripts/deploy.py --resume <job-id>
 
 Resume uses the saved release checkout and does not create another version bump
 or include later source changes. An already active job cannot be started twice.
-To adopt a local tag that was prepared before starting a deployment:
+To adopt an existing local tag, review the changes in that tag. This example assumes the tips stayed the same.
 
 ```sh
-python3 scripts/deploy.py --tag vX.Y.Z
+python3 scripts/deploy.py --tag vX.Y.Z --tip-review unchanged
 ```
 
 The launcher can import an existing success receipt from
