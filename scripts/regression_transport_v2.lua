@@ -812,6 +812,20 @@ QT:RegisterTest("transport v3 native outcome diagnostics retain rejection codes 
 	end
 	Equal(buckets, 17)
 	Equal(metrics.attempts, 23)
+
+	local operations = QT:GetQuestWireOperations()
+	assert(operations.QCMP and operations.QCRS and operations.FXMISS and not operations.PING)
+	for op in pairs(operations) do
+		local peer = Fixture()
+		for code = 0, 12 do
+			peer.native = function()
+				return code
+			end
+			peer.now = peer.now + 2
+			peer:SendTransportNow("sample", op, { distribution = "PARTY" })
+			Equal(peer:GetTransportMetrics()["questWire." .. op .. ".PARTY.nativeResult" .. code], 1)
+		end
+	end
 end)
 
 QT:RegisterTest(

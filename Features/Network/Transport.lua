@@ -27,7 +27,7 @@ local METRICS = {
 }
 local NATIVE_RESULTS = {}
 local NATIVE_ROUTES = { PARTY = true, RAID = true, INSTANCE_CHAT = true, WHISPER = true }
-local QUEST_OPERATIONS = { QCMP = true, QCRS = true, FXACK = true, FXEND = true, FXMISS = true, FXSTAT = true }
+local QUEST_OPERATIONS = QT:GetQuestWireOperations()
 local FAILURE_REPORT_INTERVAL = 60
 for code = 0, 12 do
 	local key = "nativeResult" .. code

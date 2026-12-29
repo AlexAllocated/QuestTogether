@@ -672,6 +672,20 @@ Decode = function(a, operation, payload, depth)
 	end
 	return result
 end
+-- Derive the bounded diagnostic buckets once at load, never from wire input.
+function QT:GetQuestWireOperations()
+	local operations = { [catalog.QCMP.operation] = true }
+	for op in pairs(catalog.QCMP.responses) do
+		operations[op] = true
+	end
+	for op, spec in pairs(catalog) do
+		if spec.semantic == "transfer" then
+			operations[op] = true
+		end
+	end
+	return operations
+end
+
 function QT:GetCommOperation(operation)
 	return catalog[operation]
 end
