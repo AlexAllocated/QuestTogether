@@ -280,6 +280,7 @@ function QT:HandleNearbyStreamMessage(command, payload, sender, context)
 		end
 		peer.renewedAt = now
 		s.subscribers[name] = peer
+		self:WakeFeature("Locations", "UpdatePlayerCommunications")
 		return true
 	end
 	local seq, stamp, mapID, x, y =
@@ -361,6 +362,7 @@ function QT:UpdateNearbyStreams(currentSample)
 		s.nextCapability = now + 20
 	end
 	if not Enabled(self) then
+		if not next(s.wanted) and not next(s.subscribers) then return end
 		local wanted, subscribers = s.wanted, s.subscribers
 		s.wanted, s.subscribers = {}, {}
 		for _, peer in pairs(wanted) do

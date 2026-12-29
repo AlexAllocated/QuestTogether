@@ -45,7 +45,7 @@ function QuestTogether:CancelPartyQuestCompare()
 	for _, member in ipairs(session and session.members or {}) do
 		self:CancelPartyQuestCompletionRequest(member)
 		if not member.syncOwned and member.requestId and self.pendingQuestCompareRequests then
-			self.pendingQuestCompareRequests[member.requestId] = nil
+			self:ClearPendingQuestCompare(member.requestId, self.pendingQuestCompareRequests[member.requestId], "cancelled")
 		end
 	end
 end
@@ -88,13 +88,7 @@ function QuestTogether:CancelIgnoredPlayerQuestCompare()
 	end
 	for _, member in ipairs(session.members) do
 		if not member.isLocal and self:IsIgnoredPlayerName(member.name) then
-			if member.requestId and self.pendingQuestCompareRequests then
-				self.pendingQuestCompareRequests[member.requestId] = nil
-			end
-			self:ReleasePartyQuestProgress(member)
-			member.objectiveDetails = {}
-			self:SetPartyQuestMemberSnapshot(member, nil)
-			member.state, member.supportsShareRequests = "unavailable", nil
+			self:DiscardIgnoredQuestMember(member)
 		end
 	end
 	-- Unignoring creates a fresh membership lifetime. Reattach the view to that
@@ -256,7 +250,7 @@ function QuestTogether:RefreshPartyQuestCompare(preferredName, targetName, condi
 		local shared = self:GetPartyQuestSyncMember(name)
 		local member = shared or { name = name, entries = {}, state = "loading", isLocal = name == ownName }
 		local prior = previous and previous.byName[member.name]
-		if prior and not shared then
+		if prior and not shared and not prior.syncOwned then
 			self:SetPartyQuestMemberSnapshot(member, prior.entries, prior.revision, prior.sampledAt)
 		end
 		if not shared then

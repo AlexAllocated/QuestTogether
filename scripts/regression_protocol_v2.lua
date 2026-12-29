@@ -803,7 +803,12 @@ QT:RegisterTest("protocol v3 ingress caps frame decode work and reserves room fo
 	Equal(decoded, 96)
 	Equal(a:GetCommTransferMetrics().bytes, transfer.bytes)
 	Equal(a:GetCommTransferMetrics().completed, transfer.completed)
-	-- Only the actual runtime frame restores allowance; frame time needs no burst credit.
+	-- Resuming the scheduler within one frame cannot grant more ingress.
+	a:UpdateCommunicationRuntime()
+	local current = decoded
+	Noise(b.name)
+	Equal(decoded, current)
+	-- A new frame restores the allowance even when the pump sleeps.
 	net:Advance(0.05)
 	local before = decoded
 	for _ = 1, 64 do

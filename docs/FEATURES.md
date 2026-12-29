@@ -20,9 +20,9 @@ From the addon root, run `python3 scripts/new_feature.py ExampleFeature`. For a 
 
 ## Party state and views
 
-Party owns summary replacement, entry changes and detail installation in \`Features/Party/QuestState.lua\`. Treat the record returned by \`GetPartyQuestSyncMember\` as borrowed. Use the owner's commands for changes. A summary revision covers ownership, title, readiness and shareability. The separate per-quest detail revision covers counters. A counter notification never certifies a whole quest log.
+Party owns summary replacement, entry changes and detail installation in `Features/Party/QuestState.lua`. Treat the record returned by `GetPartyQuestSyncMember` as borrowed. Use the owner's commands for changes. A summary revision covers ownership, title, readiness and shareability. The separate per-quest detail revision covers counters. A counter notification never certifies a whole quest log.
 
-Use \`AcquirePartyQuestProgress\` and \`ReleasePartyQuestProgress\` with a view-owned lifetime. Render via \`GetPartyQuestEvidence\` so expiry, recovery and readiness agree between the log and tracker. A changed counter queues the affected member and quest. A changed layout, ownership or session requires a full render. An unmounted view must leave the party's background interest intact.
+Use `AcquirePartyQuestProgress` and `ReleasePartyQuestProgress` with a view-owned lifetime. Render via `GetPartyQuestEvidence` so expiry, recovery and readiness agree between the log and tracker. A changed counter queues the affected member and quest. A changed layout, ownership or session requires a full render. An unmounted view must leave the party's background interest intact.
 
 Only a group peer advertising support gets batched background requests. Interactive reads retain their own lane. Request and reply carry a matching summary revision. The sender reads each native counter and stores at most one bounded encoding per quest for the lifetime of that revision. A short unchanged marker requires an exact match older than or equal to the request's lowest certified counter version. Missing or changed rows use full data. Unreturned rows remain eligible. Recheck generation, event order, membership and view interest before applying results.
 

@@ -2066,6 +2066,15 @@ QuestTogether:RegisterTest(
 	end
 )
 
+QuestTogether:RegisterTest("closing a target comparison immediately releases network and view ownership", function()
+	local a = TargetFixture(nil, { Quest(1, "Local", true) })
+	assert(a:OpenPlayerQuestCompare("Friend-Realm"))
+	local id = a.partyQuestCompareSession.members[2].requestId
+	assert(id and a.requests[id] and a:GetPendingQuestCompare(id))
+	a:CancelPartyQuestCompare()
+	assert(not a.requests[id] and not a:GetPendingQuestCompare(id))
+end)
+
 QuestTogether:RegisterTest("target compare ignore cleanup cancels snapshots and stale sharing actions", function()
 	local a = TargetFixture(nil, { Quest(1, "Local", true) })
 	assert(a:OpenPlayerQuestCompare("Friend-Realm"))

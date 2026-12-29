@@ -448,6 +448,9 @@
     "ReleasePartyQuestProgress": "Party",
     "ResetPartyQuestProgress": "Party",
     "AcceptPartyQuestDetail": "Party",
+    "DiscardIgnoredQuestMember": "Party",
+    "NotifyPartyQuestExpiry": "Party",
+    "GetPartyQuestEvidence": "Party",
     "UpdatePartyQuestMemberEntry": "Party",
     "SetPartyQuestMemberSnapshot": "Party"
   },

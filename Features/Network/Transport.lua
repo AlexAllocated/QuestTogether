@@ -86,6 +86,7 @@ local function Remove(s, row)
 	for index, candidate in ipairs(s.queue) do
 		if candidate == row then
 			table.remove(s.queue, index)
+			s.sendDue = nil
 			return true
 		end
 	end
@@ -333,6 +334,7 @@ function QT:CancelTransportWhere(predicate, reason)
 			s.inFlight.cancelReason = reason or "cancelled"
 		end
 	end
+	if #selected > 0 and #s.queue > 0 and not s.departing then self:WakeCommunication() end
 	for _, row in ipairs(selected) do
 		Complete(s, row, false, reason or "cancelled")
 	end

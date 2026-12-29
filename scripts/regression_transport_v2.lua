@@ -49,6 +49,22 @@ local function Fixture()
 	return a
 end
 
+QT:RegisterTest("transport cancellation retires both the reservation and the final wake deadline", function()
+	local a, owner, second = Fixture(), {}, {}
+	local state = a:GetTransportState()
+	state.tokens = 0
+	assert(a:Queue("first",{owner=owner}))
+	assert(a:Queue("second",{owner=second}))
+	a:DrainTransport()
+	assert(state.sendDue and state.sendDue > a.now)
+	a:CancelTransportOwner(owner)
+	assert(not state.sendDue and #state.queue == 1)
+	a:DrainTransport()
+	assert(state.sendDue)
+	a:CancelTransportOwner(second)
+	assert(not state.sendDue and #state.queue == 0)
+end)
+
 QT:RegisterTest("sharing audience stops queued public packets and retries after roster departure", function()
 	local a = Fixture()
 	a.db = {profile = {sharingAudience = "normal"}, global = {}}

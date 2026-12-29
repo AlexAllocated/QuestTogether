@@ -59,3 +59,15 @@ function QT:GetPartyQuestEvidence(member, id)
 	end
 	return detail, entry, false
 end
+
+-- A view can still reference the old membership until the next roster paint.
+-- Scrub the view synchronously even when it was never a background peer.
+function QT:DiscardIgnoredQuestMember(member)
+	local id = member.requestId
+	member.requestId, member.requesting, member.refreshToken = nil, nil, nil
+	if id then self:ClearPendingQuestCompare(id, self:GetPendingQuestCompare(id), "cancelled") end
+	self:ReleasePartyQuestProgress(member)
+	member.objectiveDetails = {}
+	self:SetPartyQuestMemberSnapshot(member, nil)
+	member.state, member.supportsShareRequests = "unavailable", nil
+end

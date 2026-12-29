@@ -191,7 +191,7 @@ local function CaptureNetwork(a, out)
 	end
 	Fields(out, "view.", a:GetQuestCompareCommunicationDiagnostics(), [[viewActive viewTargeted viewRemoteLoading viewLocalLoading viewOrphanedLoads
 		viewRemoteTimeout viewRemoteReady viewRemoteUnavailable pendingRequests responseJobs responseJobsPreparing pendingHistory pendingObjectives pendingSnapshots oldestResponseJobAge oldestRequestAge]])
-	Fields(out, "net.", a:GetCommunicationMetrics(), [[received admitted rejected duplicates ingressDropped expiredRequests runtimeMaxMilliseconds runtimeBudgetYields
+	Fields(out, "net.", a:GetCommunicationMetrics(), [[received admitted rejected duplicates ingressDropped expiredRequests runtimePasses transportIdle transportParked transportDrains runtimeMaxMilliseconds runtimeBudgetYields
 		requestQueueWaitMax responseCompletionMax firstResponseMax requestCompletionMax]])
 	Fields(out, "queue.", a:GetTransportMetrics(), [[queuedBytes queuedPackets oldestAge byteTokens packetTokens attempts accepted throttled rejected cancelled expired
 		superseded capacity highWater maxQueueWait meshPackets meshByteTokens meshPacketTokens whisperUnavailable]])

@@ -1216,6 +1216,7 @@ function QT:ReceiveCommunication(...)
 	return result
 end
 local function MaintainRequests(self, s, now)
+	if not next(s.requests) then return end
 	local requests = {}
 	for id, request in pairs(s.requests) do
 		requests[#requests + 1] = { id, request }
@@ -1248,7 +1249,7 @@ local function MaintainRequests(self, s, now)
 					request.acceptedAt
 					and request.retries < 2
 					and ((not request.responseProgress
-						and now >= request.acceptedAt + ({ 5, 15 })[request.retries + 1])
+						and now >= request.acceptedAt + (request.retries == 0 and 5 or 15))
 						or (request.operation == "QCMP" and request.responseProgress
 							and now >= math.max(request.lastProgressAt or request.acceptedAt,
 								request.lastRetryAt or request.acceptedAt) + (request.groupOnly and 15 or 30)))
@@ -1289,7 +1290,7 @@ function QT:NextCommunicationDeadline(now)
 	local due = math.min(now+.2, s.replyDue or now+.2)
 	if mesh and mesh.nextTick and mesh.nextTick>now then due=math.min(due,mesh.nextTick) end
 	local tx = self:GetTransportState()
-	if tx and tx.sendDue then due=math.min(due,tx.sendDue) end
+	if tx and #tx.queue > 0 and tx.sendDue then due=math.min(due,tx.sendDue) end
 	return due
 end
 -- Resume between independent owners instead of charging every maintenance pass
@@ -1303,9 +1304,9 @@ local RUNTIME_STEPS = {
 function QT:UpdateCommunicationRuntime()
 	local s = rawget(self, "communicationState")
 	if not s or not Current(self, s) then return end
-	s.ingressPackets, s.ingressBytes, s.ingressPublicPackets, s.ingressPublicBytes = 0, 0, 0, 0
+	local metrics = self:GetCommunicationMetrics()
+	metrics.runtimePasses = (metrics.runtimePasses or 0) + 1
 	if s.runtimeActiveStep then
-		local metrics = self:GetCommunicationMetrics()
 		metrics.runtimeInterruptedStep = s.runtimeActiveStep
 		metrics.runtimeInterruptions = (metrics.runtimeInterruptions or 0) + 1
 		s.runtimeActiveStep = nil
@@ -1324,15 +1325,19 @@ function QT:UpdateCommunicationRuntime()
 		s.runtimeStep = index % #RUNTIME_STEPS + 1
 		s.runtimeActiveStep = type(step) == "string" and step or (index == 6 and "requests" or "replies")
 		local tx = step=="DrainTransport" and self:GetTransportState()
-		if tx and (#tx.queue == 0 or tx.sendDue and now < tx.sendDue and now >= tx.tokenAt) then
-			-- Native submission always revalidates the live row at the deadline.
+		if tx and #tx.queue == 0 then
+			metrics.transportIdle = (metrics.transportIdle or 0) + 1
+		elseif tx and tx.sendDue and now < tx.sendDue and now >= tx.tokenAt then
+			metrics.transportParked = (metrics.transportParked or 0) + 1
+		elseif tx then
+			metrics.transportDrains = (metrics.transportDrains or 0) + 1
+			self:DrainTransport()
 		elseif type(step) == "function" then step(self, s, now)
 		elseif step ~= "UpdateCommunicationRequests" or self[step] then self[step](self, now) end
 		s.runtimeActiveStep = nil
 		if not Current(self, s) or s.generation ~= generation then return end
 		local finished = started and profile()
 		if finished and (finished < started or finished - started >= 1) then
-			local metrics = self:GetCommunicationMetrics()
 			metrics.runtimeBudgetYields = (metrics.runtimeBudgetYields or 0) + 1
 			metrics.runtimeMaxMilliseconds = math.max(metrics.runtimeMaxMilliseconds or 0, finished - started)
 			return

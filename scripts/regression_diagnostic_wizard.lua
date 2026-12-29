@@ -286,7 +286,7 @@ Case("late hitch and actual world exit survive final report collection", functio
 	net:Step(.2)
 	net:Advance(1)
 	a:PLAYER_LEAVING_WORLD()
-	assert(s.outcome == "leaving" and s.after.leaving and QT.Support.snapshot(a).leaving)
+	assert(s.outcome == "leaving" and s.after.leaving and a.isLoggingOut)
 	for _, check in ipairs(s.checks) do
 		if check.key == "performance" then
 			assert(check.status == "warning" and tonumber(s.after.worstFrameMS) >= 199)

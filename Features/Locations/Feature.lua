@@ -11,7 +11,16 @@ end
 QT:RegisterFeature({
 	name = "Locations", depends = { "Network", "Party" },
 	start = function(f, a)
-		a:WatchFeature(f,"UpdatePlayerCommunications",.2,nil,.2)
+		-- Active streams need 200 ms samples. A solo peer without leases
+		-- needs only the next candidate scan. Native roster changes and
+		-- newly accepted subscriptions wake the producer immediately.
+		a:WatchFeature(f, "UpdatePlayerCommunications", function(host, now)
+			local streams = host.nearbyStreamState
+			if not streams or next(streams.wanted) or next(streams.subscribers)
+				or #(host.partyMemberOrder or {}) > 1 then return now + .2 end
+			return now + .5
+		end, nil, .2)
+		f:On("Party", "roster", function() a:WakeFeature("Locations", "UpdatePlayerCommunications") end)
 		a:WatchFeature(f,"UpdatePlayerDetailsInterests",function(host,now)
 			local s=host.playerDetailsState
 			if s and next(s.interests) then return now+.2 end

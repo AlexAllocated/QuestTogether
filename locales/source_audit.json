@@ -294,6 +294,7 @@
       "STATE"
     ],
     "Features/Locations/NearbyStreams.lua": [
+      "Locations",
       "QTCI",
       "QTSP",
       "QTSR",

@@ -417,7 +417,6 @@ function QT:UpdateDeveloperAnnouncements(now)
 	if not s or not Current(self, s) then
 		return
 	end
-	s.framePackets = 0
 	if now < s.startedAt then
 		self:ResetDeveloperAnnouncements()
 		return

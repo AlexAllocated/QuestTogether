@@ -123,7 +123,7 @@ function QT:LoadPartyQuestObjectives(member)
 	then
 		return
 	end
-	member.objectiveDetails = member.objectiveDetails or {}
+	if not member.syncOwned and not member.objectiveDetails then member.objectiveDetails = {} end
 	local ids = {}
 	for id in pairs(session.expandedQuestIds or {}) do
 		if member.entries[id] then
