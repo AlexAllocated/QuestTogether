@@ -806,8 +806,8 @@ function QuestTogether:ExtractQuestObjectiveTooltipLinesFromTooltipData(tooltipD
 			tooltipLines.hasIncompleteQuestData = true
 			AddTooltipQuestBoundary(tooltipLines, true)
 		else
-			local primaryText, unavailable = GetTooltipQuestLinePrimaryText(rawLine, self)
-			if unavailable then
+			local primaryText, textUnavailable = GetTooltipQuestLinePrimaryText(rawLine, self)
+			if textUnavailable then
 				tooltipLines.hasIncompleteQuestData = true
 				AddTooltipQuestBoundary(tooltipLines, true)
 			elseif self:SanitizeTooltipQuestLineText(primaryText) then

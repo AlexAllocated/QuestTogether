@@ -595,8 +595,12 @@ QT:RegisterTest("network runtime sleeps between deadlines while pacing observati
 		net:Step()
 	end
 	assert(networkTicks>0 and networkTicks<10)
-	local beforeReset = networkTicks
+	-- The initial observation has no active stream or party. Recheck at
+	-- the next candidate scan instead of polling at the stream cadence.
+	Equal(observations, 1)
+	net:Advance(.3)
 	Equal(observations, 2)
+	local beforeReset = networkTicks
 	local oldFrame = peer.runtimeCoordinatorFrame
 	local oldUpdate = oldFrame.scripts.OnUpdate
 	peer:ResetRuntimeCoordinator()

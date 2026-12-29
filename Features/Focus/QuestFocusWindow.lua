@@ -752,17 +752,17 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			row:ClearAllPoints()
 			row:SetPoint("TOPLEFT", frame.body, "TOPLEFT", 0, -y)
 			row:SetWidth(width)
-			local inset, padding = member and 10 or 16, member and 8 or 4
+			local rowInset, padding = member and 10 or 16, member and 8 or 4
 			local questStatus = member and data.questStatus or nil
 			style.ApplyQuestStatusIcon(row, questStatus)
 			row.statusIcon:ClearAllPoints()
-			row.statusIcon:SetPoint("TOPLEFT", row, "TOPLEFT", inset, -padding)
+			row.statusIcon:SetPoint("TOPLEFT", row, "TOPLEFT", rowInset, -padding)
 			row.statusSymbol:ClearAllPoints()
-			row.statusSymbol:SetPoint("TOPLEFT", row, "TOPLEFT", inset, -padding)
+			row.statusSymbol:SetPoint("TOPLEFT", row, "TOPLEFT", rowInset, -padding)
 			row.statusSymbol:SetTextColor(unpack(brightText and { 0.93, 0.92, 0.88 } or theme.body))
 			row.statusSymbol:SetShadowColor(shadow, shadow, shadow, strength)
 			row.statusSymbol:SetShadowOffset(1, -1)
-			local textInset = inset + (questStatus and STATUS_ICON_SIZE + STATUS_ICON_GAP or 0)
+			local textInset = rowInset + (questStatus and STATUS_ICON_SIZE + STATUS_ICON_GAP or 0)
 			row.title:ClearAllPoints()
 			row.title:SetWidth(width - textInset - 10)
 			local text = data.title or ""
@@ -782,7 +782,7 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			style.ColorPanel(row.background, r, g, b, 0.08)
 			style.ShowPanel(row.hover, false)
 			row.accent:Hide()
-			style.LayoutProgressBar(row, data, brightText, inset, padding + textHeight + 3, width - inset - 10)
+			style.LayoutProgressBar(row, data, brightText, rowInset, padding + textHeight + 3, width - rowInset - 10)
 			if member and data.classFile then
 				row.title:SetTextColor(self:GetWindowClassTextColor(data.classFile, brightText))
 			else

@@ -601,8 +601,8 @@ function QT:HandlePartyJoinMessage(data, sender)
 	end
 	state.seen[key], state.windowCount = now, state.windowCount + 1
 	if not self:CanAcceptPartyJoin(sender) or Count(state.incoming) >= 10 then
-		local leader = not self:IsGroupedSender(sender) and self:GetPartyJoinRelayTarget()
-		if leader and self:SendPartyJoinMessage(sender, id, "redirect", leader) then
+		local relay = not self:IsGroupedSender(sender) and self:GetPartyJoinRelayTarget()
+		if relay and self:SendPartyJoinMessage(sender, id, "redirect", relay) then
 			return true
 		end
 		if self:AnnouncePartyJoinRequest(sender) then

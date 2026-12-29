@@ -327,8 +327,8 @@ RefreshAutomaticLauncher = function()
 			and FindMacro(record.placedName, record.placedIcon) == index and SlotEmpty(record.placedSlot) == true then
 			Read(PlaceAction, record.placedSlot)
 			DropOwnCursor(index, {name = record.placedName, icon = record.placedIcon})
-			local valid, newKind, newID = Read(GetActionInfo, record.placedSlot)
-			if valid and newKind == "macro" and newID == index then
+			local slotRead, newKind, newID = Read(GetActionInfo, record.placedSlot)
+			if slotRead and newKind == "macro" and newID == index then
 				record.removedByOption = nil; status, finished = "installed", true
 			end
 		end

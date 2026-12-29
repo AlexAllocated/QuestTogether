@@ -482,9 +482,9 @@ local function ProcessWhisperUnavailable(a, s, row, key, now, exactAttempt)
 	-- The send barrier must precede every callback, including diagnostic sinks.
 	local ok = pcall(ApplyWhisperUnavailable, a, s, row, key, now, exactAttempt)
 	if shouldLog then
-		local ok = pcall(a.RecordCommsDiagnostic, a, "whisperUnavailable", exactAttempt
+		local logged = pcall(a.RecordCommsDiagnostic, a, "whisperUnavailable", exactAttempt
 			and "route=WHISPER result=12 TargetOffline" or "route=WHISPER notice=PLAYER_NOT_FOUND")
-		if not ok then CountWhisperObserver(s, "noticeLogErrors") end
+		if not logged then CountWhisperObserver(s, "noticeLogErrors") end
 	end
 	if not ok then
 		CountWhisperObserver(s, "cleanupErrors")

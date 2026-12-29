@@ -310,10 +310,10 @@ end
 
 function QT:RequestPartyQuestProgress(r)
 	if r.requestId then
-		local pending, progress = self:GetLiveQuestCompare(r.requestId)
+		local pending, requestProgress = self:GetLiveQuestCompare(r.requestId)
 		if not pending then
 			Interrupt(self, r, "interrupted")
-		elseif pending.requiresGroup and next(r.listeners) and self:IsPartyQuestResponseStalled(progress, Now(self)) then
+		elseif pending.requiresGroup and next(r.listeners) and self:IsPartyQuestResponseStalled(requestProgress, Now(self)) then
 			Interrupt(self, r, "timeout")
 		end
 	elseif r.requesting and Now(self) - r.lastRequest >= 2 then

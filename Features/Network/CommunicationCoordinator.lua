@@ -145,11 +145,11 @@ function QT:GetCommunicationRoutes(operation, routes)
 		return distribution and { { distribution = distribution, requiresGroup = true } } or {}
 	end
 	if spec.semantic == "event" and (operation == "ANN" or operation == "LVL") then
-		local routes = self:GetGeographicAnnouncementRoutes() or self:GetAnnouncementWireRoutes()
+		local audiences = self:GetGeographicAnnouncementRoutes() or self:GetAnnouncementWireRoutes()
 		for _, route in ipairs(self:GetDeveloperAnnouncementRoutes()) do
-			routes[#routes + 1] = route
+			audiences[#audiences + 1] = route
 		end
-		return routes
+		return audiences
 	end
 	return self:GetAnnouncementWireRoutes()
 end
@@ -256,13 +256,13 @@ function QT:NormalizeCommunicationRoutes(operation, routes)
 		if self:GetCommOperation(operation).globalOnly and (distribution ~= "MESH" or route.scope ~= "global") then
 			return nil
 		end
-		if not self:IsSharingRouteAllowed(route) then
-			-- Omit forbidden audiences before queue admission.
-		elseif seen[key] then
-			seen[key].requiresGroup = seen[key].requiresGroup or route.requiresGroup
-		else
-			seen[key] = route
-			result[#result + 1] = route
+		if self:IsSharingRouteAllowed(route) then
+			if seen[key] then
+				seen[key].requiresGroup = seen[key].requiresGroup or route.requiresGroup
+			else
+				seen[key] = route
+				result[#result + 1] = route
+			end
 		end
 	end
 	return result

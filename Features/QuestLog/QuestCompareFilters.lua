@@ -245,10 +245,8 @@ function Presenter:FilterPartyQuestCompareRows(rows)
 				have, active = have + 1, active + 1
 			elseif cell == "Missing" or cell == "Absent" or cell == "Unavailable" then
 				missing = missing + 1
-			elseif cell == "Completed" then
-				-- Completed history is known, but it is neither an active quest
-				-- nor a quest ready for turn-in.
-			else
+			elseif cell ~= "Completed" then
+				-- Completed history is known and counts toward no active filter.
 				unknown = unknown + 1
 			end
 		end

@@ -551,13 +551,13 @@ function QuestTogether:ApplyNameplateQuestIconStyle(iconFrame, unitFrame)
 		end
 		iconFrame:SetPoint("LEFT", GetRightIconAnchor(self, unitFrame, barAnchor), "RIGHT", gap, 0)
 	elseif style == "prefix" then
-		local nameText = GetNameplateNameTextAnchor(unitFrame)
-		if nameText then
+		local prefixAnchor = GetNameplateNameTextAnchor(unitFrame)
+		if prefixAnchor then
 			-- Keep the prefix icon large enough to remain legible on live nameplates.
 			width = math.max(14, math.floor(width * 0.8 + 0.5))
 			height = math.max(14, math.floor(height * 0.8 + 0.5))
-			local point, offset = GetNameplatePrefixAnchor(self, nameText, iconFrame, playerIcon and 4 or 2)
-			iconFrame:SetPoint("RIGHT", nameText, point, offset, 0)
+			local point, offset = GetNameplatePrefixAnchor(self, prefixAnchor, iconFrame, playerIcon and 4 or 2)
+			iconFrame:SetPoint("RIGHT", prefixAnchor, point, offset, 0)
 		elseif healthBarsContainer then
 			iconFrame:SetPoint("BOTTOM", healthBarsContainer, "TOP", 0, 16)
 		else

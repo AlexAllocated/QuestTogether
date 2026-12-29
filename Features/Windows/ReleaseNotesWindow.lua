@@ -945,7 +945,7 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 		local examplesShown, imageUses = false, {}
 		local regional = addon:UsesRegionalPlayerNames()
 		for releaseIndex, release in ipairs(releases) do
-			local notes = release.notes
+			local itemNotes = release.notes
 			if #releases > 1 then
 				if releaseIndex > 1 then offset = offset + 18 end
 				Add("QuestTogether " .. release.version, "GameFontNormalLarge", 12)
@@ -956,9 +956,9 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 			if release.englishOnly then
 				Add(L("These notes are available in English only."), "GameFontHighlightSmall", 12)
 			end
-			Add(notes.welcome, "GameFontHighlight", 18)
-			if addon:CanAccessTable(notes.sections) then
-				for _, section in ipairs(notes.sections) do
+			Add(itemNotes.welcome, "GameFontHighlight", 18)
+			if addon:CanAccessTable(itemNotes.sections) then
+				for _, section in ipairs(itemNotes.sections) do
 					if addon:CanAccessTable(section) then
 						Add(section.title, "GameFontNormal", 8)
 						if addon:CanAccessTable(section.items) then
