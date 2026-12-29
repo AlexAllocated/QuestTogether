@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "repository": "https://github.com/AlexAllocated/libchev",
-  "revision": "39c09083155b73faaad039911065eef9b7c03ee1",
-  "version": "1.9.0",
+  "revision": "2ae7e02386844c6d8072d25beba843cc325f2ab2",
+  "version": "1.9.1",
   "files": {
-    "libchev.lua": "1e0681b39c2fdfd0bd1e884ce1f94814cdae99210710519f3738ee8e32a491ac",
+    "libchev.lua": "6a6516f8a80edec23b296bdd37326cc59ab3872a7858309541d62f89fb3b210c",
     "Debug.lua": "65350fb267c31fa7f2cd1d1e2299f649496eec04a4311d4c3bf3541bc681b98f",
     "DebugWindow.lua": "06b5ce9fed1bb63efc3de454f18079eb6e58604d01b52f747ddd89d12ae90bf4",
     "ReportWindow.lua": "5811fe7555031a8614e29f1e21d5aa761deb70c5d2c4a92f3c42444e2c5cd1a8",
     "SelfTests.lua": "c8ae60a12c0431b10526a56c47c00e99d4923b24cedf3634dbbf2a09d1136632",
     "LICENSE": "d1bc39a4c90fbac0fc97b6a98786200011eab7ff77a29c2274603ae4e12fe03b",
     "DiagnosticWizard.lua": "944f343c4b0f349651e10dc3e1fe46a7c496576aedabc5eed8fb0fadfdd599fd",
-    "Runtime.lua": "bb18e436c0e09433e30fc9c41895805616aabd5656756e4881aadbe53c1891a8",
+    "Runtime.lua": "f452d605b7bfe461ec55862c3876f2b84b542cc232f483493da532671bc680b0",
     "AddonShowcase.lua": "8bd8a5a387265359c1c46be3926cc87ef7bda6ba2c4f0a4d66f3a2cfc900cd16",
     "Presets.lua": "88758561f4a5a547ce36f01f77b51904821f05eee5e4004056ebbcbb59e7de80"
   }
