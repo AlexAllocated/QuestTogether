@@ -818,6 +818,7 @@ QT:RegisterTest("duplicate signature memory is bounded during a many sender burs
 	for i = 1, 10000 do
 		-- Cache capacity spans many frames; the per-frame flood cap has its own test.
 		if i % 32 == 1 then
+			a.now = a.now + 1 / 60
 			a:UpdateCommunicationRuntime()
 		end
 		a:ReceiveCommunication(a.commPrefix, frames[1], "WHISPER", "Player" .. i .. "-Realm", 6, "QuestTogether")
@@ -1139,7 +1140,8 @@ QT:RegisterTest("snapshot bursts retain bounded ordered peers and prune expired 
 	Stage(a, true)
 	local frames = StateFrames(a)
 	for i = 1, 2200 do
-		b:UpdateCommunicationRuntime() -- Each complete snapshot arrives on a later frame.
+		b.now = b.now + 1 / 144 -- Advance the same clock the ingress budget observes.
+		b:UpdateCommunicationRuntime()
 		a.name = "Peer" .. i .. "-Realm"
 		assert(DeliverState(a, b, frames))
 	end
