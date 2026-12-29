@@ -315,8 +315,6 @@ local function SafeFind(text, pattern, init, plain)
 	return firstIndex, secondIndex
 end
 
-local tostring = SafeText
-
 Access.Text, Access.Match, Access.Find = SafeText, SafeMatch, SafeFind
 
 -- Reading a member proves neither mutation permission nor a secure delegate.

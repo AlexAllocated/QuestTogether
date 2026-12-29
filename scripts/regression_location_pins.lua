@@ -4414,7 +4414,7 @@ Register("stationary minimap peers follow viewer movement each frame without ext
 		if a.producerTicks == producers then Equal(map.frame.writes, mapWrites) end
 	end
 	Equal(a.producerTicks, 2)
-	Equal(a.badgeTicks, 2)
+	Equal(a.badgeTicks, 1) -- inactive player tooltip waits for mouseover or reconciliation
 	Equal(a.tooltipTicks or 0, 0) -- Chat links arm their own refresh on enter.
 	Equal(a.reads.map, mapReads + 2)
 	Equal(a.reads.minimap, miniReads + 2)

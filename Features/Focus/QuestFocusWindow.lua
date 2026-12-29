@@ -435,13 +435,8 @@ function QT:BuildQuestFocusRows(state)
 	end
 	for _, member in ipairs(state.members) do
 		local index = #rows + 1
-		local detail = member.objectiveDetails and member.objectiveDetails[state.id]
-		local stale = not member.isLocal and (member.stale or (detail and detail.stale))
-		-- A departed session cannot certify completion. Keep native evidence
-		-- presentation-only and never mix it with rows from the previous session.
-		local source = stale and { name = member.name, classFile = member.classFile,
-			state = "unknown", entries = {}, objectiveDetails = {} } or member
-		self:AppendPartyQuestObjectiveRows(rows, source, state.id)
+		local _, _, stale = QT.GetPartyQuestEvidence(self, member, state.id)
+		self:AppendPartyQuestObjectiveRows(rows, member, state.id)
 		local row = rows[index]
 		local block = nativeByName[member.name]
 		-- Reuse the shared presenter's readiness/conflict rules. Native data

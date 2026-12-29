@@ -9,7 +9,6 @@ _G.QuestTogether = QuestTogether
 QuestTogether.LibChev = LibChev
 QuestTogether.Translate = addonTable.Translate
 QuestTogether.TranslateForLocale = addonTable.TranslateForLocale
-local L = QuestTogether.Translate
 
 QuestTogether.addonName = addonName or "QuestTogether"
 QuestTogether.commPrefix = "QuestTogether3"

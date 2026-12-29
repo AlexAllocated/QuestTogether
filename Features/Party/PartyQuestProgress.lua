@@ -43,7 +43,10 @@ local function Viewed(a, r)
 	return false
 end
 local function Interval(a, r)
-	return Viewed(a, r) and 30 or 120
+	if Viewed(a, r) then return 30 end
+	-- Leave a longer repair window for a full group's shared transfer budget.
+	if r.partyOwner and r.partyOwner.supportsDetailBatch and #(a.partyMemberOrder or {}) >= 4 then return 100 end
+	return 120
 end
 local function Retire(a, r)
 	Store(a)[r.key] = nil
@@ -54,6 +57,7 @@ local function Retire(a, r)
 	r.state, r.events, r.clocks, r.listeners = "unknown", {}, {}, {}
 end
 local function Notify(a, r)
+	r.detailRevision = (r.detailRevision or 0) + 1
 	a.partyProgressDue = nil
 	a:WakeFeature("Party","UpdatePartyQuestProgress",Now(a)+.2)
 	for owner, listener in pairs(r.listeners) do
@@ -62,11 +66,6 @@ local function Notify(a, r)
 		end
 	end
 end
-local function SameSummary(a, b)
-	return a == b or (a and b and (a.questTitle or "") == (b.questTitle or "")
-		and (a.isComplete == true) == (b.isComplete == true) and a.isPushable == b.isPushable)
-end
-
 -- A complete log supersedes overlapping detail requests without relying on
 -- an ANN (for example when acceptance was dropped). Unchanged summary fields
 -- retain accepted objective progress, but cannot certify an older pending reply.
@@ -78,7 +77,7 @@ function QT:ReconcilePartyQuestProgress(member, entries)
 			local entry = entries[r.questId]
 			local previous = r.entry
 			if r.hasSummary then previous = r.summaryEntry end
-			local changed = (r.hasSummary or r.hasEntry) and not SameSummary(previous, entry)
+			local changed = (r.hasSummary or r.hasEntry) and not self:SamePartyQuestSummary(previous, entry)
 			local first = not r.hasSummary
 			local reset = (r.stale and not r.hasSummary) or changed or (first and (not entry or entry.isComplete == true))
 			local pending = r.requestId or r.requesting
@@ -106,7 +105,7 @@ function QT:ReconcilePartyQuestProgress(member, entries)
 				-- log snapshot. Confirmed absence retires that interest as well.
 				r.listeners[member] = nil
 				member.objectiveDetails[r.questId], member.detailTokens[r.questId] = nil, nil
-				if not next(r.listeners) then r.detachedAt = Now(self) end
+				if not next(r.listeners) and not r.detachedAt then r.detachedAt = Now(self) end
 			end
 		end
 	end
@@ -212,6 +211,77 @@ function QT:InvalidatePartyQuestProgress(member)
 	end
 end
 
+local function Install(self, r, entry, start)
+	r.stale = nil
+	r.requestId, r.requesting, r.state, r.hasEntry = nil, nil, "ready", true
+	r.nextRequest, r.pendingMilestone = Now(self) + Interval(self, r), nil
+	r.refreshError = nil
+	r.entry, r.objectives = entry, entry and entry.objectives
+	r.notice = not entry and (r.notice == "Completed" and "Completed" or "Not in log")
+		or entry.isComplete and "Ready"
+		or nil
+	-- Events observed while this snapshot was in flight take precedence.
+	for _, item in ipairs(r.events) do
+		if item.serial > start then
+			Apply(self, r, item.event)
+		end
+	end
+	r.events, r.updatedAt = {}, Now(self)
+	r.snapshotAt = r.updatedAt
+	Notify(self, r)
+end
+
+local function Urgent(r, now)
+	return now - (r.updatedAt or r.createdAt or now) >= (r.hasEntry and 135 or 60)
+end
+local function Prefer(a, own, now, x, y, background)
+	local xv, yv = not background and Viewed(a, x), not background and Viewed(a, y)
+	if xv ~= yv then return xv end
+	if not xv and x.partyOwner ~= y.partyOwner then
+		local xs = x.partyOwner and x.partyOwner.lastBackgroundStart or 0
+		local ys = y.partyOwner and y.partyOwner.lastBackgroundStart or 0
+		if xs ~= ys then return xs < ys end
+	end
+	-- Aging crosses the shared/speculative boundary before expiry.
+	local xu, yu = Urgent(x, now), Urgent(y, now)
+	if xu ~= yu then return xu end
+	if xu then
+		local xt, yt = x.updatedAt or x.createdAt or 0, y.updatedAt or y.createdAt or 0
+		if xt ~= yt then return xt < yt end
+	else
+		local xs, ys = own[x.questId] ~= nil, own[y.questId] ~= nil
+		if xs ~= ys then return xs end
+		if (x.hasEntry == true) ~= (y.hasEntry == true) then return not x.hasEntry end
+	end
+	local xn, yn = x.nextRequest or 0, y.nextRequest or 0
+	if xn ~= yn then return xn < yn end
+	return x.key < y.key
+end
+
+local function ExtraInterests(a, r, now)
+	local owner = r.partyOwner
+	if not owner.supportsDetailBatch or not owner.revision or not owner.entries[r.questId] or r.refreshError then return end
+	local due = {}
+	for _, other in pairs(owner.objectiveDetails) do
+		if other ~= r and owner.entries[other.questId] and other.listeners[owner] and not other.requestId and not other.requesting
+			and now + 5 >= (other.nextRequest or 0) and (not other.lastRequest or now >= other.lastRequest + 5)
+			and not Viewed(a, other) then
+			due[#due + 1] = other
+		end
+	end
+	if #due == 0 then return end
+	local own = a:GetQuestSnapshotByQuestID()
+	table.sort(due, function(x, y) return Prefer(a, own, now, x, y, true) end)
+	local batch, ids = {}, { r.questId }
+	for i = 1, math.min(15, #due) do
+		local other = due[i]
+		ids[i+1] = other.questId
+		batch[i] = { record = other, generation = other.generation, serial = other.serial, sampledAt = owner.sampledAt }
+	end
+	return batch, { ids = ids, entries = owner.entries, revision = owner.revision,
+		wire = owner.revision .. ":" .. table.concat(ids, ",") }
+end
+
 function QT:RequestPartyQuestProgress(r)
 	if r.requestId then
 		local pending, progress = self:GetLiveQuestCompare(r.requestId)
@@ -239,6 +309,12 @@ function QT:RequestPartyQuestProgress(r)
 	local background = PartyOwned(self, r) and not Viewed(self, r)
 	if background then
 		if r.partyOwner.stale or not r.partyOwner.sampledAt then return end
+		-- A newly freed peer lane belongs to a due summary before speculative
+		-- counters, even when both jobs woke in the opposite order.
+		if r.partyOwner.nextRequest and r.partyOwner.nextRequest <= Now(self) then
+			self:WakeFeature("Party", "UpdatePartyQuestSync")
+			return
+		end
 		for _, pending in pairs(rawget(self, "pendingQuestCompareRequests") or {}) do
 			if pending.targetName == r.name then return end
 		end
@@ -263,13 +339,22 @@ function QT:RequestPartyQuestProgress(r)
 			grouped = false
 		end
 	end
+	local batch, request
+	if background and grouped then
+		r.partyOwner.lastBackgroundStart = r.lastRequest
+		batch, request = ExtraInterests(self, r, r.lastRequest)
+	end
 	local sent, id = self:StartQuestComparison(r.name, grouped, {
+		batch = request,
 		background = background or nil,
 		objectiveQuestId = r.questId,
 		isCurrent = Valid,
 		onEntry = function(value)
-			if Valid() then
-				entry = value
+			if not Valid() then return end
+			local questId = self:NormalizeQuestID(value.questId)
+			if questId == r.questId then entry = value; return end
+			for _, slot in ipairs(batch or {}) do
+				if slot.record.questId == questId then slot.entry = value; return end
 			end
 		end,
 		onDone = function()
@@ -278,23 +363,16 @@ function QT:RequestPartyQuestProgress(r)
 				if r.generation == generation then Interrupt(self, r, "cancelled") end
 				return
 			end
-			r.stale = nil
-			r.requestId, r.requesting, r.state, r.hasEntry = nil, nil, "ready", true
-			r.nextRequest, r.pendingMilestone = Now(self) + Interval(self, r), nil
-			r.refreshError = nil
-			r.entry, r.objectives = entry, entry and entry.objectives
-			r.notice = not entry and (r.notice == "Completed" and "Completed" or "Not in log")
-				or entry.isComplete and "Ready"
-				or nil
-			-- Events observed while this snapshot was in flight take precedence.
-			for _, item in ipairs(r.events) do
-				if item.serial > start then
-					Apply(self, r, item.event)
+			Install(self, r, entry, start)
+			for _, slot in ipairs(batch or {}) do
+				local other = slot.record
+				if slot.entry and Current(self, other) and other.partyOwner == r.partyOwner
+					and other.generation == slot.generation and other.serial == slot.serial
+					and other.partyOwner.sampledAt == slot.sampledAt and other.listeners[other.partyOwner]
+					and not (other.requestId or other.requesting or Viewed(self, other)) then
+					Install(self, other, slot.entry, slot.serial)
 				end
 			end
-			r.events, r.updatedAt = {}, Now(self)
-			r.snapshotAt = r.updatedAt
-			Notify(self, r)
 		end,
 		onTimeout = function(reason)
 			done = true
@@ -341,6 +419,7 @@ function QT:AcquirePartyQuestProgress(name, id, owner, callback, requiresGroup, 
 		end
 		r = {
 			key = key,
+			createdAt = Now(self),
 			name = name,
 			questId = id,
 			state = "loading",
@@ -363,7 +442,7 @@ function QT:AcquirePartyQuestProgress(name, id, owner, callback, requiresGroup, 
 		end
 		store[key] = r
 	end
-	r.partyOwner = r.partyOwner or partyOwner
+	r.partyOwner, r.detachedAt = r.partyOwner or partyOwner, nil
 	self:WakeFeature("Party","UpdatePartyQuestProgress",Now(self)+.2)
 	if r.partyOwner and r.partyOwner.entries[id] and r.hasEntry and not r.entry then
 		r.hasEntry, r.state, r.notice, r.nextRequest = false, "loading", nil, 0
@@ -400,7 +479,7 @@ function QT:ReleasePartyQuestProgress(owner, questId)
 	self:WakeFeature("Party","UpdatePartyQuestProgress",Now(self)+.2)
 	self.partyProgressDue = nil
 	for key, r in pairs(rawget(self, "partyQuestProgress") or {}) do
-		if not questId or r.questId == questId then
+		if r.listeners[owner] and (not questId or r.questId == questId) then
 			r.listeners[owner] = nil
 			if not next(r.listeners) then
 				if PartyOwned(self, r) then r.detachedAt = Now(self) else Retire(self, r) end
@@ -409,6 +488,9 @@ function QT:ReleasePartyQuestProgress(owner, questId)
 	end
 end
 function QT:ObservePartyQuestProgress(event, sender, context)
+	local kind = event.eventType
+	if not progress[kind] and not completed[kind] and kind ~= "QUEST_REMOVED"
+		and kind ~= "QUEST_READY_TO_TURN_IN" and kind ~= "QUEST_ACCEPTED" then return end
 	local id = self:NormalizeQuestID(event.questId)
 	sender = self:NormalizeMemberName(sender)
 	local r = sender and id and (rawget(self, "partyQuestProgress") or {})[Key(sender, id)]
@@ -417,9 +499,9 @@ function QT:ObservePartyQuestProgress(event, sender, context)
 		-- Even an unviewed quest can receive a useful event before its full log
 		-- arrives. Retain it and let the summary/background scan establish detail.
 		r = self:AcquirePartyQuestProgress(sender, id, member, function(detail)
-			member.objectiveDetails[id] = detail
-			self:QueueQuestFocusRefresh()
-			self:QueuePartyQuestCompareRender()
+			if self:AcceptPartyQuestDetail(member, id, detail) and self.publishPartySummary then
+				self.publishPartySummary()
+			end
 		end, true, function() return self:GetPartyQuestSyncMember(sender) == member end, { background = true })
 	end
 	if not r or not Current(self, r) then
@@ -472,15 +554,7 @@ function QT:UpdatePartyQuestProgress()
 	local records, candidates, valid = {}, {}, {}
 	local own = self:GetQuestSnapshotByQuestID()
 	local function HigherPriority(a, b)
-		local av, bv = Viewed(self, a), Viewed(self, b)
-		if av ~= bv then return av end
-		local au, bu = a.hasEntry ~= true, b.hasEntry ~= true
-		if au ~= bu then return au end
-		local ashared, bshared = own[a.questId] ~= nil, own[b.questId] ~= nil
-		if ashared ~= bshared then return ashared end
-		local an, bn = a.nextRequest or 0, b.nextRequest or 0
-		if an ~= bn then return an < bn end
-		return a.key < b.key
+		return Prefer(self, own, now, a, b)
 	end
 	self.partyProgressDue, self.partyProgressCheck = now + 150, now
 	for _, r in pairs(rawget(self, "partyQuestProgress") or {}) do
@@ -508,7 +582,10 @@ function QT:UpdatePartyQuestProgress()
 	end
 	for _,r in pairs(candidates) do records[#records+1] = r end
 	if #records == 0 then return end
-	self.partyProgressDue = nil
+	-- Request completions, interest changes and roster events wake directly.
+	-- A parked lane only needs its next pace boundary or a stall watchdog.
+	local pace = self.partyQuestProgressNextRequest or 0
+	self.partyProgressDue = math.min(self.partyProgressDue, now + 1, pace > now and pace or now + .5)
 	table.sort(records, HigherPriority)
 	for _, r in ipairs(records) do
 		if not Current(self, r) or (not next(r.listeners) and not r.requestId and not r.requesting
@@ -523,6 +600,9 @@ function QT:UpdatePartyQuestProgress()
 				if not Listening(self, r, listener) then self:ReleasePartyQuestProgress(owner, r.questId) end
 			end
 			self:RequestPartyQuestProgress(r)
+			if self.partyProgressDue and Viewed(self, r) then
+				self.partyProgressDue = math.min(self.partyProgressDue, now + .2)
+			end
 		end
 	end
 end

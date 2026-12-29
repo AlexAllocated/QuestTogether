@@ -408,6 +408,18 @@ function QuestTogether:NormalizeSettingsProfile()
 	end
 end
 
+-- Compare only validated, bounded option values (colors, anchors and
+-- emote selections). Never compare or copy the entire active profile.
+local function SameSetting(old, value)
+	if old == value then return true end
+	if type(old) ~= "table" or type(value) ~= "table" then return false end
+	for k,v in pairs(value) do
+		if not SameSetting(old[k], v) then return false end
+	end
+	for k in pairs(old) do if value[k] == nil then return false end end
+	return true
+end
+
 function QuestTogether:SetOptions(values, key)
 	if not self.db or not self.db.profile or type(values) ~= "table" then
 		return false
@@ -418,8 +430,11 @@ function QuestTogether:SetOptions(values, key)
 		if result == nil then
 			return false
 		end
-		normalized[name], changed[name] = result, true
+		if not SameSetting(self.db.profile[name], result) then
+			normalized[name], changed[name] = result, true
+		end
 	end
+	if not next(changed) then return true end
 	local startedLooking = normalized.lookingForQuestPartners == true
 		and self.db.profile.lookingForQuestPartners ~= true
 	for name, value in pairs(normalized) do

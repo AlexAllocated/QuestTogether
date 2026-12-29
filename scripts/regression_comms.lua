@@ -5055,7 +5055,7 @@ QuestTogether:RegisterTest("partner search announces only explicit off to on tra
 	Equal(announcements, 1)
 	Equal(addon:SetOption("lookingForQuestPartners", true), true)
 	Equal(announcements, 2)
-	Equal(broadcasts, 5)
+	Equal(broadcasts, 3, "only effective changes publish status")
 end)
 
 QuestTogether:RegisterTest(
@@ -5084,8 +5084,8 @@ QuestTogether:RegisterTest(
 		addon.now = 129.9
 		ToggleOn()
 		Equal(announcements, 1)
-		Equal(statuses, 4)
-		Equal(glows, 4)
+		Equal(statuses, 3)
+		Equal(glows, 3)
 		addon.qtPlayerPresenceState = nil -- Metadata lifecycle must not reset the cooldown.
 		ToggleOn()
 		Equal(announcements, 1)

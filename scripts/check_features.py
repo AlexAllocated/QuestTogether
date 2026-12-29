@@ -2,6 +2,8 @@
 from pathlib import Path
 import re
 import json
+import subprocess
+from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = re.compile(r'(?:RegisterFeature|registerFeature)\s*\(\s*\{\s*name\s*=\s*"([A-Za-z0-9]+)"\s*,\s*depends\s*=\s*\{([^}]*)\}')
@@ -13,6 +15,69 @@ NATIVE = re.compile(r'\b(?:C_(?:ChatInfo|QuestLog|SuperTrack|Map|UnitAuras|Spell
 TIMER = re.compile(r"""\b(?:C_Timer\.(?:After|NewTimer|NewTicker)|API\.(?:Delay|NewTimer|NewTicker))\s*\(|:SetScript\(\s*["']OnUpdate["']\s*,\s*(?!\s*nil\b)""")
 RESOURCE = re.compile(r':(?:RegisterEvent|RegisterCallback|RegisterUnitEvent|SetScript)\s*\(')
 
+
+# Inspect the actual Lua 5.1 compiler's resolution of globals, assignment
+# targets and simple aliases. No execution, no parsing comments as Lua.
+INSTRUCTION = re.compile(r'^\s*(\d+)\s+\[(\d+)\]\s+(\w+)\s+(-?\d+)(?:\s+(-?\d+))?(?:\s+(-?\d+))?')
+KEY = re.compile(r'; "(\w+)"')
+@lru_cache(maxsize=256)
+def compiled(text):
+    proc = subprocess.run(['luac5.1', '-l', '-p', '-'], input=text, text=True,
+                          capture_output=True, errors='replace')
+    if proc.returncode:
+        raise ValueError(proc.stderr.strip())
+    return proc.stdout
+
+def check_instructions(path, text, policy, graph, errors):
+    owner = path.split('/')[1] if path.startswith('Features/') else None
+    try:
+        listing = compiled(text)
+    except ValueError as exc:
+        errors.append(f'{path} {exc}')
+        return
+    aliases, methods = {}, {}
+    for row in listing.splitlines():
+        match = INSTRUCTION.match(row)
+        if not match:
+            continue
+        pc, line, op, dest, source, _ = match.groups()
+        if pc == '1':
+            aliases.clear()
+            methods.clear()
+        if op in ('GETGLOBAL', 'SETGLOBAL'):
+            name = row.split(';')[-1].strip()
+            allowed = policy['readGlobals' if op == 'GETGLOBAL' else 'writeGlobals']
+            if name not in allowed:
+                errors.append(f'{path}:{line} undeclared global {name}')
+        if not owner:
+            continue
+        key = KEY.search(row)
+        field = key[1] if key else None
+        if op == 'SETTABLE':
+            # Lua emits a SETTABLE for each LHS in a multiple assignment.
+            state = aliases.get(dest) or field
+            expected = policy['states'].get(state)
+            if expected and expected != owner and not (
+                    state == 'partyNavigationState' and path in (
+                        'Features/QuestLog/QuestComparePreview.lua','Features/QuestLog/QuestCompareChainPreview.lua')):
+                errors.append(f'{path}:{line} cannot mutate {state} owned by {expected}')
+            continue
+        if op in ('SETGLOBAL','SETUPVAL','JMP','RETURN','TEST','EQ','LT','LE','CLOSE','SETLIST'):
+            continue
+        parent = aliases.get(source)
+        aliases.pop(dest, None)
+        method = methods.pop(dest, None)
+        if op == 'SELF':
+            expected = policy['commands'].get(field)
+            if expected and expected != owner and expected not in graph.get(owner, []):
+                errors.append(f'{path}:{line} undeclared command dependency {expected}.{field}')
+            methods[dest] = field
+        elif op == 'CALL' and method in policy['queries']:
+            aliases[dest] = policy['queries'][method]
+        elif op == 'GETTABLE' and field in policy['states']:
+            aliases[dest] = field
+        elif op in ('MOVE','GETTABLE') and parent:
+            aliases[dest] = parent
 
 def check(root=ROOT, overrides=None):
     root = Path(root)
@@ -78,6 +143,8 @@ def check(root=ROOT, overrides=None):
         if path not in files or not driver.get('reason'):
             errors.append(path+' invalid runtime exception')
     for path,text in files.items():
+        if qt and (not overrides or path in overrides):
+            check_instructions(path, text, policy, graph, errors)
         if not path.startswith('Features/'): continue
         owner=path.split('/')[1]
         if owner not in graph: errors.append(path+' has no registered feature')

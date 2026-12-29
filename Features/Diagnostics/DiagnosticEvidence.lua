@@ -20,7 +20,8 @@ local enums = Set([[registered failed unknown exception inaccessible success ina
 	GROUP_ROSTER_UPDATE QUEST_ACCEPTED QUEST_REMOVED QUEST_TURNED_IN SUPER_TRACKING_CHANGED
 	SetPassThroughButtons GetAuraDataByIndex SetAttribute SetPoint SetBindingClick
 	ToggleWorldMap Show Hide SetParent unknown_action nearby everyone focused hover both hidden always never solo main separate
-	qt_light qt_dark light dark chocolatebars dialogueui map_visibility capability macro_present placed security_event
+	qt_light qt_dark light dark chocolatebars dialogueui map_visibility capability macro_present placed security_event idle FrameHidden FrameShown HandlePopupShown
+	SetTargetButtonForFrame SetScrollFrameForFrame RefreshButtonGroups owned_callback owned_navigation_metadata
 	WHISPER PARTY INSTANCE_CHAT RAID OTHER QCMP QCRS QDIA FXACK FXEND FXMISS FXSTAT ANN QTN2
 	Ready Completed Have Loading Missing Unknown accepted invalid expired denied capacity rejected cancelled
 	interrupted superseded limit restricted oversize route unavailable ambiguous duplicate not_initialized
@@ -56,7 +57,7 @@ end
 D.lifecycle = Set([[PLAYER_ENTERING_WORLD PLAYER_LEAVING_WORLD PLAYER_REGEN_DISABLED PLAYER_REGEN_ENABLED
 	GROUP_ROSTER_UPDATE QUEST_ACCEPTED QUEST_REMOVED QUEST_TURNED_IN SUPER_TRACKING_CHANGED]])
 local significant = Set("QCMP QCRS QDIA")
-local ordinary = Set("event witness processed part send self installed pql pot summary detail request response leaving disabled")
+local ordinary = Set("event witness processed part send self installed pql pqlDetail pot summary detail request response leaving disabled")
 local function Trace(a, code, name, op, route, value, sequence, detail, total)
 	local h = History(a)
 	Increment(h.counts, code)
@@ -181,7 +182,7 @@ local function CaptureNetwork(a, out)
 	out.commInitialized = rawget(a, "communicationState") ~= nil
 	out.generation = a.commsWorldGeneration
 	local sync = a:GetPartyQuestSyncDiagnostics()
-	Fields(out, "sync.", sync, "members quests objectiveSnapshots pendingSummaries refreshFailures oldestSnapshotAge lastGroupMessageAge")
+	Fields(out, "sync.", sync, "members quests objectiveSnapshots freshDetails staleDetails counterlessDetails oldestDetailWait pendingSummaries refreshFailures oldestSnapshotAge lastGroupMessageAge")
 	for i = 1, 5 do
 		local key = "slot" .. i .. "."
 		for field in ("display lastFailure phase pending route retries queueSeconds age lastProgressAge failures nextAttempt"):gmatch("%S+") do
@@ -222,12 +223,16 @@ local function CaptureSettings(a, out)
 	for _, key in ipairs({"combat","encounter","challenge","pvp","map","chat"}) do
 		out["restricted." .. key] = a:IsRuntimeRestrictionTypeActive(key)
 	end
-	out.enabled, out.leaving = a.isEnabled == true, a.isLeavingWorld == true
+	out.enabled, out.leaving = a.isEnabled == true, a.isLoggingOut == true
 	out.errors, out.dropped = a.diagnosticErrorCount or 0, a.diagnosticDroppedLogLines or 0
 end
 local function CaptureViews(a, out)
 	out.theme = a:GetWindowThemeChoice()
-	out.dark = a:GetScrollWindowTheme().dark == true
+	local theme = a:GetScrollWindowTheme()
+	out.dark = theme.dark == true
+	out.effectiveTheme = theme.cell and "chocolatebars" or theme.artwork and "dialogueui"
+		or theme.dark and "qt_dark" or "qt_light"
+	out.flavorCell = theme.cell
 	out.scale = a:GetWindowScale()
 	local state = a.questFocusState or {}
 	out.focus = state.id ~= nil and not state.hoverID
@@ -328,7 +333,7 @@ local function CaptureErrors(a, out)
 	out.traceFault = a.supportTraceFault == true
 end
 local function CaptureController(a, out)
-	Fields(out, "pad.", a:GetGamepadIntegrationStatus(), "enabled available failed failure registered reloadRequired worldReady dismissalRestricted supportedClient")
+	Fields(out, "pad.", a:GetGamepadIntegrationStatus(), "enabled available failed failure blockedDuring registered reloadRequired worldReady dismissalRestricted supportedClient")
 	Fields(out, "macro.", a:GetGamepadLauncherStatus(), "status")
 end
 local function CaptureRuntime(a, out)

@@ -538,7 +538,7 @@ function QT:QueueMeshPublication(context, data, scope, descriptor)
 	if not Current(self, s) then
 		return false, "cancelled"
 	end
-	local key, old = Key(p), s.entries[Key(p)]
+	local old = s.entries[Key(p)]
 	if old then
 		if Canonical(old.publication) ~= Canonical(p) then
 			return false, "conflict"

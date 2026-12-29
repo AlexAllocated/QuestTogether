@@ -17,11 +17,6 @@ local ANNOUNCEMENT_CHANNEL_FILTER_EVENTS = {
 	"CHAT_MSG_CHANNEL_NOTICE",
 	"CHAT_MSG_CHANNEL_NOTICE_USER",
 }
-local GROUP_ANNOUNCEMENT_DISTRIBUTIONS = {
-	PARTY = true,
-	RAID = true,
-	INSTANCE_CHAT = true,
-}
 local Emotes = QuestTogether.FriendlyEmotes
 local raw_issecretvalue = type(issecretvalue) == "function" and issecretvalue or nil
 
@@ -1105,9 +1100,6 @@ function QuestTogether:LeaveAnnouncementChannel()
 end
 
 function QuestTogether:ResetCommsState()
-	if self.ResetRuntimeCoordinator then
-		self:ResetRuntimeCoordinator()
-	end
 	self:EndCommunicationSession()
 	self.communicationState = nil
 	self:ResetTransport()
@@ -1403,7 +1395,7 @@ function QuestTogether:SendBubbleAnnouncementTest(text, senderName)
 		return false, L("QuestTogether is disabled.")
 	end
 
-	local eventData = nil
+	local eventData
 	if self.API.UnitExists and self.API.UnitExists("target") then
 		if not self.API.UnitIsPlayer or not self.API.UnitIsPlayer("target") then
 			return false, L("Your target must be a player.")
@@ -1488,7 +1480,6 @@ function QuestTogether:HandleAnnouncementEvent(eventData, isLocal, skipTitleWait
 		return false
 	end
 	local classFile = eventData.classFile
-	local isGrouped = false
 	if (not classFile or classFile == "") and not isLocal then
 		classFile = self:GetGroupedSenderClassFile(senderName)
 	end
@@ -1497,7 +1488,6 @@ function QuestTogether:HandleAnnouncementEvent(eventData, isLocal, skipTitleWait
 	local hasNearbyNameplate = false
 	local nearbyUnitToken = nil
 	local nearbyByLocation = false
-	local hasNearbySignal = false
 	if not isLocal and self.FindVisiblePlayerNameplateForSender then
 		nearbyNameplate = self:FindVisiblePlayerNameplateForSender(eventData.senderGUID, senderName)
 		hasNearbyNameplate = nearbyNameplate ~= nil
@@ -1514,8 +1504,8 @@ function QuestTogether:HandleAnnouncementEvent(eventData, isLocal, skipTitleWait
 		nearbyByLocation =
 			self:IsAnnouncementSenderNearbyByLocation(eventData, eventData.eventType == "LOOKING_FOR_QUEST_PARTNERS")
 	end
-	hasNearbySignal = hasNearbyNameplate or nearbyUnitToken ~= nil or nearbyByLocation
-	isGrouped = self:IsGroupedSender(senderName)
+	local hasNearbySignal = hasNearbyNameplate or nearbyUnitToken ~= nil or nearbyByLocation
+	local isGrouped = self:IsGroupedSender(senderName)
 	local forceAllChatLogs = not isLocal and self:GetOption("showChatLogs") and self:GetOption("devLogAllAnnouncements")
 	local allowRemoteDisplay = isLocal or self:ShouldShowAnnouncementsForRemoteSender(senderName, hasNearbySignal)
 

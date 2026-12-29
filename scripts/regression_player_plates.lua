@@ -452,8 +452,9 @@ end)
 QT:RegisterTest("rapid presence departures and rejoins cannot retain a partner advertisement", function()
 	local a, b = Peer(), Peer("Friend-Realm")
 	a.other = b
+	a:SetOption("lookingForQuestPartners", true)
 	for _ = 1, 2 do
-		a:SetOption("lookingForQuestPartners", true)
+		a:BroadcastQuestPartnerStatus(true) -- explicit rejoin heartbeat
 		assert(b:IsPlayerLookingForQuestPartners(a.name))
 		a:BroadcastQTPlayerPresence(true)
 		Equal(b:IsPlayerLookingForQuestPartners(a.name), false)
@@ -466,7 +467,7 @@ QT:RegisterTest("departure conservatively hides partners until a newer ordered h
 	a.other = b
 	a:SetOption("lookingForQuestPartners", true)
 	a:BroadcastQTPlayerPresence(true)
-	a:SetOption("lookingForQuestPartners", true)
+	a:BroadcastQuestPartnerStatus(true) -- explicit rejoin heartbeat
 	assert(b:IsPlayerLookingForQuestPartners(a.name))
 	b.now = 101
 	ObserveState(b, "HandleQTPlayerPresenceMessage", "QTPR", { active = false }, a.name)

@@ -37,8 +37,8 @@ local function Current(a, state, member)
 		and a:IsGroupedSender(member.name) and not a:IsIgnoredPlayerName(member.name)
 end
 local function Notify(a)
-	if a:GetFeature("Party") then
-		a:FeatureChanged("Party","progress")
+	if a.publishPartySummary then
+		a.publishPartySummary()
 		a:WakeFeature("Party","UpdatePartyQuestSync",Now(a)+.2)
 		return
 	end
@@ -61,6 +61,15 @@ local function RefreshFailed(a, member, reason)
 	member.failures = math.min(6, (member.failures or 0) + 1)
 	local delay = math.min(60, 3 * 2 ^ (member.failures - 1))
 	member.nextRequest = member.forceRefresh and 0 or Now(a) + delay + (member.slot or 1) * 0.3
+	-- Read back registration only after repeated failures and group silence.
+	-- The registration owner retries confirmed losses with its own backoff.
+	local reception, now = a.groupReception, Now(a)
+	if member.failures >= 2 and reception and not reception.retryAt
+		and now >= (reception.nextHealthCheck or 0)
+		and (not reception.lastInbound or now - reception.lastInbound >= 30) then
+		reception.nextHealthCheck = now + 60
+		a:CheckGroupReception()
+	end
 	if member.failures == 2 and not a.partyRosterRetryAt then a.partyRosterRetryAt = Now(a) + 1
 		a:WakeFeature("Party","RecoverPartyRoster",a.partyRosterRetryAt)
 	end
@@ -127,12 +136,9 @@ local function SyncDetails(a, state, member)
 			end
 			local function Updated(detail)
 				if not Valid() then return end
-				member.objectiveDetails[id] = detail
-				if not member.stale and not detail.stale and detail.hasEntry and (not member.sampledAt
-					or (detail.updatedAt and detail.updatedAt >= member.sampledAt)) then
-					a:UpdatePartyQuestMemberEntry(member, id, detail.entry)
-				end
-				Notify(a)
+				-- Active views subscribe to this exact detail. Only publish a
+				-- summary change if ownership, title or readiness changed.
+				if a:AcceptPartyQuestDetail(member, id, detail) then Notify(a) end
 			end
 			local detail = a:AcquirePartyQuestProgress(member.name, id, member, Updated, true, Valid, { background = true })
 			if detail then
@@ -224,7 +230,7 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 			local id = self:NormalizeQuestID(entry.questId)
 			if id and (entries[id] or Count(entries) < MAX_QUESTS) then entries[id] = entry end
 		end,
-		onDone = function(supportsShareRequests, supportsObjectives, classFile, revision, supportsQuestHistory)
+		onDone = function(supportsShareRequests, supportsObjectives, classFile, revision, supportsQuestHistory, supportsDetailBatch)
 			done = true
 			if not Valid() then return Failed("cancelled") end
 			member.requestId, member.requesting, member.refreshToken = nil, nil, nil
@@ -243,6 +249,7 @@ function QT:RefreshPartyQuestSyncMember(name, force)
 			member.state, member.refreshStatus, member.lastError = "ready", "ready", nil
 			member.supportsShareRequests, member.supportsObjectives = supportsShareRequests, supportsObjectives
 			member.supportsQuestHistory = supportsQuestHistory == true
+			member.supportsDetailBatch = supportsDetailBatch == true
 			if classFile and classFile ~= "" then member.classFile = classFile end
 			local replay = {}
 			for _, observed in pairs(member.events) do
@@ -343,6 +350,10 @@ function QT:UpdatePartyQuestSync()
 			state.members[name] = member
 		end
 		member.slot = index
+		if member.sampledAt and not member.stale and member.lastError and Now(self) - member.sampledAt >= 150 then
+			member.stale, member.state = true, "unavailable"
+			Notify(self)
+		end
 		if member.supportsObjectives and not member.detailsSynced then SyncDetails(self, state, member) end
 		self:RefreshPartyQuestSyncMember(name)
 	end
@@ -357,6 +368,7 @@ end
 
 function QT:GetPartyQuestSyncDiagnostics()
 	local result = { members = 0, quests = 0, objectiveSnapshots = 0, pendingSummaries = 0,
+		freshDetails = 0, staleDetails = 0, counterlessDetails = 0, oldestDetailWait = 0,
 		refreshFailures = 0, oldestSnapshotAge = 0 }
 	local state, now = rawget(self, "partyQuestSyncState"), Now(self)
 	local reception = self.groupReception or {}
@@ -391,6 +403,15 @@ function QT:GetPartyQuestSyncDiagnostics()
 		if member.sampledAt then result.oldestSnapshotAge = math.max(result.oldestSnapshotAge, now - member.sampledAt) end
 		for _, detail in pairs(member.objectiveDetails) do
 			if detail.hasEntry then result.objectiveSnapshots = result.objectiveSnapshots + 1 end
+			if member.stale or detail.stale then
+				result.staleDetails = result.staleDetails + 1
+			elseif detail.hasEntry then
+				if detail.objectives and #detail.objectives > 0 then result.freshDetails = result.freshDetails + 1
+				else result.counterlessDetails = result.counterlessDetails + 1 end
+			end
+			if member.stale or detail.stale or not detail.hasEntry then
+				result.oldestDetailWait = math.max(result.oldestDetailWait, now - (detail.updatedAt or detail.createdAt or now))
+			end
 		end
 	end
 	return result

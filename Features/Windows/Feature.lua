@@ -3,7 +3,12 @@ local QT = _G.QuestTogether
 QT:RegisterFeature({
 	name = "Windows", depends = { "Settings" },
 	start = function(f, a)
-		a:WatchFeature(f,"UpdatePlayerTooltipBadge",.2,nil,.2)
+		-- Mouseover wakes immediately. A slower fallback covers unit frames
+		-- that show a tooltip without a native mouseover transition.
+		a:WatchFeature(f,"UpdatePlayerTooltipBadge",function(host, now)
+			local badge = host.playerTooltipBadge
+			return now + (badge and badge.name and .2 or 1)
+		end,nil,.2)
 		a:WatchFeature(f,"UpdateChatLogPlayerTooltip",function(host,now)
 			if host.chatLogPlayerTooltipState and host.chatLogPlayerTooltipState.hovered then return now+.2 end
 		end,nil,false)

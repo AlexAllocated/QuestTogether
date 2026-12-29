@@ -188,7 +188,6 @@ local function Details(s, check)
 end
 local function Progress(a, s)
 	local done, total = QT.LibChev.DiagnosticProgress(s.checks)
-	for _, c in ipairs(s.checks) do if c.status == "skipped" then done = done - 1 end end
 	local active = s.phase == "running"
 	local page = Page(s.phase, active and L("Running checks") or L("View details"),
 		string.format(L("%d/%d complete"), done, total), s)
@@ -257,6 +256,9 @@ local function Results(a, s)
 				or peer.state == "partial" and (peer.facts.summary ~= "1" or peer.remote and peer.remote.summary ~= "1")
 					and L("We made contact, but quest data was incomplete.")
 				or peer.state == "partial" and L("Some checks were inconclusive.")
+				or peer.state == "unconfirmed" and peer.active and
+					(L("Copy the report and send it privately to the developer.") .. " " ..
+					string.format(L("Delivery unconfirmed. Please run /qt diagnostics on %s's computer too."), Name(peer)))
 				or string.format(L("Delivery unconfirmed. Please run /qt diagnostics on %s's computer too."), Name(peer))
 			page:Row(Name(peer), text, nil, peer.state == "complete" and "success" or "warning")
 		end

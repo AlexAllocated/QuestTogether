@@ -921,15 +921,11 @@ function QuestTogether:GetStructuredQuestObjectiveTooltipLines(unitToken, unitGu
 		return nil
 	end
 
-	local tooltipData = nil
-	local sourceLabel = structuredSource
-	if sourceLabel == "unit" then
+	local tooltipData
+	if structuredSource == "unit" then
 		tooltipData = self:GetStructuredQuestObjectiveTooltipLinesFromUnit(unitToken)
-	elseif sourceLabel == "hyperlink" or sourceLabel == nil then
+	elseif structuredSource == "hyperlink" or structuredSource == nil then
 		tooltipData = self:GetStructuredQuestObjectiveTooltipLinesFromHyperlink(unitGuid)
-		if sourceLabel == nil then
-			sourceLabel = "hyperlink"
-		end
 	else
 		return nil
 	end
@@ -1229,7 +1225,7 @@ function QuestTogether:TryEvaluateQuestObjectiveViaTooltip(unitToken, unitFrame,
 	local canConfirmCompletion = true
 	local nextSourceIndex = 1
 	while true do
-		local tooltipLines, _sourceName, resolvedSourceIndex =
+		local tooltipLines, _, resolvedSourceIndex =
 			self:GetQuestObjectiveTooltipLines(unitToken, unitGuid, nextSourceIndex)
 		if type(tooltipLines) ~= "table" or (#tooltipLines == 0 and not tooltipLines.hasIncompleteQuestData) then
 			break

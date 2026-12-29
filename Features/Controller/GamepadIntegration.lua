@@ -199,6 +199,15 @@ local function Fail(reason)
 		Notify()
 	end
 end
+-- Use only internal operation labels. A synchronous protection event
+-- can interrupt any of these calls, including a nested navigation callback.
+local function Observe(operation, fn, ...)
+	local previous = state.operation
+	state.operation = operation
+	local ok, result = pcall(fn, ...)
+	state.operation = previous
+	return ok, result
+end
 local function Native(method, target, ...)
 	local blocked = method == "FrameHidden" and DismissRestricted() or method ~= "FrameHidden" and Restricted()
 	if state.failed or blocked then
@@ -209,7 +218,7 @@ local function Native(method, target, ...)
 		return false
 	end
 	state.monitoring = true
-	local ok, result = pcall(target[method], target, ...)
+	local ok, result = Observe(method, target[method], target, ...)
 	if not ok then
 		Fail(method)
 		return false
@@ -223,7 +232,7 @@ local function Call(callback, ...)
 	if type(callback) ~= "function" then
 		return true
 	end
-	local ok = pcall(callback, ...)
+	local ok = Observe(state.operation or "owned_callback", callback, ...)
 	if not ok then
 		Fail("owned_callback")
 	end
@@ -394,7 +403,7 @@ local function Setup(record)
 		return true
 	end
 	state.monitoring = true
-	local ok = pcall(SmartNavigation_MarkFrameIgnoredContainerFrame, record.frame)
+	local ok = Observe("owned_navigation_metadata", SmartNavigation_MarkFrameIgnoredContainerFrame, record.frame)
 	if not ok then
 		Fail("container_setup")
 	end
@@ -1051,7 +1060,7 @@ local function OwnUtility(frame, fn, ...)
 		return false
 	end
 	state.monitoring = true
-	local ok = pcall(fn, frame, ...)
+	local ok = Observe("owned_navigation_metadata", fn, frame, ...)
 	if not ok then
 		Fail("owned_navigation_metadata")
 	end
@@ -1213,6 +1222,9 @@ function QT:InitializeGamepadIntegration()
 				-- refresh can fail then, even with the map closed. Diagnostics
 				-- still records the block. No controller path sets passthrough.
 				local action = restrictionState
+				if Accessible(source) and source == "QuestTogether" then
+					state.blockedDuring = state.operation or "idle"
+				end
 				if event == "ADDON_ACTION_BLOCKED" and Accessible(action)
 					and action == "Button:SetPassThroughButtons()" then return end
 				if state.monitoring and Accessible(source) and source == "QuestTogether" then
@@ -1268,6 +1280,7 @@ function QT:GetGamepadIntegrationStatus()
 		failed = state.failed == true,
 		reloadRequired = state.reloadRequired == true,
 		failure = state.failure,
+		blockedDuring = state.blockedDuring,
 		registered = #state.order,
 	}
 	for key, value in pairs(state.lastCombatClose or {}) do

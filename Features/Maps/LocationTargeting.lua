@@ -143,13 +143,17 @@ function QT:ShowLocationTargetButton(owner, name, isCurrent, onEnter, onLeave, o
 			if not x or not currentStrata or not Current(self, current)
 				or not self:CanMutateLocationTargetButton(button) then self:HideLocationTargetButton(); return end
 			SetLayer(state, currentStrata, currentLevel)
-			self:PositionLocationTargetButton(button, x, y, w, h)
+			if x ~= state.x or y ~= state.y or w ~= state.w or h ~= state.h then
+				self:PositionLocationTargetButton(button, x, y, w, h)
+				state.x, state.y, state.w, state.h = x, y, w, h
+			end
 		end)
 	end
 	if not Current(self, record) or not self:CanMutateLocationTargetButton(state.button) then return false end
 	state.current = record
 	SetLayer(state, strata, level)
 	self:PositionLocationTargetButton(state.button, left, bottom, width, height)
+	state.x, state.y, state.w, state.h = left, bottom, width, height
 	state.button:SetAttribute("macrotext1", macro)
 	state.button:Show()
 	return true

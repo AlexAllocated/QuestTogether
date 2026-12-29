@@ -226,7 +226,6 @@ function QuestTogether:ClearIgnoredAnnouncementBubbles()
 			else
 				-- Stop already removed replayable data, even when the attached
 				-- visual is forbidden or restricted. Finish hiding it when safe.
-				local nameplateState = self:GetNameplateStateStore()
 				self:QueueNameplateVisualCleanup(bubble, "bubble")
 			end
 		end
@@ -377,7 +376,7 @@ function QuestTogether:ShowAnnouncementBubbleOnNameplate(
 		return false
 	end
 
-	local bubbleUnitToken = nil
+	local bubbleUnitToken
 	if isPersonalBubble then
 		bubbleUnitToken = "player"
 	else

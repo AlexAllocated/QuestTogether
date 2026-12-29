@@ -1,4 +1,3 @@
-local L = _G.QuestTogether.Translate
 -- QT supplies private stores, SavedVariables migration, and domain policies.
 -- libchev owns the console, filters, commands, and test-result presentation.
 local QuestTogether = _G.QuestTogether

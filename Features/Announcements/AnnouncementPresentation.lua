@@ -275,8 +275,7 @@ function QuestTogether:GetQuestStateAnnouncementIconInfo(eventType, questId)
 	local numericQuestId = self:NormalizeQuestID(questId)
 	if numericQuestId and self.API then
 		local classification, frequency = GetQuestAnnouncementLookInfo(self, numericQuestId)
-		local iconAsset = nil
-		local iconKind = nil
+		local iconAsset, iconKind
 		if eventType == "QUEST_ACCEPTED" then
 			iconAsset, iconKind = ResolveQuestOfferAnnouncementIcon(classification, frequency)
 		else

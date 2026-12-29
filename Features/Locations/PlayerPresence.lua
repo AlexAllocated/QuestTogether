@@ -477,7 +477,7 @@ function QT:ResetQTPlayerPresence()
 	self.qtPlayerPresenceState = nil
 end
 
-function QuestTogether:RecordQuestPartnerPublication(record)
+function QT:RecordQuestPartnerPublication(record)
 	if record.looking == true and self:GetOption("lookingForQuestPartners") == true then
 		self:GetQTPlayerPresenceState().lastPartnerOnAt = Now(self)
 	end
@@ -498,7 +498,7 @@ function QT:PruneQuestPartnerQuests(now)
 end
 
 
-function QuestTogether:RecordQuestPartnerQuestPublication(record)
+function QT:RecordQuestPartnerQuestPublication(record)
 	if record.questID and record.questID > 0 and self:GetOption("lookingForQuestPartners") == true then
 		self:GetQTPlayerPresenceState().lastPartnerQuestOnAt = Now(self)
 	end

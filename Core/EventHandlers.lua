@@ -30,6 +30,7 @@ function QuestTogether:PLAYER_TARGET_CHANGED()
 end
 function QuestTogether:UPDATE_MOUSEOVER_UNIT()
 	self:ObserveMeshUnit("mouseover")
+	self:WakeFeature("Windows","UpdatePlayerTooltipBadge")
 end
 function QuestTogether:NAME_PLATE_UNIT_ADDED(_, unitToken)
 	self:ObserveMeshUnit(unitToken)

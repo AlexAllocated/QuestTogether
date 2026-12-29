@@ -4,7 +4,25 @@ local L = QuestTogether.Translate
 local Access = QuestTogether.NativeAccess
 local SafeText = Access.Text
 local tostring = SafeText
-local LibChev = QuestTogether.LibChev
+
+-- World transitions coordinate several independent feature lifetimes.
+function QuestTogether:EndCommsWorldSession(preserveVerifiedPeers)
+	self:ResetQuestFocusWindow()
+	self:CancelPartyQuestObjectiveRequests(rawget(self, "partyQuestCompareSession"))
+	self:ResetPartyQuestSync()
+	self:ResetPartyQuestProgress()
+	self:ResetLocalizedQuestTitles()
+	return self:EndCommunicationSession(preserveVerifiedPeers)
+end
+function QuestTogether:ResumeCommsWorldSession()
+	local result = self:ResumeCommunicationSession()
+	local session = rawget(self, "partyQuestCompareSession")
+	self:UpdatePartyQuestSync()
+	if session then
+		self:RefreshPartyQuestCompare(nil, nil, true)
+	end
+	return result
+end
 
 -- The runtime event list that should only be registered while the addon is enabled.
 QuestTogether.runtimeEvents = {
@@ -161,6 +179,7 @@ function QuestTogether:Enable()
 		return true
 	end
 
+	self.runtimeScopesStopped = nil
 	self:RegisterRuntimeEvents()
 	self:CheckGroupReception(true)
 	self.isEnabled = true
@@ -210,7 +229,8 @@ function QuestTogether:Disable()
 	self:InterruptDiagnosticSession("disabled")
 	self.db.profile.enabled = false
 	self:ResetQTAudio()
-	self:ResetAutoThanks()
+	-- The Audio scope owns auto-thanks while enabled.
+	if not self.isEnabled and rawget(self, "autoThanksState") then self:ResetAutoThanks() end
 	self:ResetQuestStarterItems()
 	self.pendingQuestScanAnnouncement = nil
 

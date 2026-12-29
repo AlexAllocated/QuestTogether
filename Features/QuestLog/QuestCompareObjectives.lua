@@ -141,17 +141,17 @@ function QT:LoadPartyQuestObjectives(member)
 			if not Current() then
 				return
 			end
-			member.objectiveDetails[id] = detail
-			if detail.hasEntry then
-				self:UpdatePartyQuestMemberEntry(member, id, detail.entry)
-			end
-			self:QueuePartyQuestCompareRender()
+			local changed = not member.syncOwned and self:AcceptPartyQuestDetail(member, id, detail)
+			if changed then self:QueuePartyQuestCompareRender()
+			else self:QueuePartyQuestCompareRender(id, member) end
 		end
 		local detail =
 			self:AcquirePartyQuestProgress(member.name, id, member.syncOwned and session.objectiveOwner or member,
 				Updated, session.mode == "party" or member.syncOwned, Current)
 		if detail then
-			member.objectiveDetails[id] = detail
+			-- Acquisition can synchronously replace a provisional roster row.
+			-- Keep its handle for teardown, without updating a replacement.
+			if not member.syncOwned then member.objectiveDetails[id] = detail end
 			Updated(detail)
 		end
 	end
@@ -227,13 +227,9 @@ function Presenter:GetPartyQuestReadiness(quest)
 end
 
 function Presenter:AppendPartyQuestObjectiveRows(rows, member, questId)
-	local detail, entry = member.objectiveDetails and member.objectiveDetails[questId], member.entries[questId]
-	-- Quest readiness takes priority over objective detail, whether those
-	-- counters are complete, contradictory, absent, or still loading.
-	-- Do not infer whole-quest readiness from a possibly partial stage list.
-	local notice
-	if member.stale then
-		notice = "Unknown"
+	local detail, entry, stale, notice = QT.GetPartyQuestEvidence(self, member, questId)
+	if stale then
+		-- An expired counter cannot override a newer certified Ready summary.
 	elseif detail and detail.notice and detail.notice ~= "Not in log" then
 		notice = detail.notice
 	elseif entry and entry.isComplete == true then
@@ -259,6 +255,9 @@ function Presenter:AppendPartyQuestObjectiveRows(rows, member, questId)
 	rows[#rows + 1] = {
 		questId = questId,
 		kind = "member",
+		detailMember = member.name,
+		detailRevision = detail and detail.detailRevision,
+		stale = stale,
 		classFile = member.classFile,
 		title = member.isLocal and L("You") or member.name,
 		cells = {},
@@ -271,6 +270,7 @@ function Presenter:AppendPartyQuestObjectiveRows(rows, member, questId)
 		-- Quest ownership/readiness is separate from detail-fetch status. Keep
 		-- known readiness visible while objective rows are still being fetched.
 		questStatus = (notice == "Ready" or notice == "Completed" or notice == "Missing") and notice
+			or (stale and "Unknown")
 			or (entry and (entry.isComplete and "Ready" or "Have"))
 			or self:GetPartyQuestAbsenceState(member, questId),
 	}

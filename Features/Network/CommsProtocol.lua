@@ -138,6 +138,7 @@ local requestFields = {
 	F("historyQuestIds", "QCID[]", 32),
 	-- Scheduling hint for background quest synchronization within protocol 3.
 	F("background", B),
+	F("detailBatch", S, 240),
 }
 Add("QCMP", "request", "control", requestFields, { responses = { QCRS = true }, lifetime = 180 })
 Add("QCID", "record", "bulk", { F("questId", N, nil, true) })
@@ -171,6 +172,8 @@ Add("QCRS", "response", "bulk", {
 	F("count", N),
 	F("supportsQuestHistory", B),
 	F("historyStates", "QCHS[]", 32),
+	F("supportsDetailBatch", B),
+	F("packedObjectives", S, 1800),
 }, {})
 Add(
 	"QPGR",

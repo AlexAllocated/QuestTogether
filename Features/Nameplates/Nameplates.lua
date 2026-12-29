@@ -1,6 +1,5 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 local QuestTogether = _G.QuestTogether
-local L = QuestTogether.Translate
 local Services = QuestTogether.NameplateServices
 function QuestTogether:ForEachVisibleNamePlate(callback)
 	if type(callback) ~= "function" or not (self.API and type(self.API.GetNamePlates) == "function") then

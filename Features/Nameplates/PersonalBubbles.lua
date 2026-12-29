@@ -232,10 +232,6 @@ function QuestTogether:GetPersonalBubbleEditSession()
 	return session
 end
 
-local function GetPersonalBubbleEditSession()
-	return QuestTogether:GetPersonalBubbleEditSession()
-end
-
 function QuestTogether:EnsurePersonalBubbleEditSession()
 	local currentSession = self:GetPersonalBubbleEditSession()
 	if currentSession then

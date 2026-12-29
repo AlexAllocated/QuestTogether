@@ -691,6 +691,9 @@ QT:RegisterTest("party recovery uses native objectives after departure without c
 	local detail, member = Detail(a, b.name, 1)
 	local state = { id = 1, members = { member }, nativeBlocks = { { name = b.name, lines = { "Native 8/10" } } } }
 	assert(a:BuildQuestFocusRows(state)[2].title ~= "Native 8/10")
+	-- Let both initial transfers settle. Departure cannot borrow send credit.
+	Await(net, 5, function() return Ready(b, a.name, 2) end, "other peer not ready")
+	net:Advance(1)
 	assert(b:FlushCommunicationDeparture())
 	net:Advance(1)
 	local rows = a:BuildQuestFocusRows(state)
@@ -752,5 +755,165 @@ QT:RegisterTest("party recovery keeps a progressing summary through repeated ref
 	end
 	Await(net, 20, function() return m.entries[40] end, "first summary was starved")
 end, { offline = true })
+
+
+local function AuditCase(name, fn)
+	QT:RegisterTest("party cache " .. name, fn, {offline=true})
+end
+
+AuditCase("effective settings and unrelated globals cannot reset a healthy lifetime", function()
+	local saved = _G.policy
+	local ok, failure = pcall(function()
+		_G.policy = {canSend=function() return false end}
+		local net, peers = Party(2, 2)
+		local a, b = unpack(peers)
+		Await(net, 15, function() return Ready(a, b.name, 2) end, "unrelated global vetoed delivery")
+		local m = a:GetPartyQuestSyncMember(b.name)
+		local g, rev = a.commsWorldGeneration, a.locationPolicyRevision
+		local policy = a.db.profile.sharingAudience
+		assert(a:SetOption("sharingAudience", policy))
+		assert(a:SetOptions({sharingAudience=policy,showChatLogs=not a:GetOption("showChatLogs")}))
+		assert(m == a:GetPartyQuestSyncMember(b.name) and not m.retired and m.state == "ready")
+		assert(a.commsWorldGeneration == g and a.locationPolicyRevision == rev)
+		local entries = m.entries
+		assert(not a:UpdatePartyQuestMemberEntry(m,1,m.entries[1]) and m.entries == entries)
+	end)
+	_G.policy = saved
+	assert(ok, failure)
+end)
+
+AuditCase("expired snapshots agree in both views and recover", function()
+	local net, peers = Party(2, 1)
+	local a,b = unpack(peers)
+	net:Advance(8)
+	local detail, member = Detail(a,b.name,1)
+	assert(detail.hasEntry)
+	net.deliveryRule = function(packet, receiver)
+		if receiver == a and a:DecodeCommFrame(packet.wire).operation == "QCRS" then return {drop=true} end
+	end
+	net:Advance(200)
+	local pql = {}
+	a:AppendPartyQuestObjectiveRows(pql,member,1)
+	local pot = a:BuildQuestFocusRows({members={member}, id=1})
+	assert(member.stale and member.state == "unavailable" and detail.stale)
+	assert(#pot == 1 and #pql == 1 and pql[1].status == "Unknown" and pot[1].status == "Unknown")
+	local d = a:GetPartyQuestSyncDiagnostics()
+	assert(d.freshDetails == 0 and d.staleDetails == 1)
+	net.deliveryRule = nil
+	a:RefreshPartyQuestSyncMember(b.name,true)
+	Await(net, 45, function() return not member.stale and not detail.stale and Ready(a,b.name,1) end, "did not recover")
+end)
+
+AuditCase("reception loss recovers without replacing party membership", function()
+	local net, peers = Party(2, 1)
+	local a,b = unpack(peers)
+	local registered, attempts = true, 0
+	a.API.RegisterAddonPrefix = function() attempts=attempts+1; registered=true; return true end
+	a.API.IsAddonPrefixRegistered = function() return registered end
+	a:CheckGroupReception(true)
+	net:Advance(8)
+	local member = a:GetPartyQuestSyncMember(b.name)
+	local before = attempts
+	registered = false
+	net.deliveryRule = function(_,receiver)
+		if receiver == a and not registered then return {drop=true} end
+	end
+	net:Advance(144)
+	assert(registered and attempts == before+1 and member == a:GetPartyQuestSyncMember(b.name))
+	assert(member.state == "ready" and member.failures == 0)
+end)
+
+AuditCase("retention starts once and each resource is released once", function()
+	local net, peers = Party(2,1)
+	local a,b = unpack(peers)
+	net:Advance(8)
+	local owner = {}
+	local r = a:AcquirePartyQuestProgress(b.name,777,owner,function() end,true)
+	a:ReleasePartyQuestProgress(owner)
+	local first = r.detachedAt
+	net:Advance(150)
+	assert(first and r.detachedAt == first and not a.partyQuestProgress[r.key])
+	local calls = {}
+	for _,key in ipairs({"ResetRuntimeCoordinator","ResetPartyNavigation","ResetAutoThanks"}) do
+		local fn = a[key]
+		calls[key] = 0
+		a[key] = function(...) calls[key] = calls[key]+1; return fn(...) end
+	end
+	a:Disable()
+	a:Disable()
+	for name, n in pairs(calls) do assert(n == 1, name) end
+end)
+
+AuditCase("quest items play once without creating a progress entry", function()
+	local net, peers = Party(2,1)
+	local a,b = unpack(peers)
+	local played = 0
+	function a:PlayAudioCue(key) if key == "questStarter" then played = played+1 end end
+	function a:HandleAnnouncementEvent() end
+	local event = {eventType="QUEST_STARTER_FOUND",senderName=b.name,classFile="MAGE",questId="888",text="Example",
+		occurredAt=b.API.GetServerTime(),eventFacts=b:BuildAnnouncementFacts("QUEST_STARTER_FOUND",123)}
+	assert(b:Emit("ANN",event,{{distribution="PARTY",requiresGroup=true}}))
+	net:Advance(4)
+	assert(played == 1 and not a.partyQuestProgress[b.name..":888"])
+	for _,op in ipairs({"FXACK","FXMISS","FXSTAT"}) do
+		net:Advance(1)
+		a.API.SendAddonMessage = function() return 0 end
+		local key = "questWire."..op..".PARTY.nativeResult0"
+		local before = a:GetTransportMetrics()[key] or 0
+		assert(a:SendTransportNow("wire",op,{distribution="PARTY"}))
+		assert(a:GetTransportMetrics()[key] == before + 1)
+	end
+end)
+
+AuditCase("negotiates batches and preserves the single-detail lane for legacy clients", function()
+	for _, modern in ipairs({true,false}) do
+		local net, peers = Party(2, 16)
+		local a,b = unpack(peers)
+		local advertised, requests, batches = b.Respond, 0, 0
+		function b:Respond(op, data, ...)
+			if op == "QCRS" and not modern then data.supportsDetailBatch = nil end
+			return advertised(self,op,data,...)
+		end
+		local send = a.Request
+		function a:Request(op, data, ...)
+			if op == "QCMP" and data.objectiveQuestId then
+				requests = requests+1
+				if data.detailBatch then batches = batches+1; assert(data.background and data.partyOnly) end
+			end
+			return send(self,op,data,...)
+		end
+		Await(net, 65, function() return Ready(a,b.name,16) end, "incomplete background pass")
+		if modern then assert(batches > 0 and requests < 16)
+		else assert(batches == 0 and requests >= 16) end
+		local detail = Detail(a,b.name,16)
+		assert(detail.objectives[1].current == 2 and detail.objectives[2].finished == false)
+	end
+end)
+
+AuditCase("optional batch rejects mismatched revisions, scope and malformed rows", function()
+	local net, peers = Party(2, 1)
+	local a = peers[1]
+	local data = {partyOnly=true,background=true,objectiveQuestId=1,detailBatch="abc:1,2"}
+	local ids,revision = a:ParseObjectiveBatch(data)
+	assert(revision == "abc" and ids[2] == 2)
+	data.background = nil
+	assert(not a:ParseObjectiveBatch(data))
+	data.background = true
+	for _, wire in ipairs({"abc:2,1","abc:1,1","abc:1,","abc:1,0","abc:1,2,3a","abc:1,2,,3"}) do
+		data.detailBatch = wire
+		assert(not a:ParseObjectiveBatch(data))
+	end
+	local pending = {background=true,requiresGroup=true,batch={ids=ids,revision=revision,entries={{questTitle="a"},{questTitle="b"}}}}
+	local reply = {revision=revision,count=2,packedObjectives="1;item,0,0,1,4:a:;b-;"}
+	local rows = assert(a:UnpackObjectiveBatch(reply,pending))
+	assert(rows[1].objectives[1].text == "a:;b" and not rows[2].objectives)
+	reply.revision = "old"
+	assert(not a:UnpackObjectiveBatch(reply,pending))
+	reply.revision = revision
+	for _, text in ipairs({"1;item,0,0,1,4:a","-;0;extra","21;","0;","0;-1;","99;0;"}) do
+		reply.packedObjectives = text
+		assert(not a:UnpackObjectiveBatch(reply,pending))
+	end
+end)
 
 _G.QuestTogether:RecordTestModule("scripts/regression_party_sync.lua")

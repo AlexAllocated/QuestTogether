@@ -420,7 +420,7 @@ local function SetChainLoading(addon, row, loading)
 	end)
 end
 
-local function DrawCompareRows(self, frame, session, rows, width, actionX)
+local function DrawCompareRows(self, frame, session, rows, width, actionX, only)
 	local theme = self:GetScrollWindowTheme()
 	local dark, colors = theme.dark, theme.status
 	local followTarget = self.GetPartyQuestFollowTarget and self:GetPartyQuestFollowTarget()
@@ -428,7 +428,8 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 	for i, member in ipairs(session.members) do
 		focusIDs[i] = self.GetPartyQuestFocusID and self:GetPartyQuestFocusID(member.name)
 	end
-	for i, row in ipairs(frame.rows) do
+	for i = only or 1, only or #frame.rows do
+		local row = frame.rows[i]
 		local slot = frame.visibleRows[i]
 		local data = slot and rows[slot.index]
 		if row.data ~= data or row.session ~= session then
@@ -441,6 +442,10 @@ local function DrawCompareRows(self, frame, session, rows, width, actionX)
 		end
 		row.data = data
 		row.session = session
+		if data and data.detailMember and not data.chainClosing then
+			self:ObserveDiagnosticView("pqlDetail", data.detailMember, data.stale and "stale"
+				or data.status == "Loading" and "loading" or data.status == "Unknown" and "unknown" or "ready")
+		end
 		if not data then
 			row:Hide()
 			row.clip:Hide()
@@ -1919,16 +1924,59 @@ function Presenter:CreatePartyQuestCompareWindow()
 	return frame
 end
 
-function QuestTogether:QueuePartyQuestCompareRender()
-	local session = self.partyQuestCompareSession
-	if not session then
-		return
-	end
-	if self.QueuePartyQuestChainRefresh then self:QueuePartyQuestChainRefresh() end
-	self:ScheduleDeferredWork("foreign_frame_mutation", "party_compare_render", function()
-		if self.partyQuestCompareSession == session then
-			self:RenderPartyQuestCompare()
+-- A counter update normally leaves the sort, filters, navigation and row
+-- geometry unchanged. Stage just the affected detail groups and fall back to
+-- a full render for transitions or changes to the number or height of rows.
+function QuestTogether:PatchPartyQuestDetails(session, dirty)
+	local frame = self.partyQuestCompareWindow
+	if not frame or frame.displaySession ~= session or not frame.displayRows or not frame.visibleRows
+		or frame.rendering or frame.chainExpansion or frame.expansions or session.chains
+		or self:IsWorkBlocked("foreign_frame_mutation") then return false end
+	local rows, staged = frame.displayRows, {}
+	for index, row in ipairs(rows) do
+		local requested = dirty[row.questId]
+		local member = requested and requested[row.detailMember]
+		if member and session.byName[member.name] == member then
+			local fresh = {}
+			self:AppendPartyQuestObjectiveRows(fresh, member, row.questId)
+			if (row.hint or "") ~= (fresh[1].hint or "") then return false end
+			local following = rows[index + #fresh]
+			if following and following.kind == "objective" then return false end
+			for offset, replacement in ipairs(fresh) do
+				local previous = rows[index + offset - 1]
+				if not previous or previous.kind ~= replacement.kind or previous.questId ~= row.questId then return false end
+				replacement.rowId, replacement.parentRowId = previous.rowId, previous.parentRowId
+				staged[index + offset - 1] = replacement
+			end
 		end
+	end
+	for index, row in pairs(staged) do rows[index] = row end
+	for slot, visible in ipairs(frame.visibleRows) do
+		if staged[visible.index] then
+			local width = frame.content:GetWidth()
+			DrawCompareRows(self, frame, session, rows, width, width - ACTION_WIDTH, slot)
+		end
+	end
+	return true
+end
+
+function QuestTogether:QueuePartyQuestCompareRender(id, member)
+	local session = self.partyQuestCompareSession
+	if not session then return end
+	if id and member and not session.fullRender then
+		local dirty = session.dirtyDetails or {}
+		dirty[id] = dirty[id] or {}
+		dirty[id][member.name] = member
+		session.dirtyDetails = dirty
+	elseif not id or not member then
+		session.fullRender = true
+		if self.QueuePartyQuestChainRefresh then self:QueuePartyQuestChainRefresh() end
+	end
+	self:ScheduleDeferredWork("foreign_frame_mutation", "party_compare_render", function()
+		if self.partyQuestCompareSession ~= session then return end
+		local dirty = not session.fullRender and session.dirtyDetails
+		session.fullRender, session.dirtyDetails = nil, nil
+		if not dirty or not self:PatchPartyQuestDetails(session, dirty) then self:RenderPartyQuestCompare() end
 	end, 0.05, "party compare render")
 end
 
@@ -2039,7 +2087,6 @@ function Presenter:RenderPartyQuestCompare()
 		frame.title:SetText(session.mode == "target" and L("Compare Quests") or L("Party Quest Log"))
 	end
 	local width = ContentWidth(frame)
-	local actionX = width - ACTION_WIDTH
 	frame.rendering = true
 	local filters = self:GetPartyQuestCompareFilters()
 	local filterCount, filterLabel = self:GetPartyQuestCompareFilterLabel()

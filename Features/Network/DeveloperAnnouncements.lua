@@ -402,6 +402,7 @@ function QT:AdmitDeveloperAnnouncementPacket()
 	local now = Now(self)
 	s.packetTokens = math.min(PACKET_BURST, s.packetTokens + math.max(0, now - s.packetAt) * PACKETS_PER_SECOND)
 	s.packetAt = now
+	if s.packetFrame ~= now then s.framePackets, s.packetFrame = 0, now end
 	if s.framePackets >= PACKETS_PER_FRAME or s.packetTokens < 1 then
 		Count(s, "ingressDropped")
 		return false

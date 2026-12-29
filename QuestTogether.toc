@@ -121,6 +121,7 @@ Features/Network/CommsTransfer.lua
 Features/Network/CommunicationCoordinator.lua
 Features/Network/MeshNetwork.lua
 Features/Network/MeshPublications.lua
+Features/QuestLog/ObjectiveBatch.lua
 Features/QuestLog/QuestCompareCommunication.lua
 Features/Party/QuestCompletion.lua
 Features/Quests/QuestSharingResults.lua
@@ -137,6 +138,7 @@ Features/QuestLog/QuestCompareChains.lua
 Features/QuestLog/QuestCompare.lua
 Features/QuestLog/QuestCompareFilters.lua
 Features/QuestLog/QuestCompareObjectives.lua
+Features/Party/QuestState.lua
 Features/Party/PartyQuestProgress.lua
 Features/Party/PartyQuestSync.lua
 Features/QuestLog/QuestCompareInteraction.lua

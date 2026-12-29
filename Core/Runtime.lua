@@ -82,6 +82,7 @@ function QT:InitializeRuntimeCoordinator()
 	local frame = rawget(self,"runtimeCoordinatorFrame") or self:CreateRuntimeCoordinatorFrame()
 	if not self.LibChev.CanMutateOwnedRegion(frame) then return false end
 	self.runtimeCoordinatorFrame = frame
+	self.runtimeScopesStopped = nil
 	local state = { metrics={}, last=self.API.GetTime() }
 	self.runtimeCoordinatorState = state
 	local function current() return rawget(self,"runtimeCoordinatorState")==state and self.isEnabled end
@@ -100,7 +101,8 @@ function QT:InitializeRuntimeCoordinator()
 			sample.frames,sample.max = sample.frames+1,math.max(sample.max,elapsed)
 			if elapsed>=.05 then sample.slow=sample.slow+1 end
 		end
-		if not runtime or not runtime:NextDue() or runtime:NextDue()>now then return end
+		local due = runtime and runtime:NextDue()
+		if not due or due > now then return end
 		local profile=self.API.ProfileMilliseconds
 		local start=profile and profile()
 		runtime:Flush(now)
@@ -150,6 +152,8 @@ end
 
 function QT:ResetRuntimeCoordinator()
 	local state = rawget(self, "runtimeCoordinatorState")
+	if not state and self.runtimeScopesStopped then return end
+	self.runtimeScopesStopped = true
 	if state and state.runtime then state.runtime:Stop() end
 	if not state or not state.runtime then
 		-- A partial enable can own native resources before the host is armed.

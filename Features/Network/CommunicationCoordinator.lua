@@ -471,10 +471,7 @@ function QT:SubmitCommunication(operation, record, routes, options)
 			if descriptor.publishesLocation and not self:CanPublishPlayerLocation() then
 				return false
 			end
-			if not Predicate(self, options.isCurrent) or not Current(self, s) then
-				return false
-			end
-			return not policy or not policy.canSend or policy.canSend(self, data, route, options)
+			return Predicate(self, options.isCurrent) and Current(self, s)
 		end
 		local completed, started = false, false
 		descriptor.onStarted = function()
@@ -932,7 +929,11 @@ local function DispatchOperation(self, frame, data, sender, context)
 		end
 		self:RecordAnnouncementLatency(event)
 		self:RecordQTPlayerPresence(sender, true)
-		if self:ObservePartyQuestProgress(event, sender, context) then
+		-- Loot does not change ownership. An item can start a quest that
+		-- the sender hasn't accepted, so it must never create a progress row.
+		if event.eventType == "QUEST_STARTER_FOUND" then
+			self:ObservePartyAnnouncementAudio(event, sender)
+		elseif self:ObservePartyQuestProgress(event, sender, context) then
 			self:ObservePartyQuestSyncEvent(event, sender, context)
 			self:ObservePartyAnnouncementAudio(event, sender)
 		end
@@ -1089,6 +1090,13 @@ local function AdmitIncoming(a, wire, distribution, sender)
 	end
 	local reserved = (GROUP[distribution] or distribution == "WHISPER")
 		and ((s.inboundTargets[sender] or 0) > 0 or a:IsGroupedSender(sender))
+	-- GetTime is constant within a frame. Reset on demand, even if the
+	-- coordinator sleeps for several frames with no work to do.
+	local now = Now(a)
+	if s.ingressFrame ~= now then
+		s.ingressFrame = now
+		s.ingressPackets, s.ingressBytes, s.ingressPublicPackets, s.ingressPublicBytes = 0, 0, 0, 0
+	end
 	local packets, bytes = s.ingressPackets or 0, s.ingressBytes or 0
 	local publicPackets, publicBytes = s.ingressPublicPackets or 0, s.ingressPublicBytes or 0
 	if
@@ -1101,7 +1109,6 @@ local function AdmitIncoming(a, wire, distribution, sender)
 		return false
 	end
 	s.ingressPackets, s.ingressBytes = packets + 1, bytes + #wire
-	if packets == 0 then a:WakeCommunication() end
 	if not reserved then
 		s.ingressPublicPackets, s.ingressPublicBytes = publicPackets + 1, publicBytes + #wire
 	end
@@ -1269,8 +1276,7 @@ local function MaintainReplies(self, s, now)
 	end
 end
 
--- A frame allowance is reset on the wake after ingress. Idle time never
--- accrues credit. Transfer completion and new sends explicitly wake the pump.
+-- Transfer completion and new sends explicitly wake the pump.
 function QT:NextCommunicationDeadline(now)
 	local s = rawget(self,"communicationState")
 	if not s or not Current(self,s) then return end
@@ -1318,7 +1324,7 @@ function QT:UpdateCommunicationRuntime()
 		s.runtimeStep = index % #RUNTIME_STEPS + 1
 		s.runtimeActiveStep = type(step) == "string" and step or (index == 6 and "requests" or "replies")
 		local tx = step=="DrainTransport" and self:GetTransportState()
-		if tx and tx.sendDue and now < tx.sendDue and now >= tx.tokenAt then
+		if tx and (#tx.queue == 0 or tx.sendDue and now < tx.sendDue and now >= tx.tokenAt) then
 			-- Native submission always revalidates the live row at the deadline.
 		elseif type(step) == "function" then step(self, s, now)
 		elseif step ~= "UpdateCommunicationRequests" or self[step] then self[step](self, now) end
@@ -1390,23 +1396,6 @@ function QT:FlushCommunicationDeparture()
 		table.insert(routes, 1, { distribution = group })
 	end
 	return self:Emit("BYE", { reason = "departure" }, routes, { direct = true, priority = "control" })
-end
-function QT:EndCommsWorldSession(preserveVerifiedPeers)
-	self:ResetQuestFocusWindow()
-	self:CancelPartyQuestObjectiveRequests(rawget(self, "partyQuestCompareSession"))
-	self:ResetPartyQuestSync()
-	self:ResetPartyQuestProgress()
-	self:ResetLocalizedQuestTitles()
-	return self:EndCommunicationSession(preserveVerifiedPeers)
-end
-function QT:ResumeCommsWorldSession()
-	local result = self:ResumeCommunicationSession()
-	local session = rawget(self, "partyQuestCompareSession")
-	self:UpdatePartyQuestSync()
-	if session then
-		self:RefreshPartyQuestCompare(nil, nil, true)
-	end
-	return result
 end
 function QT:FlushGeographicDeparture()
 	return self:FlushCommunicationDeparture()

@@ -314,7 +314,8 @@ local function ReadStarters(addon, state, startedBy)
 	local locations, seen, itemStarted = {}, {}, type(startedBy) == "table" and type(startedBy[3]) == "table" and #startedBy[3] > 0
 	local maps = ReadAreaMaps(state)
 	for slot = 1, 2 do
-		local entity = slot == 1 and state.provider.Npc or state.provider.Object
+		local entity
+		if slot == 1 then entity = state.provider.Npc else entity = state.provider.Object end
 		if type(entity) == "table" and type(entity.GetAll) == "function" then
 			for _, id in ipairs(type(startedBy) == "table" and startedBy[slot] or {}) do
 				if ID(id) then
@@ -342,7 +343,8 @@ local function ReadStarters(addon, state, startedBy)
 			end
 		end
 	end
-	return locations, #locations > 0 and nil or (itemStarted and "item_started" or "location_unknown")
+	if #locations > 0 then return locations, nil end
+	return locations, itemStarted and "item_started" or "location_unknown"
 end
 local function ReadQuestieMetadata(addon, state, id)
 	local values = state.provider.Quest.GetAll(id, META_FIELDS)
@@ -522,7 +524,8 @@ function QT:GetQuestChainStarterLocations(id, currentMap)
 		if a.x ~= b.x then return a.x < b.x end
 		return a.y < b.y
 	end)
-	return result, info and info.locationReason or "loading"
+	if not info then return result, "loading" end
+	return result, info.locationReason
 end
 
 -- Some map requests never get a QUESTLINE_UPDATE. Retry once and then

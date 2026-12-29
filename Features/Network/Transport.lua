@@ -27,7 +27,7 @@ local METRICS = {
 }
 local NATIVE_RESULTS = {}
 local NATIVE_ROUTES = { PARTY = true, RAID = true, INSTANCE_CHAT = true, WHISPER = true }
-local QUEST_OPERATIONS = { QCMP = true, QCRS = true, FXACK = true, FXEND = true, FXNACK = true }
+local QUEST_OPERATIONS = { QCMP = true, QCRS = true, FXACK = true, FXEND = true, FXMISS = true, FXSTAT = true }
 local FAILURE_REPORT_INTERVAL = 60
 for code = 0, 12 do
 	local key = "nativeResult" .. code
@@ -550,7 +550,7 @@ local function SelectClass(a, s, now, cursor, lastFlow, eligible, reserveTurn, f
 		local class, flows, seen = CLASSES[slot], {}, {}
 		for _, row in ipairs(s.queue) do
 			local flow = flowKey and flowKey(row) or row.flow
-			local trackable, trackingReason = true, nil
+			local trackable, trackingReason = true
 			if row.priority == class and eligible(row) then
 				trackable, trackingReason = WhisperTrackable(a, row.route)
 				if not trackable and row.correlationBlocked ~= trackingReason then
@@ -607,7 +607,7 @@ local function Select(a, s, now)
 		return not candidate.meshTraffic
 			or (candidate == mesh and s.meshTokens >= 1 and s.meshByteTokens >= Cost(a, candidate.wire))
 	end, true, SharedFlow)
-	return row, slot, row == mesh and meshSlot or nil
+	return row, slot, row == mesh and meshSlot or nil, mesh
 end
 function QT:DrainTransport()
 	local s, now = self:GetTransportState(), Now(self)
@@ -631,6 +631,7 @@ function QT:DrainTransport()
 			Complete(s, row, false, reason)
 		end
 	end
+	local reserved, reservedMesh
 	for _ = 1, 2 do
 		if self:GetTransportState() ~= s or s.departing or not self.isEnabled or self.isLoggingOut
 			or ChatRestricted(self) then
@@ -642,8 +643,9 @@ function QT:DrainTransport()
 		-- Do not rescan every flow and whisper filter when no packet can send.
 		if #s.queue == 0 or s.tokens < 1 or s.byteTokens < Cost(self, "x")
 			or (s.blockedUntil and now < s.blockedUntil) then break end
-		local row, slot, meshSlot = Select(self, s, now)
+		local row, slot, meshSlot, mesh = Select(self, s, now)
 		if not row then
+			reservedMesh = mesh
 			break
 		end
 		if not Current(row) then
@@ -678,6 +680,7 @@ function QT:DrainTransport()
 			break
 		end
 		if not Take(s, now, Cost(self, row.wire), row.meshTraffic) then
+			reserved = row
 			break
 		end
 		if not Remove(s, row) then
@@ -711,14 +714,19 @@ function QT:DrainTransport()
 	-- Predict the next possible send without executing policy predicates.
 	-- Credit is still charged and eligibility checked only at native submission.
 	local due
+	-- The scheduler reserves a turn before checking its byte cost. A cheaper
+	-- packet behind that turn cannot advance until the reservation can.
+	local floorCost = reserved and Cost(self, reserved.wire) or 0
+	local meshCost = reservedMesh and Cost(self, reservedMesh.wire) or 0
+	local restricted = ChatRestricted(self)
 	for _, item in ipairs(s.queue) do
-		local cost = Cost(self, item.wire)
+		local cost = math.max(floorCost, Cost(self, item.wire), item.meshTraffic and meshCost or 0)
 		local wait = math.max(0, (1-s.tokens)/s.packetRate, (cost-s.byteTokens)/BYTE_RATE)
 		if item.meshTraffic then
 			wait = math.max(wait, (1-s.meshTokens)/MESH_PACKET_RATE, (cost-s.meshByteTokens)/MESH_BYTE_RATE)
 		end
 		local at = math.max(s.tokenAt + wait, item.retryAt or 0, s.blockedUntil or 0)
-		if item.correlationBlocked or ChatRestricted(self) then at = math.max(at, now + 0.2) end
+		if item.correlationBlocked or restricted then at = math.max(at, now + 0.2) end
 		due = math.min(due or item.expires, item.expires, at)
 	end
 	s.sendDue = due

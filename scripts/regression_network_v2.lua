@@ -1045,6 +1045,9 @@ QT:RegisterTest("communication budget resumes owners and preserves deadlines acr
 	local net = QT:CreateTestNetwork()
 	local a = net:AddPeer("Budget-Realm")
 	a:InitializeCommunications()
+	-- This fixture replaces DrainTransport with a timing spy. Keep its
+	-- queue nonempty so the empty-transport fast path does not skip it.
+	a:GetTransportState().queue[1] = {}
 	local ms, calls, cancelled = 0, {}, 0
 	a.API.ProfileMilliseconds = function() return ms end
 	local owners = { "UpdateMeshNetwork", "UpdateMeshPublications", "UpdateDeveloperAnnouncements",

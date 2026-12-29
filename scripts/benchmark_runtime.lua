@@ -33,12 +33,19 @@ end
 local function size(t) local n=0;for _ in pairs(t or {}) do n=n+1 end;return n end
 local function network()
   local regional=arg[8]=="regional"
+  local channelFault=arg[13]=="channel-fault"
   local n,fps,seconds,warm,mode=tonumber(arg[2]) or 12,tonumber(arg[3]) or 60,tonumber(arg[4]) or 12,tonumber(arg[5]) or 45,arg[6] or "base"
   local net=qt:CreateTestNetwork{fps=math.min(10,fps),seed=1537,latency=.08,joinDelay=.3,directoryDelay=.5}
   local peers={}
   for i=1,n do
     local party=arg[7]=="party" and i<=5 and "one" or nil
     local p=net:AddPeer("Crowd"..i..(regional and " Beta" or "-Realm"),{regional=regional,group=party,x=.15+i*.012,y=.18})
+    -- Supply the native recovery contract explicitly. Missing native
+    -- fixtures must not make warnings count as a successful baseline.
+    p.API.CheckChatChannelOrderRecovery=function()
+      if channelFault then return false,"pending","recovery" end
+      return true,"none"
+    end
     p.HandleAnnouncementEvent=function() end
     peers[i]=p
     if party then
@@ -121,6 +128,7 @@ local function network()
       assert(p.diagnosticErrorCount==1 and p.diagnosticLastError:find("chat channel ordering",1,true),p.diagnosticLastError)
     end
   end
+  assert(errors==(channelFault and n or 0),"unexpected channel warnings: "..errors)
   table.sort(samples)
   assert(#samples==fps*d,"unexpected frame count "..#samples)
   printf("%s  peers=%d fps=%d window=%d+%d  queue=%.1f retained=%.1f out=%.1f in=%.1f neighbors=%.1f dots=%.1f tx/s=%.2f orderWarnings=%d",mode,n,fps,warm,seconds,q/d,r/d,x/d,y/d,m/d,j/d,(t1-t0)/d,errors)

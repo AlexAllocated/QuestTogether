@@ -7,6 +7,12 @@ path = 'Features/'+owner+'/Feature.lua'
 source = (ROOT/path).read_text()
 state = 'self.partyQuestSyncState = nil' if qt else 'H.live.enabled = false'
 for snippet, expected in (
+    ('local ref = a.partyQuestSyncState; ref.members = {}', 'cannot mutate'),
+    ('a.partyQuestSyncState, a.audioState = nil, nil', 'cannot mutate'),
+    ('a:GetPartyQuestSyncMember("peer").entries = {}', 'cannot mutate'),
+    ('a:UpdatePartyQuestSync()', 'undeclared command dependency'),
+    ('globalMissing = 3', 'undeclared global'),
+    ('if policy then return end', 'undeclared global'),
     ('f:On("Unknown","changed",paint)', 'undeclared subscription'),
     ('C_Timer.After(1,paint)', 'unmanaged timer'),
     ('frame:SetScript("OnUpdate",paint)', 'unmanaged timer'),

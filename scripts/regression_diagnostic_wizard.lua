@@ -142,7 +142,8 @@ Case("silence, rejected native send, one way and partial delivery stay bounded",
 			if frame.operation ~= "QDIA" then return end
 			if failure == "silent" or (failure == "oneway" and receiver == a)
 				or (failure == "missing" and frame.total > 1 and frame.part == 2 and receiver == b)
-				or (failure == "ack" and receiver == b and a.diagnosticSession and a.diagnosticSession.peers[1].remote) then return {drop=true} end
+				or (failure == "ack" and receiver == b and (a.diagnosticSession or a.lastDiagnosticReport)
+					and (a.diagnosticSession or a.lastDiagnosticReport).peers[1].remote) then return {drop=true} end
 		end
 		if failure == "send" then
 			net.sendRule = function(row) return row.wire:find("|QDIA|",1,true) and 9 or 0 end
@@ -254,4 +255,62 @@ Case("flags local feature failures independently and retains the original snapsh
 		assert(s.report:find("check."..key.."=warning",1,true), key)
 	end
 end)
+
+Case("lost acknowledgment is retried once after the initiator finishes", function()
+	local net, a, b = Network(2, "PARTY")
+	local s = Begin(a)
+	local t = Wait(net, b, "consent", 8)
+	local attempts = 0
+	net.deliveryRule = function(packet, receiver)
+		if receiver == b and packet.wire:find("|QDIA|", 1, true) and packet.wire:find("ack", 1, true) then
+			attempts = attempts + 1
+			if attempts == 1 then return { drop = true } end
+		end
+	end
+	assert(b:StartDiagnosticChecks("party", false))
+	Wait(net, a, "results", 30)
+	local first = s.report
+	Wait(net, b, "results", 25)
+	assert(attempts == 2 and s.peers[1].reacked and t.peers[1].resultRetried)
+	assert(t.peers[1].state == "complete" and s.report == first)
+	Report(s)
+	Report(t)
+end)
+
+Case("late hitch and actual world exit survive final report collection", function()
+	local net, a = Network()
+	net.fps = 60
+	local s = a:BeginDiagnosticSession()
+	assert(a:StartDiagnosticChecks("all", true))
+	net:Advance(6)
+	net:Step(.2)
+	net:Advance(1)
+	a:PLAYER_LEAVING_WORLD()
+	assert(s.outcome == "leaving" and s.after.leaving and QT.Support.snapshot(a).leaving)
+	for _, check in ipairs(s.checks) do
+		if check.key == "performance" then
+			assert(check.status == "warning" and tonumber(s.after.worstFrameMS) >= 199)
+			return
+		end
+	end
+	error("missing performance check")
+end)
+
+Case("a counterless quest cannot mask a readable sample", function()
+	for _, readable in ipairs({1, 2}) do
+		local net, a, b = Network(2, "PARTY")
+		net:SetQuestLog(b, {{questID=1,title="First"}, {questID=2,title="Second"}})
+		b:InvalidateQuestCompareSnapshot()
+		function b:ReadQuestCompareObjectives(id)
+			if id ~= readable then return {} end
+			return {{questId=id,objectiveIndex=1,text="Collect",kind="item",current=1,required=2,finished=false}}
+		end
+		local s = Begin(a)
+		Wait(net,b,"consent",8)
+		assert(b:StartDiagnosticChecks("party",false))
+		Wait(net,a,"results",35)
+		assert(s.peers[1].facts.objective == "1" and s.peers[1].state == "complete")
+	end
+end)
+
 _G.QuestTogether:RecordTestModule("scripts/regression_diagnostic_wizard.lua")

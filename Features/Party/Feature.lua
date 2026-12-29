@@ -3,6 +3,13 @@ local QT = _G.QuestTogether
 QT:RegisterFeature({
 	name = "Party", depends = { "Network" },
 	start = function(f, a)
+		local publish = f:Store("summary", 0)
+		local revision = 0
+		a.publishPartySummary = function()
+			revision = revision + 1
+			publish(revision)
+		end
+		f:Own(function() a.publishPartySummary = nil end)
 		a:WatchFeature(f,"CheckGroupReception",function(host)
 			return host.groupReception and host.groupReception.retryAt
 		end,function(host) return host.groupReception and host.groupReception.retryAt end)

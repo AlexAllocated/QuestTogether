@@ -1496,7 +1496,6 @@ function QuestTogether:InitializeProfilesWindow(parentCategory)
 		-92,
 		240,
 		function(dropdown)
-			local currentProfileKey = QuestTogether:GetCurrentProfileKey()
 			for _, profileKey in ipairs(QuestTogether:GetProfileKeys()) do
 				local info = {}
 				info.text = profileKey
@@ -2633,7 +2632,6 @@ function QuestTogether:InitializeLauncherSettingsWindow(parentCategory)
 	if self.launcherSettingsFrame then return end
 	local frame, ui = CreateFeatureSettingsPage("QuestTogetherLauncherSettingsPanel", L("Controls & Launchers"),
 		L("Choose how to open QT and navigate its windows with a controller."))
-	local content = ui.content
 	ui:Text(L("Controller"), true)
 	ui:Check("nativeGamepadNavigation")
 	ui:Check("automaticGamepadLauncher")

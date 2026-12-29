@@ -420,8 +420,8 @@ function QT:UpdateGeographicComms()
 			and (full or not item.global and now >= route.nextLocation)
 		then
 			if not sampled then
-				local staged
-				staged, sampledLocation = self:BroadcastPlayerLocation(self:CanPublishPlayerLocation())
+				local _
+				_, sampledLocation = self:BroadcastPlayerLocation(self:CanPublishPlayerLocation())
 				sampled = true
 			end
 			local records, entries = self:BuildCommunicationStateRecords(not full, nil, public)

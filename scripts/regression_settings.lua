@@ -415,8 +415,8 @@ QT:RegisterTest("own bubble settings validate modes and refresh presentation wit
 		assert(not a:SetOption("ownChatBubbleMode", value))
 	end
 	assert(not a:SetOption("hideMyOwnChatBubbles", true))
-	assert(a.effects.RefreshActiveAnnouncementBubbles == 4)
-	assert(a.effects.RefreshPersonalBubbleAnchorVisualState == 4 and a.effects.RefreshPersonalBubbleEditModeDialog == 4)
+	assert(a.effects.RefreshActiveAnnouncementBubbles == 3)
+	assert(a.effects.RefreshPersonalBubbleAnchorVisualState == 3 and a.effects.RefreshPersonalBubbleEditModeDialog == 3)
 	assert(not a.effects.OnPlayerLocationOptionsChanged and not a.effects.BroadcastQuestPartnerStatus)
 	assert(not a.effects.QueuePartyNavigationUpdate)
 	a.db.profile.ownChatBubbleMode = "invalid"

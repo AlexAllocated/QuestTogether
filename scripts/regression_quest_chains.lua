@@ -636,4 +636,25 @@ QT:RegisterTest("party recovery settles silent native quest lines and still acce
 	Equal(a:GetQuestChainGraph(10).lineID, 55)
 end, { offline = true })
 
+
+QT:RegisterTest("missing NPC provider cannot substitute an object with the same ID", function()
+	for _, hasNpc in ipairs({true, false}) do
+		local provider = Provider({[1]={name="Start",startedBy={{11}}}})
+		if hasNpc then provider.Npc={GetAll=function() return {"NPC",{[12]={{20,30}}}} end} end
+		provider.Object={GetAll=function() return {"Object",{[13]={{70,77}}}} end}
+		WithProvider(provider,function()
+			local a = Fixture()
+			a:Open()
+			a:Flush()
+			Metadata(a,{1})
+			local locations, reason = a:GetQuestChainStarterLocations(1,102)
+			if hasNpc then
+				assert(#locations == 1 and locations[1].name == "NPC" and not reason)
+			else
+				assert(#locations == 0 and reason == "location_unknown")
+			end
+		end)
+	end
+end, {offline=true})
+
 _G.QuestTogether:RecordTestModule("scripts/regression_quest_chains.lua")

@@ -24,6 +24,7 @@ local function AddPeer(a, s, name, slot)
 	local h = rawget(a, "supportHistory")
 	local views = h and h.views[name] or {}
 	p.facts.pql, p.facts.pot = D.scalar(views.pql), D.scalar(views.pot)
+	p.facts.pqlDetail = D.scalar(views.pqlDetail)
 	p.facts.presence = p.seen
 	local m = a:GetPartyQuestSyncMember(name)
 	p.facts.baseline = m and D.scalar(a:GetPartyQuestDisplayState(m)) or "missing"
@@ -154,19 +155,39 @@ local function QuestCheck(a, s, p)
 		f.newRevision = D.scalar(m.revision ~= nil)
 	end
 	f.summary, f.installed = "1", "1"
-	local count, id = 0
-	for key in pairs(m.entries) do count = count + 1; id = id or key end
+	if f.objective then return end
+	if p.detail then
+		if not p.noCounters then return end
+		a:ReleasePartyQuestProgress(p, p.detail)
+		p.tried, p.detail, p.noCounters = p.detail, nil, nil
+		f.alternateSample = "1"
+	end
+	local count, id, best = 0
+	for key, entry in pairs(m.entries) do
+		count = count + 1
+		if key ~= p.tried then
+			local cached = m.objectiveDetails and m.objectiveDetails[key]
+			local rank = cached and cached.objectives and #cached.objectives > 0 and 1
+				or (entry.isComplete and 3 or 2)
+			if not id or rank < best or (rank == best and key < id) then id, best = key, rank end
+		end
+	end
 	f.questCount = tostring(count)
 	if not id or not m.supportsObjectives then f.objective = "skipped"; return end
-	if p.detail then return end
-	p.detail = true
-	local function Valid() return Current(a, s) and not p.done and s.phase == "running" end
+	p.detail = id
+	local function Valid() return Current(a, s) and p.detail == id and not p.done and s.phase == "running" end
 	local function Updated(r)
 		if Valid() then
 			f.detailState, f.detailStale = D.scalar(r.state), D.scalar(r.stale == true)
-			if r.hasEntry and r.objectives and not r.stale and r.snapshotAt and r.snapshotAt >= p.active then
-				f.objective, f.objectiveCount = "1", tostring(#r.objectives)
-				f.detailMS = tostring(math.floor((Now(a) - p.active) * 1000))
+			if r.hasEntry and not r.stale and r.snapshotAt and r.snapshotAt >= p.active then
+				if r.objectives and #r.objectives > 0 then
+					f.objective, f.objectiveCount = "1", tostring(#r.objectives)
+					f.detailMS = tostring(math.floor((Now(a) - p.active) * 1000))
+				elseif r.entry then
+					-- A valid counterless reply proves delivery, not completion.
+					f.noCounters = "1"
+					if p.tried then f.objective = "skipped" else p.noCounters = true end
+				end
 			end
 		end
 	end
@@ -193,6 +214,21 @@ function QT:ReceiveDiagnosticProbe(data, sender, context)
 		s.helper, s.token, s.label, s.deadline = true, token, string.char(64 + slot), now + 60
 		AddPeer(self, s, sender, slot)
 		return true
+	end
+	-- A repeat can arrive after the initiator has already closed the
+	-- wizard. Only acknowledge the exact accepted payload, once, during
+	-- its original consent window. Never reopen a completed session.
+	if step == "result" and whisper then
+		local prior = s or rawget(self, "lastDiagnosticReport")
+		local peer = prior and prior.byName[sender]
+		if peer and peer.remote and not prior.helper and prior.token == token and peer.slot == slot
+			and peer.selected and peer.invited and not peer.reacked and peer.resultSample == data.sample
+			and (prior.phase == "running" or prior.outcome == "complete")
+			and now >= peer.active and now < peer.deadline and prior.profile == (self.db and self.db.profile)
+			and prior.generation == self.commsWorldGeneration and prior.roster == self:GetPartyRosterFingerprint() then
+			peer.reacked = true
+			return Send(self, prior, peer, "ack", true, nil, true)
+		end
 	end
 	local p = s and s.byName[sender]
 	if step == "stop" and p and s.helper and s.phase == "consent" and s.token == token and p.slot == slot then
@@ -223,6 +259,7 @@ function QT:ReceiveDiagnosticProbe(data, sender, context)
 	if step == "result" and not s.helper and whisper and not p.remote then
 		p.remote = Unpack(data.sample)
 		if not p.remote then return false end
+		p.resultSample = data.sample
 		Send(self, s, p, "ack", true, nil, true)
 		return true
 	end
@@ -396,14 +433,14 @@ local function Progress(a, s, p, now)
 	local ready = f.party and f.whisper and f.bulk and f.summary and f.objective
 		and f.partyReceived and f.whisperReceived and f.bulkReceived
 	if s.helper and not p.resultSent and (ready or now >= p.deadline - 10) then
-		p.resultSent = now
-		Send(a, s, p, "result", true, Pack(a, s, p))
+		p.resultSent, p.resultSample = now, Pack(a, s, p)
+		Send(a, s, p, "result", true, p.resultSample)
 	elseif s.helper and p.resultSent and not p.delivered and not p.resultRetried
 		and now >= p.resultSent + 6 and now < p.deadline and f.resultW then
 		-- A locally accepted fragment can still hit the receiver's assembly cap.
 		-- Allow one repeat within the original consent window.
 		p.resultRetried = true
-		Send(a, s, p, "result", true, Pack(a, s, p))
+		Send(a, s, p, "result", true, p.resultSample)
 	end
 	local confirmed = s.helper and p.delivered or p.remote
 	if now >= p.deadline or (confirmed and (ready or s.helper)) then
@@ -439,6 +476,7 @@ function QT:FinishDiagnosticChecks(reason)
 	end
 	self:CancelCommunicationOwner(s, "cancelled")
 	s.after = D.snapshot(self)
+	if reason == "leaving" then s.after.leaving = "true" end
 	s.after.witness, s.after.handler = D.scalar(s.witness), D.scalar(s.handler)
 	s.after.nativePackets, s.after.unreadablePackets = D.scalar(s.nativePackets), D.scalar(s.unreadable)
 	s.after.observerFailed = D.scalar(s.observerFailed == true)
@@ -447,11 +485,14 @@ function QT:FinishDiagnosticChecks(reason)
 		local h = rawget(self, "supportHistory")
 		local views = h and h.views[p.name] or {}
 		p.facts.finalPql, p.facts.finalPot = D.scalar(views.pql), D.scalar(views.pot)
+		p.facts.finalPqlDetail = D.scalar(views.pqlDetail)
 	end
 	FillPerformance(self, s, s.after)
 	s.concerns = 0
 	for _, c in ipairs(s.checks) do
 		if c.key == "report" then c.status = "pass"
+		elseif c.key == "performance" and s.sample and (s.sample.slow > 0 or Now(self) >= s.runAt + 4) then
+			c.status = Evaluate(c.key, s.after)
 		elseif c.status == "running" or c.status == "pending" then c.status = "skipped" end
 		if c.status ~= "pass" and c.status ~= "skipped" then s.concerns = s.concerns + 1 end
 	end

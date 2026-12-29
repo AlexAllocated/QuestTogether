@@ -37,37 +37,6 @@ local function EntryMap(addon, entries)
 	return result
 end
 
--- Publish a snapshot and its certificate together. Installed entry maps are not
--- mutated in place: refreshes stage privately and detail updates replace the map.
--- Passing nil retires all evidence owned by the previous snapshot.
-function QuestTogether:SetPartyQuestMemberSnapshot(member, entries, revision, sampledAt)
-	if not entries or member.isLocal or member.revision ~= revision then
-		self:CancelPartyQuestCompletionRequest(member)
-		member.questHistory = {}
-		member.historyFailures = {}
-		member.historyGeneration = (member.historyGeneration or 0) + 1
-	end
-	member.entries, member.revision, member.sampledAt =
-		entries or {}, entries and revision or nil, entries and sampledAt or nil
-end
-
-function QuestTogether:UpdatePartyQuestMemberEntry(member, questId, entry)
-	local previous = member.entries[questId]
-	local sameSummary = (previous == nil and entry == nil) or (previous
-		and entry
-		and (previous.questTitle or "") == (entry.questTitle or "")
-		and (previous.isComplete == true) == (entry.isComplete == true)
-		and previous.isPushable == entry.isPushable)
-	local entries = {}
-	for id, value in pairs(member.entries) do
-		entries[id] = value
-	end
-	entries[questId] = entry
-	-- Objective progress alone does not change the certified log. Ownership,
-	-- title, readiness or shareability changes require a new full certificate.
-	self:SetPartyQuestMemberSnapshot(member, entries, sameSummary and member.revision or nil, member.sampledAt)
-end
-
 function QuestTogether:CancelPartyQuestCompare()
 	local session = self.partyQuestCompareSession
 	self:CancelPartyQuestObjectiveRequests(session)
@@ -290,7 +259,9 @@ function QuestTogether:RefreshPartyQuestCompare(preferredName, targetName, condi
 		if prior and not shared then
 			self:SetPartyQuestMemberSnapshot(member, prior.entries, prior.revision, prior.sampledAt)
 		end
-		member.classFile = member.isLocal and self:GetPlayerClassFile() or self:GetGroupedSenderClassFile(name)
+		if not shared then
+			member.classFile = member.isLocal and self:GetPlayerClassFile() or self:GetGroupedSenderClassFile(name)
+		end
 		session.members[#session.members + 1] = member
 		session.byName[name] = member
 		if preserveColumns and previous.collapsedPlayers and previous.collapsedPlayers[name] then

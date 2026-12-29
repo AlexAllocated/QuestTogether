@@ -111,7 +111,10 @@ function QuestTogether:ApplySettingsTransaction(changed, context)
 	end
 	-- Revocation must happen before any restart or asynchronous effect.
 	self:ApplyFeaturePolicies(changed, all)
-	self.locationPolicyRevision = (self.locationPolicyRevision or 0) + 1
+	if Has("experimentalLayerDetection","sharingAudience","sharePlayerLocation","showPlayerLocations",
+		"showWorldMapData","clusterPlayerLocations","onlyShowQuestPartners") then
+		self.locationPolicyRevision = (self.locationPolicyRevision or 0) + 1
+	end
 	if self.CommitFeatureSettings then self:CommitFeatureSettings(changed,all) end
 	if Has("autoThankBuffs") then
 		Invoke(self, "InitializeAutoThanks")

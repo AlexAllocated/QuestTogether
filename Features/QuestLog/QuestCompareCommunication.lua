@@ -302,6 +302,11 @@ function QuestTogether:HandleQuestCompareResponse(data, sender)
 		self:TraceDiagnostic("objective_mismatch", sender, "QCRS"); return false
 	end
 	local entries, order = {}, {}
+	local packed = data.packedObjectives
+	if packed then
+		data.entries = self:UnpackObjectiveBatch(data, pending)
+		if not data.entries then self:TraceDiagnostic("invalid_entry", sender, "QCRS"); return false end
+	end
 	if data.unchanged then
 		if
 			pending.objectiveQuestId
@@ -317,7 +322,7 @@ function QuestTogether:HandleQuestCompareResponse(data, sender)
 		if type(data.entries) ~= "table" or #data.entries > 100 or data.count ~= #data.entries then
 			self:TraceDiagnostic("count_mismatch", sender, "QCRS"); return false
 		end
-		if pending.objectiveQuestId and #data.entries > 1 then
+		if pending.objectiveQuestId and not packed and #data.entries > 1 then
 			self:TraceDiagnostic("excess_entries", sender, "QCRS"); return false
 		end
 		for _, row in ipairs(data.entries) do
@@ -325,7 +330,7 @@ function QuestTogether:HandleQuestCompareResponse(data, sender)
 			if
 				not id
 				or entries[id]
-				or (pending.objectiveQuestId and id ~= pending.objectiveQuestId)
+				or (pending.objectiveQuestId and id ~= pending.objectiveQuestId and not packed)
 				or type(row.questTitle) ~= "string"
 				or row.questTitle == ""
 			then
@@ -365,7 +370,7 @@ function QuestTogether:HandleQuestCompareResponse(data, sender)
 		end
 	end
 	if pending.receiver then
-		pending.receiver.onDone(true, true, data.classFile, data.revision, data.supportsQuestHistory == true)
+		pending.receiver.onDone(true, true, data.classFile, data.revision, data.supportsQuestHistory == true, data.supportsDetailBatch == true)
 	elseif self.PrintQuestCompareDone then
 		self:PrintQuestCompareDone(sender, #order, data.classFile)
 	end
@@ -431,6 +436,7 @@ function QuestTogether:RequestQuestCompare(speakerName, receiver)
 		receiver = receiver,
 		startedAt = self.API.GetTime(),
 		objectiveQuestId = receiver and receiver.objectiveQuestId,
+		batch = receiver and receiver.batch,
 		historyQuestIds = receiver and receiver.historyQuestIds,
 		requiresGroup = routes[1] and routes[1].requiresGroup,
 		classFile = self:GetGroupedSenderClassFile(target),
@@ -482,6 +488,7 @@ function QuestTogether:RequestQuestCompare(speakerName, receiver)
 		requestId = id,
 		targetName = target,
 		objectiveQuestId = pending.objectiveQuestId,
+		detailBatch = pending.batch and pending.batch.wire,
 		knownRevision = pending.knownRevision,
 		partyOnly = pending.requiresGroup == true,
 		historyQuestIds = pending.historyQuestIds,
@@ -507,6 +514,14 @@ function QuestTogether:HandleQuestCompareRequest(data)
 		or self:NormalizeMemberName(data.targetName) ~= self:NormalizeMemberName(self:GetPlayerFullName())
 	then
 		self:TraceDiagnostic("target_mismatch", sender, "QCMP"); return false
+	end
+	local ids, revision
+	if data.detailBatch then
+		ids, revision = self:ParseObjectiveBatch(data)
+		if not ids or not self:IsGroupedSender(sender) then
+			self:TraceDiagnostic("invalid_entry", sender, "QCMP")
+			return false
+		end
 	end
 	if data.historyQuestIds and (data.objectiveQuestId or data.knownRevision
 		or not self:ValidateQuestHistoryQuery(data.historyQuestIds)) then
@@ -540,6 +555,7 @@ function QuestTogether:HandleQuestCompareRequest(data)
 		data = data,
 		targetName = sender,
 		requiresGroup = data.partyOnly == true,
+		batchIds = ids, batchRevision = revision,
 		startedAt = now,
 		expiresAt = now + 180,
 		nextAttempt = now,
@@ -579,6 +595,8 @@ function QuestTogether:ProgressQuestCompareResponses(now)
 				entries, reason = self:BuildRevisionedQuestCompareEntries(job.data.objectiveQuestId, requireCurrentTick)
 			end
 			if entries then
+				local packed, count
+				if job.batchIds then packed, count = self:BuildObjectiveBatch(job, entries) end
 				local unchanged = entries.revision ~= nil and entries.revision == job.data.knownRevision
 				local response = {
 					requestId = job.data.requestId,
@@ -591,7 +609,12 @@ function QuestTogether:ProgressQuestCompareResponses(now)
 					entries = unchanged and {} or entries,
 					supportsQuestHistory = true,
 					historyStates = job.historyStates,
+					supportsDetailBatch = job.requiresGroup and not job.data.objectiveQuestId and not job.historyStates or nil,
 				}
+				if packed then
+					response.packedObjectives, response.count = packed, count
+					response.entries, response.revision = nil, job.batchRevision
+				end
 				job.expiresAt = job.startedAt + 600
 				local ok, status = self:Respond(
 					"QCRS",
