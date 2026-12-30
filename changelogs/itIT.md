@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.0
+
+QuestTogether riduce il lavoro in background e riprende più facilmente la sincronizzazione quando si interrompono gli aggiornamenti del gruppo.
+
+### Progressi del gruppo
+
+- Se entrambi avete aggiornato QT, è possibile controllare più missioni con una sola richiesta. Con le versioni precedenti, le missioni vengono ancora controllate una alla volta.
+- Il registro missioni e il tracciamento obiettivi del gruppo ora riconoscono i dati obsoleti con gli stessi criteri. Un vecchio contatore non sostituisce più lo stato più recente di una missione.
+- QT controlla meno spesso i messaggi in attesa di invio. Salvare le impostazioni senza modificarle non interrompe più la sincronizzazione.
+
+### Suoni e risoluzione dei problemi
+
+- Se hai attivato gli avvisi sonori, sentirai l’avviso anche quando un membro del gruppo annuncia di aver trovato un oggetto che avvia una missione.
+- Se i progressi non tornano, digita /qt diagnostics prima di ricaricare l’interfaccia. Il rapporto distingue i contatori mancanti da quelli obsoleti. Se la conferma di ricezione va persa, QT può inviarla di nuovo.
+
 ## 10.13.1
 
 Se usi entrambi gli addon per la prima volta, le finestre di benvenuto si aprono una alla volta.

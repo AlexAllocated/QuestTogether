@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.0
+
+QuestTogether allège le travail en arrière-plan et reprend plus facilement la synchronisation après une interruption.
+
+### Progression du groupe
+
+- Si vous avez tous les deux installé la mise à jour, QT peut vérifier plusieurs quêtes en une seule demande. Avec une version plus ancienne, les quêtes sont toujours vérifiées une par une.
+- Le Journal de quêtes du groupe et le Suivi des objectifs du groupe utilisent désormais les mêmes critères pour repérer les données périmées. Un ancien compteur ne remplace plus un état de quête plus récent.
+- QT vérifie moins souvent les messages en attente d’envoi. Enregistrer vos réglages sans les modifier ne coupe plus la synchronisation.
+
+### Sons et dépannage
+
+- Si les alertes sonores sont activées, vous entendez aussi celle qui accompagne l’annonce d’un membre du groupe ayant trouvé un objet qui lance une quête.
+- En cas d’écart, tapez /qt diagnostics avant de recharger l’interface. Le rapport distingue les compteurs absents des compteurs périmés. QT peut renvoyer un accusé de réception perdu.
+
 ## 10.13.1
 
 Vous découvrez les deux addons en même temps ? Les fenêtres de bienvenue s’affichent désormais l’une après l’autre.

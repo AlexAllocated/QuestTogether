@@ -3,6 +3,140 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.13.1",
+        "welcome": "Setting up both addons for the first time? You’ll see one welcome window at a time.",
+        "sections": [
+          {
+            "title": "First-time setup",
+            "items": [
+              "With ChocolateBars 1.16.0 or later, choose your QuestTogether preset first. The ChocolateBars style picker opens afterward. Updating keeps your current settings."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.13.1",
+        "welcome": "Wenn du beide Addons zum ersten Mal einrichtest, öffnen sich die Fenster jetzt nacheinander.",
+        "sections": [
+          {
+            "title": "Erste Schritte",
+            "items": [
+              "Zuerst wählst du deine Voreinstellung für QuestTogether. Danach fragt dich ChocolateBars ab Version 1.16.0 nach deinem bevorzugten Stil. Beim Update bleiben deine Einstellungen erhalten."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.13.1",
+        "welcome": "Vous découvrez les deux addons en même temps ? Les fenêtres de bienvenue s’affichent désormais l’une après l’autre.",
+        "sections": [
+          {
+            "title": "Première configuration",
+            "items": [
+              "Choisissez d’abord votre préréglage QuestTogether. À partir de la version 1.16.0, ChocolateBars attend ensuite son tour pour vous proposer un style. La mise à jour conserve vos réglages."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.13.1",
+        "welcome": "Si estrenas los dos addons a la vez, verás las pantallas de bienvenida una detrás de otra.",
+        "sections": [
+          {
+            "title": "Configuración inicial",
+            "items": [
+              "Primero eliges cómo configurar QuestTogether. Cuando termines, ChocolateBars te dejará elegir un estilo a partir de la versión 1.16.0. Si ya usabas QuestTogether, conservarás tus ajustes al actualizar."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.13.1",
+        "welcome": "Si acabas de instalar los dos addons, las ventanas de bienvenida ya no se enciman.",
+        "sections": [
+          {
+            "title": "Primeros pasos",
+            "items": [
+              "Elige primero la configuración que prefieras para QuestTogether. A partir de la versión 1.16.0, ChocolateBars espera a que termines para mostrarte los estilos. Si actualizas, se conservan tus ajustes."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.13.1",
+        "welcome": "Na primeira vez que você configurar os dois addons, vai aparecer uma janela de boas-vindas por vez.",
+        "sections": [
+          {
+            "title": "Configuração inicial",
+            "items": [
+              "Escolha primeiro a predefinição do QuestTogether. A partir da versão 1.16.0, o ChocolateBars espera você terminar antes de mostrar os estilos. A atualização mantém seus ajustes."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.13.1",
+        "welcome": "Если вы впервые запускаете оба аддона, окна приветствия откроются по очереди.",
+        "sections": [
+          {
+            "title": "Первый запуск",
+            "items": [
+              "Сначала выберите набор настроек QuestTogether. Начиная с версии 1.16.0, ChocolateBars предложит выбрать стиль, когда вы закончите настройку QuestTogether. При обновлении ваши настройки сохранятся."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.13.1",
+        "welcome": "Se usi entrambi gli addon per la prima volta, le finestre di benvenuto si aprono una alla volta.",
+        "sections": [
+          {
+            "title": "Prima configurazione",
+            "items": [
+              "Scegli prima la configurazione di QuestTogether. Dalla versione 1.16.0, ChocolateBars ti propone gli stili solo quando hai finito. Se aggiorni, mantieni le tue impostazioni."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.13.1",
+        "welcome": "두 애드온을 모두 처음 사용하면 환영 창이 하나씩 열립니다.",
+        "sections": [
+          {
+            "title": "처음 설정할 때",
+            "items": [
+              "먼저 QuestTogether에서 프리셋을 선택하세요. ChocolateBars 1.16.0부터는 QuestTogether 설정을 마친 뒤에 스타일 선택 창이 열립니다. 업데이트해도 기존 설정은 그대로 유지됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.13.1",
+        "welcome": "首次同时使用两个插件时，欢迎窗口会依次打开。",
+        "sections": [
+          {
+            "title": "初次设置",
+            "items": [
+              "请先选择 QuestTogether 预设。从 1.16.0 版起，ChocolateBars 会等你完成这一步后再显示样式选择窗口。更新插件会保留现有设置。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.13.1",
+        "welcome": "第一次同時使用這兩個插件時，歡迎視窗會依序開啟。",
+        "sections": [
+          {
+            "title": "初次設定",
+            "items": [
+              "請先選擇 QuestTogether 的預設組合。從 1.16.0 版起，ChocolateBars 會等你設定好 QuestTogether，再讓你挑選樣式。更新時會保留原有設定。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.13.0",
         "welcome": "ChocolateBars themes give your quests more room. Curious about the addon? You can preview it right in QuestTogether.",
         "sections": [

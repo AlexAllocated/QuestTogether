@@ -1,13 +1,22 @@
 {
-  "source_sha256": "ba0c9d5a9a91dc833b3a5b53d198c51e16f5f7bb09980497bf6f8dd166a1522a",
+  "source_sha256": "054edb9b64b36e51b63fa905286222d0ad6906e3e544b4224682dd553e8e2552",
   "notes": {
-    "version": "10.13.1",
-    "welcome": "Wenn du beide Addons zum ersten Mal einrichtest, öffnen sich die Fenster jetzt nacheinander.",
+    "version": "10.14.0",
+    "welcome": "QuestTogether arbeitet im Hintergrund sparsamer und findet nach einer Unterbrechung zuverlässiger wieder Anschluss an die Gruppe.",
     "sections": [
       {
-        "title": "Erste Schritte",
+        "title": "Questfortschritt in der Gruppe",
         "items": [
-          "Zuerst wählst du deine Voreinstellung für QuestTogether. Danach fragt dich ChocolateBars ab Version 1.16.0 nach deinem bevorzugten Stil. Beim Update bleiben deine Einstellungen erhalten."
+          "Wenn beide Spieler das Update installiert haben, kann QT mehrere Quests auf einmal abfragen. Bei älteren Versionen bleibt es bei Einzelabfragen.",
+          "Gruppenquestlog und Gruppen-Zielverfolgung erkennen veraltete Fortschrittsdaten jetzt nach denselben Regeln. Alte Zähler überschreiben keinen neueren Queststatus mehr.",
+          "QT prüft wartende Nachrichten seltener. Wer die Einstellungen unverändert speichert, unterbricht die Synchronisierung nicht mehr."
+        ]
+      },
+      {
+        "title": "Töne und Fehlersuche",
+        "items": [
+          "Bei aktivierten Hinweistönen hörst du jetzt auch, wenn ein Gruppenmitglied den Fund eines queststartenden Gegenstands meldet.",
+          "Stimmt der Fortschritt nicht, gib vor dem Neuladen /qt diagnostics ein. Der Bericht unterscheidet fehlende von veralteten Zählern. Geht die Empfangsbestätigung verloren, kann QT sie erneut senden."
         ]
       }
     ]

@@ -4,6 +4,21 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.14.0
+
+QuestTogether does less work in the background and can recover more reliably when party updates stop arriving.
+
+### Keeping up with your party
+
+- When both players update, QT can check several quests in one request. It still checks quests individually with players on older versions.
+- The Party Quest Log and Party Objective Tracker now agree on when progress is out of date. Old counters can no longer override a newer quest status.
+- QT spends less time checking messages that are waiting to go out. Saving settings without changing them keeps party sync running.
+
+### Sounds and troubleshooting
+
+- If you have sounds enabled, you can now hear the alert when a party member announces finding an item that starts a quest.
+- If progress looks wrong, run /qt diagnostics before reloading. The report distinguishes old counters from missing ones, and QT can retry a lost delivery confirmation.
+
 ## 10.13.1
 
 Setting up both addons for the first time? You’ll see one welcome window at a time.

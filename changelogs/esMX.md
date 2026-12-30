@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.0
+
+QuestTogether hace menos trabajo en segundo plano y se recupera mejor cuando dejan de llegar actualizaciones del grupo.
+
+### Avance de las misiones
+
+- Cuando los dos jugadores tienen la nueva versión, QT puede consultar varias misiones en una sola solicitud. Con versiones anteriores, las consultas siguen siendo individuales.
+- El registro de misiones y el seguimiento de objetivos del grupo ahora coinciden al detectar datos desactualizados. Un contador viejo ya no reemplaza el estado más reciente de una misión.
+- QT revisa con menos frecuencia los mensajes que esperan su turno para salir. Guardar la configuración sin hacer cambios ya no interrumpe la sincronización.
+
+### Sonidos y ayuda
+
+- Si activaste los sonidos, ahora escucharás el aviso cuando alguien del grupo anuncie que encontró un objeto que inicia una misión.
+- Si el avance se ve mal, usa /qt diagnostics antes de recargar la interfaz. El informe indica si los contadores faltan o están desactualizados. QT también puede volver a enviar la confirmación de recepción si se pierde.
+
 ## 10.13.1
 
 Si acabas de instalar los dos addons, las ventanas de bienvenida ya no se enciman.

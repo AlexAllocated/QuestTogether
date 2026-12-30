@@ -2,6 +2,21 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.0
+
+QuestTogether arbeitet im Hintergrund sparsamer und findet nach einer Unterbrechung zuverlässiger wieder Anschluss an die Gruppe.
+
+### Questfortschritt in der Gruppe
+
+- Wenn beide Spieler das Update installiert haben, kann QT mehrere Quests auf einmal abfragen. Bei älteren Versionen bleibt es bei Einzelabfragen.
+- Gruppenquestlog und Gruppen-Zielverfolgung erkennen veraltete Fortschrittsdaten jetzt nach denselben Regeln. Alte Zähler überschreiben keinen neueren Queststatus mehr.
+- QT prüft wartende Nachrichten seltener. Wer die Einstellungen unverändert speichert, unterbricht die Synchronisierung nicht mehr.
+
+### Töne und Fehlersuche
+
+- Bei aktivierten Hinweistönen hörst du jetzt auch, wenn ein Gruppenmitglied den Fund eines queststartenden Gegenstands meldet.
+- Stimmt der Fortschritt nicht, gib vor dem Neuladen /qt diagnostics ein. Der Bericht unterscheidet fehlende von veralteten Zählern. Geht die Empfangsbestätigung verloren, kann QT sie erneut senden.
+
 ## 10.13.1
 
 Wenn du beide Addons zum ersten Mal einrichtest, öffnen sich die Fenster jetzt nacheinander.

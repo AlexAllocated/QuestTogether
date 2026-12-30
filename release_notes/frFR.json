@@ -1,13 +1,22 @@
 {
-  "source_sha256": "ba0c9d5a9a91dc833b3a5b53d198c51e16f5f7bb09980497bf6f8dd166a1522a",
+  "source_sha256": "054edb9b64b36e51b63fa905286222d0ad6906e3e544b4224682dd553e8e2552",
   "notes": {
-    "version": "10.13.1",
-    "welcome": "Vous découvrez les deux addons en même temps ? Les fenêtres de bienvenue s’affichent désormais l’une après l’autre.",
+    "version": "10.14.0",
+    "welcome": "QuestTogether allège le travail en arrière-plan et reprend plus facilement la synchronisation après une interruption.",
     "sections": [
       {
-        "title": "Première configuration",
+        "title": "Progression du groupe",
         "items": [
-          "Choisissez d’abord votre préréglage QuestTogether. À partir de la version 1.16.0, ChocolateBars attend ensuite son tour pour vous proposer un style. La mise à jour conserve vos réglages."
+          "Si vous avez tous les deux installé la mise à jour, QT peut vérifier plusieurs quêtes en une seule demande. Avec une version plus ancienne, les quêtes sont toujours vérifiées une par une.",
+          "Le Journal de quêtes du groupe et le Suivi des objectifs du groupe utilisent désormais les mêmes critères pour repérer les données périmées. Un ancien compteur ne remplace plus un état de quête plus récent.",
+          "QT vérifie moins souvent les messages en attente d’envoi. Enregistrer vos réglages sans les modifier ne coupe plus la synchronisation."
+        ]
+      },
+      {
+        "title": "Sons et dépannage",
+        "items": [
+          "Si les alertes sonores sont activées, vous entendez aussi celle qui accompagne l’annonce d’un membre du groupe ayant trouvé un objet qui lance une quête.",
+          "En cas d’écart, tapez /qt diagnostics avant de recharger l’interface. Le rapport distingue les compteurs absents des compteurs périmés. QT peut renvoyer un accusé de réception perdu."
         ]
       }
     ]

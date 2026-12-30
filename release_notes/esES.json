@@ -1,13 +1,22 @@
 {
-  "source_sha256": "ba0c9d5a9a91dc833b3a5b53d198c51e16f5f7bb09980497bf6f8dd166a1522a",
+  "source_sha256": "054edb9b64b36e51b63fa905286222d0ad6906e3e544b4224682dd553e8e2552",
   "notes": {
-    "version": "10.13.1",
-    "welcome": "Si estrenas los dos addons a la vez, verás las pantallas de bienvenida una detrás de otra.",
+    "version": "10.14.0",
+    "welcome": "QuestTogether reduce el trabajo en segundo plano y recupera mejor la sincronización si dejan de llegar novedades del grupo.",
     "sections": [
       {
-        "title": "Configuración inicial",
+        "title": "Progreso del grupo",
         "items": [
-          "Primero eliges cómo configurar QuestTogether. Cuando termines, ChocolateBars te dejará elegir un estilo a partir de la versión 1.16.0. Si ya usabas QuestTogether, conservarás tus ajustes al actualizar."
+          "Si ambos jugadores habéis actualizado QT, se pueden consultar varias misiones de una vez. Con versiones anteriores se siguen consultando de una en una.",
+          "El registro de misiones y el seguimiento de objetivos del grupo usan el mismo criterio para detectar datos desactualizados. Los contadores antiguos ya no sustituyen el estado más reciente de una misión.",
+          "QT comprueba con menos frecuencia los mensajes pendientes de envío. Guardar los ajustes sin cambios ya no interrumpe la sincronización."
+        ]
+      },
+      {
+        "title": "Sonidos y diagnóstico",
+        "items": [
+          "Si tienes los avisos sonoros activados, oirás el aviso cuando un miembro del grupo anuncie que ha encontrado un objeto que inicia una misión.",
+          "Si el progreso no cuadra, escribe /qt diagnostics antes de recargar la interfaz. El informe distingue los contadores ausentes de los desactualizados y QT puede reenviar una confirmación de recepción perdida."
         ]
       }
     ]
