@@ -30,6 +30,9 @@ Libs/libchev/libchev.lua
 Libs/libchev/Runtime.lua
 Libs/libchev/AddonShowcase.lua
 Libs/libchev/Presets.lua
+Libs/libchev/VideoPlayer.lua
+Libs/libchev/ReleaseFilm.lua
+ReleaseFilmData.lua
 Libs/libchev/Debug.lua
 Libs/libchev/DebugWindow.lua
 Libs/libchev/ReportWindow.lua

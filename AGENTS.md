@@ -1,5 +1,9 @@
 # QuestTogether contributor instructions
 
+## Release film review
+
+For each major or minor series, create a new playful short about the actual changes. Follow `RELEASING.md` and canonical LibChev's `docs/RELEASE_FILMS.md`. Before producing any new art, audio, animation or video, write the complete dialogue and scene directions in `release_film/script.md` and show Chev the draft. Run `python3 scripts/release_film.py draft`. Wait for explicit approval of that script, then run `python3 scripts/release_film.py approve-script <script-id>`. Repeat for script changes. Check the approved version with `python3 scripts/release_film.py check-script X.Y.0` before production. Render with `python3 scripts/deploy.py --film-preview`, share the exact MP4 and wait for Chev to approve that cut before running `--approve-film`. Publishing permission and film approval are separate. Retain one current runtime film, keep earlier notes and carry the film forward on patches. Keep the approved MP4 in the ignored review directory for the deployment worker. For each stable X.Y.0 release, verify the approved video in every localized Discord changelog channel before posting any written notes. Never include the MP4 in the game ZIP or repost it on patches.
+
 ## Player tips before publication
 
 Before every release, including patches and prereleases, compare the actual changes since the previous release with `Features/Windows/Hints.lua`. Look for useful shortcuts, easily missed options and advice that has gone stale. Add or revise tips where useful, preserve existing IDs, localize all eleven languages and test the rotation. Skip filler. Follow `RELEASING.md` to record the review with `--tip-review updated` or `--tip-review unchanged`. Explain the decision briefly in the release handoff.

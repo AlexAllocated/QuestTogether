@@ -10,6 +10,7 @@ Credentials are read only from named env vars.
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import release_film
 import io
 import json
 import math
@@ -119,7 +120,12 @@ class API:
         if payload is not None:
             headers["Content-Type"] = "application/json"
             body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        if files:
+        if files and files[0][0].endswith(".mp4"):
+            if (self.base != DISCORD_API or method != "POST" or not payload
+                    or not re.fullmatch(r"/channels/[0-9]+/messages", path)):
+                raise ChangelogError("video requires a Discord message POST")
+            headers["Content-Type"], body = release_film.movie_form(body, files)
+        elif files:
             if self.base != DISCORD_API or method != "POST" or not payload:
                 raise ChangelogError("attachments require a Discord message POST")
             boundary = "qt-" + uuid.uuid4().hex
@@ -729,12 +735,17 @@ def main(argv=None):
         discord = API(DISCORD_API, os.environ.get("DISCORD_BOT_TOKEN"))
         targets = channel_targets(root, locales)
         histories = {}
+        notes_present = set()
         # Validate every target and history before the first externally visible
         # write. A later transport failure can safely resume only missing parts.
         for locale, channel_id in targets.items():
             verify_access(discord, channel_id, locale)
             histories[locale] = read_history(discord, channel_id)
-            posted_markers(histories[locale], planned[locale], repository, tag, locale)
+            if posted_markers(histories[locale], planned[locale], repository, tag, locale):
+                notes_present.add(locale)
+        if "Libs/libchev/VideoPlayer.lua" in manifest_entries:
+            release_film.post_discord_movies(root, tag, "QuestTogether", discord, EXPECTED_BOT_ID,
+                                             targets, histories, notes_present)
         for locale, channel_id in targets.items():
             posted = post_missing(discord, channel_id, planned[locale], histories[locale], repository, tag, locale, root=root)
             print("Release " + tag + " " + locale + ": posted " + str(posted) + " missing parts; "

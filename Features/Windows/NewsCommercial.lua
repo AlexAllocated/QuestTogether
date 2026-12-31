@@ -65,50 +65,12 @@ function Addon:SetNewsCommercialLocale(stage, previewLocale)
 	refreshCaptions(self, stage)
 end
 
-function Addon:SetNewsCommercialSubtitles(stage, enabled)
-	stage.subtitlesEnabled = enabled
-	if self.db and self.db.global then self.db.global.promoSubtitles = enabled end
-	refreshCaptions(self, stage)
-	if stage.syncControls then stage.syncControls() end
-end
-
-local function setPosition(addon, stage, seconds)
-	stage.position = math.min(duration, math.max(0, seconds))
-	stage.ended = stage.position >= duration
-	updateCaption(addon, stage)
-	local frame = math.min(film.frames - 1, math.floor(stage.position * film.fps + 0.000001))
-	if frame ~= stage.filmFrame then addon:DrawCommercialPicture(stage, frame) end
-end
-
 local function silence(addon, stage)
 	if stage.soundHandle then
 		addon.API.StopAudioFile(stage.soundHandle)
 		stage.soundHandle = nil
 	end
 	stage.audioTick, stage.audioWaitSince, stage.lastAudioPoll = nil, nil, nil
-end
-
-local function stop(addon, stage)
-	silence(addon, stage)
-	stage.startedAt, stage.playing = nil, false
-	if addon:CanMutateOwnedUI(stage, true) then stage:SetScript("OnUpdate", nil) end
-end
-
-local function sync(stage)
-	if stage.syncControls then stage.syncControls() end
-end
-
-local function start(addon, stage)
-	stage.playing, stage.startedAt = true, nil
-	if not stage.muted then
-		-- Scrubbing can preview any frame. Start the selected sound and picture
-		-- together on the nearest playable half-second when playback resumes.
-		local tick = math.min(lastTick, math.floor(stage.position * tickRate + .5))
-		stage.audioTick = tick
-		setPosition(addon, stage, tick / tickRate)
-	end
-	addon:CallOwnedUI(stage, "SetScript", "OnUpdate", stage.advance)
-	sync(stage)
 end
 
 local function clock(addon)
@@ -156,18 +118,8 @@ local function playbackPosition(addon, stage)
 	return clipStart
 end
 
-function Addon:CreateNewsCommercial(parent)
-	local stage = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Button", parent)
-	self:CallOwnedUI(stage, "SetClipsChildren", true)
-	local canvas = self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, "Frame", stage)
-	self:CallOwnedUI(canvas, "SetPoint", "TOPLEFT", stage, "TOPLEFT", 0, 0)
-	self:CallOwnedUI(canvas, "SetSize", film.width, film.height)
-	stage.canvas = canvas
-	stage.duration, stage.position = duration, 0
-	local global = self.db and self.db.global
-	stage.subtitlesEnabled = not global or global.promoSubtitles ~= false
-	stage.volume = normalizeVolume(self:SafeToNumber(global and global.promoVolume))
-	stage.muted = stage.volume == 0
+local function setup(self, stage)
+	local canvas = stage.canvas
 	local fx = self:CreateCommercialPicture(stage)
 	local scanlines = self:CallOwnedUI(fx, "CreateTexture", nil, "OVERLAY", nil, 1)
 	self:CallOwnedUI(scanlines, "SetAllPoints", canvas)
@@ -186,88 +138,87 @@ function Addon:CreateNewsCommercial(parent)
 	self:CallOwnedUI(label, "SetJustifyH", "CENTER")
 	stage.captionBand, stage.captionLabel = band, label
 	self:SetNewsCommercialLocale(stage)
-	self:CallOwnedUI(stage, "SetScript", "OnHide", function()
-		stop(self, stage)
-		stage.scrubbing, stage.resumeAfterScrub = false, false
-	end)
-	setPosition(self, stage, 0)
-	self:CallOwnedUI(stage, "SetScript", "OnClick", function()
-		if stage.ended and self:CanMutateOwnedUI(stage) then self:PlayNewsCommercial(stage) end
-	end)
-	stage.advance = function()
-		if not self:CanMutateOwnedUI(canvas) then stop(self, stage); return end
-		if not self:IsCommercialPictureReady(stage) then return end
-		setPosition(self, stage, playbackPosition(self, stage))
-		if stage.ended then stop(self, stage) end
-		sync(stage)
-	end
-	return stage
 end
 
+-- The soundtrack is the clock for this promo. Wait for its regional sheets,
+-- then join at a half-second boundary. LibChev owns all transport state.
+function Addon:NewCommercialPlayback(options)
+	local global = self.db and self.db.global
+	options.ui = self
+	options.create = function(kind, parent, template)
+		return self:CreateOwnedUIFrame(self.CreateReleaseNotesUIFrame, kind, parent, template)
+	end
+	options.width, options.height, options.fps, options.frames = film.width, film.height, film.fps, film.frames
+	options.duration, options.volumeLevels, options.unmute = duration, audio.levels, 75
+	options.volume = normalizeVolume(self:SafeToNumber(global and global.promoVolume))
+	options.hasSubtitles, options.subtitles = true, not global or global.promoSubtitles ~= false
+	options.driver = {
+		setup = function(stage) setup(self, stage) end,
+		draw = function(stage, frame) self:DrawCommercialPicture(stage, frame) end,
+		captions = function(stage) updateCaption(self, stage) end,
+		subtitles = function(stage, enabled)
+			if self.db and self.db.global then self.db.global.promoSubtitles = enabled end
+			refreshCaptions(self, stage)
+		end,
+		stop = function(stage) silence(self, stage) end,
+		start = function(stage)
+			if not stage.muted then
+				stage.audioTick = math.min(lastTick, math.floor(stage.position * tickRate + .5))
+				return stage.audioTick / tickRate
+			end
+		end,
+		advance = function(stage)
+			if self:IsCommercialPictureReady(stage) then return playbackPosition(self, stage) end
+		end,
+		pausePosition = function(stage)
+			return stage.startedAt and clock(self) - stage.startedAt or stage.position
+		end,
+		volume = function(stage, level)
+			if self.db and self.db.global then self.db.global.promoVolume = level end
+			if stage.muted then
+				silence(self, stage)
+			elseif stage.playing then
+				local position = stage.startedAt and clock(self) - stage.startedAt or stage.position
+				stage.audioTick = math.ceil(math.max(0, position) * tickRate - .000001)
+			end
+		end,
+	}
+	return self.LibChev.NewVideoPlayer(options)
+end
+
+function Addon:CreateNewsCommercial(parent)
+	return self:NewCommercialPlayback({}):CreateStage(parent)
+end
+
+-- Preserve the commands used by the managed news window and preview tools.
 function Addon:CueNewsCommercial(stage)
-	stop(self, stage)
-	stage.scrubbing, stage.resumeAfterScrub = false, false
-	setPosition(self, stage, 0)
-	sync(stage)
+	stage.videoPlayer:Cue()
 end
 
 function Addon:PlayNewsCommercial(stage)
-	self:CueNewsCommercial(stage)
-	start(self, stage)
+	stage.videoPlayer:Play()
 end
 
 function Addon:ToggleNewsCommercialPlayback(stage)
-	if stage.scrubbing then return end
-	if stage.playing then
-		if stage.startedAt then setPosition(self, stage, clock(self) - stage.startedAt) end
-		stop(self, stage)
-		sync(stage)
-	elseif stage.ended then
-		self:PlayNewsCommercial(stage)
-	else
-		start(self, stage)
-	end
+	stage.videoPlayer:Toggle()
 end
 
 function Addon:SeekNewsCommercial(stage, seconds)
-	local playing = stage.playing
-	stop(self, stage)
-	setPosition(self, stage, seconds)
-	if playing and not stage.ended then start(self, stage) else sync(stage) end
+	stage.videoPlayer:Seek(seconds)
 end
 
 function Addon:SetNewsCommercialScrubbing(stage, active)
-	if active then
-		if stage.scrubbing then return end
-		stage.resumeAfterScrub = stage.playing
-		if stage.playing then self:ToggleNewsCommercialPlayback(stage) end
-		stage.scrubbing = true
-	else
-		if not stage.scrubbing then return end
-		stage.scrubbing = false
-		if stage.resumeAfterScrub and not stage.ended then start(self, stage) end
-		stage.resumeAfterScrub = false
-	end
-	sync(stage)
+	stage.videoPlayer:Scrub(active)
 end
 
 function Addon:SetNewsCommercialVolume(stage, value)
-	local volume = normalizeVolume(self:SafeToNumber(value))
-	if volume == stage.volume and stage.muted == (volume == 0) then return end
-	if volume == 0 and stage.volume > 0 then stage.lastAudibleVolume = stage.volume end
-	stage.volume, stage.muted = volume, volume == 0
-	local global = self.db and self.db.global
-	if global then global.promoVolume = volume end
-	if stage.muted then
-		silence(self, stage)
-	elseif stage.playing then
-		-- Keep the old mix audible until the new one can join on a seek boundary.
-		local position = stage.startedAt and clock(self) - stage.startedAt or stage.position
-		stage.audioTick = math.ceil(math.max(0, position) * tickRate - .000001)
-	end
-	sync(stage)
+	stage.videoPlayer:Volume(value)
 end
 
 function Addon:ToggleNewsCommercialMute(stage)
-	self:SetNewsCommercialVolume(stage, stage.muted and (stage.lastAudibleVolume or 75) or 0)
+	stage.videoPlayer:Mute()
+end
+
+function Addon:SetNewsCommercialSubtitles(stage, enabled)
+	stage.videoPlayer:Subtitles(enabled)
 end

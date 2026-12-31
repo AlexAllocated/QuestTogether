@@ -52,6 +52,10 @@ def source_strings(root):
     for p in (path for d in ('','Core','Features','Native','UI') for path in (root/d).glob('**/*.lua' if d else '*.lua')):
         if p.name in ('Tests.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua'): continue
         for m in LOOKUP.finditer(p.read_text()): keys.add(ast.literal_eval(m[1]))
+    # QT supplies its translator to the shared player for the existing showcase.
+    player = root/'Libs/libchev/VideoPlayer.lua'
+    if player.exists():
+        keys.update(ast.literal_eval(m[1]) for m in LOOKUP.finditer(player.read_text()))
     # Dynamic, canonical status identifiers are translated only at presentation.
     keys.update(read(root/'locales/dynamic.json'))
     return sorted(keys)

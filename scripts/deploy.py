@@ -247,6 +247,13 @@ def import_receipt(job, state, source, *, required=False):
     return True
 
 
+def stage_movie(snapshot, state):
+    # Older tags have no Discord video step. Never copy other ignored files from the source.
+    if (snapshot / "Libs/libchev/VideoPlayer.lua").is_file():
+        import release_film
+        release_film.discord_movie(snapshot, state["tag"], source=Path(state["source_root"]))
+
+
 def prepare_snapshot(job, state, receipt=None):
     """Finish never-launched preparation without exposing a partial checkout."""
     if state["attempt"] != 0 or state.get("unit"):
@@ -259,6 +266,7 @@ def prepare_snapshot(job, state, receipt=None):
         # Preserve a previously completed snapshot, including any ignored
         # receipts. Never reset a dirty or changed checkout to make it pass.
         verify_snapshot(job, state)
+        stage_movie(job / "checkout", state)
         preflight(job / "checkout", check)
         import_receipt(job, state, receipt_source, required=receipt is not None)
     else:
@@ -279,6 +287,7 @@ def prepare_snapshot(job, state, receipt=None):
             git(snapshot, "remote", "set-url", "origin", state["origin"])
             git(snapshot, "checkout", "--quiet", "-B", state["branch"], state["commit"])
             verify_snapshot(pending, state)
+            stage_movie(snapshot, state)
             preflight(snapshot, check)
             import_receipt(pending, state, receipt_source, required=receipt is not None)
             # Clone or preflight failures remove only this temporary staging
@@ -381,6 +390,10 @@ def start(args):
             else:
                 tag = args.tag
             commit, tag_object = tag_identity(root, tag)
+            # Older publishers validate their own player format in the snapshot preflight.
+            if git(root, "ls-tree", "--name-only", commit, "--", "Libs/libchev/VideoPlayer.lua"):
+                import release_film
+                release_film.check(root, tag, ref=commit)
             identifier = tag + "-" + commit[:12]
             job = base / identifier
             if job.exists():
@@ -562,6 +575,8 @@ def worker(job):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--film-preview", action="store_true", help="render the next short for review only")
+    choice.add_argument("--approve-film", metavar="REVIEW_ID", help="install a specifically approved local preview only")
     choice.add_argument("--bump", choices=("major", "minor", "patch"))
     choice.add_argument("--tag", help="adopt an existing tag without bumping")
     choice.add_argument("--status", nargs="?", const="latest", metavar="JOB")
@@ -587,6 +602,9 @@ def main(argv=None):
             raise DeployError("--check requires --bump or --tag")
         if args.receipt and not (args.tag or args.resume):
             raise DeployError("--receipt requires --tag or --resume")
+        if args.film_preview or args.approve_film is not None:
+            command = ["preview"] if args.film_preview else ["approve", args.approve_film]
+            return subprocess.run([sys.executable, "scripts/release_film.py", *command], cwd=args.root).returncode
         if args.tag:
             args.tag = release_tag(args.tag)
         if args.worker:

@@ -9,6 +9,7 @@ import fnmatch
 import hashlib
 import io
 import json
+import release_film
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -28,7 +29,7 @@ REGIONAL_PICTURE_MAX_BYTES = 225 * 1024 * 1024
 SINGLE_AUDIO_MAX_FILES = 2820
 MAX_BYTES = 280 * 1024 * 1024
 MAX_FILES = 5800
-ASSETS = ("Media/**/*.tga", "Media/ChocolateBarsWindows.blp", "Media/LoginAnnouncements/PlayerChrome*.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
+ASSETS = ("Media/**/*.tga", "Media/ChocolateBarsWindows.blp", "Media/*.tga", "Media/Audio/**/*.ogg", "Media/Audio/manifest.json", "Media/Audio/NOTICE.txt", "Media/QuestTogetherTipIcon.png", "Media/ReleaseNotes/*.png", "changelogs/*.md")
 LEGACY_DOCUMENTS = ("Bindings.xml", "Libs/Ed25519/README.md", "Libs/libchev/manifest.json",
              "Libs/libchev/LICENSE", "CHANGELOG.md", "CURSEFORGE_DESCRIPTION.md",
              "CLIENT_COMPATIBILITY.md", "GAMEPAD.md", "logo.png")
@@ -232,6 +233,10 @@ def collect_payloads(root, names, read, commit, flavor):
     # the main TOC. The optional companion reuses its private library instance.
     selected.update("Libs/libchev/" + safe_path(name) for name in dependency["files"])
     selected.update(safe_path(name) for name in names if any(fnmatch.fnmatchcase(name, pattern) for pattern in ASSETS + SOURCE_PATTERNS))
+    # Film atlases also match the broad art glob. Only ship the current receipt.
+    selected = {name for name in selected if not name.startswith(release_film.MEDIA + "/")}
+    if release_film.DATA in selected:
+        selected.update(release_film.media_names(read))
     if "LoginAnnouncementArt.lua" in selected:
         # Past releases used the original flavor tour, with different generations
         # of film atlases and audio. Keep their original package selection.

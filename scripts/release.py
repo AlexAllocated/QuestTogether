@@ -23,6 +23,7 @@ sys.dont_write_bytecode = True
 
 import discord_changelog as discord
 import package
+import release_film
 import curseforge_upload as curseforge
 import validate_release
 from deploy import TIP_REVIEW, check_tip_review
@@ -317,6 +318,9 @@ def publish(root, repository, args, bump):
             run(root, bump + ["--local-only"])
         tag = args.tag or release_tag("v" + discord.toc_version((root / discord.TOC_FILE).read_text()))
         sha = exact_checkout(root, tag)
+        if (root / release_film.PLAYER).exists():
+            release_film.check(root, tag)
+            release_film.discord_movie(root, tag)
         output = root / ".local/releases" / tag
         output.mkdir(parents=True, exist_ok=True)
         print("Validating " + tag + " locally...", flush=True)
@@ -378,6 +382,9 @@ def main(argv=None):
             run(root, bump + ["--check"])
         else:
             exact_checkout(root, args.tag)
+            if (root / release_film.PLAYER).exists():
+                release_film.check(root, args.tag)
+                release_film.discord_movie(root, args.tag)
             discord.load_notes(root, args.tag, exact=True)
         if args.check:
             print("Preflight passed. Release steps: prepare locally; validate; package; push tag; "

@@ -1,27 +1,17 @@
-"""Bake the player chrome and synchronized audio entry clips used after a seek."""
+"""Bake synchronized audio entry clips used after a seek."""
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
-from io import BytesIO
 from math import ceil
 from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from PIL import Image
-from build_commercial_art import blp
-
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / "Media/LoginAnnouncements"
 TICKS_PER_SECOND = 2
 MAX_CLIP_TICKS = 8 * TICKS_PER_SECOND
 VOLUME_LEVELS = 4
-
-
-def build_chrome():
-    png = subprocess.check_output(["rsvg-convert", "-w", "1024", "-h", "1024", str(MEDIA / "PlayerChrome.svg")])
-    with Image.open(BytesIO(png)) as image:
-        blp(MEDIA / "PlayerChromeWide.blp", image.convert("RGBA"), False)
 
 
 def encode_edition(master, locale, destination):
@@ -131,5 +121,4 @@ if __name__ == "__main__":
     parser.add_argument("master", type=Path, help="Approved final audio master")
     parser.add_argument("--dub-masters", type=Path, help="Directory containing each takes-LOCALE/score.wav")
     args = parser.parse_args()
-    build_chrome()
     encode_soundtrack(args.master, args.dub_masters)

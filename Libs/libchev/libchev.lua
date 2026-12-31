@@ -2,7 +2,7 @@
 -- Private embedding: every addon receives its own library through its loader
 -- namespace. No global registry, Blizzard mutation, hooks, events or saved data.
 local _, namespace = ...
-local LibChev = { VERSION = "1.9.1", API_VERSION = 1 }
+local LibChev = { VERSION = "1.11.0", API_VERSION = 1 }
 local unpackValues = unpack or table.unpack
 local secret = type(issecretvalue) == "function" and issecretvalue or nil
 local accessible = type(canaccessvalue) == "function" and canaccessvalue or nil
@@ -783,6 +783,71 @@ function PatchNotes:CreatePatchNotesDiscordButton(createButton, afterOpen)
 	return createButton(function()
 		if self:OpenDiscordSupport() and afterOpen then afterOpen() end
 	end)
+end
+
+-- The poster lives in the host's scroll content. Read only the opening
+-- composition. Never start a clock, play sound or draw the subtitle track.
+function PatchNotes:CreateReleaseFilmPoster(parent, width, media, playIcon, launch, button)
+	local film = (self.LibChev or LibChev).releaseFilm
+	if not film then return end
+	local atlas = film.atlas or {}
+	local rect = atlas.poster
+	if not rect and film.scene then
+		film.scene(function(key, x, y, w, h)
+			if not rect and w and h and w >= 960 and h >= 540 then rect = atlas[key] end
+		end, function() end, 0)
+	end
+	button = button or CreateFrame("Button", nil, parent)
+	local picture = button:CreateTexture(nil, "BACKGROUND")
+	picture:SetAllPoints()
+	if rect then
+		local x, y, w, h = unpackValues(rect)
+		picture:SetTexture(media .. "ReleaseFilm\\Art.tga")
+		picture:SetTexCoord(x / film.width, (x+w) / film.width, y / film.height, (y+h) / film.height)
+	else
+		picture:SetColorTexture(.08, .06, .1, 1)
+	end
+	local shade = button:CreateTexture(nil, "BORDER")
+	shade:SetAllPoints()
+	shade:SetColorTexture(.04, .02, .02, 1)
+	local icon = button:CreateTexture(nil, "ARTWORK")
+	icon:SetPoint("CENTER")
+	icon:SetTexture(playIcon or LibChev.videoChrome)
+	local size
+	local function state(scale, darkness, pressed)
+		if not playIcon then
+			local left = pressed and 72 or 0
+			icon:SetTexCoord(left / 256, (left+68) / 256, 186 / 256, 254 / 256)
+		end
+		icon:SetSize(size * scale, size * scale)
+		shade:SetAlpha(darkness)
+	end
+	local function normal() state(1, .12) end
+	local function hover() state(1.08, .03) end
+	button:SetScript("OnEnter", hover)
+	button:SetScript("OnLeave", normal)
+	button:SetScript("OnMouseDown", function() state(.94, .2, true) end)
+	button:SetScript("OnMouseUp", function(self) if self:IsMouseOver() then hover() else normal() end end)
+	button:SetScript("OnHide", normal)
+	if launch then button:SetScript("OnClick", launch) end
+	function button:FitFilmPoster(w)
+		local h = math.floor(w * 9 / 16 + .5)
+		self:SetSize(w, h)
+		size = math.min(92, h * .26)
+		normal()
+		return h
+	end
+	button:FitFilmPoster(width)
+	if film.duration then
+		local badge = button:CreateTexture(nil, "ARTWORK")
+		badge:SetSize(52, 23)
+		badge:SetPoint("BOTTOMRIGHT", -7, 7)
+		badge:SetColorTexture(.03, .02, .04, .86)
+		local time = button:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+		time:SetPoint("CENTER", badge, "CENTER")
+		time:SetText(string.format("%d:%02d", math.floor(film.duration / 60), math.floor(film.duration % 60)))
+	end
+	return button
 end
 
 function PatchNotes:GetReleaseNotesSeries(version)

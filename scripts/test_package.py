@@ -213,7 +213,7 @@ class PackagingTests(unittest.TestCase):
             tracks = [name for name in mixes if f"/CommercialAudio/{locale}/" in name]
             self.assertEqual(len(tracks), 408, locale)
             self.assertEqual(sum(name.endswith("CommercialScore.ogg") for name in tracks), 4, locale)
-        expected.add(base + "PlayerChromeWide.blp")
+        self.assertIn("QuestTogether/Libs/libchev/VideoChrome.blp", contents)
         media = {path.removeprefix(package.ADDON + "/") for path in contents
                  if path.startswith(package.ADDON + "/" + base) and path.endswith((".ogg", ".blp"))}
         self.assertEqual(expected, media)

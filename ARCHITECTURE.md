@@ -1385,3 +1385,7 @@ Regression checks require 4.5:1 text contrast against reference tinted surfaces
 extremes and all status roles. These checks are not a guarantee for arbitrary game
 scenery behind a transparent POT: that user-selected mode retains bright text and
 shadows. Textured edges, client scaling and font rendering still need visual QA.
+
+## Video playback
+
+LibChev's VideoPlayer owns the standard controls, layout, scrubbing, hints and active playback loop. ReleaseFilm drives it with a 16:9 scene and timed sound cues. The Windows feature supplies the 4:3 showcase driver through NewsCommercial and the host's footer, controller guards and dismissal through CommercialPlayer. The showcase keeps its four audio mixes, localized captions and opt-out policy. Both paths use the vendored VideoChrome atlas. Keep host policy in the adapter and add shared controls to canonical LibChev.

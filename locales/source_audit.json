@@ -1172,26 +1172,13 @@
       "dump "
     ],
     "Features/Windows/CommercialPlayer.lua": [
-      "ADD",
-      "ARTWORK",
-      "BACKGROUND",
-      "BORDER",
-      "BOTTOM",
       "BOTTOMLEFT",
       "BOTTOMRIGHT",
-      "Button",
-      "CENTER",
-      "Frame",
-      "HORIZONTAL",
       "Hide",
       "LEFT",
       "OVERLAY",
       "RIGHT",
-      "Show",
-      "Slider",
-      "TOP",
-      "TOPLEFT",
-      "TOPRIGHT"
+      "Show"
     ],
     "Features/Windows/Minimap.lua": [
       "ADD",
@@ -1214,14 +1201,12 @@
     "Features/Windows/NewsCommercial.lua": [
       "BACKGROUND",
       "BOTTOM",
-      "Button",
       "CENTER",
       "Frame",
       "Hide",
       "OVERLAY",
       "Show",
-      "TOP",
-      "TOPLEFT"
+      "TOP"
     ],
     "Features/Windows/NewsCommercialPicture.lua": [
       "ARTWORK",

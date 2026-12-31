@@ -933,6 +933,41 @@ class LocalNotesTests(unittest.TestCase):
             message = discord.histories[entry["id"]][0]
             self.assertIn(changelog.release_key(REPO, TAG, locale), message["embeds"][-1]["footer"]["text"])
 
+    def test_movies_precede_every_locale_and_survive_partial_delivery(self):
+        with (self.root / "QuestTogether.toc").open("a") as handle:
+            handle.write("Libs/libchev/VideoPlayer.lua\n")
+        self.prepare_localized_release()
+        class Movies(LocalizedDiscord):
+            def request(self, path, method="GET", payload=None, *, files=None):
+                if files:
+                    if len(self.posts)==3 and self.fail_part:
+                        raise changelog.ChangelogError("interrupted film delivery")
+                    channel = path.split("/")[2]
+                    self.posts.append(payload)
+                    name,data = files[0]
+                    result = response({"embeds":[]}, identifier=str(1555000000000000000+len(self.posts)))
+                    result.update(channel_id=channel, content=payload["content"],
+                                  attachments=[{"filename":name,"size":len(data)}])
+                    self.histories[channel].insert(0,result)
+                    return result
+                if "/messages/" in path:
+                    return self.histories[path.split("/")[2]][0]
+                return super().request(path,method,payload)
+        github,discord = GitHub(self.sha), Movies()
+        def api(base,token):
+            return github if base==changelog.GITHUB_API else discord
+        args = ["--post","--all-locales","--tag",TAG,"--root",str(self.root)]
+        with patch.object(changelog,"API",side_effect=api), patch.object(changelog,"verify_archive"), \
+                patch.object(changelog.release_film,"discord_movie",return_value=b"ftyp-test"), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            discord.fail_part = 4
+            self.assertEqual(changelog.main(args),1)
+            self.assertEqual(len(discord.posts),3)
+            discord.fail_part = None
+            self.assertEqual(changelog.main(args),0)
+            self.assertEqual(changelog.main(args),0)
+        self.assertEqual(["attachments" in p for p in discord.posts],[True]*11+[False]*11)
+
     def test_stale_localized_zip_and_late_conflicting_history_prevent_all_posts(self):
         self.prepare_localized_release()
         github, discord = GitHub(self.sha), LocalizedDiscord()

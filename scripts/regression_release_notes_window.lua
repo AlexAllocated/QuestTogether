@@ -126,6 +126,36 @@ Register("release notes window sizes to content and reuses only owned frames", f
 	Equal(frame.discord.label.text, "Join our Discord")
 end)
 
+Register("release film plays only on request from the newest notes page", function()
+	local a, played, stopped = Fixture()
+	a.hasLoggedIn, a.db = true, { global = {} }
+	a.GetAddonVersion = function() return "5.9.2" end
+	a.releaseNotes = Notes()
+	local older = Notes()
+	older.version = "5.8.0"
+	a.releaseNotesHistory = { { version = older.version, locales = { enUS = older } } }
+	a.LibChev = setmetatable({
+		releaseFilm = { width = 1024, height = 1024, atlas = {poster = {0,0,960,540}}, duration = 39 },
+		ReleaseFilmLabel = function(version) return version == "5.9.2" and "Watch video" end,
+		PlayReleaseFilm = function(parent, version)
+			assert(parent == a.releaseNotesWindow and version == "5.9.2")
+			played = true
+		end,
+		CloseReleaseFilm = function() stopped = true end,
+	}, { __index = QuestTogether.LibChev })
+	assert(a:OpenReleaseNotes())
+	local watch = a.releaseNotesWindow.releaseFilmButton
+	assert(watch:IsVisible() and not played)
+	Equal(watch:GetHeight(), math.floor(watch:GetWidth() * 9 / 16 + .5))
+	watch.scripts.OnClick({})
+	assert(played)
+	assert(a:ShowReleaseNotesPage(1, true))
+	assert(stopped and not watch:IsVisible())
+	assert(a:ShowReleaseNotesPage(2))
+	assert(not watch:IsVisible())
+	assert(a:ShowReleaseNotesPage(1) and watch:IsVisible())
+end)
+
 Register("release notes browse history by page or dated picker and reopen at latest", function()
 	local a = Fixture()
 	a.hasLoggedIn, a.db = true, { global = {} }

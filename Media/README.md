@@ -1,5 +1,7 @@
 # Runtime textures
 
+The showcase and release films both use the controls in `Libs/libchev/VideoChrome.blp`. Rebuild that atlas in canonical LibChev with `scripts/build_video_chrome.py` and vendor the tested revision. The commercial audio tool only builds the soundtrack and seek clips.
+
 Release ZIPs must include all addon-owned runtime textures:
 
 - `Media/QuestTogetherIcon.tga` — scroll logo used by the AddOn List, buttons, player plates, and tooltips.

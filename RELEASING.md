@@ -18,6 +18,25 @@ When correcting older notes, compare the published tags to identify the actual
 patch changes, update every locale in `changelogs/history.json`, then regenerate
 the in-game history and repository changelogs with `check_release_notes.py --write`.
 
+## Release films and approval
+
+Each new major or minor series gets one short, playful introduction to the update. The current direction is a deliberately cheesy TV commercial. Pick an era, build the joke around a real player problem and show the actual controls. Record fresh ElevenLabs performances, time the captions for all eleven locales and render from the finished mix. Keep credentials and voice sessions private. Deployment must never spend speech credits. The written notes remain complete on their own. Players start the film with **Watch video** on the latest notes page. Patches retain that series' film. The series that predates adoption can still receive text-only patches.
+
+1. Before producing assets, write `release_film/script.md` with a first line like `# ChocolateBars 1.21.0`. Include every line of dialogue, on-screen action, demonstration and ending. Start with a problem a player will recognize. Keep the joke tied to the solution.
+2. Run `python3 scripts/release_film.py draft`. Share the whole draft with Chev and wait for explicit script approval. After approval, record that exact ID with `python3 scripts/release_film.py approve-script <script-id>`. A changed script needs fresh approval.
+3. Run `python3 scripts/release_film.py check-script X.Y.0` for the new series before creating artwork, recording speech, spending credits or animating. Keep the draft and `release_film/script-approval.json` together in Git. Leave the installed film and its receipt in place while the new one is in production.
+4. Replace the source under `release_film/` for the next series. Keep the previous approval receipt and installed assets until the new short has been approved. Use the canonical LibChev guide `docs/RELEASE_FILMS.md` and the ChocolateBars 1.21 example. Use original or licensed assets, all eleven caption catalogs and the existing Lua player. Start each new script from the actual player-facing changes. Keep unrelated promotions separate.
+5. Run `python3 scripts/deploy.py --film-preview` in the Ubuntu checkout. For a localized review use `python3 scripts/release_film.py preview --locale frFR`. Review the MP4 with sound and check the on-screen actions against the actual controls. The game uses its own fonts and UI scale.
+6. Share the MP4 from `.local/film-review/<review-id>/preview.mp4` with Chev and wait for explicit approval of that cut. Keep the review ID with the file. Changes require a fresh preview and approval.
+7. Only after approval, run `python3 scripts/deploy.py --approve-film <review-id>`. This installs the reviewed Lua, atlas and sound effects in the checkout and retires the previous managed media. Commit those files and deletions along with `release_film/approval.json` and the new source. Keep the approved MP4 under the review ID until publication finishes. It stays out of Git and the game ZIP.
+8. Run `python3 scripts/release_film.py check-deploy X.Y.Z` for the target version, then the normal notes, tips, validation and deployment steps. Preparation and publication verify the approved series and bytes. Film approval alone never publishes a release.
+
+### Discord video before the notes
+
+The shared LibChev player renders the current film in game. For a stable major or minor release the deployment worker also copies the single approved MP4 into its isolated checkout. Preflight verifies the review ID, tagged assets, movie digest and 10 MiB upload limit. If the review is missing, restore the exact approved file at the path printed by preflight. A new render requires review again.
+
+After normal package publication, Bumblebee uploads the same reviewed cut in all eleven configured changelog channels. It checks the bot, channel, message and attachment in each channel before sending any written notes. The upload has no mentions and suppresses extra notifications. If a channel fails, resume that deployment. The bot checks history, reuses matching videos and stops on conflicts. Check the deployment log for the confirmed message IDs. Patches, prereleases and series with no film get no video post. Leave historical announcements untouched.
+
 ## Review player tips
 
 Before every release, including patches and prereleases, compare the actual

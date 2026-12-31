@@ -754,6 +754,9 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	end
 	frame = frame or Create(addon, parent)
 	frame.rendering = true
+	if frame.releaseFilmButton and (frame.notes ~= notes or not preserveScroll) then
+		addon.LibChev.CloseReleaseFilm()
+	end
 	frame.notes, frame.version, frame.isFirstUse = notes, version, isFirstUse
 	local oldScroll = preserveScroll and frame.scrollOffset or 0
 	local minimumWidth = frame.minimumWidth
@@ -766,6 +769,7 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 	local width = math.max(minimumWidth, math.min(frame.userWidth or defaultWidth, maximumWidth))
 	Call(addon, frame, "SetResizeBounds", minimumWidth, 320, maximumWidth, maximumHeight)
 	if notes.commercial then
+		if frame.releaseFilmButton then ShowPageControl(addon, frame, frame.releaseFilmButton, false) end
 		return RenderCommercial(addon, frame, width, maximumHeight, scale, preserveScroll, layoutOnly)
 	end
 	if frame.inCinema then
@@ -810,9 +814,26 @@ local function Render(addon, notes, version, isFirstUse, preserveScroll, layoutO
 			Call(addon, frame.announcementLink, "SetSize", math.min(contentWidth - notesWidth - 12, linkWidth), 26)
 		end
 	end
+	local watch = browser and browser.index == 1 and not history and not announcement
+		and addon.LibChev.ReleaseFilmLabel(version, addon.locale)
 	local historyWidth = 160
 	local navigationWidth = historyWidth + 4 * 32 + 4 * 6
 	local navigationLeft = 30 + (contentWidth - navigationWidth) / 2
+	if watch and not frame.releaseFilmButton then
+		local poster = New(addon, "Button", frame.content)
+		addon:CreateReleaseFilmPoster(frame.content, contentWidth, "Interface\\AddOns\\QuestTogether\\Media\\", nil, nil, poster)
+		Call(addon, poster, "SetPoint", "TOPLEFT", frame.content, "TOPLEFT")
+		Script(addon, frame, poster, "OnClick", function()
+			if not addon:IsRuntimeRestricted() and Call(addon, poster, "IsVisible") then
+				addon.LibChev.PlayReleaseFilm(frame, frame.version, addon.locale)
+			end
+		end)
+		frame.releaseFilmButton = poster
+	end
+	if frame.releaseFilmButton then
+		ShowPageControl(addon, frame, frame.releaseFilmButton, not not watch)
+		if watch then offset = frame.releaseFilmButton:FitFilmPoster(contentWidth) + 16 end
+	end
 	local navigationX = { 0, 38, 76, 82 + historyWidth, 120 + historyWidth }
 	for index, button in ipairs(frame.navigation) do
 		ShowPageControl(addon, frame, button, not announcement)

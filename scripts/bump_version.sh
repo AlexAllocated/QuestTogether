@@ -202,6 +202,10 @@ if git rev-parse -q --verify "refs/tags/${new_tag}" >/dev/null; then
 	exit 1
 fi
 
+# Release-film adopters require approval before any version writes.
+if [[ -f release_film/approval.json ]] || grep -Fxq "ReleaseFilmData.lua" "$toc_file"; then
+	python3 scripts/release_film.py check-deploy "$new_version"
+fi
 notes_reuse_args=()
 if [[ "$reuse_notes" == true ]]; then
 	notes_reuse_args=(--reuse-notes-for "$new_version")
