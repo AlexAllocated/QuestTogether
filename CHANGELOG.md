@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.14.1
+
+QuestTogether and ChocolateBars now use the same video controls. Each addon still works on its own.
+
+### Watching videos in game
+
+- Type /qt promo to open the ChocolateBars commercial. Drag the timeline to revisit a scene or click CC to toggle subtitles.
+- When a future update includes a video, open /qt notes and click the gold Play button above the latest notes. The video waits for you to press Play.
+
 ## 10.14.0
 
 QuestTogether does less work in the background and can recover more reliably when party updates stop arriving.

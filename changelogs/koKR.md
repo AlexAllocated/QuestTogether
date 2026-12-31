@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.1
+
+이제 QuestTogether와 ChocolateBars의 동영상 재생 방법이 같습니다. 두 애드온은 여전히 따로 사용할 수 있습니다.
+
+### 게임에서 동영상 보기
+
+- /qt promo를 입력하면 ChocolateBars 광고가 열립니다. 재생 막대의 손잡이를 끌어 원하는 장면으로 돌아가거나 CC를 클릭해 자막을 켜고 끌 수 있습니다.
+- 앞으로 업데이트에 동영상이 포함되면 /qt notes로 패치 노트를 여세요. 최신 패치 노트 위의 금색 재생 버튼을 클릭해야 동영상이 시작됩니다.
+
 ## 10.14.0
 
 QuestTogether의 백그라운드 작업을 줄였습니다. 파티 정보가 한동안 들어오지 않아도 동기화를 더 안정적으로 재개합니다.

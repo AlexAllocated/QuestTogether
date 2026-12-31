@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.1
+
+QuestTogether et ChocolateBars partagent désormais les mêmes commandes vidéo. Vous pouvez toujours utiliser chaque addon séparément.
+
+### Regarder une vidéo en jeu
+
+- Tapez /qt promo pour ouvrir la publicité de ChocolateBars. Faites glisser le curseur pour revoir une scène ou cliquez sur CC pour afficher ou masquer les sous-titres.
+- Lorsqu’une prochaine mise à jour comprendra une vidéo, tapez /qt notes. La vidéo ne démarrera que si vous cliquez sur le bouton de lecture doré au-dessus des dernières notes.
+
 ## 10.14.0
 
 QuestTogether allège le travail en arrière-plan et reprend plus facilement la synchronisation après une interruption.

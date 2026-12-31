@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.1
+
+QuestTogether 和 ChocolateBars 現在使用相同的影片播放控制項。兩個插件仍可獨立使用。
+
+### 在遊戲中觀看影片
+
+- 輸入 /qt promo 開啟 ChocolateBars 廣告。拖曳進度條即可重看片段，點選 CC 可顯示或隱藏字幕。
+- 日後若更新附有影片，請輸入 /qt notes 開啟更新說明。影片會等到你點選最新說明上方的金色播放按鈕才開始播放。
+
 ## 10.14.0
 
 QuestTogether 減少了背景檢查的次數。隊伍進度一度停止更新時，現在也能更穩定地恢復同步。

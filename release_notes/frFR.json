@@ -1,22 +1,14 @@
 {
-  "source_sha256": "054edb9b64b36e51b63fa905286222d0ad6906e3e544b4224682dd553e8e2552",
+  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
   "notes": {
-    "version": "10.14.0",
-    "welcome": "QuestTogether allège le travail en arrière-plan et reprend plus facilement la synchronisation après une interruption.",
+    "version": "10.14.1",
+    "welcome": "QuestTogether et ChocolateBars partagent désormais les mêmes commandes vidéo. Vous pouvez toujours utiliser chaque addon séparément.",
     "sections": [
       {
-        "title": "Progression du groupe",
+        "title": "Regarder une vidéo en jeu",
         "items": [
-          "Si vous avez tous les deux installé la mise à jour, QT peut vérifier plusieurs quêtes en une seule demande. Avec une version plus ancienne, les quêtes sont toujours vérifiées une par une.",
-          "Le Journal de quêtes du groupe et le Suivi des objectifs du groupe utilisent désormais les mêmes critères pour repérer les données périmées. Un ancien compteur ne remplace plus un état de quête plus récent.",
-          "QT vérifie moins souvent les messages en attente d’envoi. Enregistrer vos réglages sans les modifier ne coupe plus la synchronisation."
-        ]
-      },
-      {
-        "title": "Sons et dépannage",
-        "items": [
-          "Si les alertes sonores sont activées, vous entendez aussi celle qui accompagne l’annonce d’un membre du groupe ayant trouvé un objet qui lance une quête.",
-          "En cas d’écart, tapez /qt diagnostics avant de recharger l’interface. Le rapport distingue les compteurs absents des compteurs périmés. QT peut renvoyer un accusé de réception perdu."
+          "Tapez /qt promo pour ouvrir la publicité de ChocolateBars. Faites glisser le curseur pour revoir une scène ou cliquez sur CC pour afficher ou masquer les sous-titres.",
+          "Lorsqu’une prochaine mise à jour comprendra une vidéo, tapez /qt notes. La vidéo ne démarrera que si vous cliquez sur le bouton de lecture doré au-dessus des dernières notes."
         ]
       }
     ]

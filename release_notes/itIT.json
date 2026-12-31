@@ -1,22 +1,14 @@
 {
-  "source_sha256": "054edb9b64b36e51b63fa905286222d0ad6906e3e544b4224682dd553e8e2552",
+  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
   "notes": {
-    "version": "10.14.0",
-    "welcome": "QuestTogether riduce il lavoro in background e riprende più facilmente la sincronizzazione quando si interrompono gli aggiornamenti del gruppo.",
+    "version": "10.14.1",
+    "welcome": "QuestTogether e ChocolateBars ora usano gli stessi controlli video. Puoi continuare a usare ciascun addon separatamente.",
     "sections": [
       {
-        "title": "Progressi del gruppo",
+        "title": "Video in gioco",
         "items": [
-          "Se entrambi avete aggiornato QT, è possibile controllare più missioni con una sola richiesta. Con le versioni precedenti, le missioni vengono ancora controllate una alla volta.",
-          "Il registro missioni e il tracciamento obiettivi del gruppo ora riconoscono i dati obsoleti con gli stessi criteri. Un vecchio contatore non sostituisce più lo stato più recente di una missione.",
-          "QT controlla meno spesso i messaggi in attesa di invio. Salvare le impostazioni senza modificarle non interrompe più la sincronizzazione."
-        ]
-      },
-      {
-        "title": "Suoni e risoluzione dei problemi",
-        "items": [
-          "Se hai attivato gli avvisi sonori, sentirai l’avviso anche quando un membro del gruppo annuncia di aver trovato un oggetto che avvia una missione.",
-          "Se i progressi non tornano, digita /qt diagnostics prima di ricaricare l’interfaccia. Il rapporto distingue i contatori mancanti da quelli obsoleti. Se la conferma di ricezione va persa, QT può inviarla di nuovo."
+          "Digita /qt promo per aprire lo spot di ChocolateBars. Trascina il cursore per rivedere una scena o fai clic su CC per mostrare o nascondere i sottotitoli.",
+          "Quando un aggiornamento includerà un video, apri le note con /qt notes. Il video partirà solo facendo clic sul pulsante di riproduzione dorato sopra le note più recenti."
         ]
       }
     ]

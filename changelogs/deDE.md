@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.1
+
+QuestTogether und ChocolateBars verwenden jetzt dieselbe Videosteuerung. Beide Addons funktionieren weiterhin unabhängig voneinander.
+
+### Videos im Spiel ansehen
+
+- Mit /qt promo öffnest du den Werbespot für ChocolateBars. Ziehe den Regler auf der Zeitleiste zur gewünschten Szene. Mit CC schaltest du die Untertitel ein oder aus.
+- Wenn ein künftiges Update ein Video enthält, findest du es unter /qt notes über den neuesten Patchnotes. Es startet erst, wenn du auf die goldene Wiedergabetaste klickst.
+
 ## 10.14.0
 
 QuestTogether arbeitet im Hintergrund sparsamer und findet nach einer Unterbrechung zuverlässiger wieder Anschluss an die Gruppe.

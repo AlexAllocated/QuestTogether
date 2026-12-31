@@ -1,22 +1,14 @@
 {
-  "source_sha256": "054edb9b64b36e51b63fa905286222d0ad6906e3e544b4224682dd553e8e2552",
+  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
   "notes": {
-    "version": "10.14.0",
-    "welcome": "QuestTogether arbeitet im Hintergrund sparsamer und findet nach einer Unterbrechung zuverlässiger wieder Anschluss an die Gruppe.",
+    "version": "10.14.1",
+    "welcome": "QuestTogether und ChocolateBars verwenden jetzt dieselbe Videosteuerung. Beide Addons funktionieren weiterhin unabhängig voneinander.",
     "sections": [
       {
-        "title": "Questfortschritt in der Gruppe",
+        "title": "Videos im Spiel ansehen",
         "items": [
-          "Wenn beide Spieler das Update installiert haben, kann QT mehrere Quests auf einmal abfragen. Bei älteren Versionen bleibt es bei Einzelabfragen.",
-          "Gruppenquestlog und Gruppen-Zielverfolgung erkennen veraltete Fortschrittsdaten jetzt nach denselben Regeln. Alte Zähler überschreiben keinen neueren Queststatus mehr.",
-          "QT prüft wartende Nachrichten seltener. Wer die Einstellungen unverändert speichert, unterbricht die Synchronisierung nicht mehr."
-        ]
-      },
-      {
-        "title": "Töne und Fehlersuche",
-        "items": [
-          "Bei aktivierten Hinweistönen hörst du jetzt auch, wenn ein Gruppenmitglied den Fund eines queststartenden Gegenstands meldet.",
-          "Stimmt der Fortschritt nicht, gib vor dem Neuladen /qt diagnostics ein. Der Bericht unterscheidet fehlende von veralteten Zählern. Geht die Empfangsbestätigung verloren, kann QT sie erneut senden."
+          "Mit /qt promo öffnest du den Werbespot für ChocolateBars. Ziehe den Regler auf der Zeitleiste zur gewünschten Szene. Mit CC schaltest du die Untertitel ein oder aus.",
+          "Wenn ein künftiges Update ein Video enthält, findest du es unter /qt notes über den neuesten Patchnotes. Es startet erst, wenn du auf die goldene Wiedergabetaste klickst."
         ]
       }
     ]

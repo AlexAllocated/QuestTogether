@@ -1,22 +1,14 @@
 {
-  "source_sha256": "054edb9b64b36e51b63fa905286222d0ad6906e3e544b4224682dd553e8e2552",
+  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
   "notes": {
-    "version": "10.14.0",
-    "welcome": "QuestTogether hace menos trabajo en segundo plano y se recupera mejor cuando dejan de llegar actualizaciones del grupo.",
+    "version": "10.14.1",
+    "welcome": "QuestTogether y ChocolateBars ahora tienen los mismos controles de video. Puedes seguir usando cada addon por separado.",
     "sections": [
       {
-        "title": "Avance de las misiones",
+        "title": "Videos dentro del juego",
         "items": [
-          "Cuando los dos jugadores tienen la nueva versión, QT puede consultar varias misiones en una sola solicitud. Con versiones anteriores, las consultas siguen siendo individuales.",
-          "El registro de misiones y el seguimiento de objetivos del grupo ahora coinciden al detectar datos desactualizados. Un contador viejo ya no reemplaza el estado más reciente de una misión.",
-          "QT revisa con menos frecuencia los mensajes que esperan su turno para salir. Guardar la configuración sin hacer cambios ya no interrumpe la sincronización."
-        ]
-      },
-      {
-        "title": "Sonidos y ayuda",
-        "items": [
-          "Si activaste los sonidos, ahora escucharás el aviso cuando alguien del grupo anuncie que encontró un objeto que inicia una misión.",
-          "Si el avance se ve mal, usa /qt diagnostics antes de recargar la interfaz. El informe indica si los contadores faltan o están desactualizados. QT también puede volver a enviar la confirmación de recepción si se pierde."
+          "Usa /qt promo para abrir el comercial de ChocolateBars. Arrastra el indicador de la barra de progreso para volver a una escena o haz clic en CC para activar o desactivar los subtítulos.",
+          "Si una futura actualización incluye un video, escribe /qt notes. El video solo comenzará cuando hagas clic en el botón dorado de reproducción que aparece arriba de las notas más recientes."
         ]
       }
     ]

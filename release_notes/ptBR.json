@@ -1,22 +1,14 @@
 {
-  "source_sha256": "054edb9b64b36e51b63fa905286222d0ad6906e3e544b4224682dd553e8e2552",
+  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
   "notes": {
-    "version": "10.14.0",
-    "welcome": "O QuestTogether trabalha menos em segundo plano e retoma a sincronização com mais facilidade quando as atualizações do grupo param de chegar.",
+    "version": "10.14.1",
+    "welcome": "Os vídeos do QuestTogether e do ChocolateBars agora têm os mesmos controles. Cada addon continua funcionando por conta própria.",
     "sections": [
       {
-        "title": "Progresso do grupo",
+        "title": "Vídeos dentro do jogo",
         "items": [
-          "Quando os dois jogadores atualizam o addon, o QT pode consultar várias missões de uma só vez. Com versões anteriores, as consultas continuam sendo individuais.",
-          "O Registro de missões do grupo e o Rastreador de objetivos do grupo agora usam o mesmo critério para identificar dados desatualizados. Contadores antigos não substituem mais o estado mais recente da missão.",
-          "O QT verifica com menos frequência as mensagens na fila de envio. Salvar as configurações sem fazer alterações não interrompe mais a sincronização."
-        ]
-      },
-      {
-        "title": "Sons e diagnóstico",
-        "items": [
-          "Com os alertas sonoros ativados, você também ouve um aviso quando alguém do grupo anuncia que encontrou um item que inicia uma missão.",
-          "Se o progresso parecer errado, use /qt diagnostics antes de recarregar a interface. O relatório distingue contadores ausentes de dados desatualizados. Se a confirmação de recebimento se perder, o QT pode enviá-la novamente."
+          "Digite /qt promo para abrir o comercial do ChocolateBars. Arraste o marcador na barra de progresso para rever uma cena ou clique em CC para mostrar ou ocultar as legendas.",
+          "Quando uma atualização vier com um vídeo, digite /qt notes. O vídeo só começa quando você clica no botão dourado de reprodução acima das notas mais recentes."
         ]
       }
     ]
