@@ -60,20 +60,45 @@ def sample(text, limit):
     return text[:side] + marker + text[-side:]
 
 
-def evidence_path(path):
+def evidence_path(path, modules=()):
     # Public player-facing addon sources only. Never collect env/config files,
     # local review artifacts, credentials, symlinks or dependency/build output.
-    if "/" in path or path.startswith("."):
+    folder, separator, name = path.rpartition("/")
+    if separator and (path not in modules or not re.fullmatch(
+            r"Core|Native|UI/(?:Themes|Components)|Features/[A-Za-z][A-Za-z0-9_]*", folder)):
         return False
     if path in {"QuestTogether.toc", "CURSEFORGE_DESCRIPTION.md", "CLIENT_COMPATIBILITY.md"}:
         return True
-    return bool(re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*\.lua", path)) and path not in {LUA_FILE, LOCALIZED_LUA_FILE, "ReleaseNotesHistory.lua", "Locales.lua"} and not re.search(
-        r"secret|credential|private|token|api.?key|config|environment|^env(?:[._-]|$)", path, re.IGNORECASE)
+    if name in {LUA_FILE, LOCALIZED_LUA_FILE, "ReleaseNotesHistory.lua", "Locales.lua"}:
+        return False
+    return bool(re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*\.lua", name)) and not re.search(
+        r"secret|credential|private|token|api.?key|config|environment|(?:^|/)env(?:[._/-]|$)", path, re.IGNORECASE)
 
 
 def symlink_at(root, revision, path):
     entry = git(root, "ls-tree", "-z", revision, "--", path).stdout
     return entry.startswith("120000 ")
+
+
+def evidence_filter(root, baseline, target, working):
+    """Share one boundary across excerpts, full evidence and change detection."""
+    old = git(root, "show", baseline + ":" + TOC_FILE).stdout
+    new = ((root / TOC_FILE).read_text(encoding="utf-8") if working
+           else git(root, "show", target + ":" + TOC_FILE).stdout)
+    modules = {line.strip().replace("\\", "/") for text in (old, new) for line in text.splitlines()}
+
+    def eligible(path):
+        if not evidence_path(path, modules):
+            return False
+        if working:
+            entry = root
+            for part in Path(path).parts:
+                entry = entry / part
+                if entry.is_symlink():
+                    return False
+        return not symlink_at(root, baseline, path) and not symlink_at(root, target, path)
+
+    return eligible
 
 
 def note_data_evidence(root, baseline, target, include_working_tree=False):
@@ -203,17 +228,17 @@ def collect_evidence(root, baseline=None, include_working_tree=False, target_ref
     if not include_working_tree:
         diff_args.append(target)
     paths = git(root, *diff_args, "--name-only", "-z").stdout.split("\0")
+    eligible = evidence_filter(root, commit, target, include_working_tree)
     sections = []
     for path in sorted(set(paths), key=lambda path: (path != "CHANGELOG.md", path)):
-        if (not evidence_path(path) or (not target_ref and (root / path).is_symlink())
-                or symlink_at(root, commit, path) or symlink_at(root, target, path)):
+        if not eligible(path):
             continue
         diff = git(root, *diff_args, "--unified=2", "--", path).stdout
         if diff:
             sections.append((path, sample(diff, 12_000 if path == "CHANGELOG.md" else 5_000)))
     if include_working_tree:
         for path in git(root, "ls-files", "--others", "--exclude-standard", "-z").stdout.split("\0"):
-            if evidence_path(path) and (root / path).is_file() and not (root / path).is_symlink():
+            if eligible(path) and (root / path).is_file():
                 sections.append((path, sample((root / path).read_text(encoding="utf-8"), 8_000)))
     note_metadata = note_data_evidence(root, commit, target, include_working_tree)
     if not sections and not note_metadata:

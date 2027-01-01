@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 from check_release_notes import (
     NotesError, atomic_write, check_baseline, content_key, git, parse_notes, toc_version,
 )
-from generate_release_notes import collect_evidence, evidence_path, note_data_evidence, symlink_at
+from generate_release_notes import collect_evidence, evidence_filter, note_data_evidence
 from generate_localized_notes import context_output, revision_output
 from localization import LOCALES, digest, dumps, read, validate_release_locale
 from release_note_facts import validate_brief, writer_evidence
@@ -60,11 +60,7 @@ def implementation_digest(root, baseline, target, include_working_tree):
         args.append(target)
     paths = git(root, *args, '--name-only', '-z').stdout.split('\0')
     hasher = hashlib.sha256()
-    def eligible(path):
-        return (path != 'CHANGELOG.md' and evidence_path(path)
-                and not (include_working_tree and (root / path).is_symlink())
-                and not symlink_at(root, baseline, path)
-                and not symlink_at(root, target, path))
+    eligible = evidence_filter(root, baseline, target, include_working_tree)
     for path in sorted(set(paths)):
         if eligible(path):
             hasher.update((path + '\0' + git(root, *args, '--', path).stdout + '\0').encode('utf-8'))

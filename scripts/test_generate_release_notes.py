@@ -68,6 +68,27 @@ class GeneratorTests(unittest.TestCase):
         for expected in ("Staged feature", "Unstaged fix", "Brand-new untracked feature"):
             self.assertIn(expected, evidence)
 
+    def test_manifest_modules_are_evidence_even_when_only_nested_files_change(self):
+        module = "Features/Focus/QuestFocusWindow.lua"
+        (self.root / module).parent.mkdir(parents=True)
+        with (self.root / "QuestTogether.toc").open("a") as toc:
+            toc.write("\nFeatures\\Focus\\QuestFocusWindow.lua\nUI/Themes/WindowTheme.lua\n")
+        self.git("add", "QuestTogether.toc")
+        self.commit_feature(module)
+        self.git("tag", "-f", "v1.2.3")
+        self.commit_feature(module, "-- Adjust the tracker margins.\n")
+        _, _, evidence = GENERATOR.collect_evidence(self.root)
+        self.assertIn("BEGIN UNTRUSTED SOURCE " + module, evidence)
+        (self.root / "UI/Themes").mkdir(parents=True)
+        (self.root / "UI/Themes/WindowTheme.lua").write_text("new theme")
+        (self.root / "UI/Themes/Scratch.lua").write_text("local notes")
+        _, _, evidence = GENERATOR.collect_evidence(self.root, include_working_tree=True)
+        self.assertIn("new theme", evidence)
+        self.assertNotIn("local notes", evidence)
+        for path in ("UI/Themes/Private.lua", "Features/Config/Feature.lua", "Libs/Library.lua",
+                     "Features/../Main.lua", "scripts/Tester.lua"):
+            self.assertFalse(GENERATOR.evidence_path(path, {path}))
+
     def test_local_secrets_ignored_files_generated_notes_and_symlinks_are_excluded(self):
         self.commit_feature()
         (self.root / ".gitignore").write_text("Ignored.lua\n.local/\n", encoding="utf-8")

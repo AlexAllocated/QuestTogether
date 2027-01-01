@@ -17,7 +17,7 @@ import sys
 sys.dont_write_bytecode = True
 from check_release_notes import NotesError, atomic_write, git, parse_notes
 from generate_localized_notes import compose
-from generate_release_notes import evidence_path, note_data_evidence, symlink_at
+from generate_release_notes import evidence_filter, note_data_evidence
 from localization import LOCALES, dumps, read, validate_release_locale
 from prepare_release_notes import prepare_context, validate_context, validate_drafts
 from release_note_facts import validate_brief
@@ -77,10 +77,9 @@ def full_evidence(root, context):
     if working:
         changed.update(git(root, 'ls-files', '--others', '--exclude-standard', '-z').stdout.split('\0'))
     parts = ['COMMIT EVIDENCE:', git(root, 'log', '--format=%s%n%b', baseline + '..' + target).stdout]
+    eligible = evidence_filter(root, baseline, target, working)
     for path in sorted(changed):
-        if (path == 'CHANGELOG.md' or not evidence_path(path)
-                or (working and (root / path).is_symlink())
-                or symlink_at(root, baseline, path) or symlink_at(root, target, path)):
+        if not eligible(path):
             continue
         diff = git(root, *args, '--unified=8', '--', path).stdout
         if working:
