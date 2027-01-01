@@ -4,6 +4,15 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.14.2
+
+Your quest windows now match Ice Cream Sandwich, and the Party Objective Tracker has more room below the title.
+
+### ChocolateBars themes and tracker spacing
+
+- With the ChocolateBars theme enabled, Ice Cream Sandwich now appears whether you pick it or roll it at random. Peanut Butter Cups gets matching silver trim.
+- The tracker now leaves equal space above and below the objectives inside the wrapper. Objective text and progress bars also have even side margins.
+
 ## 10.14.1
 
 QuestTogether and ChocolateBars now use the same video controls. Each addon still works on its own.

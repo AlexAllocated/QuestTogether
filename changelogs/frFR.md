@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.2
+
+Le sandwich glacé habille désormais vos fenêtres de quêtes. Les objectifs du groupe sont mieux espacés sous le titre.
+
+### Thème ChocolateBars et suivi des objectifs
+
+- Avec le thème ChocolateBars, le sandwich glacé s’affiche aussi bien après un choix manuel qu’après un tirage au sort. Les coupelles au beurre de cacahuète ont un liseré argenté.
+- Dans le suivi des objectifs du groupe, la liste est centrée entre les bords supérieur et inférieur de l’emballage. Les textes et les barres de progression ont les mêmes marges à gauche et à droite.
+
 ## 10.14.1
 
 QuestTogether et ChocolateBars partagent désormais les mêmes commandes vidéo. Vous pouvez toujours utiliser chaque addon séparément.

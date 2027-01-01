@@ -1,14 +1,14 @@
 {
-  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
+  "source_sha256": "324605c2387118ad3236edd6c38d113503db88db48c7f88ef5fab89f17ac8ce4",
   "notes": {
-    "version": "10.14.1",
-    "welcome": "Los vídeos de QuestTogether y ChocolateBars ya tienen los mismos controles. Puedes seguir usando cada accesorio por separado.",
+    "version": "10.14.2",
+    "welcome": "El sándwich de helado ya llega a tus ventanas de misiones. Los objetivos del grupo tienen más espacio bajo el título.",
     "sections": [
       {
-        "title": "Vídeos dentro del juego",
+        "title": "Tema de ChocolateBars y seguimiento de objetivos",
         "items": [
-          "Escribe /qt promo para abrir el anuncio de ChocolateBars. Arrastra el control de la barra de progreso para volver a una escena o pulsa CC para mostrar u ocultar los subtítulos.",
-          "Cuando una próxima actualización incluya un vídeo, abre las notas con /qt notes. El vídeo solo se reproducirá al pulsar el botón dorado de reproducción que hay sobre las últimas notas."
+          "Con el tema de ChocolateBars, se muestra el sándwich de helado tanto si lo eliges tú como si sale al azar. Las tartaletas de crema de cacahuete llevan un ribete plateado.",
+          "En el seguimiento de objetivos del grupo, la lista queda centrada entre la cabecera y el borde inferior del envoltorio. El texto y las barras de progreso tienen márgenes laterales iguales."
         ]
       }
     ]

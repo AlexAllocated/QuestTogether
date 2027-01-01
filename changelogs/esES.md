@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.2
+
+El sándwich de helado ya llega a tus ventanas de misiones. Los objetivos del grupo tienen más espacio bajo el título.
+
+### Tema de ChocolateBars y seguimiento de objetivos
+
+- Con el tema de ChocolateBars, se muestra el sándwich de helado tanto si lo eliges tú como si sale al azar. Las tartaletas de crema de cacahuete llevan un ribete plateado.
+- En el seguimiento de objetivos del grupo, la lista queda centrada entre la cabecera y el borde inferior del envoltorio. El texto y las barras de progreso tienen márgenes laterales iguales.
+
 ## 10.14.1
 
 Los vídeos de QuestTogether y ChocolateBars ya tienen los mismos controles. Puedes seguir usando cada accesorio por separado.

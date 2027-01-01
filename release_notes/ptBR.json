@@ -1,14 +1,14 @@
 {
-  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
+  "source_sha256": "324605c2387118ad3236edd6c38d113503db88db48c7f88ef5fab89f17ac8ce4",
   "notes": {
-    "version": "10.14.1",
-    "welcome": "Os vídeos do QuestTogether e do ChocolateBars agora têm os mesmos controles. Cada addon continua funcionando por conta própria.",
+    "version": "10.14.2",
+    "welcome": "O sanduíche de sorvete chegou às janelas de missões. Os objetivos do grupo ganharam espaço abaixo do título.",
     "sections": [
       {
-        "title": "Vídeos dentro do jogo",
+        "title": "Tema do ChocolateBars e rastreador de objetivos",
         "items": [
-          "Digite /qt promo para abrir o comercial do ChocolateBars. Arraste o marcador na barra de progresso para rever uma cena ou clique em CC para mostrar ou ocultar as legendas.",
-          "Quando uma atualização vier com um vídeo, digite /qt notes. O vídeo só começa quando você clica no botão dourado de reprodução acima das notas mais recentes."
+          "Com o tema do ChocolateBars ativo, o sanduíche de sorvete aparece tanto na escolha manual quanto no sorteio. Os copinhos de pasta de amendoim ganharam um acabamento prateado.",
+          "No rastreador de objetivos do grupo, a lista fica centralizada entre o cabeçalho e a borda inferior da embalagem. O texto e as barras de progresso têm margens laterais iguais."
         ]
       }
     ]

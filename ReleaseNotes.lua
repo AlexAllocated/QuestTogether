@@ -3,14 +3,14 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.14.1",
-	welcome = "QuestTogether and ChocolateBars now use the same video controls. Each addon still works on its own.",
+	version = "10.14.2",
+	welcome = "Your quest windows now match Ice Cream Sandwich, and the Party Objective Tracker has more room below the title.",
 	sections = {
 		{
-			title = "Watching videos in game",
+			title = "ChocolateBars themes and tracker spacing",
 			items = {
-				"Type /qt promo to open the ChocolateBars commercial. Drag the timeline to revisit a scene or click CC to toggle subtitles.",
-				"When a future update includes a video, open /qt notes and click the gold Play button above the latest notes. The video waits for you to press Play.",
+				"With the ChocolateBars theme enabled, Ice Cream Sandwich now appears whether you pick it or roll it at random. Peanut Butter Cups gets matching silver trim.",
+				"The tracker now leaves equal space above and below the objectives inside the wrapper. Objective text and progress bars also have even side margins.",
 			},
 		},
 	},

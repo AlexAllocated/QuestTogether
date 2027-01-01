@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.2
+
+任务窗口现在也能用上冰淇淋三明治外观了。小队目标追踪器的标题下方留出了更多空间。
+
+### ChocolateBars 主题与目标追踪器布局
+
+- 启用 ChocolateBars 主题后，无论是手动选择还是随机抽到冰淇淋三明治，任务窗口都会显示对应的外观。花生酱巧克力杯也换上了银色镶边。
+- 目标列表与包装纸标题栏和底边的间距现在相同，目标文字和进度条的左右留白也已对齐。
+
 ## 10.14.1
 
 QuestTogether 和 ChocolateBars 现在使用相同的视频播放控件。两个插件仍可单独使用。

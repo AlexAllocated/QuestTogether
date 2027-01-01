@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.2
+
+Questfenster übernehmen jetzt das Eis-Sandwich. In der Gruppen-Zielverfolgung bleibt unter dem Titel mehr Platz.
+
+### ChocolateBars und die Abstände in der Zielverfolgung
+
+- Mit dem ChocolateBars-Design erscheint das Eis-Sandwich auch dann, wenn es zufällig ausgewählt wurde. Die Erdnussbutter-Cups haben jetzt einen silbernen Rand.
+- Zwischen den Zielen und der Verpackung bleibt oben und unten gleich viel Platz. Texte und Fortschrittsbalken haben auf beiden Seiten den gleichen Abstand zum Rand.
+
 ## 10.14.1
 
 QuestTogether und ChocolateBars verwenden jetzt dieselbe Videosteuerung. Beide Addons funktionieren weiterhin unabhängig voneinander.

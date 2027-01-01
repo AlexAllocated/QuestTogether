@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.14.1",
+        "welcome": "QuestTogether and ChocolateBars now use the same video controls. Each addon still works on its own.",
+        "sections": [
+          {
+            "title": "Watching videos in game",
+            "items": [
+              "Type /qt promo to open the ChocolateBars commercial. Drag the timeline to revisit a scene or click CC to toggle subtitles.",
+              "When a future update includes a video, open /qt notes and click the gold Play button above the latest notes. The video waits for you to press Play."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.14.1",
+        "welcome": "QuestTogether und ChocolateBars verwenden jetzt dieselbe Videosteuerung. Beide Addons funktionieren weiterhin unabhängig voneinander.",
+        "sections": [
+          {
+            "title": "Videos im Spiel ansehen",
+            "items": [
+              "Mit /qt promo öffnest du den Werbespot für ChocolateBars. Ziehe den Regler auf der Zeitleiste zur gewünschten Szene. Mit CC schaltest du die Untertitel ein oder aus.",
+              "Wenn ein künftiges Update ein Video enthält, findest du es unter /qt notes über den neuesten Patchnotes. Es startet erst, wenn du auf die goldene Wiedergabetaste klickst."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.14.1",
+        "welcome": "QuestTogether et ChocolateBars partagent désormais les mêmes commandes vidéo. Vous pouvez toujours utiliser chaque addon séparément.",
+        "sections": [
+          {
+            "title": "Regarder une vidéo en jeu",
+            "items": [
+              "Tapez /qt promo pour ouvrir la publicité de ChocolateBars. Faites glisser le curseur pour revoir une scène ou cliquez sur CC pour afficher ou masquer les sous-titres.",
+              "Lorsqu’une prochaine mise à jour comprendra une vidéo, tapez /qt notes. La vidéo ne démarrera que si vous cliquez sur le bouton de lecture doré au-dessus des dernières notes."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.14.1",
+        "welcome": "Los vídeos de QuestTogether y ChocolateBars ya tienen los mismos controles. Puedes seguir usando cada accesorio por separado.",
+        "sections": [
+          {
+            "title": "Vídeos dentro del juego",
+            "items": [
+              "Escribe /qt promo para abrir el anuncio de ChocolateBars. Arrastra el control de la barra de progreso para volver a una escena o pulsa CC para mostrar u ocultar los subtítulos.",
+              "Cuando una próxima actualización incluya un vídeo, abre las notas con /qt notes. El vídeo solo se reproducirá al pulsar el botón dorado de reproducción que hay sobre las últimas notas."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.14.1",
+        "welcome": "QuestTogether y ChocolateBars ahora tienen los mismos controles de video. Puedes seguir usando cada addon por separado.",
+        "sections": [
+          {
+            "title": "Videos dentro del juego",
+            "items": [
+              "Usa /qt promo para abrir el comercial de ChocolateBars. Arrastra el indicador de la barra de progreso para volver a una escena o haz clic en CC para activar o desactivar los subtítulos.",
+              "Si una futura actualización incluye un video, escribe /qt notes. El video solo comenzará cuando hagas clic en el botón dorado de reproducción que aparece arriba de las notas más recientes."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.14.1",
+        "welcome": "Os vídeos do QuestTogether e do ChocolateBars agora têm os mesmos controles. Cada addon continua funcionando por conta própria.",
+        "sections": [
+          {
+            "title": "Vídeos dentro do jogo",
+            "items": [
+              "Digite /qt promo para abrir o comercial do ChocolateBars. Arraste o marcador na barra de progresso para rever uma cena ou clique em CC para mostrar ou ocultar as legendas.",
+              "Quando uma atualização vier com um vídeo, digite /qt notes. O vídeo só começa quando você clica no botão dourado de reprodução acima das notas mais recentes."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.14.1",
+        "welcome": "Теперь в QuestTogether и ChocolateBars одинаковые элементы управления видео. Оба аддона по-прежнему работают независимо друг от друга.",
+        "sections": [
+          {
+            "title": "Видео в игре",
+            "items": [
+              "Команда /qt promo открывает рекламный ролик ChocolateBars. Перетащите бегунок, чтобы вернуться к нужной сцене. Кнопка CC включает и отключает субтитры.",
+              "Если к будущему обновлению выйдет видео, откройте описание командой /qt notes. Ролик запустится только после нажатия золотой кнопки воспроизведения над описанием последнего обновления."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.14.1",
+        "welcome": "QuestTogether e ChocolateBars ora usano gli stessi controlli video. Puoi continuare a usare ciascun addon separatamente.",
+        "sections": [
+          {
+            "title": "Video in gioco",
+            "items": [
+              "Digita /qt promo per aprire lo spot di ChocolateBars. Trascina il cursore per rivedere una scena o fai clic su CC per mostrare o nascondere i sottotitoli.",
+              "Quando un aggiornamento includerà un video, apri le note con /qt notes. Il video partirà solo facendo clic sul pulsante di riproduzione dorato sopra le note più recenti."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.14.1",
+        "welcome": "이제 QuestTogether와 ChocolateBars의 동영상 재생 방법이 같습니다. 두 애드온은 여전히 따로 사용할 수 있습니다.",
+        "sections": [
+          {
+            "title": "게임에서 동영상 보기",
+            "items": [
+              "/qt promo를 입력하면 ChocolateBars 광고가 열립니다. 재생 막대의 손잡이를 끌어 원하는 장면으로 돌아가거나 CC를 클릭해 자막을 켜고 끌 수 있습니다.",
+              "앞으로 업데이트에 동영상이 포함되면 /qt notes로 패치 노트를 여세요. 최신 패치 노트 위의 금색 재생 버튼을 클릭해야 동영상이 시작됩니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.14.1",
+        "welcome": "QuestTogether 和 ChocolateBars 现在使用相同的视频播放控件。两个插件仍可单独使用。",
+        "sections": [
+          {
+            "title": "在游戏内观看视频",
+            "items": [
+              "输入 /qt promo 打开 ChocolateBars 广告。拖动进度条即可回看某个片段，点击 CC 可开关字幕。",
+              "如果今后的更新附有视频，输入 /qt notes 即可找到。只有点击最新补丁说明上方的金色播放按钮，视频才会开始播放。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.14.1",
+        "welcome": "QuestTogether 和 ChocolateBars 現在使用相同的影片播放控制項。兩個插件仍可獨立使用。",
+        "sections": [
+          {
+            "title": "在遊戲中觀看影片",
+            "items": [
+              "輸入 /qt promo 開啟 ChocolateBars 廣告。拖曳進度條即可重看片段，點選 CC 可顯示或隱藏字幕。",
+              "日後若更新附有影片，請輸入 /qt notes 開啟更新說明。影片會等到你點選最新說明上方的金色播放按鈕才開始播放。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.14.0",
         "welcome": "QuestTogether does less work in the background and can recover more reliably when party updates stop arriving.",
         "sections": [

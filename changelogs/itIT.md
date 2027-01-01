@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.2
+
+Le finestre delle missioni ora possono avere l’aspetto del gelato biscotto. Sotto il titolo degli obiettivi del gruppo c’è più spazio.
+
+### Tema di ChocolateBars e tracciamento degli obiettivi
+
+- Con il tema di ChocolateBars, il gelato biscotto compare sia quando lo scegli tu sia quando viene estratto a caso. I cestini al burro d’arachidi hanno una finitura argentata.
+- Nel tracciamento degli obiettivi del gruppo, la lista è centrata tra l’intestazione e il bordo inferiore dell’incarto. Il testo e le barre di avanzamento hanno margini laterali uguali.
+
 ## 10.14.1
 
 QuestTogether e ChocolateBars ora usano gli stessi controlli video. Puoi continuare a usare ciascun addon separatamente.

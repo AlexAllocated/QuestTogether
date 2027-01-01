@@ -1,14 +1,14 @@
 {
-  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
+  "source_sha256": "324605c2387118ad3236edd6c38d113503db88db48c7f88ef5fab89f17ac8ce4",
   "notes": {
-    "version": "10.14.1",
-    "welcome": "QuestTogether und ChocolateBars verwenden jetzt dieselbe Videosteuerung. Beide Addons funktionieren weiterhin unabhängig voneinander.",
+    "version": "10.14.2",
+    "welcome": "Questfenster übernehmen jetzt das Eis-Sandwich. In der Gruppen-Zielverfolgung bleibt unter dem Titel mehr Platz.",
     "sections": [
       {
-        "title": "Videos im Spiel ansehen",
+        "title": "ChocolateBars und die Abstände in der Zielverfolgung",
         "items": [
-          "Mit /qt promo öffnest du den Werbespot für ChocolateBars. Ziehe den Regler auf der Zeitleiste zur gewünschten Szene. Mit CC schaltest du die Untertitel ein oder aus.",
-          "Wenn ein künftiges Update ein Video enthält, findest du es unter /qt notes über den neuesten Patchnotes. Es startet erst, wenn du auf die goldene Wiedergabetaste klickst."
+          "Mit dem ChocolateBars-Design erscheint das Eis-Sandwich auch dann, wenn es zufällig ausgewählt wurde. Die Erdnussbutter-Cups haben jetzt einen silbernen Rand.",
+          "Zwischen den Zielen und der Verpackung bleibt oben und unten gleich viel Platz. Texte und Fortschrittsbalken haben auf beiden Seiten den gleichen Abstand zum Rand."
         ]
       }
     ]

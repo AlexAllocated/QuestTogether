@@ -1,14 +1,14 @@
 {
-  "source_sha256": "14a28835f081c0fbdfc1c10b3233d8506578efb5e8077db98e7d1f5d51ab2c57",
+  "source_sha256": "324605c2387118ad3236edd6c38d113503db88db48c7f88ef5fab89f17ac8ce4",
   "notes": {
-    "version": "10.14.1",
-    "welcome": "QuestTogether e ChocolateBars ora usano gli stessi controlli video. Puoi continuare a usare ciascun addon separatamente.",
+    "version": "10.14.2",
+    "welcome": "Le finestre delle missioni ora possono avere l’aspetto del gelato biscotto. Sotto il titolo degli obiettivi del gruppo c’è più spazio.",
     "sections": [
       {
-        "title": "Video in gioco",
+        "title": "Tema di ChocolateBars e tracciamento degli obiettivi",
         "items": [
-          "Digita /qt promo per aprire lo spot di ChocolateBars. Trascina il cursore per rivedere una scena o fai clic su CC per mostrare o nascondere i sottotitoli.",
-          "Quando un aggiornamento includerà un video, apri le note con /qt notes. Il video partirà solo facendo clic sul pulsante di riproduzione dorato sopra le note più recenti."
+          "Con il tema di ChocolateBars, il gelato biscotto compare sia quando lo scegli tu sia quando viene estratto a caso. I cestini al burro d’arachidi hanno una finitura argentata.",
+          "Nel tracciamento degli obiettivi del gruppo, la lista è centrata tra l’intestazione e il bordo inferiore dell’incarto. Il testo e le barre di avanzamento hanno margini laterali uguali."
         ]
       }
     ]

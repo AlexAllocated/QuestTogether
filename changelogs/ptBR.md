@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.2
+
+O sanduíche de sorvete chegou às janelas de missões. Os objetivos do grupo ganharam espaço abaixo do título.
+
+### Tema do ChocolateBars e rastreador de objetivos
+
+- Com o tema do ChocolateBars ativo, o sanduíche de sorvete aparece tanto na escolha manual quanto no sorteio. Os copinhos de pasta de amendoim ganharam um acabamento prateado.
+- No rastreador de objetivos do grupo, a lista fica centralizada entre o cabeçalho e a borda inferior da embalagem. O texto e as barras de progresso têm margens laterais iguais.
+
 ## 10.14.1
 
 Os vídeos do QuestTogether e do ChocolateBars agora têm os mesmos controles. Cada addon continua funcionando por conta própria.

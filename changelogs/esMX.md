@@ -2,6 +2,15 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.2
+
+Las ventanas de misiones ya lucen el diseño de sándwich de helado. También hay más espacio debajo del título del seguimiento de objetivos del grupo.
+
+### ChocolateBars y la lista de objetivos
+
+- Si usas el tema de ChocolateBars, verás el sándwich de helado cuando lo elijas o te toque al azar. Las copitas de crema de cacahuate ahora tienen un borde plateado.
+- La lista de objetivos quedó centrada entre el encabezado y el borde inferior de la envoltura. El texto y las barras de progreso tienen el mismo margen a ambos lados.
+
 ## 10.14.1
 
 QuestTogether y ChocolateBars ahora tienen los mismos controles de video. Puedes seguir usando cada addon por separado.
