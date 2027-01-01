@@ -298,6 +298,42 @@ QT:RegisterTest("tracker heading protects wrapped text across linked artwork and
 	Equal(paper.textureColor[4], 0)
 	Equal(parts[3].vertexColor[4], 0)
 end)
+QT:RegisterTest("tracker centers objectives inside the wrapper rules and reserves the curl only on parchment", function()
+	local a = Fixture()
+	local flavor = "peanutbuttercups"
+	a.API.GetChocolateBarsFlavor = function() return flavor end
+	a.API.GetDialogueUITheme = function() return 1 end
+	a:SetOption("useChocolateBarsTheme", true)
+	a:UpdateQuestFocusWindow()
+	a:Drain()
+	local frame = a.questFocusWindow
+	local function CheckBody(top, bottom)
+		local points = frame.viewport.points
+		Equal(points[#points-1][5], -top)
+		Equal(points[#points][5], bottom)
+		Equal(frame.panel:GetHeight(), top + frame.body:GetHeight() + bottom)
+		local row = frame.rows[2]
+		local track = row.progressTrack
+		local x = select(2, track:GetPoint(1))
+		Equal(x * 2 + track:GetWidth(), row:GetWidth())
+		Equal(row.title:GetWidth(), track:GetWidth())
+	end
+	CheckBody(44 + 10, 7 + 10)
+	flavor = "icecream"
+	a:QueueQuestFocusRefresh()
+	a:Drain()
+	CheckBody(44 + 10, 7 + 10)
+	function frame.heading:GetStringHeight() return 36 end
+	a:QueueQuestFocusRefresh()
+	a:Drain()
+	CheckBody(54 + 10, 7 + 10)
+	a:SetOption("questFocusOpacity", 0)
+	a:Drain()
+	CheckBody(58, 12)
+	a:SetOptions({useChocolateBarsTheme=false, useDialogueUITheme=true, questFocusOpacity=75})
+	a:Drain()
+	CheckBody(58, 28)
+end)
 QT:RegisterTest("focus HUD edit layout restores per profile and opacity affects only rounded background", function()
 	local a = Fixture()
 	a:UpdateQuestFocusWindow()

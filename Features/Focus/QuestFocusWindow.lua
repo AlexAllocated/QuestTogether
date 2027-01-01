@@ -701,7 +701,8 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	self:ApplyWindowThemeBackground(frame.panel, frame.background, theme, opacity)
 	-- Leave the foil ends of the ChocolateBars band clear, including when
 	-- the quest title wraps. Plain and transparent trackers keep their width.
-	local inset = theme.cell and opacity > 0 and 16 or 6
+	local wrapped = theme.cell and opacity > 0
+	local inset = wrapped and 16 or 6
 	if frame.headingPaper.inset ~= inset then
 		frame.heading:ClearAllPoints()
 		frame.heading:SetPoint("TOPLEFT", inset + 6, -12)
@@ -720,7 +721,14 @@ function QT:RenderQuestFocusWindow(state, restricted)
 	local top = math.max(18, math.min(36, frame.heading:GetStringHeight())) + 22
 	LayoutHeadingPaper(frame, top, inset)
 	Style.ColorPanel(frame.headingPaper, backing[1], backing[2], backing[3], alpha)
-	local bottom = theme.artwork and not theme.dark and 28 or 12
+	local bottom = opacity > 0 and theme.trackerBottom or 12
+	if wrapped then
+		-- The inner foil rules land 44 units from the top and 7 from the
+		-- bottom. Leave equal space inside them, or below a two-line title.
+		local gap = 10
+		top = math.max(44, top - 4) + gap
+		bottom = 7 + gap
+	end
 	frame.viewport:SetPoint("TOPLEFT", frame.panel, "TOPLEFT", 12, -top)
 	if not restricted then
 		frame.bar:SetPoint("TOPRIGHT", frame.panel, "TOPRIGHT", -6, -top)
@@ -752,7 +760,7 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			row:ClearAllPoints()
 			row:SetPoint("TOPLEFT", frame.body, "TOPLEFT", 0, -y)
 			row:SetWidth(width)
-			local rowInset, padding = member and 10 or 16, member and 8 or 4
+			local rowInset, padding = member and 10 or 13, member and 8 or 4
 			local questStatus = member and data.questStatus or nil
 			style.ApplyQuestStatusIcon(row, questStatus)
 			row.statusIcon:ClearAllPoints()
@@ -764,7 +772,7 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			row.statusSymbol:SetShadowOffset(1, -1)
 			local textInset = rowInset + (questStatus and STATUS_ICON_SIZE + STATUS_ICON_GAP or 0)
 			row.title:ClearAllPoints()
-			row.title:SetWidth(width - textInset - 10)
+			row.title:SetWidth(width - textInset - rowInset)
 			local text = data.title or ""
 			if data.hint and (member or not text:gsub("%s+", ""):find(data.hint:gsub("%s+", ""), 1, true)) then
 				text = text .. "  " .. data.hint
@@ -782,7 +790,7 @@ function QT:RenderQuestFocusWindow(state, restricted)
 			style.ColorPanel(row.background, r, g, b, 0.08)
 			style.ShowPanel(row.hover, false)
 			row.accent:Hide()
-			style.LayoutProgressBar(row, data, brightText, rowInset, padding + textHeight + 3, width - rowInset - 10)
+			style.LayoutProgressBar(row, data, brightText, rowInset, padding + textHeight + 3, width - 2 * rowInset)
 			if member and data.classFile then
 				row.title:SetTextColor(self:GetWindowClassTextColor(data.classFile, brightText))
 			else

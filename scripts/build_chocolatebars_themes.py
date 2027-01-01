@@ -26,7 +26,7 @@ for _, p in ipairs(ns.ui.themeOrder) do
     local function hex(rgb)
         return string.format("%02x%02x%02x", math.floor(rgb[1]*255+.5), math.floor(rgb[2]*255+.5), math.floor(rgb[3]*255+.5))
     end
-    print(p.id, p.name, p.artwork, hex(p.chocolateColor), hex(p.wrapperColor), hex(p.accent), hex(p.deep))
+    print(p.id, p.name, p.artwork, hex(p.chocolateColor), hex(p.wrapperColor), hex(p.accent), hex(p.deep), hex(p.foilColor or p.accent))
 end
 """
     rows = subprocess.check_output(["lua5.1", "-", str(palettes)], input=script, text=True)
@@ -56,9 +56,30 @@ def legible(color, dark, limit):
     return color
 
 
-# The main plates occupy 25 cells in the top half of the existing 2048 sheet.
-# The seven remaining cells each fit four compact footer impressions. Large
-# panels have a separately typeset, caption-free scene in the bottom half.
+# Keep one 2048-square texture. Reserve the top half for the nine-slices,
+# then three rows of 128x32 footer marks and five of 204x102 scenes, both
+# supersampled with every edge on a four-texel DXT block boundary.
+MARK = (192, 48)
+SCENE = (336, 168)
+MARK_TOP = 1024
+SCENE_TOP = MARK_TOP + 3 * MARK[1]
+
+
+def grid(name, size, top, bottom, count):
+    width, height = size
+    columns = 2048 // width
+    capacity = columns * ((bottom - top) // height)
+    if not 0 < count <= capacity:
+        raise ValueError(f"ChocolateBars {name} grid holds {capacity} flavors, got {count}")
+    return f"\t{name} = {{top = {top}, columns = {columns}, width = {width}, height = {height}}},"
+
+
+def origin(index, size, top):
+    width, height = size
+    row, column = divmod(index, 2048 // width)
+    return column * width, top + row * height
+
+
 FRAME = Template((ROOT / "scripts/art/ChocolateWindow.svg").read_text())
 NS = "{http://www.w3.org/2000/svg}"
 SECOND_VARIANT = {"CookiesCream", "MintChocolate", "ChocolateOrange", "PeppermintBark"}
@@ -66,7 +87,7 @@ SECOND_VARIANT = {"CookiesCream", "MintChocolate", "ChocolateOrange", "Peppermin
 
 def inks(row):
     art = row[2]
-    cocoa, wrapper, accent, deep = map(rgb, row[3:])
+    cocoa, wrapper, accent, deep, metal = map(rgb, row[3:])
     dark = lightness(cocoa) < .32
     cream, brass = (255, 245, 221), (174, 114, 52)
     # Different fillings share wrapper swatches. Tint the band toward the
@@ -76,7 +97,7 @@ def inks(row):
     if dark:
         surface = mix(mix(deep, cocoa, .26), dye, .06)
         silk = legible(mix(dye, deep, .40), True, .051)
-        foil = mix(accent, (228, 182, 105), .43)
+        foil = metal if art == "IceCream" else mix(accent, (228, 182, 105), .43)
         satin = legible(mix(silk, accent, .12), True, .064)
         fold, mark = mix(silk, deep, .55), foil
     else:
@@ -85,7 +106,12 @@ def inks(row):
         satin = mix(silk, cream, .30)
         foil = mix(brass, accent, .26)
         fold, mark = mix(silk, dye, .23), mix(dye, deep, .38)
-    return dark, accent if dark else dye, dict(
+    if art == "PeanutCups":
+        # Keep the orange band and peanut stock. Use silver on the edges
+        # and its darker steel ink for the small impressions on light paper.
+        foil, mark = metal, mix(metal, (22, 35, 55), .69)
+    heading = accent if dark or art == "PeanutCups" else dye
+    return dark, heading, dict(
         silk=silk, satin=satin, fold=fold, glint=mix(satin, cream, .20),
         foil=foil, tip=mix(foil, cream, .62), bronze=mix(foil, deep, .47),
         rim=mix(deep, (7, 4, 12), .28), mark=mark,
@@ -131,7 +157,7 @@ def compact_mark(art, source, palette, raster):
         if shape.get("class") == "spot":
             shape.set("fill", spot)
     root[-1].append(symbol)
-    return raster(root).resize((256, 64), Image.Resampling.LANCZOS)
+    return raster(root).resize(MARK, Image.Resampling.LANCZOS)
 
 
 # Milk Chocolate, Dark Chocolate and Pistachio already have a burst, moon
@@ -193,7 +219,7 @@ def illustration(art, original, separation, palette):
             pen.polygon([(x-9, 204), (x, 195), (x+9, 204), (x, 213)], fill=ink)
             pen.polygon([(x+side*20, 201), (x+side*20, 207), (408+side*380, 204)], fill=ink)
     panel.alpha_composite(subject.crop(crop).resize(panel.size, Image.Resampling.LANCZOS))
-    return panel.resize((408, 204), Image.Resampling.LANCZOS)
+    return panel.resize(SCENE, Image.Resampling.LANCZOS)
 
 
 def place(atlas, art, origin, surface):
@@ -214,8 +240,10 @@ def main():
     from cover_prints import SOURCE, raster, separation
 
     rows = catalog(source)
-    if not 0 < len(rows) <= 25:
-        raise ValueError("The chocolate window atlas is full")
+    grids = [
+        grid("mark", MARK, MARK_TOP, SCENE_TOP, len(rows)),
+        grid("scene", SCENE, SCENE_TOP, 2048, len(rows)),
+    ]
     symbols = ET.parse(SOURCE.parent / "wrapper_vignettes.svg")
     atlas = Image.new("RGBA", (2048, 2048))
     entries = []
@@ -226,12 +254,17 @@ def main():
         scene = illustration(art, ET.parse(SOURCE / (art + ".svg")).getroot(), separation, palette)
         mark = compact_mark(art, symbols, palette, raster)
         atlas.paste(skin, ((i % 8) * SIZE, (i // 8) * SIZE))
-        place(atlas, mark, ((1 + i // 4) * SIZE, 768 + (i % 4) * 64), palette["surface"])
-        place(atlas, scene, ((i % 5) * 408, 1024 + (i // 5) * 204), palette["surface"])
+        place(atlas, mark, origin(i, MARK, MARK_TOP), palette["surface"])
+        place(atlas, scene, origin(i, SCENE, SCENE_TOP), palette["surface"])
         tint = ", ".join(f"{c/255:.5f}" for c in ink)
         entries.append(f'\t{row[0]} = {{name = {json.dumps(row[1])}, cell = {i}, dark = {str(dark).lower()}, heading = {{{tint}}}}},')
     blp(ROOT / "Media/ChocolateBarsWindows.blp", atlas, False)
-    (ROOT / "UI/Themes/ChocolateBarsThemes.lua").write_text("-- Generated from ChocolateBars by scripts/build_chocolatebars_themes.py.\nlocal _, namespace = ...\nnamespace.chocolateBarsThemes = {\n"+"\n".join(entries)+"\n}\n")
+    (ROOT / "UI/Themes/ChocolateBarsThemes.lua").write_text("\n".join([
+        "-- Generated from ChocolateBars by scripts/build_chocolatebars_themes.py.",
+        "local _, namespace = ...",
+        "namespace.chocolateBarsPrints = {", *grids, "}",
+        "namespace.chocolateBarsThemes = {", *entries, "}", "",
+    ]))
 
 
 if __name__ == "__main__":

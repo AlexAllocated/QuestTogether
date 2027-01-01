@@ -119,16 +119,28 @@ def check_prints(atlas, themes):
     """Check the actual Lua UVs against the compressed file WoW will load."""
     if atlas.size != (2048, 2048):
         raise ValueError("Unexpected ChocolateBars atlas dimensions")
-    seen = set()
+    # Check intersections, including the final frame row. A newly added
+    # flavor must never overwrite a neighbor's footer or illustration.
+    occupied = {}
+
+    def reserve(label, box):
+        x, y, right, bottom = box
+        if min(box) < 0 or max(box) > atlas.width or any(edge % 4 for edge in box):
+            raise ValueError(f"{label} outside atlas or not DXT-aligned: {box}")
+        for other, (ox, oy, r, b) in occupied.items():
+            if x < r and y < b and ox < right and oy < bottom:
+                raise ValueError(f"{label} overlaps {other}")
+        occupied[label] = box
+
     for (key, _, cell), theme in themes.items():
         if cell < 0:
             continue
-        for role, size in (("art_scene", (408, 204)), ("art_mark", (256, 64))):
+        x, y = cell % 8 * 256, cell // 8 * 256
+        reserve(key, (x, y, x + 256, y + 256))
+        for role, size in (("art_scene", (336, 168)), ("art_mark", (192, 48))):
             left, right, top, bottom = (int(v * 2048) for v in theme[role])
             box = (left, top, right + 1, bottom + 1)
-            if box in seen or min(box) < 0 or max(box) > 2048:
-                raise ValueError(f"{key} {role} has invalid or duplicate coordinates")
-            seen.add(box)
+            reserve(f"{key} {role}", box)
             alpha = atlas.crop(box).getchannel("A")
             # Ignore tiny antialiasing values when checking for bleed at edges.
             edges = alpha.point(lambda v: 255 if v > 24 else 0).getbbox()
@@ -256,9 +268,16 @@ LIMITS = dict(text=4.5, titles=4.5, digits=4.5, accents=3, bars=3, tracker=4.5,
               titleGap=.06, levelGap=.13, statusGap=.06)
 
 
-def check(dialogue_ui):
+def check(dialogue_ui, chocolatebars=None):
     atlas = Image.open(MEDIA / "ChocolateBarsWindows.blp").convert("RGBA")
     themes = palettes()
+    if chocolatebars:
+        from build_chocolatebars_themes import catalog
+        expected = {row[0]: i for i, row in enumerate(catalog(chocolatebars))}
+        actual = {key: cell for key, _, cell in themes if cell >= 0}
+        if actual != expected:
+            changed = sorted(k for k in expected.keys() | actual.keys() if expected.get(k) != actual.get(k))
+            raise SystemExit(f"Rebuild ChocolateBars themes for: {', '.join(changed)}")
     check_prints(atlas, themes)
     checked, failures = [], []
     print(f"{'theme':<22}" + "".join(f"{k:>10}" for k in LIMITS))
@@ -273,7 +292,7 @@ def check(dialogue_ui):
         for k, floor in LIMITS.items():
             if scores[k] < floor:
                 failures.append(f"{key} {k} {scores[k]:.3f} < {floor}")
-    if len(checked) < (29 if dialogue_ui else 27):
+    if len(checked) < (30 if dialogue_ui else 28):
         raise SystemExit("Missing themes")
     if failures:
         raise SystemExit("\n".join(failures))
@@ -284,4 +303,6 @@ def check(dialogue_ui):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dialogue-ui", type=Path)
-    check(parser.parse_args().dialogue_ui)
+    parser.add_argument("--chocolatebars", type=Path, help="Compare packed flavors with a ChocolateBars checkout")
+    args = parser.parse_args()
+    check(args.dialogue_ui, args.chocolatebars)

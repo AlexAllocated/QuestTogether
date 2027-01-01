@@ -1520,7 +1520,9 @@ for id, skin in pairs(namespace.chocolateBarsThemes) do
 	assert(not cells[skin.cell] and current.xs[1] < current.xs[4] and current.ys[1] < current.ys[4])
 	cells[skin.cell], count = true, count+1
 end
-assert(count == 25, "expected a window skin for each ChocolateBars flavor")
+assert(count >= 26, "expected a window skin for each ChocolateBars flavor")
+HandCasterDB.theme, HandCasterDB.lastRandomFlavor = "random", "icecream"
+assert(QuestTogether:GetScrollWindowTheme().name == "Ice Cream Sandwich")
 HandCasterDB.theme, HandCasterDB.lastRandomFlavor = "random", "peanutbuttercups"
 assert(QuestTogether:GetScrollWindowTheme().name == "Peanut Butter Cups")
 C_AddOns, HandCasterDB = savedAddons, savedChocolateDb

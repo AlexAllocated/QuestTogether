@@ -979,6 +979,11 @@ QT:RegisterTest("saved ChocolateBars theme repaints open windows after startup w
 	local bar = first.windowThemeBackground.theme
 	assert(bar.name == "Peanut Butter Chocolate" and second.windowThemeBackground.theme == bar)
 	assert(bar.cell ~= cups.cell)
+	flavor = "icecream"
+	watcher:GetScript("OnUpdate")(watcher, .2)
+	local ice = first.windowThemeBackground.theme
+	assert(ice.name == "Ice Cream Sandwich" and ice.dark and second.windowThemeBackground.theme == ice)
+	assert(ice.heading[3] > ice.heading[1] and ice.cell ~= bar.cell)
 
 	-- Support windows and previews remain available with gameplay features disabled.
 	a.isEnabled = false
@@ -1148,7 +1153,7 @@ QT:RegisterTest("theme text keeps contrast across parchment charcoal and semanti
 		"chocolate", "dark", "white", "peanutbuttercups", "peanutbutter", "cookiescream",
 		"caramel", "mint", "orange", "cherry", "smores", "honeycomb", "ruby", "pistachio",
 		"wafer", "birthdaycake", "redvelvet", "ube", "pretzel", "neapolitan", "espresso",
-		"peppermintbark", "coconut", "brownie", "macadamia",
+		"peppermintbark", "coconut", "brownie", "macadamia", "icecream",
 	}) do
 		modes[#modes + 1] = flavor
 	end

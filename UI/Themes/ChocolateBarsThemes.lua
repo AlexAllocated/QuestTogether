@@ -1,10 +1,14 @@
 -- Generated from ChocolateBars by scripts/build_chocolatebars_themes.py.
 local _, namespace = ...
+namespace.chocolateBarsPrints = {
+	mark = {top = 1024, columns = 10, width = 192, height = 48},
+	scene = {top = 1168, columns = 6, width = 336, height = 168},
+}
 namespace.chocolateBarsThemes = {
 	chocolate = {name = "Milk Chocolate", cell = 0, dark = true, heading = {0.96078, 0.74118, 0.50196}},
 	dark = {name = "Dark Chocolate", cell = 1, dark = true, heading = {0.90196, 0.67843, 0.76078}},
 	white = {name = "White Chocolate", cell = 2, dark = false, heading = {0.36078, 0.58039, 0.52549}},
-	peanutbuttercups = {name = "Peanut Butter Cups", cell = 3, dark = false, heading = {0.89412, 0.29804, 0.10980}},
+	peanutbuttercups = {name = "Peanut Butter Cups", cell = 3, dark = false, heading = {0.87451, 0.92157, 0.98039}},
 	peanutbutter = {name = "Peanut Butter Chocolate", cell = 4, dark = false, heading = {0.42353, 0.21176, 0.32549}},
 	cookiescream = {name = "Cookies & Cream", cell = 5, dark = false, heading = {0.32941, 0.52157, 0.64706}},
 	caramel = {name = "Caramel Chocolate", cell = 6, dark = true, heading = {0.95686, 0.73333, 0.39216}},
@@ -26,4 +30,5 @@ namespace.chocolateBarsThemes = {
 	coconut = {name = "Toasted Coconut", cell = 22, dark = true, heading = {0.82745, 0.90980, 0.67843}},
 	brownie = {name = "Brownie", cell = 23, dark = true, heading = {0.96471, 0.76471, 0.61176}},
 	macadamia = {name = "Macadamia", cell = 24, dark = false, heading = {0.46667, 0.67059, 0.69020}},
+	icecream = {name = "Ice Cream Sandwich", cell = 25, dark = true, heading = {0.53725, 0.86667, 0.98039}},
 }

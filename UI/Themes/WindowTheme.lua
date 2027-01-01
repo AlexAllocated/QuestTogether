@@ -25,6 +25,7 @@ local LIGHT = {
 }
 
 local DIALOGUE_LIGHT = {
+	trackerBottom = 28, -- Keep the final objective above the parchment curl.
 	dark = false, texture = TEXTURE, tint = { 1, 1, 1 },
 	artwork = "Interface\\AddOns\\DialogueUI\\Art\\Theme_Brown\\Parchment.png",
 	heading = { 0.13, 0.10, 0.06 }, body = { 0.16, 0.13, 0.09 }, muted = { 0.25, 0.22, 0.18 },
@@ -129,6 +130,14 @@ end
 
 for _, theme in ipairs({ LIGHT, DARK, DIALOGUE_LIGHT, DIALOGUE_DARK }) do FinishTheme(theme) end
 
+-- The generator packs the two illustration grids below the nine-slices.
+-- Half-texel insets keep filtering inside the selected flavor.
+local function PrintCoords(cell, grid)
+	local x = cell % grid.columns * grid.width
+	local y = grid.top + math.floor(cell / grid.columns) * grid.height
+	return {(x+.5)/2048, (x+grid.width-.5)/2048, (y+.5)/2048, (y+grid.height-.5)/2048}
+end
+
 local chocolateThemes = namespace.chocolateBarsThemes
 for _, theme in pairs(chocolateThemes) do
 	local base = theme.dark and DARK or LIGHT
@@ -139,12 +148,8 @@ for _, theme in pairs(chocolateThemes) do
 	-- The 384px original omits 128 uniform pixels on each axis.
 	theme.xs = {(x+.5)/2048, (x+120)/2048, (x+136)/2048, (x+255.5)/2048}
 	theme.ys = {(y+.5)/2048, (y+108)/2048, (y+136)/2048, (y+255.5)/2048}
-	-- Fixed-aspect scenes below the frames, small foil marks beside the last
-	-- frame. Half texel insets keep filtering inside the chosen flavor.
-	local sx, sy = (theme.cell % 5) * 408, 1024 + math.floor(theme.cell / 5) * 204
-	local mx, my = 256 + math.floor(theme.cell / 4) * 256, 768 + (theme.cell % 4) * 64
-	theme.scene = {(sx+.5)/2048, (sx+407.5)/2048, (sy+.5)/2048, (sy+203.5)/2048}
-	theme.mark = {(mx+.5)/2048, (mx+255.5)/2048, (my+.5)/2048, (my+63.5)/2048}
+	theme.scene = PrintCoords(theme.cell, namespace.chocolateBarsPrints.scene)
+	theme.mark = PrintCoords(theme.cell, namespace.chocolateBarsPrints.mark)
 	FinishTheme(theme)
 	theme.connector = theme.heading
 end

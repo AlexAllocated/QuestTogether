@@ -61,7 +61,7 @@ cannot provide that published mapping.
 | Panel corners | `Media/PanelCornerFill.svg`, `Media/PanelCornerBorder.svg`, `scripts/build_panel_corners.py` |
 | Party Quest Log scroll | `Media/QuestCompareScroll.svg`, `scripts/build_compare_scroll.py` |
 | ChocolateBars settings showcase | Original `Media/AddonIcon.tga` in the ChocolateBars checkout below, shipped unchanged as `Media/ChocolateBarsIcon.tga`. |
-| ChocolateBars window skins | Run `python3 scripts/build_chocolatebars_themes.py ../chocolatebars` with the [ChocolateBars source checkout](https://github.com/AlexAllocated/chocolatebars/tree/8d8f98c69c218ecf57e1b72fb237f8accb5f5495). The generator combines `scripts/art/ChocolateWindow.svg`, the flavor palettes, cover scenes and compact wrapper symbols using Lua 5.1, Pillow and rsvg-convert. `python3 scripts/check_theme_contrast.py` checks the packed atlas against QT's live theme colors. |
+| ChocolateBars window skins | Run `python3 scripts/build_chocolatebars_themes.py ../chocolatebars` with the [ChocolateBars source checkout](https://github.com/AlexAllocated/chocolatebars/tree/46f595df26f9483f5af68c700b56457ea7d7013d). The generator combines `scripts/art/ChocolateWindow.svg`, the flavor palettes, cover scenes and compact wrapper symbols using Lua 5.1, Pillow and rsvg-convert. `python3 scripts/check_theme_contrast.py --chocolatebars ../chocolatebars` checks flavor coverage, artwork placement and contrast against QT's live theme colors. |
 | Focus and minimap rings | `scripts/build_focus_ring.py`, `scripts/build_minimap_ring.py` |
 | Minimap button variants | Base logo textures and `scripts/build_minimap_buttons.py` |
 | Party waypoint | `Media/PartyWaypoint.svg`; conversion commands in `Media/README.md` |
