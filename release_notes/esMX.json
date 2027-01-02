@@ -1,14 +1,21 @@
 {
-  "source_sha256": "324605c2387118ad3236edd6c38d113503db88db48c7f88ef5fab89f17ac8ce4",
+  "source_sha256": "574f5a539a6c026cd6f8f352bbf524637410e2bc7151711b375ec1fb7f22f181",
   "notes": {
-    "version": "10.14.2",
-    "welcome": "Las ventanas de misiones ya lucen el diseño de sándwich de helado. También hay más espacio debajo del título del seguimiento de objetivos del grupo.",
+    "version": "10.14.3",
+    "welcome": "Antes de liberar espacio en las bolsas, averigua qué misiones requieren esos objetos.",
     "sections": [
       {
-        "title": "ChocolateBars y la lista de objetivos",
+        "title": "Limpieza de objetos de misión",
         "items": [
-          "Si usas el tema de ChocolateBars, verás el sándwich de helado cuando lo elijas o te toque al azar. Las copitas de crema de cacahuate ahora tienen un borde plateado.",
-          "La lista de objetivos quedó centrada entre el encabezado y el borde inferior de la envoltura. El texto y las barras de progreso tienen el mismo margen a ambos lados."
+          "Con /qt cleanup verás las misiones relacionadas y la cantidad de pilas por revisar. Puedes silenciar los avisos que aparecen al quitar una misión del registro.",
+          "QT protege los objetos en uso y los que no pudo verificar. Confirma cada pila antes de eliminarla."
+        ]
+      },
+      {
+        "title": "Comandos y videos",
+        "items": [
+          "Si otro addon usa /qt, abre la configuración con /questtogether.",
+          "Explora QuestTogether, ChocolateBars y NoPoizen en una sola ventana. Puedes ver ambos videos de presentación sin instalar otros addons."
         ]
       }
     ]

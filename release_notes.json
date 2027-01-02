@@ -1,12 +1,19 @@
 {
-  "version": "10.14.2",
-  "welcome": "Your quest windows now match Ice Cream Sandwich, and the Party Objective Tracker has more room below the title.",
+  "version": "10.14.3",
+  "welcome": "Check which quests use the items in your bags before you make room.",
   "sections": [
     {
-      "title": "ChocolateBars themes and tracker spacing",
+      "title": "Quest Item Cleanup",
       "items": [
-        "With the ChocolateBars theme enabled, Ice Cream Sandwich now appears whether you pick it or roll it at random. Peanut Butter Cups gets matching silver trim.",
-        "The tracker now leaves equal space above and below the objectives inside the wrapper. Objective text and progress bars also have even side margins."
+        "Open /qt cleanup to see related quests and how many stacks need review. You can mute the notices that appear after a quest leaves your log.",
+        "QT keeps active and unverified items out of cleanup. You must confirm each stack before deleting it."
+      ]
+    },
+    {
+      "title": "Commands and videos",
+      "items": [
+        "If another addon uses /qt, open settings with /questtogether instead.",
+        "Browse QuestTogether, ChocolateBars and NoPoizen in one window. Watch both introductory videos without installing another addon."
       ]
     }
   ]

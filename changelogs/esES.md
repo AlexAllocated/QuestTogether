@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.3
+
+Antes de hacer sitio en las bolsas, comprueba para qué misiones necesitas cada objeto.
+
+### Limpieza de objetos de misión
+
+- Usa /qt cleanup para ver las misiones relacionadas y cuántos montones quedan por revisar. Puedes silenciar los avisos que aparecen cuando una misión sale del registro.
+- Los objetos en uso o sin verificar quedan protegidos. Tendrás que confirmar cada montón antes de eliminarlo.
+
+### Comandos y vídeos
+
+- Si otro addon usa /qt, abre los ajustes con /questtogether.
+- Explora QuestTogether, ChocolateBars y NoPoizen desde una misma ventana y mira los dos vídeos de presentación sin instalar más addons.
+
 ## 10.14.2
 
 El sándwich de helado ya llega a tus ventanas de misiones. Los objetivos del grupo tienen más espacio bajo el título.

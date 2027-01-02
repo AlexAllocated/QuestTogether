@@ -1,14 +1,21 @@
 {
-  "source_sha256": "324605c2387118ad3236edd6c38d113503db88db48c7f88ef5fab89f17ac8ce4",
+  "source_sha256": "574f5a539a6c026cd6f8f352bbf524637410e2bc7151711b375ec1fb7f22f181",
   "notes": {
-    "version": "10.14.2",
-    "welcome": "O sanduíche de sorvete chegou às janelas de missões. Os objetivos do grupo ganharam espaço abaixo do título.",
+    "version": "10.14.3",
+    "welcome": "Antes de abrir espaço nas bolsas, veja quais missões precisam dos seus itens.",
     "sections": [
       {
-        "title": "Tema do ChocolateBars e rastreador de objetivos",
+        "title": "Limpeza de itens de missão",
         "items": [
-          "Com o tema do ChocolateBars ativo, o sanduíche de sorvete aparece tanto na escolha manual quanto no sorteio. Os copinhos de pasta de amendoim ganharam um acabamento prateado.",
-          "No rastreador de objetivos do grupo, a lista fica centralizada entre o cabeçalho e a borda inferior da embalagem. O texto e as barras de progresso têm margens laterais iguais."
+          "Digite /qt cleanup para ver as missões relacionadas e quantas pilhas faltam revisar. Você pode silenciar os avisos que aparecem quando uma missão sai do registro.",
+          "O QT protege os itens em uso e os que não conseguiu verificar. É preciso confirmar cada pilha antes de excluí-la."
+        ]
+      },
+      {
+        "title": "Comandos e vídeos",
+        "items": [
+          "Se outro addon já usa /qt, abra as configurações com /questtogether.",
+          "Conheça QuestTogether, ChocolateBars e NoPoizen em uma só janela. Assista aos dois vídeos de apresentação sem instalar outros addons."
         ]
       }
     ]

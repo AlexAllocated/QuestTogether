@@ -4,6 +4,20 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.14.3
+
+Check which quests use the items in your bags before you make room.
+
+### Quest Item Cleanup
+
+- Open /qt cleanup to see related quests and how many stacks need review. You can mute the notices that appear after a quest leaves your log.
+- QT keeps active and unverified items out of cleanup. You must confirm each stack before deleting it.
+
+### Commands and videos
+
+- If another addon uses /qt, open settings with /questtogether instead.
+- Browse QuestTogether, ChocolateBars and NoPoizen in one window. Watch both introductory videos without installing another addon.
+
 ## 10.14.2
 
 Your quest windows now match Ice Cream Sandwich, and the Party Objective Tracker has more room below the title.

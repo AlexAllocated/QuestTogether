@@ -3,6 +3,151 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.14.2",
+        "welcome": "Your quest windows now match Ice Cream Sandwich, and the Party Objective Tracker has more room below the title.",
+        "sections": [
+          {
+            "title": "ChocolateBars themes and tracker spacing",
+            "items": [
+              "With the ChocolateBars theme enabled, Ice Cream Sandwich now appears whether you pick it or roll it at random. Peanut Butter Cups gets matching silver trim.",
+              "The tracker now leaves equal space above and below the objectives inside the wrapper. Objective text and progress bars also have even side margins."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.14.2",
+        "welcome": "Questfenster übernehmen jetzt das Eis-Sandwich. In der Gruppen-Zielverfolgung bleibt unter dem Titel mehr Platz.",
+        "sections": [
+          {
+            "title": "ChocolateBars und die Abstände in der Zielverfolgung",
+            "items": [
+              "Mit dem ChocolateBars-Design erscheint das Eis-Sandwich auch dann, wenn es zufällig ausgewählt wurde. Die Erdnussbutter-Cups haben jetzt einen silbernen Rand.",
+              "Zwischen den Zielen und der Verpackung bleibt oben und unten gleich viel Platz. Texte und Fortschrittsbalken haben auf beiden Seiten den gleichen Abstand zum Rand."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.14.2",
+        "welcome": "Le sandwich glacé habille désormais vos fenêtres de quêtes. Les objectifs du groupe sont mieux espacés sous le titre.",
+        "sections": [
+          {
+            "title": "Thème ChocolateBars et suivi des objectifs",
+            "items": [
+              "Avec le thème ChocolateBars, le sandwich glacé s’affiche aussi bien après un choix manuel qu’après un tirage au sort. Les coupelles au beurre de cacahuète ont un liseré argenté.",
+              "Dans le suivi des objectifs du groupe, la liste est centrée entre les bords supérieur et inférieur de l’emballage. Les textes et les barres de progression ont les mêmes marges à gauche et à droite."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.14.2",
+        "welcome": "El sándwich de helado ya llega a tus ventanas de misiones. Los objetivos del grupo tienen más espacio bajo el título.",
+        "sections": [
+          {
+            "title": "Tema de ChocolateBars y seguimiento de objetivos",
+            "items": [
+              "Con el tema de ChocolateBars, se muestra el sándwich de helado tanto si lo eliges tú como si sale al azar. Las tartaletas de crema de cacahuete llevan un ribete plateado.",
+              "En el seguimiento de objetivos del grupo, la lista queda centrada entre la cabecera y el borde inferior del envoltorio. El texto y las barras de progreso tienen márgenes laterales iguales."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.14.2",
+        "welcome": "Las ventanas de misiones ya lucen el diseño de sándwich de helado. También hay más espacio debajo del título del seguimiento de objetivos del grupo.",
+        "sections": [
+          {
+            "title": "ChocolateBars y la lista de objetivos",
+            "items": [
+              "Si usas el tema de ChocolateBars, verás el sándwich de helado cuando lo elijas o te toque al azar. Las copitas de crema de cacahuate ahora tienen un borde plateado.",
+              "La lista de objetivos quedó centrada entre el encabezado y el borde inferior de la envoltura. El texto y las barras de progreso tienen el mismo margen a ambos lados."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.14.2",
+        "welcome": "O sanduíche de sorvete chegou às janelas de missões. Os objetivos do grupo ganharam espaço abaixo do título.",
+        "sections": [
+          {
+            "title": "Tema do ChocolateBars e rastreador de objetivos",
+            "items": [
+              "Com o tema do ChocolateBars ativo, o sanduíche de sorvete aparece tanto na escolha manual quanto no sorteio. Os copinhos de pasta de amendoim ganharam um acabamento prateado.",
+              "No rastreador de objetivos do grupo, a lista fica centralizada entre o cabeçalho e a borda inferior da embalagem. O texto e as barras de progresso têm margens laterais iguais."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.14.2",
+        "welcome": "Для окон заданий теперь доступно оформление «Сэндвич с мороженым». Под заголовком списка целей группы стало больше места.",
+        "sections": [
+          {
+            "title": "Тема ChocolateBars и отслеживание целей группы",
+            "items": [
+              "Если включена тема ChocolateBars, оформление «Сэндвич с мороженым» применяется и при ручном, и при случайном выборе. У корзиночек с арахисовой пастой появилась серебристая окантовка.",
+              "Над списком целей и под ним теперь одинаковые отступы от краёв обёртки. У текста и полос прогресса выровнены отступы слева и справа."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.14.2",
+        "welcome": "Le finestre delle missioni ora possono avere l’aspetto del gelato biscotto. Sotto il titolo degli obiettivi del gruppo c’è più spazio.",
+        "sections": [
+          {
+            "title": "Tema di ChocolateBars e tracciamento degli obiettivi",
+            "items": [
+              "Con il tema di ChocolateBars, il gelato biscotto compare sia quando lo scegli tu sia quando viene estratto a caso. I cestini al burro d’arachidi hanno una finitura argentata.",
+              "Nel tracciamento degli obiettivi del gruppo, la lista è centrata tra l’intestazione e il bordo inferiore dell’incarto. Il testo e le barre di avanzamento hanno margini laterali uguali."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.14.2",
+        "welcome": "퀘스트 창에도 아이스크림 샌드위치가 적용됩니다. 파티 목표 추적기 제목 아래에는 여유 공간이 생겼습니다.",
+        "sections": [
+          {
+            "title": "ChocolateBars 테마와 목표 추적기 여백",
+            "items": [
+              "ChocolateBars 테마를 사용하면 아이스크림 샌드위치를 직접 고르거나 무작위로 뽑았을 때 모두 해당 디자인이 표시됩니다. 피넛버터 컵에는 은빛 테두리를 더했습니다.",
+              "목표 목록이 포장지의 제목 영역과 아래쪽 테두리 사이에 오도록 위아래 여백을 맞췄습니다. 목표 설명과 진행 막대의 좌우 여백도 같아졌습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.14.2",
+        "welcome": "任务窗口现在也能用上冰淇淋三明治外观了。小队目标追踪器的标题下方留出了更多空间。",
+        "sections": [
+          {
+            "title": "ChocolateBars 主题与目标追踪器布局",
+            "items": [
+              "启用 ChocolateBars 主题后，无论是手动选择还是随机抽到冰淇淋三明治，任务窗口都会显示对应的外观。花生酱巧克力杯也换上了银色镶边。",
+              "目标列表与包装纸标题栏和底边的间距现在相同，目标文字和进度条的左右留白也已对齐。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.14.2",
+        "welcome": "任務視窗也能換上冰淇淋三明治的外觀了。隊伍目標追蹤器的標題下方多了些空間。",
+        "sections": [
+          {
+            "title": "ChocolateBars 主題與目標追蹤器版面",
+            "items": [
+              "啟用 ChocolateBars 主題後，不論是自己選用或隨機抽到冰淇淋三明治，任務視窗都會套用對應的外觀。花生醬巧克力杯也加上了銀色滾邊。",
+              "目標清單現在位於包裝紙標題列與下緣的正中央。目標文字和進度條的左右留白也一致了。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.14.1",
         "welcome": "QuestTogether and ChocolateBars now use the same video controls. Each addon still works on its own.",
         "sections": [

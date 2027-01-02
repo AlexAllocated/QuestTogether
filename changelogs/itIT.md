@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.3
+
+Prima di fare spazio nelle borse, scopri per quali missioni ti servono gli oggetti.
+
+### Pulizia oggetti di missione
+
+- Digita /qt cleanup per vedere le missioni collegate e quante pile restano da controllare. Puoi disattivare gli avvisi che compaiono quando una missione esce dal registro.
+- QT protegge gli oggetti in uso e quelli non verificati. Devi confermare ogni pila prima di eliminarla.
+
+### Comandi e video
+
+- Se un altro addon usa /qt, apri le impostazioni con /questtogether.
+- Sfoglia QuestTogether, ChocolateBars e NoPoizen in una sola finestra. Puoi guardare entrambi i video di presentazione senza installare altri addon.
+
 ## 10.14.2
 
 Le finestre delle missioni ora possono avere l’aspetto del gelato biscotto. Sotto il titolo degli obiettivi del gruppo c’è più spazio.

@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.3
+
+Avant de faire de la place dans vos sacs, regardez quelles quêtes nécessitent vos objets.
+
+### Tri des objets de quête
+
+- Tapez /qt cleanup pour voir les quêtes associées et le nombre de piles à vérifier. Vous pouvez couper les alertes qui s’affichent quand une quête quitte votre journal.
+- QT protège les objets en cours d’utilisation et ceux qui restent à identifier. Chaque pile doit être confirmée avant sa suppression.
+
+### Commandes et vidéos
+
+- Si un autre addon utilise /qt, ouvrez les réglages avec /questtogether.
+- Découvrez QuestTogether, ChocolateBars et NoPoizen dans une seule fenêtre. Regardez les deux vidéos de présentation sans installer d’autre addon.
+
 ## 10.14.2
 
 Le sandwich glacé habille désormais vos fenêtres de quêtes. Les objectifs du groupe sont mieux espacés sous le titre.

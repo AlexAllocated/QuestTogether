@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.3
+
+Antes de abrir espaço nas bolsas, veja quais missões precisam dos seus itens.
+
+### Limpeza de itens de missão
+
+- Digite /qt cleanup para ver as missões relacionadas e quantas pilhas faltam revisar. Você pode silenciar os avisos que aparecem quando uma missão sai do registro.
+- O QT protege os itens em uso e os que não conseguiu verificar. É preciso confirmar cada pilha antes de excluí-la.
+
+### Comandos e vídeos
+
+- Se outro addon já usa /qt, abra as configurações com /questtogether.
+- Conheça QuestTogether, ChocolateBars e NoPoizen em uma só janela. Assista aos dois vídeos de apresentação sem instalar outros addons.
+
 ## 10.14.2
 
 O sanduíche de sorvete chegou às janelas de missões. Os objetivos do grupo ganharam espaço abaixo do título.

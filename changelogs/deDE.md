@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.3
+
+Sieh vor dem Aufräumen nach, für welche Quests du die Gegenstände in deinen Taschen brauchst.
+
+### Questgegenstände aufräumen
+
+- Mit /qt cleanup siehst du die zugehörigen Quests und die Anzahl der zu prüfenden Stapel. Hinweise zu entfernten Quests kannst du ausschalten.
+- Aktive und ungeklärte Gegenstände bleiben erhalten. Vor dem Löschen musst du jeden Stapel einzeln bestätigen.
+
+### Befehle und Videos
+
+- Wenn ein anderes Addon /qt nutzt, öffne die Einstellungen mit /questtogether.
+- Stöbere in einem Fenster durch QuestTogether, ChocolateBars und NoPoizen. Für die beiden Einführungsvideos brauchst du kein weiteres Addon.
+
 ## 10.14.2
 
 Questfenster übernehmen jetzt das Eis-Sandwich. In der Gruppen-Zielverfolgung bleibt unter dem Titel mehr Platz.

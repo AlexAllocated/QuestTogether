@@ -2,6 +2,20 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.3
+
+清出背包空間前，先看看哪些任務需要這些物品。
+
+### 清理任務物品
+
+- 輸入 /qt cleanup 查看相關任務和待檢查的物品堆數。任務從日誌移除後出現的提醒可以關閉。
+- QT 會保護使用中或尚未確認用途的物品。刪除前必須逐堆確認。
+
+### 指令與影片
+
+- 若其他插件已使用 /qt，請輸入 /questtogether 開啟設定。
+- 在同一個視窗瀏覽 QuestTogether、ChocolateBars 和 NoPoizen。不用再安裝其他插件就能觀看兩部介紹影片。
+
 ## 10.14.2
 
 任務視窗也能換上冰淇淋三明治的外觀了。隊伍目標追蹤器的標題下方多了些空間。

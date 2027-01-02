@@ -1,14 +1,21 @@
 {
-  "source_sha256": "324605c2387118ad3236edd6c38d113503db88db48c7f88ef5fab89f17ac8ce4",
+  "source_sha256": "574f5a539a6c026cd6f8f352bbf524637410e2bc7151711b375ec1fb7f22f181",
   "notes": {
-    "version": "10.14.2",
-    "welcome": "Le finestre delle missioni ora possono avere l’aspetto del gelato biscotto. Sotto il titolo degli obiettivi del gruppo c’è più spazio.",
+    "version": "10.14.3",
+    "welcome": "Prima di fare spazio nelle borse, scopri per quali missioni ti servono gli oggetti.",
     "sections": [
       {
-        "title": "Tema di ChocolateBars e tracciamento degli obiettivi",
+        "title": "Pulizia oggetti di missione",
         "items": [
-          "Con il tema di ChocolateBars, il gelato biscotto compare sia quando lo scegli tu sia quando viene estratto a caso. I cestini al burro d’arachidi hanno una finitura argentata.",
-          "Nel tracciamento degli obiettivi del gruppo, la lista è centrata tra l’intestazione e il bordo inferiore dell’incarto. Il testo e le barre di avanzamento hanno margini laterali uguali."
+          "Digita /qt cleanup per vedere le missioni collegate e quante pile restano da controllare. Puoi disattivare gli avvisi che compaiono quando una missione esce dal registro.",
+          "QT protegge gli oggetti in uso e quelli non verificati. Devi confermare ogni pila prima di eliminarla."
+        ]
+      },
+      {
+        "title": "Comandi e video",
+        "items": [
+          "Se un altro addon usa /qt, apri le impostazioni con /questtogether.",
+          "Sfoglia QuestTogether, ChocolateBars e NoPoizen in una sola finestra. Puoi guardare entrambi i video di presentazione senza installare altri addon."
         ]
       }
     ]

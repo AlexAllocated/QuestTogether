@@ -1,14 +1,21 @@
 {
-  "source_sha256": "324605c2387118ad3236edd6c38d113503db88db48c7f88ef5fab89f17ac8ce4",
+  "source_sha256": "574f5a539a6c026cd6f8f352bbf524637410e2bc7151711b375ec1fb7f22f181",
   "notes": {
-    "version": "10.14.2",
-    "welcome": "Questfenster übernehmen jetzt das Eis-Sandwich. In der Gruppen-Zielverfolgung bleibt unter dem Titel mehr Platz.",
+    "version": "10.14.3",
+    "welcome": "Sieh vor dem Aufräumen nach, für welche Quests du die Gegenstände in deinen Taschen brauchst.",
     "sections": [
       {
-        "title": "ChocolateBars und die Abstände in der Zielverfolgung",
+        "title": "Questgegenstände aufräumen",
         "items": [
-          "Mit dem ChocolateBars-Design erscheint das Eis-Sandwich auch dann, wenn es zufällig ausgewählt wurde. Die Erdnussbutter-Cups haben jetzt einen silbernen Rand.",
-          "Zwischen den Zielen und der Verpackung bleibt oben und unten gleich viel Platz. Texte und Fortschrittsbalken haben auf beiden Seiten den gleichen Abstand zum Rand."
+          "Mit /qt cleanup siehst du die zugehörigen Quests und die Anzahl der zu prüfenden Stapel. Hinweise zu entfernten Quests kannst du ausschalten.",
+          "Aktive und ungeklärte Gegenstände bleiben erhalten. Vor dem Löschen musst du jeden Stapel einzeln bestätigen."
+        ]
+      },
+      {
+        "title": "Befehle und Videos",
+        "items": [
+          "Wenn ein anderes Addon /qt nutzt, öffne die Einstellungen mit /questtogether.",
+          "Stöbere in einem Fenster durch QuestTogether, ChocolateBars und NoPoizen. Für die beiden Einführungsvideos brauchst du kein weiteres Addon."
         ]
       }
     ]
