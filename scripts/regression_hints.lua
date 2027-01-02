@@ -454,7 +454,7 @@ QT:RegisterTest("chain and client-specific hints require the matching capability
 	assert(a:ShowHint() and a.db.global.hintPool.last == "hint179")
 end)
 
-QT:RegisterTest("the new ChocolateBars and DialogueUI tips join an existing rotation", function()
+QT:RegisterTest("theme and quest cleanup tips join an existing rotation before it resets", function()
 	local global = { hintPool = { seen = {}, last = "hint225" } }
 	for i = 1, 225 do global.hintPool.seen[string.format("hint%03d", i)] = true end
 	local a = Fixture(global)
@@ -464,6 +464,8 @@ QT:RegisterTest("the new ChocolateBars and DialogueUI tips join an existing rota
 		local link = a.messages[i]:find("|Hquesttogethertip:accessibility|h", 1, true)
 		assert((link ~= nil) == (i > 1))
 	end
+	assert(a:ShowHint() and global.hintPool.last == "hint229")
+	assert(a.messages[4]:find("/qt cleanup", 1, true) and global.hintPool.seen.hint225)
 	assert(a:ShowHint() and global.hintPool.last == "hint001")
 end, { locale = "client" })
 
