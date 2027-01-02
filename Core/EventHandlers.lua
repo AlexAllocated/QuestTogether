@@ -507,6 +507,7 @@ function QuestTogether:ResolvePendingQuestRemoval(questId)
 			iconKind = iconKind,
 		}, completionData.taskAnnouncementType or "quest")
 	elseif not removalData.taskAnnouncementType then
+		self:QuestItemLifecycle(questId, "removed", questTitle)
 		self:PublishAnnouncementEvent("QUEST_REMOVED", L("Quest Removed: ") .. SafeText(questTitle, L("Unknown")), questId)
 	end
 
@@ -562,6 +563,7 @@ function QuestTogether:QUEST_ACCEPTED(_, questIndexOrId, classicQuestId)
 	if not normalizedQuestId then
 		return
 	end
+	self:QuestItemLifecycle(normalizedQuestId, "active")
 	self:OnPartyNavigationQuestAccepted(normalizedQuestId)
 	self:InvalidateQuestCompareSnapshot()
 
@@ -694,6 +696,7 @@ function QuestTogether:QUEST_TURNED_IN(_, questId)
 	-- Capture the latest known classification before retirement can prune it.
 	self.retiredQuestIds[questId] = retiredData
 	self.questsCompleted[questId] = completionData
+	self:QuestItemLifecycle(questId, "completed", completionData.title)
 	self:ForgetQuestCompletionClassification(questId)
 	if self.pendingQuestRemovals[questId] then
 		self:ResolvePendingQuestRemoval(questId)

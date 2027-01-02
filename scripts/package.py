@@ -237,6 +237,9 @@ def collect_payloads(root, names, read, commit, flavor):
     selected = {name for name in selected if not name.startswith(release_film.MEDIA + "/")}
     if release_film.DATA in selected:
         selected.update(release_film.media_names(read))
+    if "Libs/libchev/PortfolioFilms.lua" in selected:
+        from portfolio_media import portfolio_files
+        selected.update(portfolio_files(read))
     if "LoginAnnouncementArt.lua" in selected:
         # Past releases used the original flavor tour, with different generations
         # of film atlases and audio. Keep their original package selection.

@@ -2,7 +2,7 @@
 -- Private embedding: every addon receives its own library through its loader
 -- namespace. No global registry, Blizzard mutation, hooks, events or saved data.
 local _, namespace = ...
-local LibChev = { VERSION = "1.11.0", API_VERSION = 1 }
+local LibChev = { VERSION = "1.14.0", API_VERSION = 1 }
 local unpackValues = unpack or table.unpack
 local secret = type(issecretvalue) == "function" and issecretvalue or nil
 local accessible = type(canaccessvalue) == "function" and canaccessvalue or nil
@@ -23,6 +23,43 @@ function LibChev.CanAccess(value)
 		end
 	end
 	return true
+end
+
+-- WoW moves pending commands into uppercase lookup tables when parsing chat.
+-- Inspect both stages without importing lists, calling handlers or scanning _G.
+local function HasPendingCommand(env, list, command)
+	if not list then return false end
+	for key in pairs(list) do
+		if LibChev.CanAccess(key) and type(key) == "string" then
+			local prefix = "SLASH_" .. key
+			local i = 1
+			while true do
+				local alias = rawget(env, prefix .. i)
+				if not LibChev.CanAccess(alias) then return true end
+				if type(alias) ~= "string" then break end
+				if alias:upper() == command then return true end
+				i = i + 1
+			end
+		end
+	end
+	return false
+end
+
+local function SlashAliasFree(env, command)
+	if env.IsSecureCmd and env.IsSecureCmd(command) then return false end
+	if env.hash_SlashCmdList and env.hash_SlashCmdList[command] then return false end
+	if env.hash_ChatTypeInfoList and env.hash_ChatTypeInfoList[command] then return false end
+	if env.hash_EmoteTokenList and env.hash_EmoteTokenList[command] then return false end
+	return not HasPendingCommand(env, env.SlashCmdList, command)
+		and not HasPendingCommand(env, env.ChatTypeInfo, command)
+end
+
+function LibChev.IsSlashAliasAvailable(alias, env)
+	if not LibChev.CanAccess(alias) or type(alias) ~= "string" or not alias:match("^/%S+$") then
+		return false
+	end
+	local ok, free = pcall(SlashAliasFree, env or _G, alias:upper())
+	return ok and free == true
 end
 
 -- No foreign __tostring, recursive dumps, table traversal or secret coercion.
@@ -756,7 +793,8 @@ end
 local PatchNotes = {}
 
 function LibChev.UsePatchNotes(owner, policy)
-	assert(type(policy.discordURL) == "string" and policy.discordURL:match("^https://discord%.gg/[%w%-]+$"), "Discord invite required")
+	assert(policy.discordURL == nil or (type(policy.discordURL) == "string"
+		and policy.discordURL:match("^https://discord%.gg/[%w%-]+$")), "Invalid Discord invite")
 	owner.patchNotesPolicy = policy
 	for name, method in pairs(PatchNotes) do owner[name] = method end
 end
@@ -769,7 +807,7 @@ end
 
 function PatchNotes:OpenDiscordSupport()
 	local policy = self.patchNotesPolicy
-	if not policy.canOpenDiscord(self) then return false end
+	if not policy.discordURL or not policy.canOpenDiscord(self) then return false end
 	local ok, shown = pcall(self.RenderDiscordSupportLink, self, policy.discordURL)
 	if not ok or shown ~= true then
 		policy.discordFallback(self, policy.discordURL)
@@ -780,6 +818,7 @@ end
 
 -- Both skins draw their own button; the click always uses its owner's invite.
 function PatchNotes:CreatePatchNotesDiscordButton(createButton, afterOpen)
+	if not self.patchNotesPolicy.discordURL then return nil end
 	return createButton(function()
 		if self:OpenDiscordSupport() and afterOpen then afterOpen() end
 	end)

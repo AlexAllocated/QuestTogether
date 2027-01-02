@@ -1,3 +1,5 @@
+<iframe src="https://www.youtube.com/embed/bTlFDTZgA7s" title="QuestTogether | Everybody Got the Quest?" width="100%" height="470" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0;" allowfullscreen="allowfullscreen"></iframe>
+
 # QuestTogether
 
 > *I wish I didn't have to say this, but QuestTogether is NOT “vibecoded.” I’m a career developer with over 20 years of experience. I’ve been building this addon for eight years alongside a steadily growing community of users.*
@@ -18,7 +20,7 @@ Install QuestTogether and have your questing partners install it too. Shared QT 
 
 To set your preferences, type **`/qt`**. Review **What to Announce** and **Where to Announce** to choose which updates appear and how they are displayed. **Player Locations** controls public location sharing and which players you see on maps.
 
-Under **Quick links**, choose **More Addons by Chev** to see ChocolateBars in action. You can watch the video or select the CurseForge link without installing ChocolateBars. When both addons are loaded, choose **ChocolateBars** in **Appearance & Accessibility** to match your QT windows to your selected flavor.
+Under **Quick links**, choose **More Addons by Chev** to explore QuestTogether, ChocolateBars and NoPoizen. Watch either introductory video and copy CurseForge links without installing another addon. When both addons are loaded, choose **ChocolateBars** in **Appearance & Accessibility** to match your QT windows to your selected flavor.
 
 **Minimap controls**
 
@@ -81,6 +83,14 @@ Opening Party Quest Log or clicking a quest gives the list keyboard focus. Press
 - Press **Escape** to close the window, or click outside it to return to normal controls.
 
 [![Collapsed player columns and keyboard selection](https://media.forgecdn.net/attachments/2055/227/party-quest-log-compact-keyboard-png.png)](https://media.forgecdn.net/attachments/2055/227/party-quest-log-compact-keyboard-png.png)
+
+## Quest Item Cleanup
+
+Right-click the QT icon and choose **Quest Item Cleanup**, or type `/qt cleanup`. The number in the menu counts leftover stacks in your bags. Select a stack to see its quests, active ones first. Select a quest to open its details or **View item** to inspect the item. **Show all** also lists quest items still in use, quest starters and items QT can’t verify.
+
+QT remembers quests you remove on this character. On Forever, compatible QuestieDB data can also identify items from completed quests. A missing quest alone is insufficient evidence for deletion. If QT finds leftovers after you remove a quest, you’ll get a private reminder. Choose **Mute notices** in the cleanup window to turn it off.
+
+**Delete stack** confirms removal of the entire stack shown. QT checks it again before asking WoW to delete it. You may also see a confirmation from WoW.
 
 ## Sharing quests
 
@@ -403,6 +413,8 @@ An asterisk marks emotes that require standing still. When you’re moving or a 
 
 ## Commands
 
+Use `/questtogether` in place of `/qt` for any command. The shortcut is available unless another command already uses it.
+
 - `/qt` or `/qt options` — Open settings.
 - `/qt pql` — Open Party Quest Log (`/qt compare` also works).
 - `/qt lfg` — Toggle Looking for Questing Partners. Add `on`, `off`, `toggle`, or `status` to set or check it explicitly.
@@ -411,6 +423,7 @@ An asterisk marks emotes that require standing still. When you’re moving or a 
 - `/qt notes`, `/qt changelog`, or `/qt patchnotes` — Open patch notes and release history.
 - `/qt resetlayout` — Reset saved window layouts.
 - `/qt enable` or `/qt disable` — Enable or pause QT’s runtime features.
+- `/qt cleanup` — Review leftover quest items in your bags.
 - `/qt scan` — Rescan your current quest log.
 - `/qt get <option>` — Read a setting value.
 - `/qt set <option> <value>` — Change an on/off setting using values such as `on` or `off`.

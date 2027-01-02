@@ -233,6 +233,32 @@ local function HasForeverData(addon, state, status)
 	return false
 end
 
+-- Resolving the contract does not start a chain index or borrow a PQL session.
+function QT:ResolveForeverQuestProvider(state)
+	local getProvider = rawget(_G, "GetLibQuestieDB")
+	local provider
+	if type(getProvider) == "function" then
+		-- Contract 4 is the data API we use, not the version that introduced this lookup.
+		local ok, library = pcall(getProvider, 4, "QuestTogether")
+		if not ok then self:Debugf("quest_chain_provider", "questiedb_lookup_failed") end
+		if not ok or type(library) ~= "table" then
+			return nil, "provider_contract"
+		end
+		provider = library
+	else
+		-- Older installations only expose the legacy global.
+		provider = rawget(_G, "LibQuestieDB")
+		if type(provider) ~= "table" then return nil, "provider_missing" end
+		local ok, compatible = pcall(function() return provider.RequireContract(4) end)
+		if not ok or compatible ~= true then return nil, "provider_contract" end
+	end
+	local status = SafeCall(provider.ModeIndicator and provider.ModeIndicator.GetStatus)
+	if not HasForeverData(self, state, status) then
+		return nil, "provider_flavor"
+	end
+	return provider
+end
+
 function QT:RevalidateQuestChainProvider(owner, onChange)
 	self:CancelQuestChainProvider()
 	owner = owner or { active = true }
@@ -245,26 +271,10 @@ function QT:RevalidateQuestChainProvider(owner, onChange)
 	if client == "forever" then
 		state.kind = "questiedb"
 		self.questChainProviderSnapshot = Snapshot(state, "loading", "index_loading")
-		local getProvider = rawget(_G, "GetLibQuestieDB")
-		local provider
-		if type(getProvider) == "function" then
-			-- Contract 4 is the data API we use, not the version that introduced this lookup.
-			local ok, library = pcall(getProvider, 4, "QuestTogether")
-			if not ok then self:Debugf("quest_chain_provider", "questiedb_lookup_failed") end
-			if not ok or type(library) ~= "table" then
-				Fail(self, state, "provider_contract"); return self:GetQuestChainProviderCapability()
-			end
-			provider = library
-		else
-			-- Older installations only expose the legacy global.
-			provider = rawget(_G, "LibQuestieDB")
-			if type(provider) ~= "table" then Fail(self, state, "provider_missing"); return self:GetQuestChainProviderCapability() end
-			local ok, compatible = pcall(function() return provider.RequireContract(4) end)
-			if not ok or compatible ~= true then Fail(self, state, "provider_contract"); return self:GetQuestChainProviderCapability() end
-		end
-		local status = SafeCall(provider.ModeIndicator and provider.ModeIndicator.GetStatus)
-		if not HasForeverData(self, state, status) then
-			Fail(self, state, "provider_flavor"); return self:GetQuestChainProviderCapability()
+		local provider, reason = self:ResolveForeverQuestProvider(state)
+		if not provider then
+			Fail(self, state, reason)
+			return self:GetQuestChainProviderCapability()
 		end
 		if type(provider.Quest) ~= "table" or type(provider.Quest.GetAll) ~= "function"
 			or type(provider.Quest.GetAllIds) ~= "function" or type(provider.Enum) ~= "table"
@@ -272,7 +282,7 @@ function QT:RevalidateQuestChainProvider(owner, onChange)
 			or type(provider.Enum.factionRaceMasks) ~= "table" then
 			Fail(self, state, "provider_contract"); return self:GetQuestChainProviderCapability()
 		end
-		state.provider, state.mode = provider, status.mode
+		state.provider = provider
 		StartIndex(self, state)
 	elseif client == "retail" then
 		if type(self.API.GetQuestLineInfo) ~= "function" or type(self.API.GetQuestLineQuests) ~= "function"

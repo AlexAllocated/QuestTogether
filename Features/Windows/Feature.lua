@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 local QT = _G.QuestTogether
 QT:RegisterFeature({
-	name = "Windows", depends = { "Settings" },
+	name = "Windows", depends = { "Settings", "QuestItems" },
 	start = function(f, a)
 		-- Mouseover wakes immediately. A slower fallback covers unit frames
 		-- that show a tooltip without a native mouseover transition.

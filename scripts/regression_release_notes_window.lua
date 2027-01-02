@@ -1628,25 +1628,27 @@ Register("commercial holds the opening credit until ready and preserves each tex
 	end
 end)
 
-Register("More Addons opens a localized ChocolateBars card and previews without acknowledging news", function()
+Register("Portfolio leads with ChocolateBars and plays both films without acknowledging news", function()
 	local a, loaded = Fixture(), false
 	a.hasLoggedIn = true
 	a.db = {global = {hideSelfPromotions = true, releaseNotesSeenVersion = "10.7.1"}}
 	function a:GetAddonVersion() return "10.12.0" end
 	a.API = setmetatable({
-		IsAddOnLoaded = function(id) Equal(id, "chocolatebars"); return loaded end,
+		IsAddOnLoaded = function(id) return id=="chocolatebars" and loaded end,
 		GetTime = function() return 0 end,
-		PlayAudioFile = function() error("a preview must wait for Play") end,
+		PlayAudioFile = function() return false end,
+		StopAudioFile = function() end,
+		GetPreciseTime = function() return 0 end,
 	}, {__index = QuestTogether.API})
 	assert(not rawget(a, "moreAddonsWindow"))
 	assert(a:OpenMoreAddons())
 	local f = a.moreAddonsWindow
 	local card = f.card
-	assert(f:IsVisible() and not card.status:IsShown() and not card.link:HasFocus())
+	assert(f:IsVisible() and not card.buttons[2].status:IsShown() and not card.link:HasFocus())
 	Equal(f.title.text, QuestTogether.Translate("More Addons by Chev"))
 	Equal(card.title.text, "ChocolateBars")
 	Equal(card.link.text, "https://www.curseforge.com/wow/addons/chocolatebars")
-	assert(card.icon.texture:find("QuestTogether", 1, true))
+	assert(card.buttons[1].status:IsShown() and #card.rows==5 and not f.player)
 	f.copy:Click()
 	assert(card.link:HasFocus())
 	f.close:Click()
@@ -1654,11 +1656,19 @@ Register("More Addons opens a localized ChocolateBars card and previews without 
 	loaded = true
 	a.options.lightMode = true
 	assert(a:OpenMoreAddons() and a.moreAddonsWindow == f)
-	assert(card.status:IsShown() and card.status.text:find("/chocolatebars", 1, true))
-	Equal(card.subtitle.textColor[1], a:GetScrollWindowTheme().body[1])
-	f.video:Click()
-	assert(not f:IsShown() and a.releaseNotesWindow.commercialChrome.launch:IsVisible())
-	assert(not a.releaseNotesWindow.commercialStage.playing)
+	assert(card.buttons[2].status:IsShown() and card.command.text=="/chocolatebars")
+	card.watch:Click()
+	assert(f:IsShown() and f.player.stage.playing and not a.releaseNotesWindow)
+	local previous=f.player
+	card.buttons[3]:Click()
+	assert(not previous.stage.playing and not card.watch:IsShown() and card.art:IsShown())
+	Equal(card.current.id,"NoPoizen")
+	card.buttons[1]:Click()
+	assert(card.watch:IsShown() and card.duration.text=="1:31")
+	card.watch:Click()
+	assert(f.player~=previous and f.player.stage.playing)
+	f.close:Click()
+	assert(not f.player.stage.playing)
 	assert(a.db.global.hideSelfPromotions and not a.db.global.seenLoginAnnouncements)
 	Equal(a.db.global.releaseNotesSeenVersion, "10.7.1")
 	a.blocked = true

@@ -5,7 +5,7 @@ local QT = _G.QuestTogether
 -- The same Blizzard book icon used by PQL's quest-journal button. A loose
 -- addon texture can produce an iconless macro that native pickup refuses.
 local ICON = "Interface\\Icons\\INV_Misc_Book_09"
-local BODY = "/qt pql"
+local BODY = "/questtogether pql"
 local status, busy, stopped, finished = "waiting", false, false, false
 
 local function Accessible(value)
@@ -112,7 +112,7 @@ local function ExistingLauncher(record, entries)
 	for _, macro in ipairs(entries) do
 		if (record and record.macroName == macro.name)
 			or (not (record and record.macroName) and (macro.name == "QT PQL" or macro.name:match("^QT PQL [2-9]$")))
-			or macro.body == BODY then return macro end
+			or macro.body == BODY or macro.body == "/qt pql" then return macro end
 	end
 end
 local function RememberMacro(record, macro, count)

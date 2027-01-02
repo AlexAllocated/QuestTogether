@@ -12,5 +12,9 @@ function namespace.TranslateForLocale(text, selected)
 end
 
 function namespace.Translate(text)
-	return namespace.TranslateForLocale(text, namespace.localizationTestLocale or namespace.locale)
+	local translated = namespace.TranslateForLocale(text, namespace.localizationTestLocale or namespace.locale)
+	if SLASH_QUESTTOGETHER1 and not SLASH_QUESTTOGETHER3 and type(translated) == "string" then
+		return (translated:gsub("/qt%f[%W]", "/questtogether"))
+	end
+	return translated
 end

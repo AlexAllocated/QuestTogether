@@ -711,7 +711,7 @@ return pushable end or nil,
 			local calls, restricted = 0, false
 			addon.IsRuntimeRestricted = function() return restricted end
 			local function OpenChat(text, preferred)
-				assert(text == "/qt " and preferred == nil)
+				assert(text == "/questtogether " and preferred == nil)
 				calls = calls + 1
 			end
 			for _, legacy in ipairs({ false, true }) do

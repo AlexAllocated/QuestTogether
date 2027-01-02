@@ -418,7 +418,7 @@ QT:RegisterTest("hint catalog preserves unique identities and safe navigation fo
 			links[actionID] = true
 		end
 	end
-	for index = 1, 228 do assert(ids[string.format("hint%03d", index)], "stable tip identity was removed") end
+	for index = 1, 229 do assert(ids[string.format("hint%03d", index)], "stable tip identity was removed") end
 	for _, key in ipairs({ "chains", "retail", "layers", "focus", "sharing", "hud", "nameplates" }) do
 		assert(features[key], "feature tips are missing: " .. key)
 	end

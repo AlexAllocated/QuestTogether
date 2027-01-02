@@ -208,6 +208,7 @@ QT:RegisterTest("client locale renders minimap menus tooltip and settings status
 	for i, key in ipairs({
 		"Looking for Questing Partners",
 		"Party Quest Log",
+		"Quest Item Cleanup",
 		"Recent Companions",
 		"Open Quest Log",
 		"Settings",
@@ -217,7 +218,7 @@ QT:RegisterTest("client locale renders minimap menus tooltip and settings status
 		"Move QuestTogether Logs to Separate Window",
 		"Hide Minimap Icon",
 	}) do
-		assert(root.labels[i] == T(key), key)
+		assert(root.labels[i] == T(key) .. (key == "Quest Item Cleanup" and " (0)" or ""), key)
 	end
 	local tooltip = QT:BuildMinimapTooltipStatus()
 	assert(tooltip:find(T("QT Chat Scope") .. ": " .. T("Zone Only"), 1, true))

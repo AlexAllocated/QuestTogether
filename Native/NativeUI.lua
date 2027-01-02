@@ -522,7 +522,15 @@ QuestTogether:RegisterNativeAPI("ui", {
 		if type(loader) ~= "function" then return nil end
 		local ok, loaded = pcall(loader, "chocolatebars")
 		if not ok or not CanAccessForeignValue(loaded) or not loaded then return nil end
-		local db = _G.HandCasterDB
+		local db = _G.ChocolateBarsDB
+		if not CanAccessForeignValue(db) then return nil end
+		-- Previous releases expose their account key through their own TOC.
+		if db == nil then
+			local key = QuestTogether.API.GetAddOnMetadata("chocolatebars", "SavedVariables")
+			if CanAccessForeignValue(key) and type(key) == "string" and key:match("^%a+DB$") then
+				db = rawget(_G, key)
+			end
+		end
 		if not CanAccessForeignTable(db) then return nil end
 		local read, selected, rolled = pcall(function() return db.theme, db.lastRandomFlavor end)
 		if not read or not CanAccessForeignValue(selected) then return nil end

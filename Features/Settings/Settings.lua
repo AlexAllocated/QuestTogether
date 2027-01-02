@@ -382,6 +382,7 @@ function QuestTogether:InitializeDatabase(savedDatabase)
 	end
 
 	self.activeCharacterKey = characterKey
+	if type(self.db.questItemsByCharacter) ~= "table" then self.db.questItemsByCharacter = {} end
 	self.activeProfileKey = assignedProfileKey
 	self.db.profile = self.db.profiles[assignedProfileKey]
 	self:ApplyDefaults(self.db.profile, self.DEFAULTS.profile)

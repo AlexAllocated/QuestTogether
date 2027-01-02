@@ -34,9 +34,7 @@ function QT:HideDiagnosticWizard()
 end
 local function Presenter(a, compact)
 	local function Exit() Close(a) end
-	return QT.LibChev.NewDiagnosticWizard({
-		allowed = function(f) return not a:IsRuntimeRestricted() and (not f or a:CanMutateOwnedUI(f)) end,
-		createWindow = function()
+	return a:CreateReviewPages(function()
 			local f = a:CreateScrollDialog(compact and 610 or 854, compact and 428 or 692, L("Troubleshoot"))
 			if not f then return end
 			a.diagnosticWizard = f
@@ -55,34 +53,14 @@ local function Presenter(a, compact)
 				if D.now(a) - (s.lastTick or s.runAt) >= .5 then a:TickDiagnosticSession() end
 			end)
 			return f
-		end,
-		createFrame = function(kind, _, parent, template)
-			return a:CreateOwnedUIFrame(a.CreateOwnedWindowFrame, kind, parent, template)
-		end,
-		guard = function(f, buttons) a:GuardGamepadWindowActions(f, buttons) end,
-		scrollBar = function(f, scroll)
-			f.scrollBar = a:CreateOwnedScrollBar(a.CreateOwnedWindowFrame, f, false, scroll)
-			f.scrollBar:SetPoint("TOPLEFT", f.scroll, "TOPRIGHT", 8, 0)
-		end,
-		syncScroll = function(f, value)
-			a:UpdateOwnedScrollBar(f.scrollBar, value, f.maximum, f.scroll:GetHeight(), 42)
-		end,
-		fit = function(f) a:FitScrollDialog(f) end,
-		close = Exit,
-		theme = function()
-			local t = a:GetScrollWindowTheme()
-			return {light=not t.dark, heading=t.heading, body=t.body, muted=t.muted, success=t.status.Ready,
-				error=t.status.Unavailable, warning=t.status.Missing}
-		end,
-		present = function(f, page, reset)
+		end, Exit, function(f, page, reset)
 			f.session = page.session
 			local first = page.rows[1] and page.rows[1].action and f.rows[1] or f.actions[1]
 			if reset then
 				a:PresentStandardGamepadWindow(f, "diagnostics", Exit, first, f.scroll, page.id == "consent" and "automatic" or "user")
 				a:RefreshGamepadNavigation(f, first)
 			end
-		end,
-	})
+		end)
 end
 local function Page(id, title, body, s)
 	local page = {id = id, title = title, body = body, rows = {}, actions = {}, session = s}

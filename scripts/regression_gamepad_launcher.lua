@@ -5,7 +5,7 @@
 local root = arg[1] or "."
 local ICON = "Interface\\Icons\\INV_Misc_Book_09"
 local ICON_ID = 133469 -- representative shipped texture ID, resolved by the native API
-local BODY = "/qt pql"
+local BODY = "/questtogether pql"
 local unpackValues = unpack or table.unpack
 
 local function Harness()
@@ -316,7 +316,7 @@ end)
 
 Test("existing account or character launchers preserve names body icon and chosen placement", function()
 	for _, account in ipairs({ false, true }) do
-		for _, identity in ipairs({ { "QT PQL", "/say custom" }, { "QT PQL 9", "/say custom" }, { "My journal", BODY } }) do
+		for _, identity in ipairs({ { "QT PQL", "/say custom" }, { "QT PQL 9", "/say custom" }, { "My journal", BODY }, { "Previous launcher", "/qt pql" } }) do
 			local h = Harness()
 			local macro, index = h:addMacro(identity[1], identity[2], "UserIcon", account)
 			h.actions[999] = { "macro", index }

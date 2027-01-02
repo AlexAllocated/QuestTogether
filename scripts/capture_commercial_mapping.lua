@@ -5,7 +5,7 @@ for file in io.lines("chocolatebars.toc") do
 	if file:match("%.lua$") then assert(loadfile(file))("chocolatebars", H) end
 	if file == "WrapperPeel.lua" then driver = env.frames[#env.frames] end
 end
-HandCasterDB = {layout = "left", barArtwork = "wrapped", wrapSide = "left"}
+ChocolateBarsDB = {layout = "left", barArtwork = "wrapped", wrapSide = "left"}
 env.event("ADDON_LOADED", "chocolatebars")
 env.event("PLAYER_LOGIN")
 H.selectTheme("mint")

@@ -29,10 +29,14 @@
 Libs/libchev/libchev.lua
 Libs/libchev/Runtime.lua
 Libs/libchev/AddonShowcase.lua
+Libs/libchev/PortfolioCatalog.lua
+Libs/libchev/PortfolioFilms.lua
 Libs/libchev/Presets.lua
 Libs/libchev/VideoPlayer.lua
+Libs/libchev/TiledFilm.lua
 Libs/libchev/ReleaseFilm.lua
 ReleaseFilmData.lua
+QuestTogetherFilmData.lua
 Libs/libchev/Debug.lua
 Libs/libchev/DebugWindow.lua
 Libs/libchev/ReportWindow.lua
@@ -64,6 +68,7 @@ Features/Audio/AutoThanks.lua
 Native/AutoThanksNative.lua
 Features/Quests/QuestStarterItems.lua
 Native/QuestStarterItemsNative.lua
+Native/QuestItems.lua
 Features/Settings/Settings.lua
 Features/Settings/SettingsEffects.lua
 Features/Settings/FeatureOptions.lua
@@ -76,6 +81,7 @@ Features/Windows/Ads.lua
 Features/Windows/Hints.lua
 UI/Components/OwnedUI.lua
 UI/Components/WindowController.lua
+UI/Components/ReviewPages.lua
 Features/Controller/GamepadIntegration.lua
 Features/Controller/GamepadLauncher.lua
 Features/Controller/GamepadActions.lua
@@ -93,7 +99,6 @@ ReleaseNotes.lua
 LocalizedReleaseNotes.lua
 ReleaseNotesHistory.lua
 NewsCommercialPictureData.lua
-Features/Windows/NewsCommercialPicture.lua
 NewsCommercialAudio.lua
 NewsCommercialCaptions.lua
 Features/Windows/NewsCommercial.lua
@@ -190,6 +195,9 @@ Features/Settings/Feature.lua
 Features/Network/Feature.lua
 Features/Party/Feature.lua
 Features/Quests/Feature.lua
+Features/QuestItems/State.lua
+Features/QuestItems/View.lua
+Features/QuestItems/Feature.lua
 Features/QuestLog/Feature.lua
 Features/Focus/Feature.lua
 Features/Locations/Feature.lua

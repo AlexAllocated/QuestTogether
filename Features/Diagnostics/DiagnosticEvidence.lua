@@ -266,6 +266,7 @@ local function CaptureViews(a, out)
 	for _, provider in pairs(tracker.providers or {}) do out.providerFailures = out.providerFailures + Count(provider.failures) end
 end
 local function CaptureQuests(a, out)
+	Fields(out, "bags.", a:GetQuestItemMetrics(), "stacks candidates unknown pending")
 	local s = a:EnsureRuntimeStateStore()
 	out.snapshot, out.unreadableRow = s.questSnapshot.generation, s.questSnapshot.lastUnreadableRow
 	out.quests, out.tracked = Count(s.questSnapshot.byQuestID), Count(a:GetPlayerTracker())

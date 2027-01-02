@@ -2697,7 +2697,7 @@ function QuestTogether:InitializeOptionsWindow()
 		L("Learn about VIP rewards, contact @chevcast, and activate your cosmetics."),
 		function() QuestTogether:OpenVIPWindow() end)
 	ui:Action("moreAddons", L("More Addons by Chev"),
-		L("Explore ChocolateBars, watch the video and get the CurseForge link."),
+		QuestTogether.LibChev.PortfolioHint(QuestTogether.locale),
 		function() self:OpenMoreAddons() end)
 
 	self.optionsFrame, self.homeControls = frame, ui

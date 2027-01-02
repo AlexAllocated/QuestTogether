@@ -1591,6 +1591,10 @@ local function TipCatalog()
 				"With DialogueUI enabled, choose DialogueUI as your QT theme. Switch between light and dark in DialogueUI and QT follows along."
 			),
 		},
+		{
+			id = "hint229",
+			text = L("Still carrying items from an abandoned quest? Use /qt cleanup to review leftover stacks."),
+		},
 	}
 end
 

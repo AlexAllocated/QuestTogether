@@ -51,9 +51,11 @@ function QuestTogether:OpenHudEditMode()
 end
 
 function QuestTogether:InitializeSlashCommands()
-	SLASH_QUESTTOGETHER1 = "/qt"
-	SLASH_QUESTTOGETHER2 = "/questtogether"
-	SLASH_QUESTTOGETHER3 = "/questogether"
+	SLASH_QUESTTOGETHER1 = "/questtogether"
+	SLASH_QUESTTOGETHER2 = "/questogether"
+	if self.LibChev.IsSlashAliasAvailable("/qt") then
+		SLASH_QUESTTOGETHER3 = "/qt"
+	end
 
 	SlashCmdList.QUESTTOGETHER = function(input)
 		QuestTogether:HandleSlashCommand(input or "")
@@ -94,10 +96,11 @@ function QuestTogether:PrintHelp()
 	self:Print(L("/qt pql - Open Party Quest Log"))
 	self:Print(L("/qt focus [name] - Follow a party member's quest focus (your target if omitted)"))
 	self:Print(L("/qt unfollow - Stop following quest focus"))
+	self:Print(L("/qt cleanup - Review leftover quest items"))
 	self:Print(L("/qt companions - Open your private recent companions list"))
 	self:Print(L("/qt vip - Learn about VIP rewards and activate your cosmetics"))
 	self:Print(L("/qt tip | hint - Show another QuestTogether tip"))
-	self:Print("/qt resetlayout - " .. L("Reset window layout"))
+	self:Print(self.Translate("/qt resetlayout - ") .. L("Reset window layout"))
 	self:Print(L("/qt lfg [on|off|toggle|status] - Set or check Looking for Questing Partners (no argument toggles)"))
 	self:Print(L("/qt notes | changelog | patchnotes - Open the latest welcome and patch notes"))
 	self:Print(L("/qt scan - Rescan your quest log now"))
@@ -249,6 +252,7 @@ function QuestTogether:HandleSlashCommand(input)
 	if command == "resetlayout" then
 		return self:ResetWindowLayouts()
 	end
+	if command == "cleanup" then return self:OpenQuestItemCleanup() end
 	if command == "companions" then
 		return self:OpenRecentCompanions()
 	end

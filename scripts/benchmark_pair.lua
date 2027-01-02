@@ -21,7 +21,7 @@ local function exercise(fps)
     for path in io.lines(root.."/chocolatebars.toc") do
         if path:match("%.lua$") then cb(path, "chocolatebars", H) end
     end
-    wow.HandCasterDB = {layout="left",wrapperAnimations=false}
+    wow.ChocolateBarsDB = {layout="left",wrapperAnimations=false}
     env.event("ADDON_LOADED","chocolatebars")
     env.event("PLAYER_LOGIN")
     env.widgetLayout(H,false)

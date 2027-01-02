@@ -792,19 +792,29 @@ assert(readTheme() == nil)
 C_AddOns.IsAddOnLoaded = function() error("unavailable addon status") end
 assert(readTheme() == nil)
 C_AddOns, DialogueUI_DB = savedAddons, savedDB
-local savedChocolateDb = HandCasterDB
+local savedChocolateDb = ChocolateBarsDB
 local readFlavor = QuestTogether.NativeAdapters.ui.GetChocolateBarsFlavor
 C_AddOns = {IsAddOnLoaded = function(name) return name == "chocolatebars" end}
-HandCasterDB = {theme = "random", lastRandomFlavor = "pistachio", layerThemes = {shift = "dark"}}
+ChocolateBarsDB = nil
+C_AddOns.GetAddOnMetadata = function(name, field)
+	assert(name == "chocolatebars" and field == "SavedVariables")
+	return "PreviousAccountDB"
+end
+PreviousAccountDB = {theme = "mint"}
+assert(readFlavor() == "mint")
+ChocolateBarsDB = {theme = "random", lastRandomFlavor = "pistachio", layerThemes = {shift = "dark"}}
 assert(readFlavor() == "pistachio")
-HandCasterDB.theme = "white"
+PreviousAccountDB = nil
+C_AddOns.GetAddOnMetadata = nil
+assert(readFlavor() == "pistachio")
+ChocolateBarsDB.theme = "white"
 assert(readFlavor() == "white")
-HandCasterDB = setmetatable({}, {__index = function() error("unreadable flavor") end})
+ChocolateBarsDB = setmetatable({}, {__index = function() error("unreadable flavor") end})
 assert(readFlavor() == nil)
 C_AddOns.IsAddOnLoaded = function() return false end
-HandCasterDB = {theme = "white"}
+ChocolateBarsDB = {theme = "white"}
 assert(readFlavor() == nil, "a saved flavor cannot enable a missing addon")
-C_AddOns, HandCasterDB = savedAddons, savedChocolateDb
+C_AddOns, ChocolateBarsDB = savedAddons, savedChocolateDb
 local theme = assert(appearance.themeDropdown)
 assert(home.lightMode == nil, "the old Light mode checkbox must not remain beside the dropdown")
 assert(theme.template == "SettingsDropdownWithButtonsTemplate" and theme.title.text == "Theme")
@@ -1509,10 +1519,10 @@ end
 QuestTogether.API.GetDialogueUITheme = savedThemeAdapter
 local cells, count = {}, 0
 C_AddOns = {IsAddOnLoaded = function(name) return name == "chocolatebars" end}
-HandCasterDB = {}
+ChocolateBarsDB = {}
 QuestTogether.API.GetChocolateBarsFlavor = readFlavor
 for id, skin in pairs(namespace.chocolateBarsThemes) do
-	HandCasterDB.theme = id
+	ChocolateBarsDB.theme = id
 	QuestTogether:RefreshAccessibilityWindow()
 	local current = QuestTogether:GetScrollWindowTheme()
 	assert(current.name == skin.name and current.artwork:find("ChocolateBarsWindows.blp", 1, true))
@@ -1521,11 +1531,11 @@ for id, skin in pairs(namespace.chocolateBarsThemes) do
 	cells[skin.cell], count = true, count+1
 end
 assert(count >= 26, "expected a window skin for each ChocolateBars flavor")
-HandCasterDB.theme, HandCasterDB.lastRandomFlavor = "random", "icecream"
+ChocolateBarsDB.theme, ChocolateBarsDB.lastRandomFlavor = "random", "icecream"
 assert(QuestTogether:GetScrollWindowTheme().name == "Ice Cream Sandwich")
-HandCasterDB.theme, HandCasterDB.lastRandomFlavor = "random", "peanutbuttercups"
+ChocolateBarsDB.theme, ChocolateBarsDB.lastRandomFlavor = "random", "peanutbuttercups"
 assert(QuestTogether:GetScrollWindowTheme().name == "Peanut Butter Cups")
-C_AddOns, HandCasterDB = savedAddons, savedChocolateDb
+C_AddOns, ChocolateBarsDB = savedAddons, savedChocolateDb
 QuestTogether.API.GetChocolateBarsFlavor = savedChocolateAdapter
 for _, control in ipairs(sliders) do
 	local inner = control.Slider
@@ -1544,3 +1554,44 @@ QuestTogether.SupportsAudioVolume = auditVolume
 QuestTogether:RefreshOptionsWindow()
 assert(#checkboxes > 45 and #menus > 15 and #sliders > 10)
 print(string.format("All settings bindings audited: %d checkboxes, %d dropdowns, %d sliders, plus color/profile controls", #checkboxes, #menus, #sliders))
+
+-- Simulate login after another addon's registration, both before and after
+-- Blizzard imports pending slash handlers. These globals are offline only.
+do
+	local function foreign() error("Invoked another addon's command") end
+	local opened, notes = 0, 0
+	QuestTogether.OpenOptionsWindow = function() opened = opened + 1 end
+	QuestTogether.OpenReleaseNotes = function() notes = notes + 1 end
+	QuestTogether.OnLogin = function(self) self.hasLoggedIn = true end
+	QuestTogether.isInitialized = true
+	for _, state in ipairs({ "free", "pending", "cached" }) do
+		SlashCmdList, hash_SlashCmdList = {}, {}
+		SLASH_QUESTTOGETHER3, SLASH_OTHER1 = nil, nil
+		QuestTogether.hasLoggedIn = false
+		if state == "pending" then
+			SLASH_OTHER1, SlashCmdList.OTHER = "/Qt", foreign
+		elseif state == "cached" then
+			hash_SlashCmdList["/QT"] = foreign
+		end
+		QuestTogether:PLAYER_LOGIN()
+		QuestTogether:PLAYER_LOGIN()
+		for key, handler in pairs(SlashCmdList) do
+			local i = 1
+			while _G["SLASH_" .. key .. i] do
+				local tag = string.upper(_G["SLASH_" .. key .. i])
+				assert(not hash_SlashCmdList[tag], "duplicate command " .. tag)
+				hash_SlashCmdList[tag] = handler
+				i = i + 1
+			end
+		end
+		local full = assert(hash_SlashCmdList["/QUESTTOGETHER"])
+		assert(full == hash_SlashCmdList["/QUESTOGETHER"] and hash_SlashCmdList["/QTD"])
+		assert(hash_SlashCmdList["/QT"] == (state == "free" and full or foreign))
+		assert(QuestTogether.Translate("/qt notes") == (state == "free" and "/qt notes" or "/questtogether notes"))
+		full("")
+		local invoke = state == "free" and hash_SlashCmdList["/QT"] or full
+		invoke("notes")
+	end
+	assert(opened == 3 and notes == 3)
+	print("Verified full commands, conditional shortcuts, help and registration order")
+end

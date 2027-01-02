@@ -150,6 +150,10 @@ function QuestTogether:PopulateMinimapMenu(rootDescription)
 		end
 	end)
 	compare:SetEnabled(self.isEnabled == true)
+	local cleanup = rootDescription:CreateButton(L("Quest Item Cleanup") .. " (" .. self:GetQuestCleanupCount() .. ")", function()
+		if self.isEnabled and not self:IsRuntimeRestricted() then self:OpenQuestItemCleanup() end
+	end)
+	cleanup:SetEnabled(self.isEnabled == true)
 	local companions = rootDescription:CreateButton(L("Recent Companions"), function()
 		if self.isEnabled and not self:IsRuntimeRestricted() then self:OpenRecentCompanions() end
 	end)

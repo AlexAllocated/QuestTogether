@@ -124,6 +124,7 @@
     ],
     "Features/Controller/GamepadLauncher.lua": [
       "/qt pql",
+      "/questtogether pql",
       "GAMEPADLEFTMOD",
       "GAMEPADRIGHTMOD",
       "PADDUP",
@@ -176,6 +177,7 @@
       "questStateByGuid questStateByUnitToken refreshPendingByUnitToken healthTintRefreshPendingByUnitToken tooltipResolveRetryCountByUnitToken bubbleStateByFrame",
       "queued sent received receivedBytes duplicate failed throttled",
       "receivedMessages invalidMessages duplicateMessages sentRoutes failedRoutes whisperUnavailable acceptedAnnouncements suppressedAnnouncements byScope byOption",
+      "stacks candidates unknown pending",
       "stage failed supported",
       "state kind reason pendingMetadata indexed total conflicts unresolvedReferences"
     ],
@@ -198,14 +200,10 @@
       "option.sharingAudience option.announceProgress option.showProgressFor messages.acceptedAnnouncements messages.suppressedAnnouncements messages.byScope messages.byOption whisper.filterErrors",
       "option.showPlayerLocations map.mapEligibleRecords pins.failed pins.hoverFailed pinNative.supported mapBlocks",
       "pad.enabled pad.available pad.failed pad.registered pad.reloadRequired macro.status",
-      "quests tracked unreadableRow differentFlags chain.state chain.reason chainView.loading focus hover following flare externalRows providers providerFailures",
+      "quests tracked unreadableRow differentFlags bags.stacks bags.candidates bags.unknown bags.pending chain.state chain.reason chainView.loading focus hover following flare externalRows providers providerFailures",
       "route rosterSize incomplete sync.members sync.refreshFailures sync.pendingSummaries view.viewOrphanedLoads view.viewRemoteLoading",
       "sendAPI registerAPI registration.prefix registration.event registration.native registration.attempts prefixCheck listener chat.InChatMessagingLockdown restricted.chat homeMS worldMS",
       "theme scale uiWidth uiHeight transparent offscreen option.reduceMotion questFocusWindow.IsVisible partyQuestCompareWindow.IsVisible"
-    ],
-    "Features/Diagnostics/DiagnosticWizard.lua": [
-      "TOPLEFT",
-      "TOPRIGHT"
     ],
     "Features/Focus/PartyFocusIndicators.lua": [
       "ARTWORK",
@@ -764,6 +762,9 @@
       "TOPLEFT",
       "TOPRIGHT"
     ],
+    "Features/QuestItems/State.lua": [
+      "Unknown"
+    ],
     "Features/QuestLog/QuestCompare.lua": [
       "Absent",
       "Awaiting confirmation",
@@ -1032,13 +1033,8 @@
       "private directories"
     ],
     "Features/Settings/MoreAddons.lua": [
-      "BACKGROUND",
-      "BOTTOMLEFT",
       "Button",
-      "CENTER",
-      "LEFT",
-      "MIDDLE",
-      "OVERLAY"
+      "TOPRIGHT"
     ],
     "Features/Settings/Options.lua": [
       "ADD",
@@ -1198,26 +1194,6 @@
       "TOPLEFT",
       "TOPRIGHT"
     ],
-    "Features/Windows/NewsCommercial.lua": [
-      "BACKGROUND",
-      "BOTTOM",
-      "CENTER",
-      "Frame",
-      "Hide",
-      "OVERLAY",
-      "Show",
-      "TOP"
-    ],
-    "Features/Windows/NewsCommercialPicture.lua": [
-      "ARTWORK",
-      "BACKGROUND",
-      "CENTER",
-      "CLAMPTOBLACKADDITIVE",
-      "Frame",
-      "Hide",
-      "Show",
-      "TOPLEFT"
-    ],
     "Features/Windows/PlayerTooltipPresenter.lua": [
       "ARTWORK",
       "Alliance",
@@ -1312,6 +1288,7 @@
       "ARTWORK"
     ],
     "Native/NativeChat.lua": [
+      "/questtogether ",
       "CHANNEL",
       "Frame",
       "PARTY",
@@ -1375,6 +1352,10 @@
       "Ready",
       "Show",
       "TOPLEFT"
+    ],
+    "UI/Components/ReviewPages.lua": [
+      "TOPLEFT",
+      "TOPRIGHT"
     ],
     "UI/Components/WindowLayout.lua": [
       "BOTTOMLEFT",

@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 local QT = _G.QuestTogether
 QT:RegisterFeature({
-	name = "Diagnostics", depends = { "Network", "Party" },
+	name = "Diagnostics", depends = { "Network", "Party", "QuestItems" },
 	start = function(f, a)
 		a:WatchFeature(f,"TickDiagnosticSession",function(host,now)
 			local s = rawget(host,"diagnosticSession")

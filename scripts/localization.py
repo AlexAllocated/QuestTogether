@@ -15,7 +15,7 @@ QT_COMMANDS = ('options', 'enable', 'disable', 'set', 'get', 'pql', 'compare', '
                'lfg', 'notes', 'changelog', 'patchnotes', 'scan', 'help', 'debug',
                'devlogall', 'test', 'dump', 'diagnostics', 'preview', 'bubbletest',
                'discord', 'ad', 'debuglog', 'ping', 'tip', 'hint', 'companions', 'vip', 'claim',
-               'focus', 'unfollow')
+               'focus', 'unfollow', 'cleanup')
 COMMAND = re.compile(r'/qtd?(?![A-Za-z0-9_])(?: (?:'
                      + '|'.join(QT_COMMANDS) + r')(?![A-Za-z0-9_]))?')
 
@@ -50,7 +50,7 @@ def read(path):
 def source_strings(root):
     keys=set()
     for p in (path for d in ('','Core','Features','Native','UI') for path in (root/d).glob('**/*.lua' if d else '*.lua')):
-        if p.name in ('Tests.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua'): continue
+        if p.name in ('Tests.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','QuestTogetherFilmData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua'): continue
         for m in LOOKUP.finditer(p.read_text()): keys.add(ast.literal_eval(m[1]))
     # QT supplies its translator to the shared player for the existing showcase.
     player = root/'Libs/libchev/VideoPlayer.lua'
@@ -94,7 +94,7 @@ def visible_markup_text(value):
 def untranslated_literals(root):
     result={}
     for p in (path for d in ('','Core','Features','Native','UI') for path in (root/d).glob('**/*.lua' if d else '*.lua')):
-        if p.name in ('Tests.lua','Localization.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua','Diagnostics.lua'):continue
+        if p.name in ('Tests.lua','Localization.lua','Locales.lua','NewsCommercialCaptions.lua','NewsCommercialPictureData.lua','QuestTogetherFilmData.lua','LocalizedReleaseNotes.lua','ReleaseNotes.lua','ReleaseNotesHistory.lua','Diagnostics.lua'):continue
         text=p.read_text()
         localized={m.start(1) for m in LOOKUP.finditer(text)}
         # The registration name, dependencies and selector sources are graph keys.

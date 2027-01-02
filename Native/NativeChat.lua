@@ -1208,7 +1208,7 @@ QuestTogether:RegisterNativeAPI("chat", {
 		end
 		-- Let Blizzard choose its edit box; pass only text, never the minimap
 		-- button as a chat frame. Opening a draft does not send a message.
-		local ok, result = pcall(openChat, "/qt ")
+		local ok, result = pcall(openChat, "/questtogether ")
 		return ok and CanAccessForeignValue(result) and result ~= false
 	end,
 	SendTell = function(name, chatFrame)

@@ -16,6 +16,7 @@ Start with the [feature guide](docs/FEATURES.md) and [performance review](docs/P
 | Network | Session, ingress, mesh interests, requests and transport credit | Resume unfinished work, retire unavailable routes and expire ownership |
 | Party | Roster, quest summaries, objective entries, refresh deadlines | Reuse cached data for both quest views and invalidate on membership change |
 | Quests | Local log snapshot, chains and starter items | Publish a committed revision and track native data deadlines |
+| QuestItems | Carried bags, quest membership and character-local item associations | Rescan changed bags, check settled removals and invalidate stale reviews |
 | QuestLog | Snapshot, party progress and view lifetime | Queue a render only for an active comparison |
 | Focus | Shared quest data, follow intent and tracker geometry | Reuse tracker rows, follow visible blocks and retire borrowed tooltip state |
 | Locations | Position, visibility evidence, presence and stream leases | Bound discovery, publish eligible position changes and prune expired data |
@@ -43,6 +44,7 @@ Start with the [feature guide](docs/FEATURES.md) and [performance review](docs/P
 | Core/Runtime | Feature lifetimes, deadlines, cancellation and budget accounting | Individual feature caches or wire codecs |
 | Audio | Cue catalog, per-profile sound preferences, bounded suppression and QT-owned playback handles | Shared game sound settings, other addons' sounds or a delayed notification queue |
 | AutoThanks / AutoThanksNative | Readable local buff observations, bounded gratitude delay/cooldowns and directed native emotes | Network-triggered reactions, target selection, combat-log access or foreign aura storage |
+| QuestItems / ReviewPages | Compare item IDs to native quest evidence, observed removals and compatible Forever QuestieDB records. Keep associations for up to 256 quests per character. Treat the bag quest-item marker as a scan hint. Reserve “In use” for an identified active quest. Build the Forever item index once per runtime when quest items appear, in slices of up to 40 quests, even if the item record already names a quest. Reclassify cached stacks on completion. | Only a direct confirmation can submit a single stack. Re-read the entire current log and compare the reviewed slot, GUID, link, count and quest evidence. Never retry deletion or accept a native confirmation. |
 | QuestStarterItems / QuestStarterItemsNative | Explicit self-loot observations, bounded bag-data retries and native quest-starter classification | Inventory-change announcements, quest acceptance or a maintained item database |
 | DataBroker | Optional toolbar launcher registration, copied display fields and click routing | A bundled library, display-owned frames or another minimap button |
 | HotPathRuntime | Explicit timing, work classes, owner cancellation and restriction gates | Quest or presentation policy |

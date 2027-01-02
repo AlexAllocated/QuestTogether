@@ -61,6 +61,7 @@ QuestTogether.runtimeEvents = {
 	"PLAYER_LEVEL_UP",
 	"QUEST_ACCEPTED",
 	"QUEST_TURNED_IN",
+	"BAG_UPDATE",
 	"QUEST_REMOVED",
 	"UNIT_QUEST_LOG_CHANGED",
 	"QUEST_LOG_UPDATE",
@@ -281,7 +282,6 @@ function QuestTogether:OnInitialize()
 	self:TryInstallPersonalBubbleEditModeHooks()
 	self:TryInstallChatLogLinkHandler()
 	self:TryInstallChatWindowHooks()
-	self:InitializeSlashCommands()
 	self:InitializeOptionsWindow()
 	self:RefreshLinkedWindowThemeTracking()
 	self.isInitialized = true
@@ -341,6 +341,10 @@ function QuestTogether:PLAYER_LOGIN()
 	if not self.isInitialized then
 		self:OnInitialize()
 	end
+	-- Let other startup addons declare their commands before claiming a shortcut.
+	if not self.hasLoggedIn then
+		self:InitializeSlashCommands()
+	end
 	self:OnLogin()
 end
 
@@ -361,6 +365,7 @@ function QuestTogether:PLAYER_ENTERING_WORLD()
 	self:CheckGroupReception()
 	self:RefreshPartyRoster()
 	self:ResumeCommsWorldSession()
+	self:QuestItemsWorldChanged(true)
 	if self.ResumePartyQuestChains then
 		self:ResumePartyQuestChains()
 	end
@@ -373,6 +378,7 @@ function QuestTogether:PLAYER_ENTERING_WORLD()
 end
 
 function QuestTogether:PLAYER_LEAVING_WORLD()
+	self:QuestItemsWorldChanged(false)
 	self:InterruptDiagnosticSession("leaving")
 	self:SuspendAnnouncementChannelJoins()
 	self:ResetAutoThanks()
