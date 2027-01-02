@@ -13,6 +13,10 @@ local function SettingsAction(label, category)
 	}
 end
 local hintActions = {
+	portfolio = {
+		label = function() return L("More Addons by Chev") end,
+		run = function(addon) return addon:OpenMoreAddons() end,
+	},
 	settings = SettingsAction(function()
 		return L("Settings")
 	end, "general"),
@@ -1595,6 +1599,7 @@ local function TipCatalog()
 			id = "hint229",
 			text = L("Still carrying items from an abandoned quest? Use /qt cleanup to review leftover stacks."),
 		},
+		{ id = "hint230", actions = { "portfolio" }, text = L("To replay the introduction, open More Addons by Chev in settings and select QuestTogether.") },
 	}
 end
 

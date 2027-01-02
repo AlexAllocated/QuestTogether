@@ -1033,8 +1033,7 @@
       "private directories"
     ],
     "Features/Settings/MoreAddons.lua": [
-      "Button",
-      "TOPRIGHT"
+      "Frame"
     ],
     "Features/Settings/Options.lua": [
       "ADD",

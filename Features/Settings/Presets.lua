@@ -176,7 +176,14 @@ function QT:ApplyPreset(id, useForNewCharacters)
 	if first then
 		self.db.global.welcomeSetupComplete = true
 		local version = self:GetAddonVersion()
-		if not self:GetScheduledLoginAnnouncement(version) then self.db.global.releaseNotesSeenVersion = version end
+		local announcement = self:GetScheduledLoginAnnouncement(version)
+		local intro = rawget(self, "accountIntro")
+		if intro and intro.attempted and announcement and announcement.build().commercial then
+			-- First setup already featured this addon's own film. Retire the
+			-- companion campaign on this new account instead of opening a second ad.
+			self.db.global.seenLoginAnnouncements[announcement.id] = true
+		end
+		if not announcement or (intro and intro.attempted) then self.db.global.releaseNotesSeenVersion = version end
 		self:OnLogin()
 	end
 	self:RefreshOptionsWindow()

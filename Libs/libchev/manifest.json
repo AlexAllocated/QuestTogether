@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "repository": "https://github.com/AlexAllocated/libchev",
-  "revision": "b7cf4e68ed8efd03ecd5339fbe5c93a9f336c8b7",
-  "version": "1.14.0",
+  "revision": "be016954f9fef1d4d142f750bd8ce58718bd6119",
+  "version": "1.18.1",
   "files": {
-    "libchev.lua": "297be770fe4254ea772087171c32698515970b656cd3e4ad4cf62b87f461c203",
+    "libchev.lua": "3264185977a658c155823986976cc84e3bb9940ce2f63b3374bf16d8e6aa831b",
     "Debug.lua": "65350fb267c31fa7f2cd1d1e2299f649496eec04a4311d4c3bf3541bc681b98f",
     "DebugWindow.lua": "06b5ce9fed1bb63efc3de454f18079eb6e58604d01b52f747ddd89d12ae90bf4",
     "ReportWindow.lua": "5811fe7555031a8614e29f1e21d5aa761deb70c5d2c4a92f3c42444e2c5cd1a8",
@@ -12,13 +12,13 @@
     "LICENSE": "d1bc39a4c90fbac0fc97b6a98786200011eab7ff77a29c2274603ae4e12fe03b",
     "DiagnosticWizard.lua": "944f343c4b0f349651e10dc3e1fe46a7c496576aedabc5eed8fb0fadfdd599fd",
     "Runtime.lua": "f452d605b7bfe461ec55862c3876f2b84b542cc232f483493da532671bc680b0",
-    "AddonShowcase.lua": "73eaa338a255aa45b634db3363b01c6752f24920336fb8428b9e4d2e4296b2f1",
+    "AddonShowcase.lua": "85c6f397ff83e460ac5be01bf4e8a15fce2db05a316e540d976dac671f5d25a7",
     "Presets.lua": "88758561f4a5a547ce36f01f77b51904821f05eee5e4004056ebbcbb59e7de80",
     "ReleaseFilm.lua": "2720fc0c0c1547e4e15de21903864ed656781deb43d0ca11fbac977ff7de8282",
-    "VideoPlayer.lua": "b812018d986a25d01fed9a9d02f5fa76e08c9285d6cb0943d6ecde4e16ef0efc",
-    "VideoChrome.blp": "8c7370109cf4476380e56a60a7ad2c26a8af41dcc5f7e65fe22e9afff0a32f04",
+    "VideoPlayer.lua": "b1e4c023b3f81c716151c1f4a7e34c9fcce536c64ce6fb9e705881f4b5bf628f",
+    "VideoChrome.blp": "a2a6571afa9f0b4d75cf9c5b3b1008eb450d930a9a819bee7c1a7b4cfbe47165",
     "PortfolioCatalog.lua": "de4a4ee049500a1eb4e72ef46cd53231cfbfcb7e6f4ffd60db247c53856350bf",
-    "PortfolioFilms.lua": "62e657135e287de8745b8abdbb66bd48f574b448c28fcf9b22c4ad97eeb35e8e",
+    "PortfolioFilms.lua": "0b302bc076bde8b2e2372c4fe7033ad933a5b3398597da827da92eaf7b282615",
     "TiledFilm.lua": "6ba81edf41ff209d8b991cc0e30e165afcf301ccf76e1bef3c4ad828b6eb5f4c"
   }
 }

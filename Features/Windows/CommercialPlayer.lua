@@ -2,6 +2,13 @@ local Addon = _G.QuestTogether
 local L = Addon.Translate
 local film = Addon.newsCommercialFilm
 local footerHeight = 52
+
+-- QuestTogether's gold trim is shared by the portfolio and release films.
+Addon.LibChev.SetVideoSkin({
+	frame = {.11, .13, .16}, button = {.26, .28, .32}, text = {.99, .97, .91},
+	muted = {.86, .84, .78}, accent = {1, .82, .34}, track = {.39, .37, .32},
+})
+
 local dimensions = Addon.LibChev.NewVideoPlayer({width = film.width, height = film.height, footerHeight = footerHeight})
 
 -- Promotion actions and persistence belong to QT. LibChev supplies the shell,
@@ -22,7 +29,7 @@ local function makeFooter(self, frame, shell, button)
 	checkbox.Label = self:CallOwnedUI(checkbox, "CreateFontString", nil, "OVERLAY", "GameFontHighlight")
 	self:CallOwnedUI(checkbox.Label, "SetPoint", "LEFT", checkbox, "RIGHT", 7, 0)
 	self:CallOwnedUI(checkbox.Label, "SetText", L("Do not show self-promotions"))
-	self:CallOwnedUI(checkbox.Label, "SetTextColor", .98, .88, .74)
+	self.LibChev.BindVideoColor(checkbox.Label, "text", "SetTextColor", self)
 	shell.optOutLabelWidth = self:SafeToNumber(self:CallOwnedUI(checkbox.Label, "GetStringWidth")) or 200
 	self:CallOwnedUI(checkbox, "SetScript", "OnClick", function()
 		if self:CanMutateOwnedUI(checkbox) then self:SetSelfPromotionsHidden(self:CallOwnedUI(checkbox, "GetChecked")) end

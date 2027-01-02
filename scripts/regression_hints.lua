@@ -418,7 +418,7 @@ QT:RegisterTest("hint catalog preserves unique identities and safe navigation fo
 			links[actionID] = true
 		end
 	end
-	for index = 1, 229 do assert(ids[string.format("hint%03d", index)], "stable tip identity was removed") end
+	for index = 1, 230 do assert(ids[string.format("hint%03d", index)], "stable tip identity was removed") end
 	for _, key in ipairs({ "chains", "retail", "layers", "focus", "sharing", "hud", "nameplates" }) do
 		assert(features[key], "feature tips are missing: " .. key)
 	end
@@ -466,6 +466,8 @@ QT:RegisterTest("theme and quest cleanup tips join an existing rotation before i
 	end
 	assert(a:ShowHint() and global.hintPool.last == "hint229")
 	assert(a.messages[4]:find("/qt cleanup", 1, true) and global.hintPool.seen.hint225)
+	assert(a:ShowHint() and global.hintPool.last == "hint230")
+	assert(a.messages[5]:find("|Hquesttogethertip:portfolio|h", 1, true))
 	assert(a:ShowHint() and global.hintPool.last == "hint001")
 end, { locale = "client" })
 

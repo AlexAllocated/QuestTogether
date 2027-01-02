@@ -292,7 +292,8 @@ function QuestTogether:OnLogin()
 	self.isLoggingOut = false
 	if self:IsWelcomeSetupPending() then
 		self:RetirePublicSharingChannels()
-		self:InitializePresetWelcome()
+		-- The first film needs an active world before starting its audio.
+		if not rawget(self, "accountIntro") then self:InitializePresetWelcome() end
 		return
 	end
 	self:RetirePublicSharingChannels()
@@ -353,6 +354,7 @@ function QuestTogether:PLAYER_ENTERING_WORLD()
 	self.isLoggingOut = false
 	-- The launcher's independent world event may run before this handler.
 	self:RefreshMinimapIdentityIcon()
+	if rawget(self, "accountIntro") and self:IsWelcomeSetupPending() then self:InitializePresetWelcome(true) end
 	self:ResumeAnnouncementChannelJoins()
 	if not self.isEnabled then
 		return

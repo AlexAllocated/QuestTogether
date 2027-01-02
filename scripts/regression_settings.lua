@@ -96,7 +96,9 @@ QT:RegisterTest("welcome detects genuinely fresh storage and acknowledges only s
 		return a
 	end
 	local a = Model({})
-	assert(a:IsWelcomeSetupPending() and not a:IsPublicSharingAllowed())
+	assert(a:IsWelcomeSetupPending() and not a:IsPublicSharingAllowed() and a.accountIntro)
+	assert(not Model({global={welcomeSetupComplete=false}}).accountIntro)
+	assert(not Model({profiles={old={}}}).accountIntro)
 	a.restricted = true
 	assert(not a:ApplyPreset("kid") and a:IsWelcomeSetupPending())
 	a.restricted = false

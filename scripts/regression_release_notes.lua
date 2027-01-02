@@ -409,7 +409,17 @@ QT:RegisterTest("scheduled login news replaces notes once and previews preserve 
 	Equal(optedOut.db.global.releaseNotesSeenVersion, "10.6.2")
 end)
 
-QT:RegisterTest("first install shows the scheduled announcement after selecting a preset", function()
+QT:RegisterTest("first-run host film retires the second commercial without suppressing future releases", function()
+	local a = Fixture("10.14.4", {welcomeSetupComplete=false,seenLoginAnnouncements={}})
+	a.accountIntro, a.hasLoggedIn = {attempted=true}, true
+	function a:SetOptions() return true end
+	function a:RefreshOptionsWindow() end
+	assert(a:ApplyPreset("full",true))
+	assert(#a.presentations==0 and a:ShouldShowReleaseNotes("10.15.0"))
+	assert(a.db.global.seenLoginAnnouncements["chocolatebars-same-key-commercial"])
+end)
+
+QT:RegisterTest("previously pending setup keeps its scheduled announcement without an intro", function()
 	for _, version in ipairs({"10.7.0", "10.9.2"}) do
 		local a = Fixture(version, {welcomeSetupComplete=false})
 		a.hasLoggedIn = true

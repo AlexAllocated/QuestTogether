@@ -17,6 +17,8 @@ function QT:ClosePresetWindow(applied)
 end
 function QT:OpenPresetWindow()
 	if self:IsWorkBlocked("foreign_frame_mutation") or not self:CanPresentReleaseNotes() then return false end
+	local intro = rawget(self, "accountIntro")
+	if intro and intro.player then intro:Close() end
 	local chooser = self:GetPresetChooser()
 	local frame = rawget(self, "presetWindow")
 	if not frame then
@@ -222,6 +224,8 @@ function QT:OpenPresetWindow()
 end
 function QT:InitializePresetWelcome(deferred)
 	if not self:IsWelcomeSetupPending() then return false end
+	local ticket = rawget(self, "accountIntro")
+	if ticket and ticket.player then return true end
 	local wake = rawget(self, "presetWakeFrame")
 	if not wake then wake = self:CreateReleaseNotesWakeFrame(); self.presetWakeFrame = wake end
 	local chooser = self:GetPresetChooser()
@@ -231,14 +235,33 @@ function QT:InitializePresetWelcome(deferred)
 			wake:SetScript("OnUpdate", nil); wake:UnregisterAllEvents(); return
 		end
 		if self.isLoggingOut or not self.hasLoggedIn then return end
+		local intro = rawget(self, "accountIntro")
+		if intro and intro.player then return end
+		if intro and not intro.attempted then
+			if self:IsWorkBlocked("foreign_frame_mutation") or not self:CanPresentReleaseNotes() then return end
+			if not rawget(self, "presetWindow") and self:PlayAccountIntro(intro) then
+				wake:SetScript("OnUpdate", nil)
+				return
+			end
+		end
 		local ok, result = pcall(chooser.Welcome, chooser, rawget(self, "presetWindow"))
 		if not ok or result or not self:IsWelcomeSetupPending() then
 			wake:SetScript("OnUpdate", nil); wake:UnregisterAllEvents()
 			if not ok then self:RecordDiagnosticError("welcome", result) end
 		end
 	end
-	wake:SetScript("OnEvent", Try)
-	for _, event in ipairs({"PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED", "ADDON_RESTRICTION_STATE_CHANGED"}) do pcall(wake.RegisterEvent, wake, event) end
+	wake:SetScript("OnEvent", function(_, event)
+		local intro = rawget(self, "accountIntro")
+		if event == "PLAYER_LOGOUT" or (intro and event == "PLAYER_LEAVING_WORLD") then
+			if intro then intro:Close() end
+			wake:SetScript("OnUpdate", nil)
+			wake:UnregisterAllEvents()
+		elseif intro and intro.player then
+			if event == "PLAYER_REGEN_DISABLED" or self:IsRuntimeRestricted() then intro:Close() end
+		elseif event ~= "PLAYER_REGEN_DISABLED" and event ~= "PLAYER_LEAVING_WORLD" then Try() end
+	end)
+	for _, event in ipairs({"PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED", "ADDON_RESTRICTION_STATE_CHANGED",
+		"PLAYER_REGEN_DISABLED", "PLAYER_LEAVING_WORLD", "PLAYER_LOGOUT"}) do pcall(wake.RegisterEvent, wake, event) end
 	wake:SetScript("OnUpdate", function(_, dt) elapsed = elapsed + dt; if elapsed >= 0.5 then elapsed = 0; Try() end end)
 	if not deferred then Try() end
 	return true

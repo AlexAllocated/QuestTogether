@@ -329,6 +329,8 @@ end
 
 -- SavedVariables initializer.
 function QuestTogether:InitializeDatabase(savedDatabase)
+	local source = savedDatabase
+	if source == nil then source = _G.QuestTogetherDB end
 	if type(savedDatabase) == "table" then
 		-- Private fixtures exercise normalization without rebinding SavedVariables.
 		self.db = savedDatabase
@@ -340,6 +342,9 @@ function QuestTogether:InitializeDatabase(savedDatabase)
 	end
 
 	local fresh = next(self.db) == nil
+	-- Decide before adding defaults. A returning account can still have an
+	-- incomplete preset, and a new character can still have a blank profile.
+	self.accountIntro = fresh and self.LibChev.NewAccountIntro(source) or nil
 	if type(self.db.global) ~= "table" then
 		self.db.global = {}
 	end

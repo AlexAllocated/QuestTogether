@@ -1628,6 +1628,48 @@ Register("commercial holds the opening credit until ready and preserves each tex
 	end
 end)
 
+Register("first setup plays only QT’s introduction then resumes once on finish, Escape or combat", function()
+	for _, ending in ipairs({"finish","escape","combat"}) do
+		local a = Fixture()
+		a.hasLoggedIn, a.db = true, {global={welcomeSetupComplete=false},profile={}}
+		a.accountIntro = assert(a.LibChev.NewAccountIntro({}))
+		local audio, stopped = {}, 0
+		a.API = setmetatable({
+			PlayAudioFile=function(path) audio[#audio+1]=path;return true, 100 end,
+			StopAudioFile=function() stopped=stopped+1 end,
+		}, {__index=QuestTogether.API})
+		function a:CreateReleaseNotesWakeFrame()
+			local wake = Region({}, nil, "Frame")
+			function wake:UnregisterAllEvents() self.events = {} end
+			return wake
+		end
+		function a:RecordDiagnosticError(_,err) error(err) end
+		a.blocked=true
+		a:InitializePresetWelcome()
+		assert(not a.accountIntro.attempted)
+		a.blocked=false
+		local wake = a.presetWakeFrame
+		wake.scripts.OnEvent(wake,"PLAYER_REGEN_ENABLED")
+		local player=assert(a.accountIntro.player)
+		local stage=player.stage
+		assert(a:InitializePresetWelcome(true))
+		assert(stage.playing and stage.duration==91 and not a.presetsOpened and not a.releaseNotesWindow)
+		assert(audio[1]:find("QuestFilm",1,true) and not wake.scripts.OnUpdate)
+		if ending=="finish" then stage.scripts.OnUpdate(stage,92)
+		elseif ending=="escape" then player.frame.scripts.OnKeyDown(player.frame,"ESCAPE")
+		else
+			a.blocked=true
+			wake.scripts.OnEvent(wake,"PLAYER_REGEN_DISABLED")
+			wake.scripts.OnUpdate(wake,1)
+			assert(not a.presetsOpened)
+			a.blocked=false
+		end
+		assert(not player.frame:IsShown() and not stage.playing and not a.accountIntro.player and stopped==1)
+		wake.scripts.OnUpdate(wake,1)
+		assert(a.presetsOpened==1 and #audio==1 and not wake.scripts.OnUpdate)
+	end
+end, { locale = "client" })
+
 Register("Portfolio leads with ChocolateBars and plays both films without acknowledging news", function()
 	local a, loaded = Fixture(), false
 	a.hasLoggedIn = true
@@ -1641,21 +1683,41 @@ Register("Portfolio leads with ChocolateBars and plays both films without acknow
 		GetPreciseTime = function() return 0 end,
 	}, {__index = QuestTogether.API})
 	assert(not rawget(a, "moreAddonsWindow"))
+	a.options.reduceMotion = false
 	assert(a:OpenMoreAddons())
 	local f = a.moreAddonsWindow
 	local card = f.card
+	local root = card.root
+	assert(root.scripts.OnUpdate)
+	root.scripts.OnUpdate(root, .175)
+	assert(card.edges:IsShown() and card.viewport:GetHeight() < a.parent.height)
+	root.scripts.OnUpdate(root, .175)
+	assert(not root.scripts.OnUpdate and not card.edges:IsShown())
 	assert(f:IsVisible() and not card.buttons[2].status:IsShown() and not card.link:HasFocus())
 	Equal(f.title.text, QuestTogether.Translate("More Addons by Chev"))
 	Equal(card.title.text, "ChocolateBars")
+	Equal(card.buttons[1].status.text, QuestTogether.Translate("Loaded"))
+	assert(f.allPoints == a.parent and not f.scripts.OnDragStart)
+	local originalWidth = card.poster:GetWidth()
+	a.parent.width, a.parent.height = 1200, 700
+	a:RefreshManagedWindow(f, true)
+	assert(card.poster:GetWidth() < originalWidth and f.allPoints == a.parent)
+	Equal(card.current.id,"chocolatebars")
 	Equal(card.link.text, "https://www.curseforge.com/wow/addons/chocolatebars")
 	assert(card.buttons[1].status:IsShown() and #card.rows==5 and not f.player)
 	f.copy:Click()
 	assert(card.link:HasFocus())
-	f.close:Click()
+	f.scripts.OnKeyDown(f, "ESCAPE")
+	assert(f:IsShown() and not card.link:HasFocus() and root.scripts.OnUpdate)
+	root.scripts.OnUpdate(root, .11)
+	assert(f:IsShown() and card.edges:IsShown() and card.viewport:GetHeight() < a.parent.height)
+	root.scripts.OnUpdate(root, .11)
 	assert(not f:IsShown() and not card.link:HasFocus())
 	loaded = true
 	a.options.lightMode = true
+	a.options.reduceMotion = true
 	assert(a:OpenMoreAddons() and a.moreAddonsWindow == f)
+	assert(not root.scripts.OnUpdate)
 	assert(card.buttons[2].status:IsShown() and card.command.text=="/chocolatebars")
 	card.watch:Click()
 	assert(f:IsShown() and f.player.stage.playing and not a.releaseNotesWindow)
@@ -1667,8 +1729,11 @@ Register("Portfolio leads with ChocolateBars and plays both films without acknow
 	assert(card.watch:IsShown() and card.duration.text=="1:31")
 	card.watch:Click()
 	assert(f.player~=previous and f.player.stage.playing)
-	f.close:Click()
-	assert(not f.player.stage.playing)
+	a:DismissManagedWindowsForCombat()
+	assert(not f:IsShown() and not f.player.stage.playing)
+	assert(a:OpenMoreAddons() and card.index==1)
+	f.scripts.OnKeyDown(f,"ESCAPE")
+	assert(not f:IsShown())
 	assert(a.db.global.hideSelfPromotions and not a.db.global.seenLoginAnnouncements)
 	Equal(a.db.global.releaseNotesSeenVersion, "10.7.1")
 	a.blocked = true
