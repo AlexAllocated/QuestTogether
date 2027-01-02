@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.4
+
+Antes de elegir un ajuste predefinido, descubre cómo seguir las misiones en grupo con QuestTogether.
+
+### Primer inicio
+
+- El vídeo de presentación se reproduce una sola vez al instalar QT por primera vez. Ciérralo para elegir tus ajustes. Si ya usas QT, tampoco se iniciará al crear otro personaje.
+
+### Volver a ver el vídeo
+
+- En los ajustes, abre «Más addons de Chev» y selecciona QuestTogether. El catálogo ocupa toda la pantalla. Si reduces el movimiento, se omite la animación dorada al abrirlo y cerrarlo.
+
 ## 10.14.3
 
 Antes de hacer sitio en las bolsas, comprueba para qué misiones necesitas cada objeto.

@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.4
+
+¿Acabas de instalar QuestTogether? Conoce el seguimiento de misiones en grupo antes de elegir tu configuración.
+
+### Primera vez
+
+- El video se reproduce una sola vez en una instalación nueva. Puedes cerrarlo para ir directo a los ajustes predefinidos. Si ya usas QT, no se reproducirá automáticamente ni siquiera con otro personaje.
+
+### Ver la presentación otra vez
+
+- Abre «Más addons de Chev» en la configuración y elige QuestTogether. El catálogo ahora ocupa toda la pantalla. La opción de reducir el movimiento desactiva la animación dorada al abrirlo y cerrarlo.
+
 ## 10.14.3
 
 Antes de liberar espacio en las bolsas, averigua qué misiones requieren esos objetos.

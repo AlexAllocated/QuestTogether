@@ -3,21 +3,19 @@
 local QuestTogether = _G.QuestTogether
 
 QuestTogether.releaseNotes = {
-	version = "10.14.3",
-	welcome = "Check which quests use the items in your bags before you make room.",
+	version = "10.14.4",
+	welcome = "New to QuestTogether? See how a party tracks quests together before you choose a preset.",
 	sections = {
 		{
-			title = "Quest Item Cleanup",
+			title = "First time setup",
 			items = {
-				"Open /qt cleanup to see related quests and how many stacks need review. You can mute the notices that appear after a quest leaves your log.",
-				"QT keeps active and unverified items out of cleanup. You must confirm each stack before deleting it.",
+				"The QuestTogether introduction plays once on a fresh install. Close it to go straight to presets. If you already use QT, even on another character, it won’t play automatically.",
 			},
 		},
 		{
-			title = "Commands and videos",
+			title = "Watch again",
 			items = {
-				"If another addon uses /qt, open settings with /questtogether instead.",
-				"Browse QuestTogether, ChocolateBars and NoPoizen in one window. Watch both introductory videos without installing another addon.",
+				"Open More Addons by Chev in settings and select QuestTogether. The catalog now fills the screen. Reduced Motion skips the gold opening and closing animation.",
 			},
 		},
 	},

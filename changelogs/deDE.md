@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.4
+
+Beim ersten Start zeigt dir QuestTogether, wie ihr als Gruppe den Überblick über eure Quests behaltet.
+
+### Erster Start
+
+- Das Einführungsvideo läuft nur bei einer Neuinstallation. Schließe es, um direkt eine Voreinstellung zu wählen. Wer QT schon nutzt, sieht es auch auf neuen Charakteren nicht automatisch.
+
+### Video erneut ansehen
+
+- Wähle in den Einstellungen unter „Weitere Addons von Chev“ den Eintrag QuestTogether. Der Katalog öffnet sich im Vollbild. Bei reduzierter Bewegung entfällt die goldene Animation beim Öffnen und Schließen.
+
 ## 10.14.3
 
 Sieh vor dem Aufräumen nach, für welche Quests du die Gegenstände in deinen Taschen brauchst.

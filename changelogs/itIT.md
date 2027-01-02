@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.4
+
+Scopri come seguire le missioni in gruppo con QuestTogether prima di scegliere le impostazioni.
+
+### Primo avvio
+
+- Il video introduttivo parte una sola volta alla prima installazione. Chiudilo per passare subito alle preimpostazioni. Se usi già QT, il video non parte in automatico nemmeno con un nuovo personaggio.
+
+### Rivedere il video
+
+- Nelle impostazioni, apri «Altri addon di Chev» e scegli QuestTogether. Il catalogo è ora a schermo intero. Se riduci il movimento, l’animazione dorata di apertura e chiusura viene disattivata.
+
 ## 10.14.3
 
 Prima di fare spazio nelle borse, scopri per quali missioni ti servono gli oggetti.

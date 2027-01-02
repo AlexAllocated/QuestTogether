@@ -1,21 +1,19 @@
 {
-  "source_sha256": "574f5a539a6c026cd6f8f352bbf524637410e2bc7151711b375ec1fb7f22f181",
+  "source_sha256": "d2d6b9c08463fd35dcd4ec2248fd95602d761fc43a751050491db8381eccafc7",
   "notes": {
-    "version": "10.14.3",
-    "welcome": "Antes de abrir espaço nas bolsas, veja quais missões precisam dos seus itens.",
+    "version": "10.14.4",
+    "welcome": "Veja como acompanhar as missões do grupo antes de escolher uma predefinição do QuestTogether.",
     "sections": [
       {
-        "title": "Limpeza de itens de missão",
+        "title": "Primeiro acesso",
         "items": [
-          "Digite /qt cleanup para ver as missões relacionadas e quantas pilhas faltam revisar. Você pode silenciar os avisos que aparecem quando uma missão sai do registro.",
-          "O QT protege os itens em uso e os que não conseguiu verificar. É preciso confirmar cada pilha antes de excluí-la."
+          "O vídeo de apresentação só começa automaticamente na primeira instalação. Feche o vídeo para ir direto às predefinições. Se você já usa o QT, ele não começa sozinho nem ao criar outro personagem."
         ]
       },
       {
-        "title": "Comandos e vídeos",
+        "title": "Assistir de novo",
         "items": [
-          "Se outro addon já usa /qt, abra as configurações com /questtogether.",
-          "Conheça QuestTogether, ChocolateBars e NoPoizen em uma só janela. Assista aos dois vídeos de apresentação sem instalar outros addons."
+          "Nas configurações, abra “Mais addons do Chev” e selecione QuestTogether. O catálogo agora ocupa a tela inteira. A opção de reduzir movimento desativa a animação dourada ao abrir e fechar o catálogo."
         ]
       }
     ]

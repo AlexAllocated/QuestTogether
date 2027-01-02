@@ -3,6 +3,228 @@
   "releases": [
     {
       "enUS": {
+        "version": "10.14.3",
+        "welcome": "Check which quests use the items in your bags before you make room.",
+        "sections": [
+          {
+            "title": "Quest Item Cleanup",
+            "items": [
+              "Open /qt cleanup to see related quests and how many stacks need review. You can mute the notices that appear after a quest leaves your log.",
+              "QT keeps active and unverified items out of cleanup. You must confirm each stack before deleting it."
+            ]
+          },
+          {
+            "title": "Commands and videos",
+            "items": [
+              "If another addon uses /qt, open settings with /questtogether instead.",
+              "Browse QuestTogether, ChocolateBars and NoPoizen in one window. Watch both introductory videos without installing another addon."
+            ]
+          }
+        ]
+      },
+      "deDE": {
+        "version": "10.14.3",
+        "welcome": "Sieh vor dem Aufräumen nach, für welche Quests du die Gegenstände in deinen Taschen brauchst.",
+        "sections": [
+          {
+            "title": "Questgegenstände aufräumen",
+            "items": [
+              "Mit /qt cleanup siehst du die zugehörigen Quests und die Anzahl der zu prüfenden Stapel. Hinweise zu entfernten Quests kannst du ausschalten.",
+              "Aktive und ungeklärte Gegenstände bleiben erhalten. Vor dem Löschen musst du jeden Stapel einzeln bestätigen."
+            ]
+          },
+          {
+            "title": "Befehle und Videos",
+            "items": [
+              "Wenn ein anderes Addon /qt nutzt, öffne die Einstellungen mit /questtogether.",
+              "Stöbere in einem Fenster durch QuestTogether, ChocolateBars und NoPoizen. Für die beiden Einführungsvideos brauchst du kein weiteres Addon."
+            ]
+          }
+        ]
+      },
+      "frFR": {
+        "version": "10.14.3",
+        "welcome": "Avant de faire de la place dans vos sacs, regardez quelles quêtes nécessitent vos objets.",
+        "sections": [
+          {
+            "title": "Tri des objets de quête",
+            "items": [
+              "Tapez /qt cleanup pour voir les quêtes associées et le nombre de piles à vérifier. Vous pouvez couper les alertes qui s’affichent quand une quête quitte votre journal.",
+              "QT protège les objets en cours d’utilisation et ceux qui restent à identifier. Chaque pile doit être confirmée avant sa suppression."
+            ]
+          },
+          {
+            "title": "Commandes et vidéos",
+            "items": [
+              "Si un autre addon utilise /qt, ouvrez les réglages avec /questtogether.",
+              "Découvrez QuestTogether, ChocolateBars et NoPoizen dans une seule fenêtre. Regardez les deux vidéos de présentation sans installer d’autre addon."
+            ]
+          }
+        ]
+      },
+      "esES": {
+        "version": "10.14.3",
+        "welcome": "Antes de hacer sitio en las bolsas, comprueba para qué misiones necesitas cada objeto.",
+        "sections": [
+          {
+            "title": "Limpieza de objetos de misión",
+            "items": [
+              "Usa /qt cleanup para ver las misiones relacionadas y cuántos montones quedan por revisar. Puedes silenciar los avisos que aparecen cuando una misión sale del registro.",
+              "Los objetos en uso o sin verificar quedan protegidos. Tendrás que confirmar cada montón antes de eliminarlo."
+            ]
+          },
+          {
+            "title": "Comandos y vídeos",
+            "items": [
+              "Si otro addon usa /qt, abre los ajustes con /questtogether.",
+              "Explora QuestTogether, ChocolateBars y NoPoizen desde una misma ventana y mira los dos vídeos de presentación sin instalar más addons."
+            ]
+          }
+        ]
+      },
+      "esMX": {
+        "version": "10.14.3",
+        "welcome": "Antes de liberar espacio en las bolsas, averigua qué misiones requieren esos objetos.",
+        "sections": [
+          {
+            "title": "Limpieza de objetos de misión",
+            "items": [
+              "Con /qt cleanup verás las misiones relacionadas y la cantidad de pilas por revisar. Puedes silenciar los avisos que aparecen al quitar una misión del registro.",
+              "QT protege los objetos en uso y los que no pudo verificar. Confirma cada pila antes de eliminarla."
+            ]
+          },
+          {
+            "title": "Comandos y videos",
+            "items": [
+              "Si otro addon usa /qt, abre la configuración con /questtogether.",
+              "Explora QuestTogether, ChocolateBars y NoPoizen en una sola ventana. Puedes ver ambos videos de presentación sin instalar otros addons."
+            ]
+          }
+        ]
+      },
+      "ptBR": {
+        "version": "10.14.3",
+        "welcome": "Antes de abrir espaço nas bolsas, veja quais missões precisam dos seus itens.",
+        "sections": [
+          {
+            "title": "Limpeza de itens de missão",
+            "items": [
+              "Digite /qt cleanup para ver as missões relacionadas e quantas pilhas faltam revisar. Você pode silenciar os avisos que aparecem quando uma missão sai do registro.",
+              "O QT protege os itens em uso e os que não conseguiu verificar. É preciso confirmar cada pilha antes de excluí-la."
+            ]
+          },
+          {
+            "title": "Comandos e vídeos",
+            "items": [
+              "Se outro addon já usa /qt, abra as configurações com /questtogether.",
+              "Conheça QuestTogether, ChocolateBars e NoPoizen em uma só janela. Assista aos dois vídeos de apresentação sem instalar outros addons."
+            ]
+          }
+        ]
+      },
+      "ruRU": {
+        "version": "10.14.3",
+        "welcome": "Прежде чем освобождать место в сумках, узнайте, для каких заданий нужны предметы.",
+        "sections": [
+          {
+            "title": "Очистка предметов заданий",
+            "items": [
+              "Введите /qt cleanup, чтобы увидеть связанные задания и число стопок для проверки. Уведомления о предметах после удаления задания из журнала можно отключить.",
+              "QT защищает нужные и непроверенные предметы. Удаление каждой стопки нужно подтвердить отдельно."
+            ]
+          },
+          {
+            "title": "Команды и видео",
+            "items": [
+              "Если команду /qt уже использует другой аддон, откройте настройки командой /questtogether.",
+              "Теперь QuestTogether, ChocolateBars и NoPoizen можно посмотреть в одном окне. Для просмотра обоих роликов не нужно устанавливать другие аддоны."
+            ]
+          }
+        ]
+      },
+      "itIT": {
+        "version": "10.14.3",
+        "welcome": "Prima di fare spazio nelle borse, scopri per quali missioni ti servono gli oggetti.",
+        "sections": [
+          {
+            "title": "Pulizia oggetti di missione",
+            "items": [
+              "Digita /qt cleanup per vedere le missioni collegate e quante pile restano da controllare. Puoi disattivare gli avvisi che compaiono quando una missione esce dal registro.",
+              "QT protegge gli oggetti in uso e quelli non verificati. Devi confermare ogni pila prima di eliminarla."
+            ]
+          },
+          {
+            "title": "Comandi e video",
+            "items": [
+              "Se un altro addon usa /qt, apri le impostazioni con /questtogether.",
+              "Sfoglia QuestTogether, ChocolateBars e NoPoizen in una sola finestra. Puoi guardare entrambi i video di presentazione senza installare altri addon."
+            ]
+          }
+        ]
+      },
+      "koKR": {
+        "version": "10.14.3",
+        "welcome": "가방을 비우기 전에 어떤 퀘스트에 필요한 아이템인지 확인하세요.",
+        "sections": [
+          {
+            "title": "퀘스트 아이템 정리",
+            "items": [
+              "/qt cleanup 명령으로 관련 퀘스트와 확인할 묶음 수를 볼 수 있습니다. 퀘스트가 목록에서 사라질 때 표시되는 알림은 끌 수 있습니다.",
+              "사용 중이거나 용도를 확인할 수 없는 아이템은 보호됩니다. 묶음마다 직접 확인해야 삭제됩니다."
+            ]
+          },
+          {
+            "title": "명령어와 동영상",
+            "items": [
+              "다른 애드온이 /qt 명령을 사용하면 /questtogether 명령으로 설정을 여세요.",
+              "QuestTogether, ChocolateBars, NoPoizen을 한 창에서 살펴보세요. 다른 애드온을 설치하지 않아도 두 소개 영상을 모두 볼 수 있습니다."
+            ]
+          }
+        ]
+      },
+      "zhCN": {
+        "version": "10.14.3",
+        "welcome": "腾出背包空间前，先看看哪些任务需要这些物品。",
+        "sections": [
+          {
+            "title": "清理任务物品",
+            "items": [
+              "输入 /qt cleanup 查看相关任务和待检查的物品堆数。任务从日志移除后出现的提醒可以关闭。",
+              "QT 会保护正在使用或尚未核实的物品。删除前必须逐堆确认。"
+            ]
+          },
+          {
+            "title": "命令和视频",
+            "items": [
+              "如果其他插件占用了 /qt，请用 /questtogether 打开设置。",
+              "在同一个窗口浏览 QuestTogether、ChocolateBars 和 NoPoizen。无需再安装其他插件，就能观看两部介绍视频。"
+            ]
+          }
+        ]
+      },
+      "zhTW": {
+        "version": "10.14.3",
+        "welcome": "清出背包空間前，先看看哪些任務需要這些物品。",
+        "sections": [
+          {
+            "title": "清理任務物品",
+            "items": [
+              "輸入 /qt cleanup 查看相關任務和待檢查的物品堆數。任務從日誌移除後出現的提醒可以關閉。",
+              "QT 會保護使用中或尚未確認用途的物品。刪除前必須逐堆確認。"
+            ]
+          },
+          {
+            "title": "指令與影片",
+            "items": [
+              "若其他插件已使用 /qt，請輸入 /questtogether 開啟設定。",
+              "在同一個視窗瀏覽 QuestTogether、ChocolateBars 和 NoPoizen。不用再安裝其他插件就能觀看兩部介紹影片。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "enUS": {
         "version": "10.14.2",
         "welcome": "Your quest windows now match Ice Cream Sandwich, and the Party Objective Tracker has more room below the title.",
         "sections": [

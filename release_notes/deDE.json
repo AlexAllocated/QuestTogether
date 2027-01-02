@@ -1,21 +1,19 @@
 {
-  "source_sha256": "574f5a539a6c026cd6f8f352bbf524637410e2bc7151711b375ec1fb7f22f181",
+  "source_sha256": "d2d6b9c08463fd35dcd4ec2248fd95602d761fc43a751050491db8381eccafc7",
   "notes": {
-    "version": "10.14.3",
-    "welcome": "Sieh vor dem Aufräumen nach, für welche Quests du die Gegenstände in deinen Taschen brauchst.",
+    "version": "10.14.4",
+    "welcome": "Beim ersten Start zeigt dir QuestTogether, wie ihr als Gruppe den Überblick über eure Quests behaltet.",
     "sections": [
       {
-        "title": "Questgegenstände aufräumen",
+        "title": "Erster Start",
         "items": [
-          "Mit /qt cleanup siehst du die zugehörigen Quests und die Anzahl der zu prüfenden Stapel. Hinweise zu entfernten Quests kannst du ausschalten.",
-          "Aktive und ungeklärte Gegenstände bleiben erhalten. Vor dem Löschen musst du jeden Stapel einzeln bestätigen."
+          "Das Einführungsvideo läuft nur bei einer Neuinstallation. Schließe es, um direkt eine Voreinstellung zu wählen. Wer QT schon nutzt, sieht es auch auf neuen Charakteren nicht automatisch."
         ]
       },
       {
-        "title": "Befehle und Videos",
+        "title": "Video erneut ansehen",
         "items": [
-          "Wenn ein anderes Addon /qt nutzt, öffne die Einstellungen mit /questtogether.",
-          "Stöbere in einem Fenster durch QuestTogether, ChocolateBars und NoPoizen. Für die beiden Einführungsvideos brauchst du kein weiteres Addon."
+          "Wähle in den Einstellungen unter „Weitere Addons von Chev“ den Eintrag QuestTogether. Der Katalog öffnet sich im Vollbild. Bei reduzierter Bewegung entfällt die goldene Animation beim Öffnen und Schließen."
         ]
       }
     ]

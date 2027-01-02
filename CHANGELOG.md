@@ -4,6 +4,18 @@
 
 [Other languages](changelogs/README.md)
 
+## 10.14.4
+
+New to QuestTogether? See how a party tracks quests together before you choose a preset.
+
+### First time setup
+
+- The QuestTogether introduction plays once on a fresh install. Close it to go straight to presets. If you already use QT, even on another character, it won’t play automatically.
+
+### Watch again
+
+- Open More Addons by Chev in settings and select QuestTogether. The catalog now fills the screen. Reduced Motion skips the gold opening and closing animation.
+
 ## 10.14.3
 
 Check which quests use the items in your bags before you make room.

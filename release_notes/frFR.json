@@ -1,21 +1,19 @@
 {
-  "source_sha256": "574f5a539a6c026cd6f8f352bbf524637410e2bc7151711b375ec1fb7f22f181",
+  "source_sha256": "d2d6b9c08463fd35dcd4ec2248fd95602d761fc43a751050491db8381eccafc7",
   "notes": {
-    "version": "10.14.3",
-    "welcome": "Avant de faire de la place dans vos sacs, regardez quelles quêtes nécessitent vos objets.",
+    "version": "10.14.4",
+    "welcome": "Découvrez le suivi des quêtes en groupe avant de choisir vos réglages.",
     "sections": [
       {
-        "title": "Tri des objets de quête",
+        "title": "Première utilisation",
         "items": [
-          "Tapez /qt cleanup pour voir les quêtes associées et le nombre de piles à vérifier. Vous pouvez couper les alertes qui s’affichent quand une quête quitte votre journal.",
-          "QT protège les objets en cours d’utilisation et ceux qui restent à identifier. Chaque pile doit être confirmée avant sa suppression."
+          "La vidéo de présentation de QuestTogether se lance une seule fois à la première installation. Fermez-la pour passer aux préréglages. Si vous utilisez déjà QT, elle ne se lance pas automatiquement, même avec un nouveau personnage."
         ]
       },
       {
-        "title": "Commandes et vidéos",
+        "title": "Revoir la vidéo",
         "items": [
-          "Si un autre addon utilise /qt, ouvrez les réglages avec /questtogether.",
-          "Découvrez QuestTogether, ChocolateBars et NoPoizen dans une seule fenêtre. Regardez les deux vidéos de présentation sans installer d’autre addon."
+          "Dans les réglages, ouvrez « Autres addons de Chev » et sélectionnez QuestTogether. Le catalogue s’affiche en plein écran. La réduction des animations désactive la transition dorée à l’ouverture et à la fermeture."
         ]
       }
     ]

@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.4
+
+Découvrez le suivi des quêtes en groupe avant de choisir vos réglages.
+
+### Première utilisation
+
+- La vidéo de présentation de QuestTogether se lance une seule fois à la première installation. Fermez-la pour passer aux préréglages. Si vous utilisez déjà QT, elle ne se lance pas automatiquement, même avec un nouveau personnage.
+
+### Revoir la vidéo
+
+- Dans les réglages, ouvrez « Autres addons de Chev » et sélectionnez QuestTogether. Le catalogue s’affiche en plein écran. La réduction des animations désactive la transition dorée à l’ouverture et à la fermeture.
+
 ## 10.14.3
 
 Avant de faire de la place dans vos sacs, regardez quelles quêtes nécessitent vos objets.

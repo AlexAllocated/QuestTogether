@@ -2,6 +2,18 @@
 
 <!-- Generated from canonical release notes; do not edit by hand. -->
 
+## 10.14.4
+
+Veja como acompanhar as missões do grupo antes de escolher uma predefinição do QuestTogether.
+
+### Primeiro acesso
+
+- O vídeo de apresentação só começa automaticamente na primeira instalação. Feche o vídeo para ir direto às predefinições. Se você já usa o QT, ele não começa sozinho nem ao criar outro personagem.
+
+### Assistir de novo
+
+- Nas configurações, abra “Mais addons do Chev” e selecione QuestTogether. O catálogo agora ocupa a tela inteira. A opção de reduzir movimento desativa a animação dourada ao abrir e fechar o catálogo.
+
 ## 10.14.3
 
 Antes de abrir espaço nas bolsas, veja quais missões precisam dos seus itens.
